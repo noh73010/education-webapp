@@ -133,3 +133,10 @@ body.guest-page .guest-save-note { font-size: 12px; }
 .guest-save-schedule { color: var(--fv-muted); font-size: 12px; line-height: 1.8; }
 .guest-account-benefits { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0; list-style: none; font-size: 12px; }
 body.guest-page .guest-insight > p:not(.guest-eyebrow), body.auth-page .card > p:not(.guest-eyebrow) { color: var(--fv-muted); }
+body.guest-page .guest-confidence .guest-confidence-help { margin: -4px 0 12px; color: #586c60; font-size: 12px; line-height: 1.6; }
+/* Pressed state is distinct from hover, including sticky touch hover. */
+body.guest-page .guest-practice button.guest-confidence-button,
+body.guest-page .guest-practice button.guest-confidence-button:hover { background: #fff; color: #304639; border-color: #b9c9bd; box-shadow: none; transform: none; }
+body.guest-page .guest-practice button.guest-confidence-button[aria-pressed="true"],
+body.guest-page .guest-practice button.guest-confidence-button[aria-pressed="true"]:hover { background: #e5f0e7; color: #245c4d; border-color: #3f7555; box-shadow: inset 0 0 0 1px #3f7555; }
+@media(hover:hover) and (pointer:fine) { body.guest-page .guest-practice button.guest-confidence-button:not([aria-pressed="true"]):hover { background: #f5f8f3; border-color: #8ea997; } }

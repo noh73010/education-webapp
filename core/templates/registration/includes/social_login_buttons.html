@@ -1,30 +1,30 @@
 {% load socialaccount %}
 
 {% if social_login_providers %}
-<section class="card social-login-section" aria-labelledby="social-login-title">
-  <h2 id="social-login-title" class="section-title">
+{% if compact %}<div class="auth-social" aria-labelledby="social-login-title">{% else %}<section class="card social-login-section" aria-labelledby="social-login-title">{% endif %}
+  <h2 id="social-login-title" class="{% if compact %}auth-section-label{% else %}section-title{% endif %}">
     {% if social_login_mode == "signup" %}간편 회원가입{% else %}간편 로그인{% endif %}
   </h2>
-  <p>아래에서 이용할 로그인 방법을 선택해 간편하게 시작하세요.</p>
+  {% if not compact %}<p>아래에서 이용할 로그인 방법을 선택해 간편하게 시작하세요.</p>{% endif %}
   <div class="social-login-buttons">
     {% if 'naver' in social_login_providers %}
       <form method="post" action="{% provider_login_url 'naver' next=next %}">
         {% csrf_token %}
-        <button type="submit" class="social-login-button social-login-naver">네이버로 계속하기</button>
+        <button type="submit" class="social-login-button social-login-naver">{% if compact %}<span class="auth-provider-icon auth-provider-naver" aria-hidden="true">N</span>{% endif %}<span>네이버로 계속하기</span></button>
       </form>
     {% endif %}
     {% if 'kakao' in social_login_providers %}
       <form method="post" action="{% provider_login_url 'kakao' next=next %}">
         {% csrf_token %}
-        <button type="submit" class="social-login-button social-login-kakao">카카오로 계속하기</button>
+        <button type="submit" class="social-login-button social-login-kakao">{% if compact %}<span class="auth-provider-icon auth-provider-kakao" aria-hidden="true">●</span>{% endif %}<span>카카오로 계속하기</span></button>
       </form>
     {% endif %}
     {% if 'google' in social_login_providers %}
       <form method="post" action="{% provider_login_url 'google' next=next %}">
         {% csrf_token %}
-        <button type="submit" class="social-login-button social-login-google">Google로 계속하기</button>
+        <button type="submit" class="social-login-button social-login-google">{% if compact %}<span class="auth-provider-icon auth-provider-google" aria-hidden="true">G</span>{% endif %}<span>Google로 계속하기</span></button>
       </form>
     {% endif %}
   </div>
-</section>
+{% if compact %}</div>{% else %}</section>{% endif %}
 {% endif %}

@@ -57,7 +57,7 @@ class SocialLoginTests(TestCase):
     def test_login_copy_does_not_advertise_unavailable_kakao(self):
         response = self.client.get(reverse("login"))
 
-        self.assertContains(response, "아래에서 이용할 로그인 방법을 선택해")
+        self.assertContains(response, "간편 로그인")
         self.assertNotContains(response, "카카오")
 
     @override_settings(**SOCIAL_PROVIDER_SETTINGS)
@@ -248,3 +248,20 @@ class SocialLoginTests(TestCase):
             self.assertIn('_auth_user_id',self.client.session)
         self.assertEqual(SocialAccount.objects.filter(provider='google',uid='verified-audit-uid').count(),1)
         self.assertEqual(User.objects.filter(email='verified-audit@example.com').count(),1)
+
+    @override_settings(**SOCIAL_PROVIDER_SETTINGS)
+    def test_login_has_compact_accessible_fields_and_preserves_destination(self):
+        response = self.client.get(reverse('login'), {'next': reverse('guest_practice')})
+        self.assertContains(response, 'class="auth-panel"')
+        self.assertContains(response, 'data-password-toggle')
+        self.assertContains(response, 'autocomplete="username"')
+        self.assertContains(response, 'autocomplete="current-password"')
+        self.assertContains(response, 'name="next" value="' + reverse('guest_practice') + '"')
+        self.assertNotContains(response, 'autofocus')
+        self.assertContains(response, '또는 아이디로 로그인')
+
+    def test_bad_login_retains_username_and_reports_error_in_panel(self):
+        response = self.client.post(reverse('login'), {'username': 'not-a-real-user', 'password': 'wrong'})
+        self.assertContains(response, 'id="login-error"')
+        self.assertContains(response, 'role="alert"')
+        self.assertContains(response, 'value="not-a-real-user"')

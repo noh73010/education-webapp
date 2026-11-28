@@ -31,7 +31,7 @@ document.querySelectorAll('.guest-confidence').forEach(function (section) {
     const controls = Array.from(form.querySelectorAll('button[type="submit"], button.main-button'));
     const data = new FormData(form);
     data.set('action', 'confidence');
-    data.set('confidence', button.value);
+    data.set('confidence', button.getAttribute('aria-pressed') === 'true' ? '' : button.value);
     controls.forEach(function (control) { control.disabled = true; });
     status.textContent = '반영 중이에요…';
     const controller = new AbortController();
@@ -47,7 +47,7 @@ document.querySelectorAll('.guest-confidence').forEach(function (section) {
       section.querySelectorAll('button[name="confidence"]').forEach(function (control) {
         control.setAttribute('aria-pressed', String(control.value === result.confidence));
       });
-      status.textContent = '✓ 이 체험에 반영했어요. 복습할 문제로 안내합니다.';
+      status.textContent = result.confidence ? '✓ 이 체험에 반영했어요. 복습할 문제로 안내합니다.' : '선택을 해제했어요. 필요하면 다시 선택할 수 있어요.';
     } catch (error) {
       status.textContent = error.name === 'AbortError' ? '응답이 늦어지고 있어요. 연결을 확인하고 다시 눌러 주세요.'
         : error instanceof TypeError || error instanceof SyntaxError

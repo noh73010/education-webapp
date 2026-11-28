@@ -315,8 +315,12 @@ def guest_practice(request):
                     request.session[KEY] = state
                     return redirect("guest_practice")
                 error = "답안을 선택해 주세요."
-            if action == "confidence" and graded and answers[step][2] and request.POST.get("step") == str(step) and request.POST.get("confidence") in ("guessed", "unsure"):
-                answers[step][1] = request.POST["confidence"]
+            if action == "confidence" and graded and answers[step][2] and request.POST.get("step") == str(step) and request.POST.get("confidence") in ("", "guessed", "unsure"):
+                # AJAX sets an explicit state; the native form toggles a repeated choice.
+                selected = request.POST["confidence"]
+                if request.headers.get("X-Requested-With") != "XMLHttpRequest" and selected == answers[step][1]:
+                    selected = ""
+                answers[step][1] = selected
                 request.session[KEY] = state
                 if request.headers.get("X-Requested-With") == "XMLHttpRequest":
                     return JsonResponse({"saved": True, "confidence": answers[step][1]})

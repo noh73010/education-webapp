@@ -218,3 +218,44 @@ class GuestFocusTests(TestCase):
         self.assertEqual(predicted, 2)
         later = get_mission_review_states(user, ids, today=tomorrow+timedelta(days=2))
         self.assertEqual(sum(s['is_due'] for s in later.values()), 5)
+
+    def test_optional_confidence_can_be_cleared_and_stays_cleared_when_saved(self):
+        self.post('start', subject='realtor', entry_mode='focus')
+        self.post('answer', step=0, answer='1')
+        response = self.post('confidence', step=0, confidence='guessed')
+        self.assertEqual(self.client.session['guest_practice']['answers'][0][1], 'guessed')
+        # The non-JavaScript form toggles the same choice off.
+        self.post('confidence', step=0, confidence='guessed')
+        self.assertEqual(self.client.session['guest_practice']['answers'][0][1], '')
+        # AJAX sets an explicit desired state, including an idempotent empty value.
+        self.client.post(self.url, {'action': 'confidence', 'run_id': self.client.session['guest_practice']['id'],
+            'step': 0, 'confidence': 'unsure'}, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        for _ in range(2):
+            response = self.client.post(self.url, {'action': 'confidence', 'run_id': self.client.session['guest_practice']['id'],
+                'step': 0, 'confidence': ''}, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+            self.assertEqual(response.json(), {'saved': True, 'confidence': ''})
+        self.post('next', step=0)
+        for step in range(1, 5):
+            self.post('answer', step=step, answer='1')
+            self.post('next', step=step)
+        page = self.client.get(self.url)
+        self.assertEqual(page.context['uncertain'], 0)
+        self.assertEqual(page.context['save_preview']['count'], 0)
+        user = get_user_model().objects.create_user(username='cleared-confidence')
+        self.client.force_login(user)
+        self.post('save')
+        self.assertFalse(Attempt.objects.filter(user=user, confidence_level__in=('guessed', 'unsure')).exists())
+
+    def test_clear_confidence_rejects_wrong_answer_and_stale_question_step(self):
+        self.post('start', subject='realtor', entry_mode='focus')
+        self.post('answer', step=0, answer='2')
+        response = self.client.post(self.url, {'action': 'confidence', 'run_id': self.client.session['guest_practice']['id'],
+            'step': 0, 'confidence': ''}, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        self.assertEqual(response.status_code, 409)
+        self.post('next', step=0)
+        self.post('answer', step=1, answer='1')
+        self.post('confidence', step=1, confidence='unsure')
+        response = self.client.post(self.url, {'action': 'confidence', 'run_id': self.client.session['guest_practice']['id'],
+            'step': 0, 'confidence': ''}, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(self.client.session['guest_practice']['answers'][1][1], 'unsure')

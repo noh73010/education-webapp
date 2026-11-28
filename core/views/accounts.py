@@ -50,6 +50,13 @@ def signup(request):
 
 
 class AnalyticsLoginView(LoginView):
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        form.fields["username"].widget.attrs.update(autocomplete="username", placeholder="아이디를 입력해 주세요")
+        form.fields["username"].widget.attrs.pop("autofocus", None)
+        form.fields["password"].widget.attrs.update(autocomplete="current-password", placeholder="비밀번호를 입력해 주세요")
+        return form
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["social_login_providers"] = settings.SOCIAL_LOGIN_PROVIDERS

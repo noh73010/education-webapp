@@ -1,8 +1,8 @@
 {% extends 'core/base.html' %}
 {% load static %}
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=20261128-2">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=20261128-3">{% endblock %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-2">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-3">{% endblock %}
 {% block title %}무료 5문제 맛보기 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="page-shell compact-page guest-practice{% if finished %} guest-results{% endif %}{% if not mission and not finished %} guest-chooser{% endif %}">
@@ -39,6 +39,7 @@
           {% if correct %}
           <section class="guest-confidence" aria-labelledby="guest-confidence-title">
             <p id="guest-confidence-title">맞혔지만 확신이 없었나요? <span>선택 사항</span></p>
+            <p class="guest-confidence-help">선택한 항목을 다시 누르면 해제돼요.</p>
             <div class="guest-confidence-actions">
               <button class="guest-confidence-button" type="submit" name="confidence" value="guessed" aria-pressed="{% if confidence == 'guessed' %}true{% else %}false{% endif %}">찍었어요</button>
               <button class="guest-confidence-button" type="submit" name="confidence" value="unsure" aria-pressed="{% if confidence == 'unsure' %}true{% else %}false{% endif %}">헷갈렸어요</button>
@@ -93,5 +94,5 @@
   </section>
 
 </main>
-<script src="{% static 'core/guest_practice.js' %}?v=20261128-2" defer></script>
+<script src="{% static 'core/guest_practice.js' %}?v=20261128-3" defer></script>
 {% endblock %}
