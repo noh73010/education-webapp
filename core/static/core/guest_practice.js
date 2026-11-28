@@ -59,3 +59,19 @@ document.querySelectorAll('.guest-confidence').forEach(function (section) {
     }
   });
 });
+
+// Open the requested explanation without expanding every result at once.
+document.querySelectorAll('a[href^="#review-"]').forEach(function (link) {
+  link.addEventListener('click', function () {
+    const target = document.getElementById(link.getAttribute('href').slice(1));
+    const details = target && target.closest('details');
+    if (details) details.open = true;
+  });
+});
+// The guest explicitly requested saving before signing in; keep the write as POST.
+const saveContinuation = document.querySelector('form[data-auto-save]');
+if (saveContinuation) {
+  const submit = saveContinuation.querySelector('button[value="save"]');
+  if (typeof saveContinuation.requestSubmit === 'function') saveContinuation.requestSubmit(submit);
+  else submit.click();
+}

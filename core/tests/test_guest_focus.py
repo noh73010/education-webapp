@@ -60,8 +60,8 @@ class GuestFocusTests(TestCase):
         self.complete()
         page = self.client.get(self.url)
         self.assertFalse(page.context["guidance"]["needs_review"])
-        self.assertContains(page, "모두 맞혔다면, 다른 사례로 한 번 더")
-        self.assertContains(page, "전체 실력이나 합격 가능성을 판단하는 진단은 아닙니다")
+        self.assertContains(page, "첫 5문제는 모두 정답이에요")
+        self.assertContains(page, "선택한 답만으로 오답 원인이나 전체 실력을 단정하지 않아요")
         self.assertFalse(Attempt.objects.exists())
         self.assertEqual(UserEvent.objects.filter(event_type="trial_start").count(), 1)
         self.client.get(self.url)
@@ -128,3 +128,93 @@ class GuestFocusTests(TestCase):
         Attempt.objects.filter(pk=attempt.pk).update(created_at=now-timedelta(days=1))
         funnel = trial_funnel(timezone.localdate()-timedelta(days=4), timezone.localdate())
         self.assertEqual((funnel["next_day_review"], funnel["eligible_saves"]), (1, 1))
+
+    def test_save_preview_has_exact_wrong_uncertain_and_bonus_counts(self):
+        self.complete(wrong=0, unsure=1)
+        page = self.client.get(self.url)
+        preview = page.context['save_preview']
+        self.assertEqual((preview['count'], preview['wrong'], preview['uncertain'], preview['total']), (2, 1, 1, 5))
+        self.assertEqual([r['anchor'] for r in preview['rows']], ['review-1', 'review-2'])
+        self.assertContains(page, '오답노트 → 다음날 복습')
+        self.assertContains(page, '로그인하고 이 풀이 저장하기')
+        self.post('followup_start')
+        self.post('followup_answer', answer='2')
+        preview = self.client.get(self.url).context['save_preview']
+        self.assertEqual((preview['count'], preview['wrong'], preview['uncertain'], preview['total']), (3, 2, 1, 6))
+        self.assertEqual(preview['rows'][-1]['anchor'], 'trial-followup')
+
+    def test_perfect_run_promises_records_and_review_not_fake_weaknesses(self):
+        self.complete()
+        page = self.client.get(self.url)
+        self.assertEqual(page.context['save_preview']['count'], 0)
+        self.assertContains(page, '오늘 풀이 5개를 남겨두세요')
+        self.assertContains(page, '다음 복습 시점 안내')
+        self.assertNotContains(page, '오답노트 → 다음날 복습')
+
+    def test_precise_conditions_are_withheld_if_reviewed_prompt_changes(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        from core.services.guest_focus import DETAILS, question_details
+        mission = Mission.objects.get(external_id=identity(FOCUS[0][0]))
+        with patch.dict(DETAILS, {FOCUS[0][0]: (sha256(mission.prompt.encode()).hexdigest(), '검증한 조건', '검증한 근거')}):
+            self.assertEqual(question_details(mission)['condition'], '검증한 조건')
+            mission.prompt = '수정된 다른 사례'
+            self.assertIsNone(question_details(mission))
+
+    def test_alternative_condition_is_not_revealed_until_submitted(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        from core.services.guest_focus import DETAILS
+        rows = {}
+        for short, label in ((FOCUS[0][0], '앞 사례의 조건'), (FOCUS[0][1], '추가 사례의 조건')):
+            mission = Mission.objects.get(external_id=identity(short))
+            rows[short] = (sha256(mission.prompt.encode()).hexdigest(), label, '근거')
+        with patch.dict(DETAILS, rows):
+            self.complete(wrong=0)
+            self.assertContains(self.client.get(self.url), '앞 사례의 조건')
+            self.post('followup_start')
+            self.assertNotContains(self.client.get(self.url), '추가 사례의 조건')
+            self.post('followup_answer', answer='1')
+            page = self.client.get(self.url)
+            self.assertContains(page, '새 문제의 판단 조건')
+            self.assertContains(page, '추가 사례의 조건')
+            self.assertContains(page, '앞 문제는 오답, 새 사례는 정답이에요')
+
+    def test_login_continues_only_explicit_save_intent_and_still_writes_via_post(self):
+        self.complete(wrong=0)
+        self.post('login')
+        state = self.client.session['guest_practice']
+        self.assertEqual(state['save_after_login'], state['id'])
+        user = get_user_model().objects.create_user(username='save-intent')
+        self.client.force_login(user)
+        page = self.client.get(self.url)
+        self.assertTrue(page.context['auto_save'])
+        self.assertContains(page, 'data-auto-save')
+        self.assertFalse(Attempt.objects.filter(user=user).exists())
+        self.post('save')
+        self.assertEqual(Attempt.objects.filter(user=user).count(), 5)
+        self.assertNotIn('guest_practice', self.client.session)
+
+    def test_logging_in_without_requesting_save_does_not_auto_save(self):
+        self.complete(wrong=0)
+        user = get_user_model().objects.create_user(username='no-save-intent')
+        self.client.force_login(user)
+        page = self.client.get(self.url)
+        self.assertFalse(page.context['auto_save'])
+        self.assertNotContains(page, 'data-auto-save')
+        self.assertFalse(Attempt.objects.filter(user=user).exists())
+
+    def test_preview_next_day_targets_match_real_saved_review_schedule(self):
+        from core.services.review_schedule import get_mission_review_states
+        self.complete(wrong=0, unsure=1)
+        predicted = self.client.get(self.url).context['save_preview']['count']
+        user = get_user_model().objects.create_user(username='schedule-preview')
+        self.client.force_login(user)
+        self.post('save')
+        ids = list(Attempt.objects.filter(user=user).values_list('mission_id', flat=True))
+        tomorrow = timezone.localdate() + timedelta(days=1)
+        states = get_mission_review_states(user, ids, today=tomorrow)
+        self.assertEqual(sum(s['is_due'] for s in states.values()), predicted)
+        self.assertEqual(predicted, 2)
+        later = get_mission_review_states(user, ids, today=tomorrow+timedelta(days=2))
+        self.assertEqual(sum(s['is_due'] for s in later.values()), 5)

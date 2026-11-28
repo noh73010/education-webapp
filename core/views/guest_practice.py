@@ -2,6 +2,7 @@ from hashlib import sha256
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
@@ -15,7 +16,7 @@ from core.models import Attempt, Mission, UserEvent
 from core.services.attempts import save_attempt
 from core.services.analytics import record_event
 from core.services.grading import parse_choice_schema
-from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_info, result_guidance
+from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_info, result_guidance, question_details, question_source, save_preview
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
@@ -262,6 +263,8 @@ def guest_practice(request):
                 track_blog("login_click", state["blog"])
                 state["blog_login_click"] = True
                 request.session[KEY] = state
+            state["save_after_login"] = state["id"]
+            request.session[KEY] = state
             return redirect_to_login(request.path)
         if action == "save" and step == SIZE:
             if not state.get("save_click"):
@@ -294,6 +297,7 @@ def guest_practice(request):
                         track_blog("saved", state["blog"])
             set_current_subject(request, missions[state["questions"][0][0]].subject)
             request.session.pop(KEY, None)
+            messages.success(request, "오늘 풀이를 내 학습 기록에 저장했어요. 오답과 헷갈린 정답은 저장 다음날부터 복습 대상으로 안내합니다.")
             return redirect("wrong_notes")
         if step < SIZE:
             mission = missions[state["questions"][step][0]]
@@ -330,6 +334,7 @@ def guest_practice(request):
             return render(request, "core/guest_practice.html", {
                 "run_id": state["id"], "mission": mission, "choices": choices, "step": step, "number": step + 1,
                 "practice_label": state.get("practice_label"), "focus_info": focus_info(mission) if graded else None,
+                "question_details": question_details(mission) if graded else None, "question_source": question_source(mission),
                 "graded": graded, "correct": graded and answers[step][2],
                 "confidence": answers[step][1] if graded else "", "error": error,
             })
@@ -340,7 +345,7 @@ def guest_practice(request):
                 "number": number, "mission": mission, "answer": answer,
                 "correct": correct, "uncertain": correct and confidence in ("guessed", "unsure"),
                 "confidence": dict(Attempt.CONFIDENCE_CHOICES).get(confidence, ""),
-                "choices": parse_choice_schema(mission.answer_schema),
+                "choices": parse_choice_schema(mission.answer_schema), "source": question_source(mission),
             })
         guidance = result_guidance(review, eligible(), playable_guest_question)
         extra = state.get("followup", {})
@@ -366,9 +371,12 @@ def guest_practice(request):
                 return redirect(request.path + "#trial-followup")
             error = "추가 문제의 답안을 선택해 주세요."
         bonus = {"mission": extra_mission, "choices": parse_choice_schema(extra_mission.answer_schema),
-                 "graded": "answer" in extra, "correct": extra.get("correct"), "answer": extra.get("answer")} if extra_mission else None
+                 "graded": "answer" in extra, "correct": extra.get("correct"), "answer": extra.get("answer"),
+                 "details": question_details(extra_mission), "source": question_source(extra_mission), "topic": guidance["title"]} if extra_mission else None
         return render(request, "core/guest_practice.html", {
-            "run_id": state["id"], "review": review, "guidance": guidance, "bonus": bonus, "error": error, "course": state.get("practice_label") or review[0]["mission"].course,
+            "run_id": state["id"], "review": review, "guidance": guidance, "bonus": bonus, "error": error,
+            "save_preview": save_preview(review, bonus),
+            "auto_save": request.user.is_authenticated and state.get("save_after_login") == state["id"], "course": state.get("practice_label") or review[0]["mission"].course,
             "share_realtor": review[0]["mission"].subject.code == "realtor",
             "review_count": sum(not row[2] or row[1] in ("guessed", "unsure") for row in answers) + int(bool(bonus and bonus["graded"] and not bonus["correct"])),
             "finished": True, "score": sum(row[2] for row in answers),

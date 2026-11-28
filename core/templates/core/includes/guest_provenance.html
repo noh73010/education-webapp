@@ -1,0 +1,7 @@
+<details class="guest-provenance">
+  <summary>문항 출처·법령 기준 확인</summary>
+  <p>{{ source_label|default:"변형 연습문항" }}</p>
+  {% if detail.reference %}<p>판단 근거: {{ detail.reference }}</p>{% endif %}
+  <p>법령 문항에 별도의 시점이 명시되어 있으면 그 기준을 우선합니다.</p>
+  <div><a href="{% url 'content_sources' %}">출처와 이용 안내</a><a href="{% url 'inquiry' %}">문항 문의하기</a></div>
+</details>

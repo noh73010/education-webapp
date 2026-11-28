@@ -1,12 +1,15 @@
 {% extends 'core/base.html' %}
+{% load static %}
+{% block body_class %}guest-page auth-page{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-2">{% endblock %}
 
 {% block title %}회원가입{% endblock %}
 
 {% block content %}
-<section class="card">
+<section class="card">{% if request.session.guest_practice.save_after_login %}<p class="guest-eyebrow">방금 푼 문제, 내 기록으로</p><h1 class="section-title">계정을 만들고 풀이를 보관하세요</h1><p>같은 브라우저에서 로그인하거나 가입하면 방금 푼 기록을 저장하고 오답노트로 이어집니다.</p>{% else %}
   <h1 class="section-title">회원가입</h1>
   <p>계정을 만들면 학습 기록과 오답 노트를 계속 관리할 수 있습니다.</p>
-</section>
+{% endif %}</section>
 
 {% include "registration/includes/social_login_buttons.html" with social_login_mode="signup" %}
 

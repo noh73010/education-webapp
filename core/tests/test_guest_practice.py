@@ -71,7 +71,7 @@ class GuestPracticeTests(TestCase):
         landing = self.client.get(reverse("landing"))
         self.assertContains(landing, "Preview 부동산학개론")
         self.assertContains(landing, 'name="subject" value="realtor"')
-        self.assertContains(landing, "선택한 자격증 5문제 풀어보기")
+        self.assertContains(landing, "가입 없이 5문제 시작하기")
         self.client.post(reverse("guest_practice"), {"action": "start", "subject": "realtor"})
         state = self.client.session["guest_practice"]
         self.assertEqual(len(state["questions"]), 5)
