@@ -1,4 +1,5 @@
 from datetime import date, datetime, time, timedelta
+from ipaddress import ip_address
 
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
@@ -6,8 +7,9 @@ from django.conf import settings
 from django.db.models import Count, Min
 from django.db.models.functions import TruncDate
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
-from core.models import DailyVisitTotal, UserEvent
+from core.models import DailyVisitTotal, UserEvent, VisitIPExclusion
 
 
 def is_visit_stats_owner(user):
@@ -64,3 +66,46 @@ def parse_report_end_day(raw_value):
     except ValueError:
         return timezone.localdate()
     return min(parsed, timezone.localdate())
+
+
+VISIT_EXCLUSION_COOKIE = "visit_stats_exclusion"
+VISIT_EXCLUSION_SALT = "core.visit_stats.exclusion"
+VISIT_EXCLUSION_MAX_AGE = 365 * 24 * 60 * 60
+
+
+def visit_client_ip(request):
+    """Read only the deployment-selected single-address header, never an XFF list.
+
+    Render edge supplies CF-Connecting-IP. Missing/invalid/private proxy addresses
+    fail closed, so registering an address cannot exclude a shared internal proxy.
+    """
+    header = settings.VISIT_CLIENT_IP_HEADER
+    try:
+        address = ip_address(request.META.get(header, "").strip())
+    except ValueError:
+        return None
+    if getattr(address, "ipv4_mapped", None):
+        address = address.ipv4_mapped
+    if header != "REMOTE_ADDR" and not address.is_global:
+        return None
+    return str(address)
+
+
+def visit_ip_hash(address):
+    return salted_hmac("core.visit_stats.ip", address, algorithm="sha256").hexdigest()
+
+
+def visit_exclusion_status(request):
+    address = visit_client_ip(request)
+    current_ip_excluded = bool(address and VisitIPExclusion.objects.filter(ip_hash=visit_ip_hash(address)).exists())
+    token = request.get_signed_cookie(
+        VISIT_EXCLUSION_COOKIE, default="", salt=VISIT_EXCLUSION_SALT,
+        max_age=VISIT_EXCLUSION_MAX_AGE,
+    )
+    browser_excluded = bool(token.isdecimal() and len(token) < 19 and VisitIPExclusion.objects.filter(pk=int(token)).exists())
+    return address, current_ip_excluded, browser_excluded
+
+
+def is_visit_excluded(request):
+    _, ip_excluded, browser_excluded = visit_exclusion_status(request)
+    return ip_excluded or browser_excluded

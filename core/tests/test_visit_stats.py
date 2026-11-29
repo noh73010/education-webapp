@@ -8,8 +8,9 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from core.models import Attempt, DailyVisit, DailyVisitTotal, Mission, UserEvent
-from core.services.visit_stats import daily_visit_report
+from core.models import Attempt, DailyVisit, DailyVisitTotal, Mission, UserEvent, VisitIPExclusion
+from core.services.visit_stats import daily_visit_report, visit_client_ip, visit_ip_hash
+from django.test import RequestFactory
 
 
 @override_settings(VISITOR_STATS_OWNER_EMAIL="owner@example.com")
@@ -164,3 +165,94 @@ class VisitStatsTests(TestCase):
 
         self.assertEqual(DailyVisit.objects.count(), 0)
         self.assertEqual(daily_visit_report(days=1)[0]["count"], 1)
+
+
+@override_settings(VISITOR_STATS_OWNER_EMAIL="owner@example.com", VISIT_CLIENT_IP_HEADER="REMOTE_ADDR")
+class VisitExclusionTests(TestCase):
+    def setUp(self):
+        self.owner = User.objects.create_user(username="owner", email="owner@example.com")
+        EmailAddress.objects.create(user=self.owner, email="owner@example.com", verified=True)
+        SocialAccount.objects.create(user=self.owner, provider="google", uid="owner")
+        self.url = reverse("visit_stats")
+        self.confirm = reverse("confirm_guest_visit")
+
+    def register(self, client, address="8.8.8.8"):
+        client.force_login(self.owner)
+        client.get(self.url)
+        return client.post(self.url, {"action": "exclude_current_ip"},
+                           HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value, REMOTE_ADDR=address)
+
+    def confirm_guest(self, client, address):
+        client.get(reverse("landing"))
+        return client.post(self.confirm, HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value,
+                           REMOTE_ADDR=address, HTTP_USER_AGENT="Mozilla/5.0")
+
+    def test_owner_ip_and_browser_survive_logout_and_network_change(self):
+        client = Client(enforce_csrf_checks=True)
+        self.assertEqual(self.register(client).status_code, 302)
+        exclusion = VisitIPExclusion.objects.get()
+        self.assertEqual(exclusion.ip_hash, visit_ip_hash("8.8.8.8"))
+        self.assertNotIn("8.8.8.8", exclusion.ip_hash)
+        cookie = client.cookies["visit_stats_exclusion"]
+        self.assertTrue(cookie["httponly"])
+        self.assertEqual(cookie["samesite"], "Lax")
+        # Real logout preserves the separate opt-out cookie (Client.logout clears all cookies).
+        response = client.post(reverse("account_logout"), HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
+        self.assertEqual(response.status_code, 302)
+        self.confirm_guest(client, "1.1.1.1")
+        self.assertFalse(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").exists())
+        self.confirm_guest(Client(enforce_csrf_checks=True), "8.8.8.8")
+        self.assertFalse(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").exists())
+        self.confirm_guest(Client(enforce_csrf_checks=True), "9.9.9.9")
+        event = UserEvent.objects.get(event_type="confirmed_guest_visit_day")
+        self.assertEqual(event.metadata, {"returning": False})
+
+    def test_clear_revokes_other_browser_cookies_and_preserves_history(self):
+        first, second = Client(), Client()
+        self.register(first)
+        self.register(second, "1.1.1.1")
+        self.register(first)  # Re-registering an address doesn't duplicate it.
+        self.assertEqual(VisitIPExclusion.objects.count(), 2)
+        historical = UserEvent.objects.create(event_type="confirmed_guest_visit_day", metadata={"returning": False})
+        self.assertEqual(first.post(self.url, {"action": "clear_exclusions"}).status_code, 302)
+        self.assertFalse(VisitIPExclusion.objects.exists())
+        second.post(reverse("account_logout"))
+        self.confirm_guest(second, "9.9.9.9")
+        self.assertEqual(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").count(), 2)
+        self.assertTrue(UserEvent.objects.filter(pk=historical.pk).exists())
+
+    def test_permissions_csrf_invalid_actions_and_unreadable_ip(self):
+        self.assertEqual(self.client.post(self.url, {"action": "exclude_current_ip"}).status_code, 302)
+        other = User.objects.create_user(username="other", email="owner@example.com", is_staff=True)
+        self.client.force_login(other)
+        self.assertEqual(self.client.post(self.url, {"action": "exclude_current_ip"}).status_code, 404)
+        secure = Client(enforce_csrf_checks=True)
+        secure.force_login(self.owner)
+        self.assertEqual(secure.post(self.url, {"action": "exclude_current_ip"}).status_code, 403)
+        self.client.force_login(self.owner)
+        self.assertEqual(self.client.post(self.url, {"action": "unknown"}).status_code, 400)
+        with override_settings(VISIT_CLIENT_IP_HEADER="HTTP_CF_CONNECTING_IP"):
+            self.assertEqual(self.client.post(self.url, {"action": "exclude_current_ip"}).status_code, 400)
+        self.assertFalse(VisitIPExclusion.objects.exists())
+
+    def test_render_header_cannot_fall_back_to_shared_proxy_or_forged_xff(self):
+        factory = RequestFactory()
+        with override_settings(VISIT_CLIENT_IP_HEADER="HTTP_CF_CONNECTING_IP"):
+            for header in ("", "broken", "10.0.0.1", "8.8.8.8, 1.1.1.1"):
+                request = factory.get("/", REMOTE_ADDR="10.0.0.1", HTTP_CF_CONNECTING_IP=header,
+                                      HTTP_X_FORWARDED_FOR="8.8.8.8")
+                self.assertIsNone(visit_client_ip(request))
+            self.assertEqual(visit_client_ip(factory.get("/", HTTP_CF_CONNECTING_IP="::ffff:8.8.8.8")), "8.8.8.8")
+        self.assertEqual(visit_client_ip(factory.get("/", REMOTE_ADDR="1.1.1.1", HTTP_CF_CONNECTING_IP="8.8.8.8")), "1.1.1.1")
+
+    def test_tampered_and_expired_cookies_do_not_exclude_visitors(self):
+        client = Client(enforce_csrf_checks=True)
+        client.cookies["visit_stats_exclusion"] = "forged"
+        self.confirm_guest(client, "9.9.9.9")
+        self.assertEqual(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").count(), 1)
+        client = Client(enforce_csrf_checks=True)
+        self.register(client)
+        client.post(reverse("account_logout"), HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
+        with patch("django.core.signing.time.time", return_value=timezone.now().timestamp() + 366 * 86400):
+            self.confirm_guest(client, "1.1.1.1")
+        self.assertEqual(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").count(), 2)

@@ -142,6 +142,11 @@ GENERATED_MISSION_WATCH_INTERVAL_SECONDS = env_positive_int(
 )
 # Only the configured, Google-connected account can see visit statistics.
 VISITOR_STATS_OWNER_EMAIL = os.environ.get("DJANGO_VISITOR_STATS_OWNER_EMAIL", "").strip().lower()
+# Render's public edge supplies CF-Connecting-IP; never use its shared socket IP.
+# Other proxy deployments must explicitly select their sanitized single-IP header.
+VISIT_CLIENT_IP_HEADER = os.environ.get(
+    "DJANGO_VISIT_CLIENT_IP_HEADER", "HTTP_CF_CONNECTING_IP" if os.environ.get("RENDER") else "REMOTE_ADDR"
+)
 # Defaults to the already configured owner; may be configured independently.
 INQUIRY_OWNER_EMAIL = os.environ.get("DJANGO_INQUIRY_OWNER_EMAIL", VISITOR_STATS_OWNER_EMAIL).strip().lower()
 

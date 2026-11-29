@@ -4,6 +4,18 @@
 
 {% block content %}
 <main class="page-shell compact-page">
+  <section class="card" aria-labelledby="visit-exclusion-title">
+    <h2 id="visit-exclusion-title">내 방문 제외</h2>
+    <p>현재 IP: <b>{{ visit_client_ip|default:"확인할 수 없음" }}</b> · {% if visit_ip_excluded %}제외 중{% else %}미등록{% endif %}</p>
+    <p>이 브라우저: {% if visit_browser_excluded %}제외 중{% else %}제외 설정 없음{% endif %} · 등록 IP {{ visit_exclusion_count }}개</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" name="action" value="exclude_current_ip" {% if not visit_client_ip %}disabled{% endif %}>현재 IP 제외{% if visit_ip_excluded %} · 이 브라우저에도 적용{% endif %}</button>
+      {% if visit_exclusion_count %}<button type="submit" name="action" value="clear_exclusions">모든 제외 설정 해제</button>{% endif %}
+    </form>
+    <p class="meta-text">등록 이후 같은 IP의 비회원 방문을 집계하지 않습니다. 이 브라우저는 로그아웃하거나 IP가 바뀌어도 제외되며, 제외 쿠키는 1년간 유지됩니다. 다른 브라우저·네트워크에서는 다시 등록해 주세요.</p>
+    <p class="meta-text">같은 공인 IP를 공유하는 다른 사람의 방문도 제외될 수 있습니다. 사용하지 않는 IP가 남지 않도록 네트워크가 바뀌면 기존 설정을 해제하고 다시 등록해 주세요. 과거 기록에는 IP가 없어 소급 삭제하지 않습니다. 아래 체험별 행동 횟수에는 이 설정이 적용되지 않습니다.</p>
+  </section>
   <section class="card">
     <h2 class="card-title">5문제 체험 → 복습 흐름</h2>
     <p>{{ funnel_start|date:"Y-m-d" }} ~ {{ funnel_end|date:"Y-m-d" }} · 사람 수가 아닌 체험별 행동 횟수입니다. 추가 문제는 선택 사항입니다.</p>

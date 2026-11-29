@@ -6,18 +6,22 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Count
 from django.conf import settings
-from django.http import Http404, HttpResponse
-from django.shortcuts import render
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
+from django.shortcuts import render, redirect
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST
 
-from core.models import Attempt, DailyVisit, UserEvent
+from core.models import Attempt, DailyVisit, UserEvent, VisitIPExclusion
 from core.services.analytics import record_event
 from core.services.guest_focus import trial_funnel
 from core.views.guest_practice import BLOG_COURSES, BLOG_REPORT_LABELS
-from core.services.visit_stats import daily_visit_report, is_visit_stats_owner, parse_report_end_day
+from core.services.visit_stats import (
+    daily_visit_report, is_visit_stats_owner, parse_report_end_day,
+    is_visit_excluded, visit_exclusion_status, visit_ip_hash,
+    VISIT_EXCLUSION_COOKIE, VISIT_EXCLUSION_SALT, VISIT_EXCLUSION_MAX_AGE,
+)
 
 
 @never_cache
@@ -25,6 +29,7 @@ from core.services.visit_stats import daily_visit_report, is_visit_stats_owner, 
 @csrf_protect
 def confirm_guest_visit(request):
     if (request.user.is_authenticated or not request.COOKIES.get(settings.CSRF_COOKIE_NAME)
+            or is_visit_excluded(request)
             or request.headers.get("Sec-GPC") == "1" or request.headers.get("DNT") == "1"
             or any(term in request.headers.get("User-Agent", "").lower()
                    for term in ("bot", "crawler", "spider", "preview", "curl", "headless"))):
@@ -56,9 +61,30 @@ def next_day_review_counts(start_day, end_day):
 
 @login_required
 @never_cache
+@csrf_protect
 def visit_stats(request):
     if not is_visit_stats_owner(request.user):
         raise Http404
+
+    address, ip_excluded, browser_excluded = visit_exclusion_status(request)
+    if request.method == "POST":
+        action = request.POST.get("action")
+        response = redirect("visit_stats")
+        if action == "exclude_current_ip":
+            if not address:
+                return HttpResponseBadRequest("접속 IP를 확인할 수 없습니다. 제외 설정은 변경하지 않았습니다.")
+            exclusion, _ = VisitIPExclusion.objects.get_or_create(ip_hash=visit_ip_hash(address))
+            response.set_signed_cookie(
+                VISIT_EXCLUSION_COOKIE, str(exclusion.pk), salt=VISIT_EXCLUSION_SALT,
+                max_age=VISIT_EXCLUSION_MAX_AGE, httponly=True,
+                secure=request.is_secure() or settings.SESSION_COOKIE_SECURE, samesite="Lax",
+            )
+        elif action == "clear_exclusions":
+            VisitIPExclusion.objects.all().delete()
+            response.delete_cookie(VISIT_EXCLUSION_COOKIE, samesite="Lax")
+        else:
+            return HttpResponseBadRequest("잘못된 제외 설정입니다.")
+        return response
 
     end_day = parse_report_end_day(request.GET.get("before"))
     selected_day = parse_report_end_day(request.GET.get("day"))
@@ -92,6 +118,10 @@ def visit_stats(request):
     reviews = next_day_review_counts(funnel_start, funnel_end)
     return render(request, "core/visit_stats.html", {
         "rows": rows,
+        "visit_client_ip": address,
+        "visit_ip_excluded": ip_excluded,
+        "visit_browser_excluded": browser_excluded,
+        "visit_exclusion_count": VisitIPExclusion.objects.count(),
         "trial_funnel": trial_funnel(funnel_start, funnel_end),
         "funnel_days": funnel_days,
         "funnel_start": funnel_start,

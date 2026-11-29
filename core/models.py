@@ -977,3 +977,9 @@ class SubjectStudyPlan(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['user', 'subject'], name='unique_subject_study_plan')]
+
+
+class VisitIPExclusion(models.Model):
+    """Owner-registered address fingerprints; never stores the raw IP."""
+    ip_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
