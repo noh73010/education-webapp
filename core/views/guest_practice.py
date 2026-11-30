@@ -298,7 +298,10 @@ def guest_practice(request):
             set_current_subject(request, missions[state["questions"][0][0]].subject)
             request.session.pop(KEY, None)
             messages.success(request, "오늘 풀이를 내 학습 기록에 저장했어요. 오답과 헷갈린 정답은 저장 다음날부터 복습 대상으로 안내합니다.")
-            return redirect("wrong_notes")
+            needs_review = any(not correct or confidence in ("guessed", "unsure") for _, confidence, correct in answers)
+            needs_review = needs_review or bool(state.get("followup", {}).get("answer") and not state["followup"].get("correct"))
+            mode = "review" if needs_review else "history"
+            return redirect("/study-library/?mode=" + mode)
         if step < SIZE:
             mission = missions[state["questions"][step][0]]
             choices = parse_choice_schema(mission.answer_schema)

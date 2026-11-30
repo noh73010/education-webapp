@@ -49,7 +49,7 @@ class GuestPracticeTests(TestCase):
         user = get_user_model().objects.create_user(username="learner", password="test-password")
         self.client.post(reverse("login"), {"username": user.username, "password": "test-password", "next": url})
         self.assertContains(self.client.get(url), "학습 기록 저장하고 복습 이어가기")
-        self.assertRedirects(self.guest_post(url, {"action": "save"}), reverse("wrong_notes"), fetch_redirect_response=False)
+        self.assertRedirects(self.guest_post(url, {"action": "save"}), reverse("study_library") + "?mode=review", fetch_redirect_response=False)
         self.guest_post(url, {"action": "save"})
         self.assertEqual(Attempt.objects.filter(user=user, mission__subject__code="realtor").count(), 5)
 

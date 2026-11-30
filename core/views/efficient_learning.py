@@ -43,6 +43,10 @@ def study_library(request):
         missions = [m for m in missions if m.pk in seen]
     else:
         missions = []
+    for mission in missions:
+        state = states.get(mission.pk, {})
+        mission.review_label = state.get('label', '')
+        mission.review_due_date = state.get('due_date')
     if request.GET.get('start') == '1' and missions:
         from core.services.daily_review import start_study_queue
         start_study_queue(request, subject, missions, label=course or subject.name, mode=mode)

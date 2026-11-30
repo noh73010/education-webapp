@@ -1,8 +1,8 @@
 {% extends 'core/base.html' %}
 {% load static %}
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=20261128-3">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=20261130-1">{% endblock %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-3">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261130-1">{% endblock %}
 {% block title %}무료 5문제 맛보기 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="page-shell compact-page guest-practice{% if finished %} guest-results{% endif %}{% if not mission and not finished %} guest-chooser{% endif %}">
@@ -32,10 +32,7 @@
           {% endfor %}
         </fieldset>
         {% if graded %}
-          <div class="guest-feedback" role="status"><p><strong>{% if correct %}정답이에요.{% else %}오답이에요.{% endif %} 정답: {{ mission.correct_answer }}번</strong></p>
-          {% if focus_info %}<p class="guest-focus-label">{{ focus_info.title }}</p><p><strong>{{ focus_info.tip }}</strong></p>{% endif %}
-          <h3>해설</h3>
-          <p>{{ mission.explanation|linebreaksbr }}</p>{% if question_details %}<div class="guest-key-condition"><span>판단을 가르는 핵심 조건</span><p>{{ question_details.condition }}</p></div>{% endif %}{% include "core/includes/guest_provenance.html" with source_label=question_source detail=question_details %}</div>
+          <p role="status"><strong>{% if correct %}정답이에요.{% else %}오답이에요.{% endif %} 정답: {{ mission.correct_answer }}번</strong></p>
           {% if correct %}
           <section class="guest-confidence" aria-labelledby="guest-confidence-title">
             <p id="guest-confidence-title">맞혔지만 확신이 없었나요? <span>선택 사항</span></p>
@@ -50,6 +47,10 @@
           {% else %}
           <p class="guest-wrong-note">틀린 문제는 체험 결과에서 다시 확인할 수 있어요.</p>
           {% endif %}
+          <div class="guest-feedback" role="status"><p><strong>{% if correct %}정답이에요.{% else %}오답이에요.{% endif %} 정답: {{ mission.correct_answer }}번</strong></p>
+          {% if focus_info %}<p class="guest-focus-label">{{ focus_info.title }}</p><p><strong>{{ focus_info.tip }}</strong></p>{% endif %}
+          <h3>해설</h3>
+          <p>{{ mission.explanation|linebreaksbr }}</p>{% if question_details %}<div class="guest-key-condition"><span>판단을 가르는 핵심 조건</span><p>{{ question_details.condition }}</p></div>{% endif %}{% include "core/includes/guest_provenance.html" with source_label=question_source detail=question_details %}</div>
           <button class="main-button" name="action" value="next">{% if number == 5 %}결과 보기{% else %}다음 문제{% endif %}</button>
         {% else %}
           <p class="meta-text">보기를 선택한 뒤 답안 제출을 눌러 주세요. 제출 전에는 선택을 바꿀 수 있어요.</p>
@@ -94,5 +95,5 @@
   </section>
 
 </main>
-<script src="{% static 'core/guest_practice.js' %}?v=20261128-3" defer></script>
+<script src="{% static 'core/guest_practice.js' %}?v=20261130-1" defer></script>
 {% endblock %}

@@ -135,7 +135,7 @@ class GuestFocusTests(TestCase):
         preview = page.context['save_preview']
         self.assertEqual((preview['count'], preview['wrong'], preview['uncertain'], preview['total']), (2, 1, 1, 5))
         self.assertEqual([r['anchor'] for r in preview['rows']], ['review-1', 'review-2'])
-        self.assertContains(page, '오답노트 → 다음날 복습')
+        self.assertContains(page, '복습 목록 → 다음날 복습')
         self.assertContains(page, '로그인하고 이 풀이 저장하기')
         self.post('followup_start')
         self.post('followup_answer', answer='2')
@@ -149,7 +149,7 @@ class GuestFocusTests(TestCase):
         self.assertEqual(page.context['save_preview']['count'], 0)
         self.assertContains(page, '오늘 풀이 5개를 남겨두세요')
         self.assertContains(page, '다음 복습 시점 안내')
-        self.assertNotContains(page, '오답노트 → 다음날 복습')
+        self.assertNotContains(page, '복습 목록 → 다음날 복습')
 
     def test_precise_conditions_are_withheld_if_reviewed_prompt_changes(self):
         from hashlib import sha256
