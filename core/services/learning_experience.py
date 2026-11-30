@@ -2,6 +2,7 @@
 from datetime import timedelta
 
 from django.utils import timezone
+from django.db.models import Q
 
 from core.models import Attempt, LearningStart, Mission, MissionWork, LearningExposure
 
@@ -50,14 +51,15 @@ def progress_evidence(user, attempt):
             user=user, mission=mission, created_at__lt=attempt.created_at
         ).exists()
         prior_failure = Attempt.objects.valid_for_learning().filter(
+            Q(is_correct=False) | Q(confidence_level__in=('guessed', 'unsure')),
             user=user, mission__subject_id=mission.subject_id, mission__concept_unit=unit,
-            is_correct=False, created_at__lte=attempt.created_at - timedelta(days=3),
+            created_at__lte=attempt.created_at - timedelta(days=3),
         ).exclude(mission=mission).order_by("-created_at").first()
         previously_viewed = LearningExposure.objects.filter(
             user=user, mission=mission, viewed_at__lt=attempt.created_at).exists()
         if prior_failure and reviewed_concept(prior_failure.mission) and not previous_target and not previously_viewed:
             return {"label": "다른 문제에서도 확인했어요", "message":
-                    f"{unit.title}: 틀린 날로부터 3일 이상 지난 뒤, 처음 푼 다른 문제를 맞혔어요. 한 번의 확인이므로 다음 복습도 이어가세요."}
+                    f"{unit.title}: 복습 대상으로 남긴 날로부터 3일 이상 지난 뒤, 처음 푼 다른 문제를 맞혔어요. 한 번의 확인이므로 다음 복습도 이어가세요."}
     previous = Attempt.objects.valid_for_learning().filter(
         user=user, mission=mission, created_at__lt=attempt.created_at
     ).order_by("-created_at").first()

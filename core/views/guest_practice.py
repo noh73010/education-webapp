@@ -26,9 +26,13 @@ SIZE = 5
 
 
 def track_trial(request, state, stage):
+    from core.services.visit_stats import is_visit_excluded, is_visit_stats_owner
+    if (is_visit_excluded(request) or is_visit_stats_owner(request.user)
+            or request.headers.get("DNT") == "1" or request.headers.get("Sec-GPC") == "1"):
+        return
     record_event(request.user, "trial_" + stage, page="guest_practice", metadata={
         "run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
-        "subject": state.get("subject", ""),
+        "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "entry_source": state.get("entry_source", "unknown"),
     })
 BLOG_COURSES = {
     "management": "물류관리론", "transport": "화물운송론",
@@ -211,6 +215,9 @@ def guest_practice(request):
         state["blog_login"] = True
         request.session[KEY] = state
     if action == "start":
+        from core.services.study_topics import TOPICS, topic_sample
+        topic_code = request.POST.get("topic", "")
+        topic = TOPICS.get(topic_code)
         subject = request.POST.get("subject")
         course = request.POST.get("course", "")
         chapter = REALTOR_SPLIT.get(course, "") if subject == "realtor" else ""
@@ -219,13 +226,16 @@ def guest_practice(request):
         source = request.POST.get("blog")
         if source not in BLOG_COURSES or BLOG_COURSES[source] != course or blog_subject(source) != subject:
             source = None
+        if topic:
+            subject, course = "realtor", topic["course"]
+            source = None
         focused = request.POST.get("entry_mode") == "focus" and subject == "realtor" and not source and not course
         sample = focus_sample(eligible().filter(subject__code=subject), playable_guest_question) if focused else []
         focused = bool(sample)
-        sample = sample or article_sample(subject, course, chapter or BLOG_CHAPTERS.get(source, ""), source)
+        sample = topic_sample(topic_code, eligible(), playable_guest_question) if topic else sample or article_sample(subject, course, chapter or BLOG_CHAPTERS.get(source, ""), source)
         selected = [[mission.pk, mission.content_version] for mission in sample]
         if len(selected) == SIZE:
-            blog = request.session.get(BLOG_SESSION)
+            blog = None if topic else request.session.get(BLOG_SESSION)
             if request.user.is_authenticated or sample[0].subject.code != blog_subject(blog) or BLOG_COURSES.get(blog) != sample[0].course or (blog in BLOG_CHAPTERS or blog in NAVER_ARTICLE_CODES) and source != blog:
                 blog = None
             if blog:
@@ -233,8 +243,8 @@ def guest_practice(request):
             practice_label = BLOG_LABELS.get(source) or next((label for label, prefix in REALTOR_SPLIT.items()
                                    if prefix == (chapter or BLOG_CHAPTERS.get(source))), "")
             request.session[KEY] = {"id": uuid4().hex, "questions": selected, "answers": [], "step": 0,
-                                    "blog": blog, "practice_label": FOCUS_TITLE if focused else practice_label,
-                                    "subject": subject, "entry_mode": "focus" if focused else "daily"}
+                                    "blog": blog, "practice_label": topic["title"] if topic else FOCUS_TITLE if focused else practice_label,
+                                    "subject": subject, "topic": topic_code if topic else "general", "entry_source": request.POST.get("entry_source") if request.POST.get("entry_source") in ("home", "topic", "naver", "share") else "direct", "entry_mode": "focus" if focused else "daily"}
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")
         error = "이 과목의 맛보기 문제는 아직 준비 중입니다. 다른 과목을 선택해 주세요."
@@ -286,7 +296,7 @@ def guest_practice(request):
                         save_attempt(user=request.user, mission=saved_mission, submitted_answer=answer,
                                      confidence_level=confidence, is_correct=correct)
                     metadata = {"run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
-                                "subject": state.get("subject", ""),
+                                "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "entry_source": state.get("entry_source", "unknown"),
                                 "review_missions": [m.pk for m, _, confidence, correct in saved_answers
                                                     if not correct or confidence in ("guessed", "unsure")]}
                     if state.get("blog"):

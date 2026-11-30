@@ -1,5 +1,5 @@
 {% extends 'core/base.html' %}
-{% load mission_tags %}
+{% load mission_tags question_evidence %}
 {% load static %}
 
 {% block title %}
@@ -62,6 +62,7 @@
 </section>
 
 {% if saved %}
+  {% question_evidence mission %}
   {% if progress_evidence %}
     <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
   {% endif %}

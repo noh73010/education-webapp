@@ -3,7 +3,7 @@ from collections import Counter, defaultdict, deque
 import heapq
 from datetime import timedelta
 from django.utils import timezone
-from django.db.models import Exists, OuterRef
+from django.db.models import Exists, OuterRef, Q
 from core.models import Attempt, Mission, StudyProfile, SubjectStudyPlan, LearningExposure
 from core.services.course_focus import learning_scope
 from core.services.review_schedule import get_mission_review_states
@@ -58,7 +58,8 @@ def build_guided_plan(user, subject, *, today=None):
     chosen += balanced[:remaining]
     chosen += due[review_slots:review_slots+limit-len(chosen)]
     failed_units = {a.mission.concept_unit_id for a in attempts.filter(
-        is_correct=False, created_at__date__lte=today-timedelta(days=3),
+        Q(is_correct=False) | Q(confidence_level__in=('guessed', 'unsure')),
+        created_at__date__lte=today-timedelta(days=3),
         mission__concept_unit__isnull=False).select_related('mission__concept_unit', 'mission__subject')
         if reviewed_concept(a.mission)}
     # A first encounter in a reviewed group is a targeted application check.

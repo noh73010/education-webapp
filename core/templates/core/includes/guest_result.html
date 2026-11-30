@@ -1,3 +1,4 @@
+{% load question_evidence %}
 <div class="guest-result-hero">
   <div><span class="guest-result-kicker">5문제 체험 완료 · {{ course }}</span><h1>오늘 발견한 것을,<br>다음 공부로 이어가세요.</h1><p>내 답을 확인하고, 다시 볼 문제만 남겨두세요.</p><p class="guest-result-summary">5문제 중 {{ score }}문제 정답</p></div>
   <div class="guest-result-stats" aria-label="첫 5문제 학습 결과"><div><strong>{{ score }}<small>/5</small></strong><span>정답</span></div><div><strong>{{ wrong }}</strong><span>오답</span></div><div><strong>{{ uncertain }}</strong><span>헷갈린 정답</span></div></div>
@@ -14,7 +15,7 @@
     {% if guidance.alternative and not bonus %}<form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}"><button class="sub-button" name="action" value="followup_start">{% if guidance.same_concept %}다른 사례로 한 번 더 확인{% else %}같은 단원의 다른 문제 풀기{% endif %}</button></form><p class="meta-text">추가 1문제도 로그인 없이 풀 수 있어요.</p>
     {% elif not guidance.alternative and not bonus %}<p>연결된 추가 문제는 아직 준비 중이에요. 아래 해설로 먼저 복습해 보세요.</p>{% endif %}
     <p class="guest-evidence-note">이 결과는 이번 풀이에서 확인한 내용입니다. 선택한 답만으로 오답 원인이나 전체 실력을 단정하지 않아요.</p>
-    {% include "core/includes/guest_provenance.html" with source_label=guidance.source detail=guidance.details %}
+    {% question_evidence guidance.mission %}
   </section>
   {% if bonus %}
   <section class="guest-followup" id="trial-followup" aria-labelledby="followup-title">
@@ -25,7 +26,7 @@
       {% if guidance.details and bonus.details %}<div class="guest-condition-comparison"><div><span>앞 문제의 판단 조건</span><p>{{ guidance.details.condition }}</p></div><div><span>새 문제의 판단 조건</span><p>{{ bonus.details.condition }}</p></div></div>{% endif %}
       {% for choice in bonus.choices %}<div class="guest-review-choice{% if choice.key == bonus.mission.correct_answer %} is-answer{% elif choice.key == bonus.answer %} is-selected-wrong{% endif %}"><span>{{ choice.key }}.</span><div>{{ choice.label }}{% if choice.key == bonus.answer %}<strong class="guest-answer-label">내 답</strong>{% endif %}{% if choice.key == bonus.mission.correct_answer %}<strong class="guest-answer-label">정답</strong>{% endif %}</div></div>{% endfor %}
       <h3>해설</h3><p>{{ bonus.mission.explanation|linebreaksbr }}</p><p class="guest-evidence-note">새 사례에서 한 번 확인한 결과예요. 개념을 완전히 익혔다고 판단하기보다, 시간을 두고 다시 확인해 보세요.</p>
-      {% include "core/includes/guest_provenance.html" with source_label=bonus.source detail=bonus.details %}
+      {% question_evidence bonus.mission %}
     {% else %}<form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}"><fieldset class="guest-choices"><legend>추가 문제의 답을 하나 선택해 주세요</legend>{% for choice in bonus.choices %}<label class="guest-choice"><input type="radio" name="answer" value="{{ choice.key }}" required><span class="guest-choice-number">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}</span></label>{% endfor %}</fieldset><p><button class="main-button" name="action" value="followup_answer">추가 문제 정답 확인</button></p></form>{% endif %}
   </section>
   {% endif %}
@@ -34,7 +35,7 @@
     {% include "core/includes/question_prompt.html" with prompt=item.mission.prompt %}
     <div class="guest-review-choices">{% for choice in item.choices %}<div class="guest-review-choice{% if choice.key == item.mission.correct_answer %} is-answer{% elif choice.key == item.answer %} is-selected-wrong{% endif %}"><span>{{ choice.key }}.</span><div>{{ choice.label }}{% if choice.key == item.answer %}<strong class="guest-answer-label">내 답</strong>{% endif %}{% if choice.key == item.mission.correct_answer %}<strong class="guest-answer-label">정답</strong>{% endif %}</div></div>{% endfor %}</div>
     {% if item.confidence %}<p class="guest-review-confidence">풀이할 때의 확신: {{ item.confidence }}</p>{% endif %}<div class="guest-review-explanation"><h3>해설로 개념 정리</h3><p>{{ item.mission.explanation|linebreaksbr }}</p></div>
-    {% include "core/includes/guest_provenance.html" with source_label=item.source %}</article>{% endfor %}
+    {% question_evidence item.mission %}</article>{% endfor %}
   </details>
 </div>
 {% if share_realtor %}<section class="guest-share"><h2>함께 공부하는 친구에게</h2><p>내 점수나 답안 없이, 무료 체험 링크만 공유해요.</p><a href="{% url 'guest_practice' %}?lesson=realtor-intro" data-study-share>공인중개사 무료 5문제 공유</a><p role="status" data-study-share-status></p></section>{% endif %}

@@ -19,6 +19,18 @@ class GuestFocusTests(TestCase):
                     answer_schema="1|가\n2|나\n3|다\n4|라\n5|마", explanation="비공개 해설 " + short))
         cls.url = reverse("guest_practice")
 
+    def setUp(self):
+        from unittest.mock import patch
+        from core.services.content_review import content_fingerprint
+        groups = []
+        for source, alternative, title, tip in FOCUS:
+            missions = Mission.objects.filter(external_id__in=[identity(source), identity(alternative)])
+            groups.append({'subject': 'realtor', 'title': title, 'comparison': tip,
+                           'missions': {m.external_id: content_fingerprint(m) for m in missions}})
+        patcher = patch('core.services.concept_catalog.catalog', return_value=groups)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def post(self, action, **data):
         return self.client.post(self.url, {"action": action, "run_id": self.client.session.get("guest_practice", {}).get("id", ""), **data})
 

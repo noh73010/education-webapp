@@ -37,3 +37,22 @@ def sync_guided_concepts():
                     m.concept_unit=None;m.save(update_fields=['concept_unit'])
                 held+=1
     return linked,held
+
+
+def inspected_group(mission):
+    """Find an exact-version group even before the startup DB sync runs."""
+    for group in catalog():
+        if (group['subject'] == mission.subject.code and
+                group['missions'].get(mission.external_id) == content_fingerprint(mission)):
+            return group
+    return None
+
+
+def inspected_alternative(mission, candidates, excluded_ids=()):
+    group = inspected_group(mission)
+    if not group:
+        return None
+    for candidate in candidates.filter(external_id__in=group['missions']).exclude(pk=mission.pk).exclude(pk__in=excluded_ids).order_by('pk'):
+        if inspected_group(candidate) == group:
+            return candidate
+    return None

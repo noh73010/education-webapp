@@ -75,9 +75,9 @@ class PublicSearchTests(TestCase):
         self.assertEqual(
             locations,
             {f"http://example.com{reverse(name)}" for name in (
-                "landing", "service_info", "study_examples", "reorder_point", "building_ratios", "land_zones", "land_readjustment",
+                "landing", "service_info", "study_examples", "reorder_point", "building_ratios", "land_zones", "land_readjustment", "content_corrections",
                 "content_sources", "privacy_info", "realtor_study_kit"
-            )},
+            )} | {f"http://example.com{reverse('study_topic', args=[code])}" for code in ("civil-cancellation", "public-law-bcr", "tax-installments")},
         )
 
     def test_realtor_quiz_links_guest_practice_without_login(self):

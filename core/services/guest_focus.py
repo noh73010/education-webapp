@@ -85,10 +85,12 @@ def result_guidance(review, candidates, playable):
     needs_review = [r for r in review if not r["correct"]] + [r for r in review if r["uncertain"]]
     focus = needs_review[0] if needs_review else review[0]
     mission = focus["mission"]
-    info = focus_info(mission)
-    if info:
-        alternative = candidates.filter(external_id=info["alternative"]).first()
-        if not alternative or not playable(alternative):
+    from core.services.concept_catalog import inspected_group, inspected_alternative
+    group = inspected_group(mission)
+    if group:
+        info = {"title": group["title"], "tip": group["comparison"]}
+        alternative = inspected_alternative(mission, candidates, [r["mission"].pk for r in review])
+        if alternative and not playable(alternative):
             alternative = None
     else:
         info = {"title": mission.chapter_name or mission.course,
@@ -100,7 +102,7 @@ def result_guidance(review, candidates, playable):
                 .order_by("pk") if playable(m)), None)
     return {"title": info["title"], "tip": info["tip"], "number": focus["number"],
             "needs_review": bool(needs_review), "alternative": alternative,
-            "same_concept": bool(focus_info(mission)), "details": question_details(mission),
+            "same_concept": bool(group), "details": question_details(mission),
             "source": question_source(mission), "answer": focus["answer"],
             "correct_answer": mission.correct_answer, "original_correct": focus["correct"], "mission": mission}
 
