@@ -18,8 +18,13 @@ class SignupForm(UserCreationForm):
         self.fields["username"].label = "아이디"
         self.fields["username"].widget.attrs.update({
             "autocomplete": "username",
-            "autofocus": True,
+            "placeholder": "사용할 아이디",
         })
+        self.fields["username"].widget.attrs.pop("autofocus", None)
+        self.fields["password2"].help_text = "위에서 입력한 비밀번호를 다시 입력해 주세요."
+        self.fields["username"].help_text = "150자 이하의 문자, 숫자와 @ . + - _를 사용할 수 있어요."
+        self.fields["password1"].widget.attrs["placeholder"] = "새 비밀번호"
+        self.fields["password2"].widget.attrs["placeholder"] = "비밀번호를 한 번 더 입력"
         self.fields["password1"].label = "비밀번호"
         self.fields["password1"].widget.attrs["autocomplete"] = "new-password"
         self.fields["password2"].label = "비밀번호 확인"

@@ -1,50 +1,58 @@
 {% extends 'core/base.html' %}
 {% load static %}
-{% block body_class %}guest-page auth-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-2">{% endblock %}
-
-{% block title %}회원가입{% endblock %}
-
+{% block body_class %}guest-page auth-page auth-login-page auth-signup-page{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-3"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=20261128-3"><link rel="stylesheet" href="{% static 'core/auth_signup.css' %}?v=20261201-1">{% endblock %}
+{% block title %}회원가입 | 합격한걸음{% endblock %}
 {% block content %}
-<section class="card">{% if request.session.guest_practice.save_after_login %}<p class="guest-eyebrow">방금 푼 문제, 내 기록으로</p><h1 class="section-title">계정을 만들고 풀이를 보관하세요</h1><p>같은 브라우저에서 로그인하거나 가입하면 방금 푼 기록을 저장하고 오답노트로 이어집니다.</p>{% else %}
-  <h1 class="section-title">회원가입</h1>
-  <p>계정을 만들면 학습 기록과 오답 노트를 계속 관리할 수 있습니다.</p>
-{% endif %}</section>
-
-{% include "registration/includes/social_login_buttons.html" with social_login_mode="signup" %}
-
-<section class="card">
-  {% if form.non_field_errors %}
-    <div class="info-box result-wrong" role="alert">
-      {{ form.non_field_errors }}
-    </div>
-  {% endif %}
-
-  <form method="post" novalidate>
-    {% csrf_token %}
-    <input type="hidden" name="next" value="{{ next }}">
-
-    {% for field in form %}
-      <div class="form-field">
-        <label for="{{ field.id_for_label }}"><b>{{ field.label }}</b></label><br>
-        {{ field }}
-        {% if field.help_text %}
-          <div class="text-muted">{{ field.help_text|safe }}</div>
-        {% endif %}
-        {% if field.errors %}
-          <div class="text-danger" role="alert">{{ field.errors }}</div>
-        {% endif %}
-      </div>
-    {% endfor %}
-
-    <button type="submit" class="main-button">회원가입</button>
-  </form>
-</section>
-
-<section class="card">
-  <p>
-    이미 계정이 있나요?
-    <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="sub-link signup-login-link">로그인하기</a>
-  </p>
-</section>
+<main class="auth-entry">
+  <section class="auth-panel" aria-labelledby="signup-title">
+    <header class="auth-panel-heading">
+      <a class="auth-wordmark" href="{% url 'landing' %}"><span class="auth-brand-mark" aria-hidden="true">✓</span>합격한걸음</a>
+      <h1 id="signup-title">내 공부가 쌓이는 시작</h1>
+      {% if request.session.guest_practice.save_after_login %}
+        <p>방금 푼 문제와 헷갈린 정답을 보관하고,<br>다음 복습으로 이어가세요.</p>
+      {% else %}
+        <p>오답과 헷갈린 정답을 모아두고,<br>다음 공부를 편하게 시작하세요.</p>
+      {% endif %}
+    </header>
+    {% include 'registration/includes/social_login_buttons.html' with social_login_mode='signup' compact=True %}
+    {% if social_login_providers %}<div class="auth-divider"><span>또는 아이디로 회원가입</span></div>{% endif %}
+    <form method="post" class="auth-credentials" id="signup-form" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% if form.errors %}<div class="auth-error" role="alert"><strong>입력한 내용을 확인해 주세요.</strong>{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <div class="auth-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {% if field.name == 'username' %}
+            {{ field }}
+          {% else %}
+            <div class="auth-password-field">
+              {{ field }}
+              <button class="auth-password-toggle" type="button" data-password-toggle aria-controls="{{ field.id_for_label }}" aria-pressed="false" aria-label="{{ field.label }} 표시">보기</button>
+            </div>
+          {% endif %}
+          {% if field.help_text %}
+            {% if field.name == 'password1' %}
+              <details class="auth-field-help" id="{{ field.auto_id }}_helptext"><summary>비밀번호 설정 기준</summary>{{ field.help_text|safe }}</details>
+            {% else %}
+              <p class="auth-field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</p>
+            {% endif %}
+          {% endif %}
+          {% if field.errors %}<div class="auth-field-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="main-button auth-submit">무료 계정 만들기 <span aria-hidden="true">→</span></button>
+      <p class="auth-data-note">아이디 가입에는 아이디와 비밀번호만 사용합니다.</p>
+    </form>
+    <p class="auth-signup">이미 계정이 있나요? <a class="signup-login-link" href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">로그인하기</a></p>
+    <footer class="auth-policy-links" aria-label="서비스 및 개인정보 안내">
+      <a href="{% url 'service_info' %}">서비스 소개</a>
+      <a href="{% url 'privacy_info' %}">개인정보 안내</a>
+      <a href="{% url 'inquiry' %}">문의하기</a>
+    </footer>
+  </section>
+  <a class="auth-guest-link" href="{% url 'guest_practice' %}">가입 전에 5문제 먼저 풀어보기 <span aria-hidden="true">↗</span></a>
+</main>
+<script src="{% static 'core/auth_login.js' %}?v=20261201-1" defer></script>
 {% endblock %}
