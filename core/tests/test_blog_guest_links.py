@@ -5,6 +5,29 @@ from core.models import Mission, Subject, UserEvent
 
 
 class BlogGuestLinksTests(TestCase):
+    def test_representative_post_links_count_the_first_answer_separately(self):
+        cases = (
+            ("land_readjustment", "224485302550", "realtor", "부동산공법", "RE04-04"),
+            ("reorder_point", "224375966307", "logistics", "물류관리론", ""),
+        )
+        url = reverse("guest_practice")
+        for example, post, subject_code, course, chapter in cases:
+            subject, _ = Subject.objects.get_or_create(code=subject_code, defaults={"name": subject_code})
+            for index in range(5):
+                Mission.objects.create(subject=subject, course=course, chapter_code=chapter,
+                    external_id=f"{post}-{index}", title="Example", prompt="Example", question_type="choice_one",
+                    correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+            code = f"{subject_code}-post-{post}"
+            self.assertNotContains(self.client.get(reverse(example), {"post": "other"}), f"?blog={code}")
+            self.assertContains(self.client.get(reverse(example), {"post": post}), f"?blog={code}")
+            self.assertContains(self.client.get(url, {"blog": code}), f'value="{code}"')
+            self.client.post(url, {"action": "start", "subject": subject_code, "course": course, "blog": code})
+            run = self.client.session["guest_practice"]
+            self.assertEqual(run["blog"], code)
+            for _ in range(2):
+                self.client.post(url, {"action": "answer", "run_id": run["id"], "step": 0, "answer": "1"})
+            self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_first_answer", metadata__course=code).count(), 1)
+
     def test_fee_article_starts_with_calculation_and_counts_first_answer_once(self):
         subject, _ = Subject.objects.get_or_create(code="realtor", defaults={"name": "공인중개사"})
         course = "공인중개사법령 및 중개실무"

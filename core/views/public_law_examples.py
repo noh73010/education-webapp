@@ -42,6 +42,8 @@ EXAMPLES = {
 def public_law_example(request, topic):
     example = EXAMPLES[topic]
     campaign = example["blog_campaign"] if request.GET.get("source") == "naver" else example["campaign"]
+    if topic == "land-readjustment" and request.GET.get("post") == "224485302550":
+        campaign = "realtor-post-224485302550"
     if request.method == "GET" and not request.user.is_authenticated:
         seen = request.session.get("public_quiz_arrivals", [])
         if campaign not in seen:

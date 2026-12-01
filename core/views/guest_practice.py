@@ -55,6 +55,8 @@ BLOG_COURSES = {
     "realtor-naver-results": "부동산학개론",
     "realtor-naver-assistant": "공인중개사법령 및 중개실무",
     "realtor-naver-fees": "공인중개사법령 및 중개실무",
+    "realtor-post-224485302550": "부동산공법",
+    "logistics-post-224375966307": "물류관리론",
 }
 BLOG_CHAPTERS = {
     "realtor-civil": "RE02-01",
@@ -68,6 +70,7 @@ BLOG_CHAPTERS = {
     "realtor-free-civil": "RE02-01",
     "realtor-naver-assistant": "RE03-03",
     "realtor-naver-fees": "RE03-06",
+    "realtor-post-224485302550": "RE04-04",
 }
 BLOG_LABELS = {
     "realtor-civil": "민법 총칙", "realtor-public-law": "건축법",
@@ -79,6 +82,7 @@ BLOG_LABELS = {
     "realtor-free-civil": "민법 총칙",
     "realtor-naver-assistant": "중개업무 및 중개사무소 운영",
     "realtor-naver-fees": "중개보수 계산과 실비",
+    "realtor-post-224485302550": "도시개발법(환지방식 관련 단원)",
 }
 BLOG_REPORT_LABELS = {
     **BLOG_LABELS,
@@ -93,9 +97,12 @@ BLOG_REPORT_LABELS = {
     "realtor-naver-results": "네이버 글 · 합격 발표 날 확인할 3가지",
     "realtor-naver-assistant": "네이버 글 · 중개보조원 업무 범위 OX",
     "realtor-naver-fees": "네이버 글 · 중개보수 계산",
+    "realtor-post-224485302550": "네이버 대표 글 · 수용·사용과 환지",
+    "logistics-post-224375966307": "네이버 대표 글 · 안전재고와 재주문점",
 }
 BLOG_SESSION = "guest_blog_course"
-NAVER_ARTICLE_CODES = {"realtor-naver-results", "realtor-naver-assistant", "realtor-naver-fees"}
+NAVER_ARTICLE_CODES = {"realtor-naver-results", "realtor-naver-assistant", "realtor-naver-fees",
+                       "realtor-post-224485302550", "logistics-post-224375966307"}
 FEE_CALCULATION_IDS = (
     "REALTOR-RE03-06-REALTOR-33-2-1-0038",
     "REALTOR-RE03-06-REALTOR-34-2-1-0017",
