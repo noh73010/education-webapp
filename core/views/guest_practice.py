@@ -27,12 +27,13 @@ KEY = "guest_practice"
 SIZE = 5
 
 
-def track_trial(request, state, stage):
+def track_trial(request, state, stage, *, user=None):
     from core.services.visit_stats import is_visit_excluded, is_visit_stats_owner
-    if (is_visit_excluded(request) or is_visit_stats_owner(request.user)
+    user = user if user is not None else request.user
+    if (is_visit_excluded(request) or is_visit_stats_owner(user)
             or request.headers.get("DNT") == "1" or request.headers.get("Sec-GPC") == "1"):
         return
-    record_event(request.user, "trial_" + stage, page="guest_practice", metadata={
+    record_event(user, "trial_" + stage, page="guest_practice", metadata={
         "run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
         "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "experience": state.get("experience", "legacy"), "entry_source": state.get("entry_source", "unknown"),
     })
@@ -278,7 +279,7 @@ def guest_practice(request):
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")
         error = "이 과목의 맛보기 문제는 아직 준비 중입니다. 다른 과목을 선택해 주세요."
-    if action in ("answer", "confidence", "next", "save", "followup_start", "followup_answer") and (
+    if action in ("answer", "confidence", "next", "save", "followup_start", "followup_answer", "save_first") and (
         not state or request.POST.get("run_id") != state["id"]
     ):
         message = "다른 탭에서 맛보기를 다시 시작했거나 체험이 종료됐어요. 현재 체험으로 돌아가 주세요."
@@ -294,6 +295,37 @@ def guest_practice(request):
     if state and action != "start" and not (request.method == "GET" and (request.GET.get("choose") == "1" or preferred)):
         step = state["step"]
         answers = state["answers"]
+        pilot = state.get("topic") == "tax-installments"
+        first_reviewable = pilot and step == 0 and bool(answers) and (
+            not answers[0][2] or answers[0][1] in ("guessed", "unsure")
+        )
+        if request.method == "GET" and request.user.is_authenticated and state.get("save_after_login") == state["id"]:
+            track_trial(request, state, "auth_return")
+        if action == "save_first" and first_reviewable:
+            if not request.user.is_authenticated:
+                track_trial(request, state, "save_click")
+                state["save_after_login"] = state["id"]
+                state["save_first_pending"] = True
+                request.session[KEY] = state
+                return redirect_to_login(request.path)
+            first = missions[state["questions"][0][0]]
+            answer, confidence, correct = answers[0]
+            with transaction.atomic():
+                get_user_model().objects.select_for_update().get(pk=request.user.pk)
+                if not UserEvent.objects.filter(user=request.user, event_type="guest_first_saved", metadata__run=state["id"]).exists():
+                    attempt = save_attempt(user=request.user, mission=first, submitted_answer=answer,
+                                           confidence_level=confidence, is_correct=correct)
+                    if state.get("experience") == "beginner":
+                        attempt.learning_evidence = False
+                        attempt.save(update_fields=["learning_evidence"])
+                    UserEvent.objects.create(user=request.user, event_type="guest_first_saved",
+                        metadata={"run": state["id"], "review_missions": [first.pk], "answer": answer, "confidence": confidence})
+                    track_trial(request, state, "saved")
+            state.pop("save_first_pending", None)
+            state.pop("save_after_login", None)
+            state["first_saved_user"] = request.user.pk
+            request.session[KEY] = state
+            return redirect("guest_practice")
         if action == "login" and step == SIZE and request.POST.get("run_id") == state["id"] and not request.user.is_authenticated:
             if not state.get("save_click"):
                 track_trial(request, state, "save_click")
@@ -323,7 +355,12 @@ def guest_practice(request):
                     if extra_mission and "answer" in extra:
                         saved_answers.append((extra_mission, extra["answer"], "", extra["correct"]))
                     assisted_ids = {state['questions'][0][0], extra.get('pk')}
+                    first_saved = UserEvent.objects.filter(user=request.user, event_type="guest_first_saved",
+                        metadata__run=state["id"]).first()
                     for saved_mission, answer, confidence, correct in saved_answers:
+                        if (first_saved and saved_mission.pk == state["questions"][0][0]
+                                and first_saved.metadata["answer"] == answer and first_saved.metadata["confidence"] == confidence):
+                            continue
                         saved_attempt = save_attempt(user=request.user, mission=saved_mission, submitted_answer=answer,
                                      confidence_level=confidence, is_correct=correct)
                         if state.get('experience') == 'beginner' and saved_mission.pk in assisted_ids:
@@ -410,6 +447,8 @@ def guest_practice(request):
             if action == "next" and graded and request.POST.get("step") == str(step):
                 if step == 0 and early_guidance and not state.get("followup"):
                     state["comparison_skipped"] = True
+                if state.pop("save_first_pending", False):
+                    state.pop("save_after_login", None)
                 state["step"] += 1
                 if state["step"] == SIZE:
                     track_trial(request, state, "complete")
@@ -426,6 +465,11 @@ def guest_practice(request):
                 "choice_feedback": choice_feedback(mission, answers[step][0]) if graded else None,
                 "beginner_intro": beginner_intro(mission) if step == 0 and not graded and state.get('experience') == 'beginner' else None,
                 "early_guidance": early_guidance, "early_bonus": early_bonus,
+                "pilot_first": pilot and step == 0,
+                "first_reviewable": first_reviewable,
+                "first_saved": request.user.is_authenticated and state.get("first_saved_user") == request.user.pk,
+                "auto_save_first": request.user.is_authenticated and state.get("save_first_pending"),
+                "first_review_day": timezone.localdate() + timedelta(days=1),
             })
         review = []
         for number, ((pk, _), (answer, confidence, correct)) in enumerate(zip(state["questions"], answers), 1):
@@ -474,6 +518,7 @@ def guest_practice(request):
             "review_count": sum(not row[2] or row[1] in ("guessed", "unsure") for row in answers) + int(bool(bonus and bonus["graded"] and not bonus["correct"])),
             "beginner_practice": state.get("experience") == "beginner",
             "review_day": timezone.localdate() + timedelta(days=1),
+            "comparison_skipped": state.get("comparison_skipped"),
             "finished": True, "score": sum(row[2] for row in answers),
             "wrong": sum(not row[2] for row in answers),
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),

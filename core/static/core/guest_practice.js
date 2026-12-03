@@ -25,6 +25,8 @@ document.querySelectorAll('.guest-confidence').forEach(function (section) {
       if (response.redirected) throw new Error('문제 상태가 변경됐어요. 새로고침 후 다시 선택해 주세요.');
       const result = await response.json();
       if (!response.ok || !result.saved) throw new Error(result.error || '선택을 반영하지 못했어요. 다시 눌러 주세요.');
+      const review = document.querySelector('[data-first-review-button]');
+      if (review) review.hidden = !result.confidence;
       section.querySelectorAll('button[name="confidence"]').forEach(function (control) {
         control.setAttribute('aria-pressed', String(control.value === result.confidence));
       });
@@ -52,7 +54,7 @@ document.querySelectorAll('a[href^="#review-"]').forEach(function (link) {
 // The guest explicitly requested saving before signing in; keep the write as POST.
 const saveContinuation = document.querySelector('form[data-auto-save]');
 if (saveContinuation) {
-  const submit = saveContinuation.querySelector('button[value="save"]');
+  const submit = saveContinuation.querySelector('button[value="save"], button[value="save_first"]');
   if (typeof saveContinuation.requestSubmit === 'function') saveContinuation.requestSubmit(submit);
   else submit.click();
 }

@@ -103,7 +103,7 @@ class LearningPriorityTests(TestCase):
         UserEvent.objects.create(event_type='trial_saved', metadata={'run': 'orphan'})
         result = trial_cohorts(today - timedelta(days=2), today - timedelta(days=1))
         self.assertEqual(result['total'], 1)
-        self.assertEqual(result['rows'][0]['counts'], [1, 0, 1, 0, 0, 0])
+        self.assertEqual(result['rows'][0]['counts'], [1, 0, 1, 0, 0, 0, 0, 0, 0])
         self.assertEqual(result['rows'][0]['source'], '네이버 표시 링크')
 
     def test_current_notes_exist_for_every_catalogued_csv_row(self):

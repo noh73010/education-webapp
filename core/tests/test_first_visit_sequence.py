@@ -125,3 +125,22 @@ class FirstVisitSequenceTests(TestCase):
         self.post('start', selection='realtor|' + course, experience='beginner')
         self.assertEqual(self.client.session['guest_practice']['experience'], 'beginner')
         self.assertEqual(self.client.session['guest_practice']['subject'], 'realtor')
+
+    def test_tax_first_save_survives_login_and_continues_trial(self):
+        self.start(topic='tax-installments')
+        self.answer(wrong=True)
+        self.assertContains(self.client.get(reverse('guest_practice')), '복습에 저장')
+        response = self.post('save_first')
+        self.assertContains(self.client.get(response['Location']), '다시 볼 문제 1개 저장')
+        user = get_user_model().objects.create_user('partial-review')
+        self.client.force_login(user)
+        self.assertTrue(self.client.get(reverse('guest_practice')).context['auto_save_first'])
+        self.post('save_first')
+        self.post('save_first')
+        self.assertEqual(Attempt.objects.filter(user=user).count(), 1)
+        self.assertEqual(self.client.session['guest_practice']['step'], 0)
+        self.complete()
+        self.post('save')
+        self.assertEqual(Attempt.objects.filter(user=user).count(), 5)
+        for stage in ('auth_arrival', 'auth_success', 'auth_return', 'saved'):
+            self.assertTrue(UserEvent.objects.filter(event_type='trial_' + stage).exists())

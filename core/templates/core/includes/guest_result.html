@@ -14,7 +14,7 @@
     <p>{{ guidance.tip }}</p>
     <a class="guest-inline-link" href="#review-{{ guidance.number }}">내가 고른 보기와 해설 확인하기</a>
     {% if guidance.alternative and not bonus %}<form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}"><button class="sub-button" name="action" value="followup_start">{% if guidance.same_concept %}다른 사례로 한 번 더 확인{% else %}같은 단원의 다른 문제 풀기{% endif %}</button></form><p class="meta-text">추가 1문제도 로그인 없이 풀 수 있어요.</p>
-    {% elif not guidance.alternative and not bonus %}<p>연결된 추가 문제는 아직 준비 중이에요. 아래 해설로 먼저 복습해 보세요.</p>{% endif %}
+    {% elif not guidance.alternative and not bonus and not comparison_skipped %}<p>연결된 추가 문제는 아직 준비 중이에요. 아래 해설로 먼저 복습해 보세요.</p>{% endif %}
     <p class="guest-evidence-note">이 결과는 이번 풀이에서 확인한 내용입니다. 선택한 답만으로 오답 원인이나 전체 실력을 단정하지 않아요.</p>
     {% question_evidence guidance.mission %}
   </section>

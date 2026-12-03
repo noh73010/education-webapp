@@ -190,3 +190,5 @@ body .guest-practice button.guest-confidence-button:disabled { cursor: wait; opa
 .guest-comparison-notes { margin: 20px 0; }
 .guest-comparison-notes summary { cursor: pointer; font-weight: 700; }
 .guest-comparison-notes > div { margin-top: 14px; padding: 14px; border: 1px solid #dce5dd; border-radius: 10px; }
+
+.guest-practice [data-first-review-button][hidden] { display: none; }

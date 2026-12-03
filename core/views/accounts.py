@@ -1,6 +1,11 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
+from django.contrib.auth.signals import user_logged_in
+from django.dispatch import receiver
+from django.utils import timezone
 from django.contrib.auth.views import LoginView
 from django.db import transaction
 from django.shortcuts import redirect, render
@@ -9,6 +14,19 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from core.forms import SignupForm
 from core.models import UserAccess
 from core.services.analytics import record_event
+
+
+def pending_trial_save(request):
+    state = request.session.get("guest_practice") or {}
+    return state if state.get("id") and state.get("save_after_login") == state["id"] else None
+
+
+@receiver(user_logged_in, dispatch_uid="trial_auth_success")
+def track_trial_login(sender, request, user, **kwargs):
+    state = pending_trial_save(request)
+    if state:
+        from core.views.guest_practice import track_trial
+        track_trial(request, state, "auth_success", user=user)
 
 
 def signup(request):
@@ -60,6 +78,14 @@ class AnalyticsLoginView(LoginView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["social_login_providers"] = settings.SOCIAL_LOGIN_PROVIDERS
+        state = pending_trial_save(self.request)
+        if state and context.get("next") == "/practice/":
+            from core.views.guest_practice import track_trial
+            track_trial(self.request, state, "auth_arrival")
+            context["trial_first_pending"] = state.get("save_first_pending")
+            context["trial_save_topic"] = state.get("practice_label")
+            context["trial_review_day"] = timezone.localdate() + timedelta(days=1)
+
         return context
 
     def form_valid(self, form):

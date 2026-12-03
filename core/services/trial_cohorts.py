@@ -6,7 +6,7 @@ from django.utils import timezone
 from core.models import Attempt, UserEvent
 from core.services.study_topics import TOPICS
 
-STAGES = ('start', 'first_answer', 'complete', 'followup_answer', 'save_click', 'saved')
+STAGES = ('start', 'first_answer', 'complete', 'followup_answer', 'save_click', 'auth_arrival', 'auth_success', 'auth_return', 'saved')
 
 
 def trial_cohorts(start, end):
@@ -21,7 +21,7 @@ def trial_cohorts(start, end):
         run = runs[event.metadata['run']]
         if event.created_at >= run['start']:
             run['stages'].add(event.event_type.removeprefix('trial_'))
-    saves = UserEvent.objects.filter(event_type='guest_practice_saved', metadata__run__in=list(runs), user__isnull=False).order_by('created_at', 'pk')
+    saves = UserEvent.objects.filter(event_type__in=('guest_practice_saved', 'guest_first_saved'), metadata__run__in=list(runs), user__isnull=False).order_by('created_at', 'pk')
     saved_runs = set()
     for save in saves:
         run_id = save.metadata['run']
