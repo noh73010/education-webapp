@@ -61,3 +61,21 @@ class CorrectionNoticeTests(TestCase):
         mission.source_enabled = False
         mission.save(update_fields=['source_enabled'])
         self.assertEqual(self.client.get(reverse('corrected_question', args=[mission.pk])).status_code, 404)
+
+    def test_full_list_is_discoverable_in_content_footer_only(self):
+        full_list = reverse('content_corrections')
+        for topic in ('civil-cancellation', 'public-law-bcr', 'tax-installments'):
+            page = self.client.get(reverse('study_topic', args=[topic]))
+            self.assertNotContains(page, f'href="{full_list}"')
+        page = self.client.get(reverse('landing'))
+        self.assertNotContains(page, f'href="{full_list}"')
+        source_page = self.client.get(reverse('content_sources')).content.decode()
+        self.assertIn(f'href="{full_list}"', source_page)
+        self.assertGreater(source_page.index(f'href="{full_list}"'), source_page.index('<footer'))
+
+    def test_explanation_shows_only_its_own_history(self):
+        from django.template.loader import render_to_string
+        entry = self.entries[self.missions[0].external_id]
+        rendered = render_to_string('core/includes/question_evidence.html', {'evidence': entry})
+        self.assertIn('이 문제의 수정 이력', rendered)
+        self.assertNotIn(reverse('content_corrections'), rendered)

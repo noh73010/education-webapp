@@ -12,7 +12,6 @@
 {% endblock %}
 
 {% block content %}
-<p><a href="{% url 'content_corrections' %}">공개 정오표 확인</a></p>
 <main class="service-main content-sources-main">
   <header class="content-sources-intro">
     <p class="service-eyebrow">콘텐츠 안내</p>
@@ -68,6 +67,7 @@
   </section>
 
   <footer class="service-footer" aria-label="서비스 안내">
+    <a href="{% url 'content_corrections' %}">문제 수정 안내 · 정오표</a>
     <a href="{% url 'landing' %}">첫 화면</a>
     <a href="{% url 'service_info' %}">서비스 소개</a>
     <a href="{% url 'inquiry' %}">문의하기</a>

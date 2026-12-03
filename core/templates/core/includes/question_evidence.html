@@ -1,5 +1,5 @@
 <details class="guest-provenance question-evidence">
-  <summary>보기별 판단 · 법령 근거 · 수정 기록</summary>
+  <summary>보기별 판단 · 법령 근거</summary>
   <p>{{ source_label }}</p>
   {% if evidence %}
     <h3>보기별 판단 근거</h3>
@@ -8,7 +8,14 @@
     <h3>적용 기준</h3><p>{{ evidence.basis }}</p>
     {% if evidence.reviewed_on %}<p>추가 확인일 {{ evidence.reviewed_on }}</p>{% endif %}
     {% for source in evidence.sources %}<p><a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }}</a><br><small>{{ source.version }}</small></p>{% empty %}<p>이 기록에 외부 원문 출처가 등록되지 않았습니다.</p>{% endfor %}
-    {% if evidence.history %}<h3>수정 기록</h3>{% for change in evidence.history %}<p><b>{{ change.fields|join:", " }} 수정</b><br>{{ change.reason }}</p>{% endfor %}{% endif %}
+
   {% else %}<p>현재 문항 내용과 일치하는 상세 검수 기록을 확인할 수 없습니다.</p>{% endif %}
-  <p><a href="{% url 'content_corrections' %}">공개 정오표</a> · <a href="{% url 'inquiry' %}">문항 문의하기</a></p>
+  <p><a href="{% url 'inquiry' %}">문항 문의하기</a></p>
 </details>
+{% if evidence.history %}
+<details class="guest-provenance question-correction-history">
+  <summary>이 문제의 수정 이력</summary>
+  {% for change in evidence.history %}<p><b>{{ change.fields|join:", " }} 수정</b><br>{{ change.reason }}</p>{% endfor %}
+  {% if evidence.reviewed_on %}<p>추가 확인일 {{ evidence.reviewed_on }}</p>{% endif %}
+</details>
+{% endif %}

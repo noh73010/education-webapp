@@ -72,3 +72,28 @@ class StatsNavigationTests(TestCase):
         Attempt.objects.filter(pk=mine[-1].pk).update(created_at=timezone.now() - timedelta(days=40))
         recent = self.client.get(url, {"period": "7"})
         self.assertEqual(recent.context["page_obj"].paginator.count, 1)
+
+    def test_changed_question_notice_is_personal_and_disappears_after_current_answer(self):
+        Attempt.objects.create(user=self.user, mission=self.mission, submitted_answer='1', grading_valid=False)
+        self.client.force_login(self.user)
+        session = self.client.session
+        session['current_subject_code'] = 'realtor'
+        session.save()
+        page = self.client.get(reverse('stats'))
+        self.assertContains(page, '전에 푼 문제, 다시 확인해 주세요')
+        self.assertEqual(page.context['changed_questions'], [self.mission])
+        self.assertTrue(page.context['has_learning_history'])
+        self.assertNotContains(page, '첫 학습부터 시작해 볼까요?')
+        Attempt.objects.create(user=self.user, mission=self.mission, submitted_answer='1',
+            grading_valid=True, mission_content_version=self.mission.content_version)
+        page = self.client.get(reverse('stats'))
+        self.assertNotContains(page, '전에 푼 문제, 다시 확인해 주세요')
+
+    def test_changed_question_notice_never_uses_another_learners_record(self):
+        Attempt.objects.create(user=self.other, mission=self.mission, submitted_answer='1', grading_valid=False)
+        self.client.force_login(self.user)
+        session = self.client.session
+        session['current_subject_code'] = 'realtor'
+        session.save()
+        page = self.client.get(reverse('stats'))
+        self.assertEqual(page.context['changed_questions'], [])

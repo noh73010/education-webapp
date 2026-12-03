@@ -14,6 +14,14 @@
     <a href="{% url 'account_settings' %}" class="quiet-action-link">계정 및 학습 기록 관리</a>
     <p>내 풀이 기록, 반복 오답, 패턴 훈련 기록을 확인합니다.</p>
   </section>
+  {% if changed_questions %}
+  <section class="card" aria-labelledby="changed-questions-title">
+    <h2 id="changed-questions-title">전에 푼 문제, 다시 확인해 주세요</h2>
+    <p>이전에 풀었던 문제의 내용이 수정됐어요. 이전 채점은 현재 학습 판단에서 제외하고, 수정된 문제로 재확인할 수 있도록 안내합니다.</p>
+    <ul class="clean-list">{% for mission in changed_questions %}<li><a href="{% url 'mission_detail' mission.pk %}">{{ mission.course }} · {{ mission.prompt|truncatechars:75 }}</a></li>{% endfor %}</ul>
+    <a class="sub-button" href="{% url 'study_plan' %}">내 공부 계획에서 이어가기</a>
+  </section>
+  {% endif %}
   {% if not has_learning_history %}
   <section class="card learning-empty-state learning-empty-state--illustrated" aria-labelledby="stats-empty-title">
     <img src="{% static 'core/illustrations/learning-start.png' %}" width="160" height="160" alt="" loading="lazy" decoding="async">
