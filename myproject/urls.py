@@ -66,10 +66,11 @@ from django.views.generic import TemplateView
 
 from core.views.efficient_learning import study_library, learning_signal, next_learning_mission
 
-from core.views.learning_public import study_topic, content_corrections
+from core.views.learning_public import study_topic, content_corrections, corrected_question
 
 urlpatterns = [
     path("study-topics/<slug:topic>/", study_topic, name="study_topic"),
+    path("content-corrections/<int:mission_id>/practice/", corrected_question, name="corrected_question"),
     path("content-corrections/", content_corrections, name="content_corrections"),
     path("analytics/guest-visit/", confirm_guest_visit, name="confirm_guest_visit"),
     path("study-plan/", study_plan, name="study_plan"),

@@ -1,7 +1,46 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261130-1"><style>main h1, main h2 { word-break: keep-all; overflow-wrap: anywhere; } main h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.4; }</style>{% endblock %}
-{% block title %}공개 정오표 | 합격한걸음{% endblock %}
+{% block page_theme_css %}
+<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261130-1">
+<style>
+  .corrections-page h1, .corrections-page h2 { word-break: keep-all; overflow-wrap: anywhere; }
+  .corrections-page h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.4; }
+  .corrections-page h2 { font-size: 21px; margin-bottom: 12px; }
+  .correction-location { color: #52655c; font-size: 14px; }
+  .correction-impact { padding: 12px 16px; background: #edf4ef; border-radius: 10px; }
+  .correction-impact.is-changed { background: #fff2df; color: #68461c; }
+  .correction-details { margin: 20px 0; }
+  .correction-details summary { cursor: pointer; }
+  .correction-details p { font-size: 14px; line-height: 1.8; }
+</style>
+{% endblock %}
+{% block title %}문제 수정 안내 · 정오표 | 합격한걸음{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
-{% block content %}<main class="page-shell compact-page"><section class="card"><h1>공개 정오표</h1><p>2026년 11월 검수에서 남긴 수정 사유입니다. 현재 문항 내용과 일치하는 기록만 표시합니다. 상세 보기별 판단과 법령 적용 기준은 각 문항의 해설에서 확인할 수 있습니다.</p><p>문항을 이후에 바꾸면 기존 상세 기록은 내용 대조를 통과할 때까지 표시되지 않습니다.</p></section>{% for row in rows %}<article class="card"><h2>{{ row.course }}</h2><p>{{ row.id }}</p>{% for item in row.history %}<p><b>{{ item.fields|join:", " }} 수정</b><br>{{ item.reason }}</p>{% endfor %}</article>{% empty %}<p>공개할 수정 기록을 확인 중입니다.</p>{% endfor %}</main>{% endblock %}
+{% block content %}
+<main class="page-shell compact-page corrections-page">
+  <section class="card">
+    <h1>문제 수정 안내</h1>
+    <p>공개 정오표에서 바뀐 내용과 다시 확인할 문제를 살펴보세요.</p>
+    <p class="meta-text">2026년 11월에 반영한 수정 기록입니다. 정확한 수정일이 남아 있지 않아 월 단위로 안내하며, 추가 확인일이 있는 항목은 함께 표시합니다. 문제 풀기는 로그인 후 이용할 수 있어요.</p>
+  </section>
+  {% for row in rows %}
+    <article class="card">
+      <p class="correction-location">{{ row.location }}</p>
+      <h2>{{ row.course }}</h2>
+      <p>{{ row.prompt|truncatechars:110 }}</p>
+      <p class="correction-impact{% if row.answer_changed %} is-changed{% endif %}"><strong>{% if row.answer_changed %}정답 변경{% else %}정답 번호 변경 없음{% endif %}</strong></p>
+      <p>{{ row.summary }}</p>
+      <p>{{ row.guidance }}</p>
+      {% if row.checked_on %}<p class="meta-text">추가 확인일 {{ row.checked_on }}</p>{% endif %}
+      <details class="correction-details">
+        <summary>수정 이유 자세히 보기</summary>
+        {% for item in row.history %}<p><b>{{ item.fields|join:", " }} 수정</b><br>{{ item.reason }}</p>{% endfor %}
+      </details>
+      <a class="sub-button" href="{% url 'corrected_question' row.mission_id %}">수정된 문제 풀기</a>
+    </article>
+  {% empty %}
+    <section class="card"><p>현재 표시할 수정 안내가 없습니다.</p></section>
+  {% endfor %}
+</main>
+{% endblock %}
