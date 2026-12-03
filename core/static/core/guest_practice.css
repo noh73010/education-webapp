@@ -184,3 +184,9 @@ body .guest-practice button.guest-confidence-button:disabled { cursor: wait; opa
 .guest-followup { background: #fff; scroll-margin-top: 24px; }
 .guest-insight .main-button, .guest-followup .main-button { max-width: 100%; white-space: normal; }
 .guest-focus-label { color: #625177; font-weight: 700; }
+
+.guest-choice-feedback, .guest-concept-intro { margin: 18px 0; padding: 16px; background: #edf4ef; border-left: 3px solid #3c715b; border-radius: 10px; }
+.guest-choice-feedback p, .guest-concept-intro p { margin: 8px 0; }
+.guest-comparison-notes { margin: 20px 0; }
+.guest-comparison-notes summary { cursor: pointer; font-weight: 700; }
+.guest-comparison-notes > div { margin-top: 14px; padding: 14px; border: 1px solid #dce5dd; border-radius: 10px; }

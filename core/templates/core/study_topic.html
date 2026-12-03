@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261130-1"><style>main h1, main h2 { word-break: keep-all; overflow-wrap: anywhere; } main h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.4; }</style>{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261203-1"><style>main h1, main h2 { word-break: keep-all; overflow-wrap: anywhere; } main h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.4; }</style>{% endblock %}
 {% block title %}{{ topic.title }} 무료 5문제 | 합격한걸음{% endblock %}
 {% block meta_description %}{{ topic.description }} 가입 없이 5문제를 풀고, 오답과 헷갈린 정답을 저장해 다음날 복습하세요.{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
@@ -9,7 +9,7 @@
 {% block content %}
 <main class="page-shell compact-page">
 <section class="card"><p>공인중개사 · 무료 주제별 체험</p><h1>{{ topic.title }}</h1><p>{{ topic.description }}</p>
-{% if available %}<form method="post" action="{% url 'guest_practice' %}">{% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="{{ entry_source }}"><input type="hidden" name="topic" value="{{ topic_code }}"><button class="main-button" type="submit">가입 없이 이 주제 5문제 시작</button></form>{% else %}<p>이 주제의 문제를 확인 중입니다. 다른 주제로 시작해 주세요.</p>{% endif %}
+{% if available %}<form method="post" action="{% url 'guest_practice' %}">{% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="{{ entry_source }}"><input type="hidden" name="topic" value="{{ topic_code }}">{% include "core/includes/trial_experience.html" %}<button class="main-button" type="submit">가입 없이 이 주제 5문제 시작</button></form>{% else %}<p>이 주제의 문제를 확인 중입니다. 다른 주제로 시작해 주세요.</p>{% endif %}
 <p>해설에서 보기별 판단과 확인 근거를 볼 수 있어요. 기록을 남기고 싶을 때 로그인하세요.</p></section>
 <section class="card"><h2>저장 후 복습 화면 예시</h2><p class="meta-text">아래는 기능을 설명하는 예시이며 내 학습 결과가 아닙니다.</p><ul class="clean-list"><li>오답 1문제 · 다음날 다시 확인</li><li>헷갈린 정답 1문제 · 확신 보강</li></ul><p>두 문제를 내 복습 목록에서 찾고, 공부 계획의 추천 이유와 예정일을 확인할 수 있어요.</p><p>검토된 개념 연결이 있는 문제는 다른 사례로도 확인합니다. 시간이 지난 뒤 같은 문제와 다른 문제에서의 확인 기록을 구분해 보여줘요.</p></section>
 <p><a href="{% url 'content_sources' %}">콘텐츠 안내</a> · <a href="{% url 'landing' %}">다른 주제 고르기</a></p>

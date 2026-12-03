@@ -31,3 +31,27 @@ def topic_sample(code, candidates, playable):
     if not all(m and playable(m) and question_evidence(m) for m in sample):
         return []
     return sample
+
+
+def share_context(request, subject, missions):
+    """Share a public topic card, never user answers or a private result URL."""
+    if subject.code != 'realtor':
+        return {}
+    identities = {mission.external_id for mission in missions}
+    code = next((code for code, topic in TOPICS.items() if identities.intersection(topic['ids'])), None)
+    if not code:
+        from django.urls import reverse
+        return {'share_url': reverse('guest_practice') + '?choose=1',
+                'share_title': '공인중개사 무료 5문제 체험', 'share_tip': ''}
+    from core.services.concept_catalog import inspected_group
+    from core.models import Mission
+    from core.services.grading import parse_choice_schema
+    sample = topic_sample(code, Mission.objects.filter(source_enabled=True, is_usable_for_set=True),
+                          lambda m: len(parse_choice_schema(m.answer_schema)) == 5)
+    first = sample[0] if sample else None
+    group = inspected_group(first) if first else None
+    if not group:
+        return {}
+    from django.urls import reverse
+    return {'share_url': request.build_absolute_uri(reverse('study_card', args=[code])),
+            'share_title': TOPICS[code]['title'], 'share_tip': group['comparison']}

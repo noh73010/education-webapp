@@ -1,0 +1,10 @@
+{% if share_url %}
+<section class="card study-share-card">
+  <h2>{% if share_tip %}함께 공부할 핵심 구분 카드{% else %}함께 풀어볼 무료 문제{% endif %}</h2>
+  {% if share_tip %}<p>공유할 내용은 아래에서 선택할 수 있어요.</p>
+  <label><input type="checkbox" data-share-include-tip> 핵심 정리 문장도 함께 공유</label>{% endif %}
+  <p><a class="sub-button" href="{{ share_url }}" data-study-share data-share-title="{{ share_title }}" data-share-tip="{{ share_tip }}">{% if share_tip %}공부 카드 공유하기{% else %}무료 체험 공유하기{% endif %}</a></p>
+  <p class="meta-text">공유 카드에는 개인 점수·답안·계정 정보가 들어가지 않습니다.</p>
+  <p role="status" data-study-share-status></p>
+</section>
+{% endif %}

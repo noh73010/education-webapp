@@ -1,4 +1,5 @@
 {% load question_evidence %}
+{% if beginner_practice %}<p class="meta-text">개념 설명을 먼저 읽고 푼 첫 문제와 비교 문제는 연습 기록으로 보관합니다.</p>{% endif %}
 <div class="guest-result-hero">
   <div><span class="guest-result-kicker">5문제 체험 완료 · {{ course }}</span><h1>오늘 발견한 것을,<br>다음 공부로 이어가세요.</h1><p>내 답을 확인하고, 다시 볼 문제만 남겨두세요.</p><p class="guest-result-summary">5문제 중 {{ score }}문제 정답</p></div>
   <div class="guest-result-stats" aria-label="첫 5문제 학습 결과"><div><strong>{{ score }}<small>/5</small></strong><span>정답</span></div><div><strong>{{ wrong }}</strong><span>오답</span></div><div><strong>{{ uncertain }}</strong><span>헷갈린 정답</span></div></div>
@@ -17,19 +18,7 @@
     <p class="guest-evidence-note">이 결과는 이번 풀이에서 확인한 내용입니다. 선택한 답만으로 오답 원인이나 전체 실력을 단정하지 않아요.</p>
     {% question_evidence guidance.mission %}
   </section>
-  {% if bonus %}
-  <section class="guest-followup" id="trial-followup" aria-labelledby="followup-title">
-    <p class="guest-eyebrow">새로운 사례로 적용하기 · 추가 1문제</p><h2 id="followup-title">{{ guidance.title }} 다시 확인</h2>
-    {% include "core/includes/question_prompt.html" with prompt=bonus.mission.prompt %}
-    {% if bonus.graded %}
-      <div class="guest-feedback" role="status"><strong>{% if bonus.correct %}{% if guidance.original_correct %}두 사례 모두 정답을 골랐어요.{% else %}앞 문제는 오답, 새 사례는 정답이에요.{% endif %}{% else %}두 문제의 판단 조건을 나란히 확인해 보세요.{% endif %} 정답: {{ bonus.mission.correct_answer }}번</strong></div>
-      {% if guidance.details and bonus.details %}<div class="guest-condition-comparison"><div><span>앞 문제의 판단 조건</span><p>{{ guidance.details.condition }}</p></div><div><span>새 문제의 판단 조건</span><p>{{ bonus.details.condition }}</p></div></div>{% endif %}
-      {% for choice in bonus.choices %}<div class="guest-review-choice{% if choice.key == bonus.mission.correct_answer %} is-answer{% elif choice.key == bonus.answer %} is-selected-wrong{% endif %}"><span>{{ choice.key }}.</span><div>{{ choice.label }}{% if choice.key == bonus.answer %}<strong class="guest-answer-label">내 답</strong>{% endif %}{% if choice.key == bonus.mission.correct_answer %}<strong class="guest-answer-label">정답</strong>{% endif %}</div></div>{% endfor %}
-      <h3>해설</h3><p>{{ bonus.mission.explanation|linebreaksbr }}</p><p class="guest-evidence-note">새 사례에서 한 번 확인한 결과예요. 개념을 완전히 익혔다고 판단하기보다, 시간을 두고 다시 확인해 보세요.</p>
-      {% question_evidence bonus.mission %}
-    {% else %}<form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}"><fieldset class="guest-choices"><legend>추가 문제의 답을 하나 선택해 주세요</legend>{% for choice in bonus.choices %}<label class="guest-choice"><input type="radio" name="answer" value="{{ choice.key }}" required><span class="guest-choice-number">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}</span></label>{% endfor %}</fieldset><p><button class="main-button" name="action" value="followup_answer">추가 문제 정답 확인</button></p></form>{% endif %}
-  </section>
-  {% endif %}
+  {% if bonus %}{% include 'core/includes/guest_comparison.html' %}{% endif %}
   <details class="guest-review-list" id="review-title"><summary><span>5문제 전체 풀이</span><small>내 답·정답·해설을 다시 확인해요</small></summary>
     {% for item in review %}<article class="guest-review-item" id="review-{{ item.number }}"><div class="guest-review-meta"><strong>문제 {{ item.number }}</strong><span class="guest-result-badge {% if not item.correct %}is-wrong{% elif item.uncertain %}is-uncertain{% else %}is-correct{% endif %}">{% if not item.correct %}오답 · 복습 추천{% elif item.uncertain %}정답 · 다시 확인{% else %}정답{% endif %}</span></div>
     {% include "core/includes/question_prompt.html" with prompt=item.mission.prompt %}
@@ -38,4 +27,4 @@
     {% question_evidence item.mission %}</article>{% endfor %}
   </details>
 </div>
-{% if share_realtor %}<section class="guest-share"><h2>함께 공부하는 친구에게</h2><p>내 점수나 답안 없이, 무료 체험 링크만 공유해요.</p><a href="{% url 'guest_practice' %}?lesson=realtor-intro" data-study-share>공인중개사 무료 5문제 공유</a><p role="status" data-study-share-status></p></section>{% endif %}
+{% include 'core/includes/study_share.html' %}

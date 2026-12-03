@@ -24,8 +24,8 @@ class GuestPracticeTests(TestCase):
                     correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five",
                     explanation="A private explanation until graded",
                 )
-        self.assertContains(self.client.get(url), 'value="logistics"')
-        self.assertContains(self.client.get(url), 'value="realtor"')
+        self.assertContains(self.client.get(url), 'value="logistics|')
+        self.assertContains(self.client.get(url), 'value="realtor|')
         self.guest_post(url, {"action": "start", "subject": "realtor", "course": "Sample"})
         question_ids = [row[0] for row in self.client.session["guest_practice"]["questions"]]
         for index, pk in enumerate(question_ids):
@@ -37,7 +37,7 @@ class GuestPracticeTests(TestCase):
             self.guest_post(url, {"action": "next", "step": index})
         self.assertContains(self.client.get(url), "5문제 중 5문제 정답")
         result = self.client.get(url)
-        self.assertContains(result, 'href="/practice/?lesson=realtor-intro"')
+        self.assertContains(result, 'href="/practice/?choose=1"')
         self.assertEqual(len(result.context["review"]), 5)
         for pk in question_ids:
             self.assertContains(result, Mission.objects.get(pk=pk).prompt)

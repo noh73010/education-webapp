@@ -1,21 +1,21 @@
 <aside class="guest-save-card" aria-labelledby="save-preview-title">
   <p class="guest-eyebrow">로그인하면 내 학습 기록으로</p>
-  <h2 id="save-preview-title">{% if save_preview.count %}다시 확인할 {{ save_preview.count }}문제{% else %}오늘 풀이 {{ save_preview.total }}개를 남겨두세요{% endif %}</h2>
+  <h2 id="save-preview-title">{% if save_preview.count %}내일 다시 확인할 {{ save_preview.count }}문제{% else %}오늘 풀이 {{ save_preview.total }}개를 남겨두세요{% endif %}</h2>
   {% if save_preview.count %}<p class="guest-save-counts">오답 {{ save_preview.wrong }}개 · 헷갈린 정답 {{ save_preview.uncertain }}개</p>
   {% else %}<p>첫 5문제를 모두 맞혔어요. 오늘 고른 답과 해설을 남기고, 시간이 지난 뒤 다시 확인할 수 있어요.</p>{% endif %}
   <div class="guest-save-promise"><span>저장 후 이어질 내 공부</span><strong>{% if save_preview.count %}복습 목록 → 다음날 복습{% else %}학습 기록 → 다음 복습 시점 안내{% endif %}</strong></div>
   <form method="post" action="{% url 'guest_practice' %}" class="guest-save-form"{% if auto_save %} data-auto-save{% endif %}>{% csrf_token %}
     <input type="hidden" name="run_id" value="{{ run_id }}">
     {% if user.is_authenticated %}<button class="main-button" name="action" value="save">학습 기록 저장하고 복습 이어가기</button>
-    {% else %}<button class="main-button" name="action" value="login">로그인하고 이 풀이 저장하기</button>{% endif %}
+    {% else %}<button class="main-button" name="action" value="login">{% if save_preview.count %}로그인하고 {{ save_preview.count }}문제 복습 준비{% else %}로그인하고 오늘 풀이 보관{% endif %}</button>{% endif %}
   </form>
   <p class="guest-save-note">{% if auto_save %}로그인했어요. 풀이를 저장하는 중입니다. 이동하지 않으면 위 버튼을 눌러 주세요.{% elif user.is_authenticated %}추가 문제까지 풀었다면 함께 저장합니다.{% else %}계정이 없다면 가입 후 이어집니다. 같은 브라우저에서 로그인하면 방금 푼 기록을 바로 저장해요.{% endif %}</p>
   {% if save_preview.count %}
     <ul class="guest-save-list">
-      {% for item in save_preview.rows %}<li><a href="#{{ item.anchor }}"><span class="guest-list-number">{{ item.number }}</span><span><strong>{{ item.title }}</strong><small>{{ item.status }}</small></span></a></li>{% endfor %}
+      {% for item in save_preview.rows %}<li><a href="#{{ item.anchor }}"><span class="guest-list-number">{{ item.number }}</span><span><strong>{{ item.title }}</strong><small>{{ item.status }} · {{ item.why|default:"새 사례에서 다시 확인" }}</small></span></a></li>{% endfor %}
     </ul>
   {% endif %}
-  <p class="guest-save-schedule">{% if save_preview.count %}오답과 헷갈린 정답은 저장 다음날부터 복습 대상으로 안내합니다.{% else %}맞힌 문제를 약점으로 표시하지 않아요. 기록을 보관하고 복습 시점을 안내합니다.{% endif %}</p>
+  <p class="guest-save-schedule">{% if save_preview.count %}지금 저장하면 {{ review_day|date:"n월 j일" }}부터 다시 볼 문제로 안내합니다. 내 공부 계획에서 예정일과 추천 이유를 확인하세요.{% else %}맞힌 문제를 약점으로 표시하지 않아요. 기록을 보관하고 복습 시점을 안내합니다.{% endif %}</p>
   <ul class="guest-account-benefits"><li>내가 고른 답과 해설 보관</li><li>오답·헷갈린 정답을 모아 복습</li><li>다음 방문에도 학습 기록 이어보기</li></ul>
   <a class="guest-keep-browsing" href="#review-title">저장하지 않고 해설 더 보기</a>
 </aside>

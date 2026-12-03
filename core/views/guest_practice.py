@@ -1,3 +1,4 @@
+from datetime import timedelta
 from hashlib import sha256
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -15,6 +16,7 @@ from django.views.decorators.http import require_http_methods
 from core.models import Attempt, Mission, UserEvent
 from core.services.attempts import save_attempt
 from core.services.analytics import record_event
+from core.services.guest_trial import choice_feedback, beginner_intro, bonus_context
 from core.services.grading import parse_choice_schema
 from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_info, result_guidance, question_details, question_source, save_preview
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
@@ -32,7 +34,7 @@ def track_trial(request, state, stage):
         return
     record_event(request.user, "trial_" + stage, page="guest_practice", metadata={
         "run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
-        "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "entry_source": state.get("entry_source", "unknown"),
+        "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "experience": state.get("experience", "legacy"), "entry_source": state.get("entry_source", "unknown"),
     })
 BLOG_COURSES = {
     "management": "물류관리론", "transport": "화물운송론",
@@ -225,8 +227,22 @@ def guest_practice(request):
         from core.services.study_topics import TOPICS, topic_sample
         topic_code = request.POST.get("topic", "")
         topic = TOPICS.get(topic_code)
+        experience = request.POST.get("experience", "legacy")
+        if experience not in ("beginner", "practiced", "legacy"):
+            experience = "legacy"
+        entry_source = request.POST.get('entry_source', 'direct')
+        if entry_source not in ('home', 'topic', 'naver', 'share'):
+            entry_source = 'direct'
         subject = request.POST.get("subject")
         course = request.POST.get("course", "")
+        selection = request.POST.get('selection', '')
+        if selection:
+            available = {(item['subject__code'], item['course']) for item in practice_courses()}
+            parts = tuple(selection.split('|', 1))
+            if parts in available:
+                subject, course = parts
+            else:
+                subject, course = '', ''
         chapter = REALTOR_SPLIT.get(course, "") if subject == "realtor" else ""
         if chapter:
             course = REALTOR_COURSES[-1]
@@ -249,9 +265,16 @@ def guest_practice(request):
                 track_blog("start", blog)
             practice_label = BLOG_LABELS.get(source) or next((label for label, prefix in REALTOR_SPLIT.items()
                                    if prefix == (chapter or BLOG_CHAPTERS.get(source))), "")
-            request.session[KEY] = {"id": uuid4().hex, "questions": selected, "answers": [], "step": 0,
-                                    "blog": blog, "practice_label": topic["title"] if topic else FOCUS_TITLE if focused else practice_label,
-                                    "subject": subject, "topic": topic_code if topic else "general", "entry_source": request.POST.get("entry_source") if request.POST.get("entry_source") in ("home", "topic", "naver", "share") else "direct", "entry_mode": "focus" if focused else "daily"}
+            if topic:
+                practice_label = topic['title']
+            elif focused:
+                practice_label = FOCUS_TITLE
+            request.session[KEY] = {
+                'id': uuid4().hex, 'questions': selected, 'answers': [], 'step': 0,
+                'blog': blog, 'practice_label': practice_label, 'subject': subject,
+                'experience': experience, 'topic': topic_code if topic else 'general',
+                'entry_source': entry_source, 'entry_mode': 'focus' if focused else 'daily',
+            }
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")
         error = "이 과목의 맛보기 문제는 아직 준비 중입니다. 다른 과목을 선택해 주세요."
@@ -299,11 +322,15 @@ def guest_practice(request):
                     extra_mission = eligible().filter(pk=extra.get("pk"), content_version=extra.get("version")).first()
                     if extra_mission and "answer" in extra:
                         saved_answers.append((extra_mission, extra["answer"], "", extra["correct"]))
+                    assisted_ids = {state['questions'][0][0], extra.get('pk')}
                     for saved_mission, answer, confidence, correct in saved_answers:
-                        save_attempt(user=request.user, mission=saved_mission, submitted_answer=answer,
+                        saved_attempt = save_attempt(user=request.user, mission=saved_mission, submitted_answer=answer,
                                      confidence_level=confidence, is_correct=correct)
+                        if state.get('experience') == 'beginner' and saved_mission.pk in assisted_ids:
+                            saved_attempt.learning_evidence = False
+                            saved_attempt.save(update_fields=['learning_evidence'])
                     metadata = {"run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
-                                "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "entry_source": state.get("entry_source", "unknown"),
+                                "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "experience": state.get("experience", "legacy"), "entry_source": state.get("entry_source", "unknown"),
                                 "review_missions": [m.pk for m, _, confidence, correct in saved_answers
                                                     if not correct or confidence in ("guessed", "unsure")]}
                     if state.get("blog"):
@@ -323,6 +350,39 @@ def guest_practice(request):
             mission = missions[state["questions"][step][0]]
             choices = parse_choice_schema(mission.answer_schema)
             graded = len(answers) > step
+            early_guidance = None
+            early_bonus = None
+            if step == 0 and graded and state.get('experience') in ('beginner', 'practiced'):
+                first_review = [{'mission': mission, 'number': 1, 'answer': answers[0][0],
+                    'correct': answers[0][2], 'uncertain': answers[0][1] in ('guessed', 'unsure')}]
+                early_guidance = result_guidance(first_review,
+                    eligible().exclude(pk__in=[pk for pk, _ in state['questions']]), playable_guest_question)
+                if not early_guidance['same_concept']:
+                    early_guidance = None
+                extra = state.get('followup', {})
+                extra_mission = eligible().filter(pk=extra.get('pk'), content_version=extra.get('version')).first()
+                if extra and not extra_mission:
+                    state.pop('followup', None)
+                    request.session[KEY] = state
+                    extra = {}
+                    error = '비교 문제가 업데이트됐어요. 다시 확인해 주세요.'
+                if action == 'followup_start' and early_guidance and early_guidance['alternative'] and not extra:
+                    target = early_guidance['alternative']
+                    state['followup'] = {'pk': target.pk, 'version': target.content_version,
+                                         'source_pk': mission.pk, 'source_correct': answers[0][2], 'early': True}
+                    request.session[KEY] = state
+                    track_trial(request, state, 'followup_start')
+                    return redirect(request.path + '#trial-followup')
+                if action == 'followup_answer' and extra_mission and 'answer' not in extra:
+                    answer = request.POST.get('answer')
+                    if answer in {c['key'] for c in parse_choice_schema(extra_mission.answer_schema)}:
+                        extra.update(answer=answer, correct=answer == extra_mission.correct_answer)
+                        state['followup'] = extra
+                        request.session[KEY] = state
+                        track_trial(request, state, 'followup_answer')
+                        return redirect(request.path + '#trial-followup')
+                    error = '비교 문제의 답을 선택해 주세요.'
+                early_bonus = bonus_context(extra, extra_mission, mission)
             if action == "answer" and not graded and request.POST.get("step") == str(step):
                 answer = request.POST.get("answer")
                 confidence = request.POST.get("confidence", "")
@@ -348,6 +408,8 @@ def guest_practice(request):
             if action == "confidence" and request.headers.get("X-Requested-With") == "XMLHttpRequest":
                 return JsonResponse({"saved": False, "error": "문제 상태가 변경됐어요. 새로고침 후 다시 선택해 주세요."}, status=409)
             if action == "next" and graded and request.POST.get("step") == str(step):
+                if step == 0 and early_guidance and not state.get("followup"):
+                    state["comparison_skipped"] = True
                 state["step"] += 1
                 if state["step"] == SIZE:
                     track_trial(request, state, "complete")
@@ -361,6 +423,9 @@ def guest_practice(request):
                 "question_details": question_details(mission) if graded else None, "question_source": question_source(mission),
                 "graded": graded, "correct": graded and answers[step][2],
                 "confidence": answers[step][1] if graded else "", "error": error,
+                "choice_feedback": choice_feedback(mission, answers[step][0]) if graded else None,
+                "beginner_intro": beginner_intro(mission) if step == 0 and not graded and state.get('experience') == 'beginner' else None,
+                "early_guidance": early_guidance, "early_bonus": early_bonus,
             })
         review = []
         for number, ((pk, _), (answer, confidence, correct)) in enumerate(zip(state["questions"], answers), 1):
@@ -372,6 +437,8 @@ def guest_practice(request):
                 "choices": parse_choice_schema(mission.answer_schema), "source": question_source(mission),
             })
         guidance = result_guidance(review, eligible(), playable_guest_question)
+        if state.get("comparison_skipped"):
+            guidance["alternative"] = None
         extra = state.get("followup", {})
         extra_mission = eligible().filter(pk=extra.get("pk"), content_version=extra.get("version")).first()
         if extra and not extra_mission:
@@ -381,7 +448,7 @@ def guest_practice(request):
             extra = {}
         if action == "followup_start" and not extra and guidance["alternative"]:
             target = guidance["alternative"]
-            state["followup"] = {"pk": target.pk, "version": target.content_version}
+            state["followup"] = {"pk": target.pk, "version": target.content_version, "source_pk": guidance["mission"].pk, "source_correct": guidance["original_correct"]}
             request.session[KEY] = state
             track_trial(request, state, "followup_start")
             return redirect(request.path + "#trial-followup")
@@ -394,15 +461,19 @@ def guest_practice(request):
                 track_trial(request, state, "followup_answer")
                 return redirect(request.path + "#trial-followup")
             error = "추가 문제의 답안을 선택해 주세요."
-        bonus = {"mission": extra_mission, "choices": parse_choice_schema(extra_mission.answer_schema),
-                 "graded": "answer" in extra, "correct": extra.get("correct"), "answer": extra.get("answer"),
-                 "details": question_details(extra_mission), "source": question_source(extra_mission), "topic": guidance["title"]} if extra_mission else None
+        source_mission = missions.get(extra.get('source_pk'), guidance['mission'])
+        bonus = bonus_context(extra, extra_mission, source_mission)
+
+        from core.services.study_topics import share_context
         return render(request, "core/guest_practice.html", {
+            **share_context(request, review[0]["mission"].subject, [r["mission"] for r in review]),
             "run_id": state["id"], "review": review, "guidance": guidance, "bonus": bonus, "error": error,
             "save_preview": save_preview(review, bonus),
             "auto_save": request.user.is_authenticated and state.get("save_after_login") == state["id"], "course": state.get("practice_label") or review[0]["mission"].course,
             "share_realtor": review[0]["mission"].subject.code == "realtor",
             "review_count": sum(not row[2] or row[1] in ("guessed", "unsure") for row in answers) + int(bool(bonus and bonus["graded"] and not bonus["correct"])),
+            "beginner_practice": state.get("experience") == "beginner",
+            "review_day": timezone.localdate() + timedelta(days=1),
             "finished": True, "score": sum(row[2] for row in answers),
             "wrong": sum(not row[2] for row in answers),
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),

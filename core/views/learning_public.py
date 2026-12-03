@@ -69,3 +69,18 @@ def corrected_question(request, mission_id):
     from core.services.subjects import set_current_subject
     set_current_subject(request, mission.subject)
     return redirect('mission_detail', mission_id=mission.pk)
+
+
+@require_safe
+def study_card(request, topic):
+    from core.services.concept_catalog import inspected_group
+    from core.views.guest_practice import eligible, playable_guest_question
+    sample = topic_sample(topic, eligible(), playable_guest_question)
+    group = inspected_group(sample[0]) if sample else None
+    if not group:
+        raise Http404
+    return render(request, 'core/study_card.html', {
+        'topic': TOPICS[topic], 'topic_code': topic, 'group': group,
+        'share_url': request.build_absolute_uri(reverse('study_card', args=[topic])),
+        'share_title': TOPICS[topic]['title'], 'share_tip': group['comparison'],
+    })

@@ -56,6 +56,7 @@ def save_preview(review, bonus=None):
             info = focus_info(mission)
             rows.append({"title": info["title"] if info else mission.chapter_name or mission.course,
                          "status": "오답" if not item["correct"] else "헷갈린 정답",
+                         "why": "이번에 틀린 내용" if not item["correct"] else item.get("confidence") or "확신이 부족했던 정답",
                          "anchor": "review-" + str(item["number"]), "number": str(item["number"])})
     extra_graded = bool(bonus and bonus["graded"])
     if extra_graded and not bonus["correct"]:

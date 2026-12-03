@@ -1,9 +1,9 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from django.views.decorators.http import require_POST
-from core.models import SubjectStudyPlan
-from core.services.subjects import get_current_subject
+from core.models import SubjectStudyPlan, Subject
+from core.services.subjects import get_current_subject, set_current_subject
 from core.services.guided_study import build_guided_plan
 from core.services.daily_review import start_study_queue
 from core.services.analytics import record_event
@@ -11,6 +11,9 @@ from core.services.analytics import record_event
 
 @login_required
 def study_plan(request):
+    if request.method == "GET" and request.GET.get("subject"):
+        selected = get_object_or_404(Subject, code=request.GET["subject"], is_active=True)
+        set_current_subject(request, selected)
     subject, _ = get_current_subject(request)
     error = None
     if request.method == 'POST':

@@ -1,0 +1,127 @@
+import csv
+from datetime import timedelta
+from pathlib import Path
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from core.models import Mission, Subject, Attempt, UserEvent
+from core.management.commands.import_missions import build_choice_schema
+from core.services.concept_catalog import catalog, sync_guided_concepts
+from core.services.study_topics import TOPICS
+
+
+class FirstVisitSequenceTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        subject, _ = Subject.objects.get_or_create(code='realtor', defaults={'name': '공인중개사'})
+        ids = {pk for t in TOPICS.values() for pk in t['ids']}
+        ids.update(pk for g in catalog() if g['subject'] == 'realtor' for pk in g['missions'])
+        for path in (Path(__file__).resolve().parents[2] / 'generated/realtor').glob('*.csv'):
+            for row in csv.DictReader(path.open(encoding='utf-8-sig')):
+                if row['문항ID'] in ids:
+                    Mission.objects.create(subject=subject, external_id=row['문항ID'], title=row['문제'][:100],
+                        prompt=row['문제'], answer_schema=build_choice_schema(row), correct_answer=row['정답'],
+                        explanation=row['해설'], course=row['과목'], chapter_code=row['챕터'], question_type='choice_one')
+        sync_guided_concepts()
+
+    def post(self, action, **data):
+        return self.client.post(reverse('guest_practice'), {'action': action,
+            'run_id': self.client.session.get('guest_practice', {}).get('id', ''), **data})
+
+    def start(self, experience='practiced', topic='civil-cancellation'):
+        self.post('start', topic=topic, experience=experience, entry_source='naver')
+
+    def answer(self, step=0, wrong=False):
+        state = self.client.session['guest_practice']
+        mission = Mission.objects.get(pk=state['questions'][step][0])
+        answer = next(x for x in '12345' if x != mission.correct_answer) if wrong else mission.correct_answer
+        self.post('answer', step=step, answer=answer)
+
+    def complete(self):
+        for step in range(5):
+            if len(self.client.session['guest_practice']['answers']) <= step:
+                self.answer(step, wrong=step == 0)
+            self.post('next', step=step)
+
+    def test_first_answer_feedback_and_early_comparison_are_optional_and_exactly_once(self):
+        self.start()
+        self.assertNotContains(self.client.get(reverse('guest_practice')), '개념부터 확인하고 연습해요')
+        self.answer(wrong=True)
+        page = self.client.get(reverse('guest_practice'))
+        self.assertIsNotNone(page.context['choice_feedback'])
+        self.assertContains(page, '조건을 바꾼 사례 1문제 풀기')
+        self.post('followup_start')
+        state = self.client.session['guest_practice']
+        extra = state['followup']
+        self.assertEqual(state['step'], 0)
+        self.assertNotIn(extra['pk'], [pk for pk, _ in state['questions']])
+        page = self.client.get(reverse('guest_practice'))
+        self.assertFalse(page.context['early_bonus']['graded'])
+        self.assertNotContains(page, '두 문제의 판단 조건 비교')
+        target = Mission.objects.get(pk=extra['pk'])
+        self.post('followup_answer', answer=target.correct_answer)
+        self.post('followup_answer', answer='0')
+        self.assertTrue(self.client.session['guest_practice']['followup']['correct'])
+        self.assertContains(self.client.get(reverse('guest_practice')), '두 문제의 판단 조건 비교')
+        self.complete()
+        page = self.client.get(reverse('guest_practice'))
+        self.assertEqual(page.context['bonus']['original'].pk, state['questions'][0][0])
+        self.assertNotContains(page, 'value="followup_start"')
+        self.assertEqual(UserEvent.objects.filter(event_type='trial_followup_answer').count(), 1)
+
+    def test_skipping_first_comparison_does_not_offer_another_at_the_end(self):
+        self.start()
+        self.complete()
+        page = self.client.get(reverse('guest_practice'))
+        self.assertTrue(self.client.session['guest_practice']['comparison_skipped'])
+        self.assertNotContains(page, 'value="followup_start"')
+
+    def test_beginner_hints_are_saved_as_assisted_practice(self):
+        self.start('beginner')
+        self.assertContains(self.client.get(reverse('guest_practice')), '개념부터 확인하고 연습해요')
+        self.answer()
+        self.post('followup_start')
+        state = self.client.session['guest_practice']
+        target = Mission.objects.get(pk=state['followup']['pk'])
+        self.post('followup_answer', answer=target.correct_answer)
+        self.complete()
+        user = get_user_model().objects.create_user('assisted')
+        self.client.force_login(user)
+        self.post('save')
+        attempts = Attempt.objects.filter(user=user)
+        self.assertEqual(attempts.count(), 6)
+        self.assertFalse(attempts.get(mission_id=state['questions'][0][0]).learning_evidence)
+        self.assertFalse(attempts.get(mission=target).learning_evidence)
+        self.assertTrue(attempts.get(mission_id=state['questions'][1][0]).learning_evidence)
+        self.assertEqual(UserEvent.objects.get(event_type='guest_practice_saved').metadata['experience'], 'beginner')
+
+    def test_save_preview_has_future_day_and_only_public_topic_share_link(self):
+        self.start(topic='tax-installments')
+        self.complete()
+        page = self.client.get(reverse('guest_practice'))
+        self.assertEqual(page.context['review_day'], timezone.localdate() + timedelta(days=1))
+        self.assertContains(page, '로그인하고 1문제 복습 준비')
+        self.assertIn('/study-cards/tax-installments/', page.context['share_url'])
+        card = self.client.get(reverse('study_card', args=['tax-installments']))
+        self.assertContains(card, '?source=share')
+        self.assertNotContains(card, self.client.session['guest_practice']['id'])
+        self.assertNotContains(card, '내 답')
+
+    def test_stale_comparison_does_not_save_old_answer(self):
+        self.start()
+        self.answer()
+        self.post('followup_start')
+        target = Mission.objects.get(pk=self.client.session['guest_practice']['followup']['pk'])
+        target.explanation += ' 내용 업데이트'
+        target.save()
+        self.post('followup_answer', answer=target.correct_answer)
+        self.assertNotIn('followup', self.client.session['guest_practice'])
+
+    def test_new_course_chooser_keeps_level_and_course_selection(self):
+        course = Mission.objects.get(external_id=TOPICS['civil-cancellation']['ids'][0]).course
+        self.post('start', selection='realtor|' + course, experience='beginner')
+        self.assertEqual(self.client.session['guest_practice']['experience'], 'beginner')
+        self.assertEqual(self.client.session['guest_practice']['subject'], 'realtor')

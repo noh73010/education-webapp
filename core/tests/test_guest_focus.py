@@ -148,7 +148,7 @@ class GuestFocusTests(TestCase):
         self.assertEqual((preview['count'], preview['wrong'], preview['uncertain'], preview['total']), (2, 1, 1, 5))
         self.assertEqual([r['anchor'] for r in preview['rows']], ['review-1', 'review-2'])
         self.assertContains(page, '복습 목록 → 다음날 복습')
-        self.assertContains(page, '로그인하고 이 풀이 저장하기')
+        self.assertContains(page, '로그인하고 2문제 복습 준비')
         self.post('followup_start')
         self.post('followup_answer', answer='2')
         preview = self.client.get(self.url).context['save_preview']

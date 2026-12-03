@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block body_class %}guest-page{% endblock %}
+{% block title %}{{ topic.title }} 핵심 구분 | 합격한걸음{% endblock %}
+{% block meta_description %}{{ topic.description }} 핵심 구분을 읽고 같은 주제의 무료 문제에 적용해 보세요.{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261203-1">{% endblock %}
+{% block content %}
+<main class="page-shell compact-page">
+  <article class="card"><p>합격한걸음 · 핵심 구분 카드</p><h1>{{ topic.title }}</h1><h2>{{ group.title }}</h2><p>{{ group.comparison }}</p><p>{{ group.example }}</p>
+    <details><summary>확인 근거</summary>{% for reference in group.references %}<p><a href="{{ reference }}" target="_blank" rel="noopener noreferrer">근거 원문 {{ forloop.counter }}</a></p>{% endfor %}<p>문항에 명시된 시점과 적용 조건을 함께 확인하세요.</p></details>
+    <p>이 구분을 다른 사례에도 적용해 볼까요?</p><a class="main-button" href="{% url 'study_topic' topic_code %}?source=share">같은 주제 5문제 직접 풀기</a>
+  </article>
+  {% include 'core/includes/study_share.html' %}
+</main>
+<script src="{% static 'core/study_share.js' %}?v=20261203-1" defer></script>
+{% endblock %}

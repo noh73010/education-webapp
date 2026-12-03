@@ -27,14 +27,14 @@ def daily_review_start(request):
 
 @login_required
 def daily_review_result(request):
-    from core.models import Attempt
+    from core.services.review_followup import completed_review, next_review_day
+    from core.services.study_topics import share_context
     subject, _ = get_current_subject(request)
-    state = request.session.get("daily_review_state", {})
-    ids = state.get("attempt_ids", []) if state.get("subject_id") == subject.pk else []
-    attempts = list(Attempt.objects.valid_for_learning().filter(pk__in=ids, user=request.user,
-                    mission__subject=subject).select_related("mission"))
-    valid_state = state if state.get("subject_id") == subject.pk else {}
-    return render(request, "core/daily_review_result.html", {"review_attempts": attempts,
-        "study_complete": bool(valid_state.get("mission_ids")) and len(attempts)+len(valid_state.get("viewed_ids", [])) >= len(valid_state.get("mission_ids", [])),
-        "study_mode": valid_state.get("study_mode", ""), "viewed_count": len(valid_state.get("viewed_ids", [])),
-        "review_correct": sum(a.is_correct for a in attempts), "review_total": len(valid_state.get("mission_ids", []))})
+    attempts, state, complete = completed_review(request, subject)
+    return render(request, "core/daily_review_result.html", {
+        "review_attempts": attempts, "study_complete": complete,
+        "study_mode": state.get("study_mode", ""), "viewed_count": len(state.get("viewed_ids", [])),
+        "review_correct": sum(a.is_correct for a in attempts), "review_total": len(state.get("mission_ids", [])),
+        "next_review_day": next_review_day(request.user, subject) if complete and attempts else None,
+        **(share_context(request, subject, [a.mission for a in attempts]) if complete and attempts else {}),
+    })

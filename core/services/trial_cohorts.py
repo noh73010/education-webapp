@@ -15,7 +15,7 @@ def trial_cohorts(start, end):
     for event in starts.iterator():
         run = event.metadata.get('run')
         if isinstance(run, str) and run and run not in runs:
-            runs[run] = {'start': event.created_at, 'topic': event.metadata.get('topic', 'general'), 'source': event.metadata.get('entry_source', 'unknown'), 'stages': {'start'}}
+            runs[run] = {'start': event.created_at, 'topic': event.metadata.get('topic', 'general'), 'source': event.metadata.get('entry_source', 'unknown'), 'experience': event.metadata.get('experience', 'legacy'), 'stages': {'start'}}
     for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES],
                                          metadata__run__in=list(runs)).order_by('created_at'):
         run = runs[event.metadata['run']]
@@ -39,11 +39,11 @@ def trial_cohorts(start, end):
             created_at__date=day).exclude(submitted_answer='').exists()
     topics = defaultdict(list)
     for run in runs.values():
-        topics[(run['topic'], run['source'])].append(run)
+        topics[(run['topic'], run['source'], run['experience'])].append(run)
     rows = []
-    for (code, source), members in sorted(topics.items()):
+    for (code, source, experience), members in sorted(topics.items()):
         counts = [sum(stage in run['stages'] for run in members) for stage in STAGES]
-        rows.append({'label': TOPICS.get(code, {}).get('title', '일반 체험·기존 기록'), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'counts': counts,
+        rows.append({'label': TOPICS.get(code, {}).get('title', '일반 체험·기존 기록'), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
                      'save_rate': round(counts[-1] / len(members) * 100, 1),
                      'eligible': sum(run.get('eligible', False) for run in members),
                      'reviewed': sum(run.get('reviewed', False) for run in members)})
