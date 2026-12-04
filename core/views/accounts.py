@@ -14,18 +14,13 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from core.forms import SignupForm
 from core.models import UserAccess
 from core.services.analytics import record_event
-
-
-def pending_trial_save(request):
-    state = request.session.get("guest_practice") or {}
-    return state if state.get("id") and state.get("save_after_login") == state["id"] else None
+from core.services.trial_analytics import pending_trial_save, track_trial
 
 
 @receiver(user_logged_in, dispatch_uid="trial_auth_success")
 def track_trial_login(sender, request, user, **kwargs):
     state = pending_trial_save(request)
     if state:
-        from core.views.guest_practice import track_trial
         track_trial(request, state, "auth_success", user=user)
 
 
@@ -80,7 +75,6 @@ class AnalyticsLoginView(LoginView):
         context["social_login_providers"] = settings.SOCIAL_LOGIN_PROVIDERS
         state = pending_trial_save(self.request)
         if state and context.get("next") == "/practice/":
-            from core.views.guest_practice import track_trial
             track_trial(self.request, state, "auth_arrival")
             context["trial_first_pending"] = state.get("save_first_pending")
             context["trial_save_topic"] = state.get("practice_label")

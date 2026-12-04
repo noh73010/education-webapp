@@ -3,7 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -11,6 +11,7 @@ from core.models import Mission, Subject, Attempt, UserEvent
 from core.management.commands.import_missions import build_choice_schema
 from core.services.concept_catalog import catalog, sync_guided_concepts
 from core.services.study_topics import TOPICS
+from core.services.trial_cohorts import tax_campaign_summary
 
 
 class FirstVisitSequenceTests(TestCase):
@@ -138,9 +139,55 @@ class FirstVisitSequenceTests(TestCase):
         self.post('save_first')
         self.post('save_first')
         self.assertEqual(Attempt.objects.filter(user=user).count(), 1)
+        self.assertEqual(self.client.session['current_subject_code'], 'realtor')
+        self.assert_saved_tax_review(user)
         self.assertEqual(self.client.session['guest_practice']['step'], 0)
         self.complete()
         self.post('save')
         self.assertEqual(Attempt.objects.filter(user=user).count(), 5)
         for stage in ('auth_arrival', 'auth_success', 'auth_return', 'saved'):
             self.assertTrue(UserEvent.objects.filter(event_type='trial_' + stage).exists())
+
+    def assert_saved_tax_review(self, user):
+        saved = self.client.get(reverse('guest_practice'))
+        self.assertEqual(saved.context['first_saved_day'], timezone.localdate() + timedelta(days=1))
+        self.assertContains(saved, '공인중개사 복습 목록 보기')
+        review = self.client.get(reverse('study_library'), {'mode': 'review', 'course': saved.context['mission'].course,
+                                                          'chapter': saved.context['mission'].chapter_code})
+        self.assertEqual(review.context['subject'].code, 'realtor')
+        attempt = Attempt.objects.get(user=user)
+        self.assertIn(attempt.mission, review.context['study_missions'].object_list)
+
+    def test_tax_first_save_switches_an_existing_logistics_learner_to_the_saved_subject(self):
+        user = get_user_model().objects.create_user('returning-tax-learner')
+        self.client.force_login(user)
+        session = self.client.session
+        session['current_subject_code'] = 'logistics'
+        session.save()
+        self.start(topic='tax-installments')
+        self.answer()
+        self.post('confidence', step=0, confidence='unsure')
+        self.post('save_first')
+        self.assert_saved_tax_review(user)
+
+    def test_tax_campaign_links_confirmed_arrivals_to_starts_once_per_browser_session(self):
+        landing = reverse('study_topic', args=['tax-installments'])
+        params = {'source': 'naver', 'campaign': 'tax-split'}
+        confirm = reverse('confirm_guest_visit')
+        today = timezone.localdate()
+        other = Client()
+        for client in (self.client, other):
+            page = client.get(landing, params)
+            self.assertContains(page, 'data-campaign="tax-split"')
+            for _ in range(2):
+                client.post(confirm, {'campaign': 'tax-split'})
+        self.start(topic='tax-installments')  # The untagged link does not contribute to the campaign.
+        self.assertEqual(tax_campaign_summary(today, today), {'arrivals': 2, 'started': 0, 'start_rate': 0.0})
+        for _ in range(2):
+            self.post('start', topic='tax-installments', entry_source='naver', campaign='tax-split')
+        self.assertEqual(tax_campaign_summary(today, today), {'arrivals': 2, 'started': 1, 'start_rate': 50.0})
+
+        opted_out = Client(headers={'DNT': '1'})
+        self.assertNotContains(opted_out.get(landing, params), 'data-campaign="tax-split"')
+        opted_out.post(confirm, {'campaign': 'tax-split'})
+        self.assertEqual(tax_campaign_summary(today, today)['arrivals'], 2)

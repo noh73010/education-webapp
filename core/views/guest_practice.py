@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, timedelta
 from hashlib import sha256
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -22,21 +22,11 @@ from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
+from core.services.trial_analytics import TRIAL_SESSION_KEY as KEY, tax_campaign_arrival, track_trial
 
-KEY = "guest_practice"
 SIZE = 5
 
 
-def track_trial(request, state, stage, *, user=None):
-    from core.services.visit_stats import is_visit_excluded, is_visit_stats_owner
-    user = user if user is not None else request.user
-    if (is_visit_excluded(request) or is_visit_stats_owner(user)
-            or request.headers.get("DNT") == "1" or request.headers.get("Sec-GPC") == "1"):
-        return
-    record_event(user, "trial_" + stage, page="guest_practice", metadata={
-        "run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
-        "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "experience": state.get("experience", "legacy"), "entry_source": state.get("entry_source", "unknown"),
-    })
 BLOG_COURSES = {
     "management": "물류관리론", "transport": "화물운송론",
     "international": "국제물류론", "warehouse": "보관하역론",
@@ -276,6 +266,9 @@ def guest_practice(request):
                 'experience': experience, 'topic': topic_code if topic else 'general',
                 'entry_source': entry_source, 'entry_mode': 'focus' if focused else 'daily',
             }
+            arrival = tax_campaign_arrival(request, topic_code, entry_source, request.POST.get("campaign"))
+            if arrival:
+                request.session[KEY]["campaign_arrival"] = arrival
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")
         error = "이 과목의 맛보기 문제는 아직 준비 중입니다. 다른 과목을 선택해 주세요."
@@ -312,18 +305,22 @@ def guest_practice(request):
             answer, confidence, correct = answers[0]
             with transaction.atomic():
                 get_user_model().objects.select_for_update().get(pk=request.user.pk)
-                if not UserEvent.objects.filter(user=request.user, event_type="guest_first_saved", metadata__run=state["id"]).exists():
+                saved = UserEvent.objects.filter(user=request.user, event_type="guest_first_saved",
+                                                 metadata__run=state["id"]).first()
+                if saved is None:
                     attempt = save_attempt(user=request.user, mission=first, submitted_answer=answer,
                                            confidence_level=confidence, is_correct=correct)
                     if state.get("experience") == "beginner":
                         attempt.learning_evidence = False
                         attempt.save(update_fields=["learning_evidence"])
-                    UserEvent.objects.create(user=request.user, event_type="guest_first_saved",
+                    saved = UserEvent.objects.create(user=request.user, event_type="guest_first_saved",
                         metadata={"run": state["id"], "review_missions": [first.pk], "answer": answer, "confidence": confidence})
                     track_trial(request, state, "saved")
+            set_current_subject(request, first.subject)
             state.pop("save_first_pending", None)
             state.pop("save_after_login", None)
             state["first_saved_user"] = request.user.pk
+            state["first_saved_day"] = (timezone.localtime(saved.created_at).date() + timedelta(days=1)).isoformat()
             request.session[KEY] = state
             return redirect("guest_practice")
         if action == "login" and step == SIZE and request.POST.get("run_id") == state["id"] and not request.user.is_authenticated:
@@ -470,6 +467,7 @@ def guest_practice(request):
                 "first_saved": request.user.is_authenticated and state.get("first_saved_user") == request.user.pk,
                 "auto_save_first": request.user.is_authenticated and state.get("save_first_pending"),
                 "first_review_day": timezone.localdate() + timedelta(days=1),
+                "first_saved_day": date.fromisoformat(state["first_saved_day"]) if state.get("first_saved_day") else None,
             })
         review = []
         for number, ((pk, _), (answer, confidence, correct)) in enumerate(zip(state["questions"], answers), 1):

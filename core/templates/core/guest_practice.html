@@ -1,14 +1,14 @@
 {% extends 'core/base.html' %}
 {% load static question_evidence %}
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=conversion-1">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=conversion-2">{% endblock %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=conversion-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=conversion-2">{% endblock %}
 {% block title %}무료 5문제 맛보기 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="page-shell compact-page guest-practice{% if finished %} guest-results{% endif %}{% if not mission and not finished %} guest-chooser{% endif %}">
   <section class="card guest-practice-card">
     {% if not finished %}<header class="guest-heading">
-      <p class="guest-eyebrow">{% if mission or finished %}오늘의 5문제{% else %}무료 5문제 맛보기{% endif %}</p>
+      {% if not pilot_first %}<p class="guest-eyebrow">{% if mission %}오늘의 5문제{% else %}무료 5문제 맛보기{% endif %}</p>{% endif %}
       <h1 class="section-title">{% if mission or finished %}무료 5문제 맛보기{% else %}오늘은 5문제만 가볍게{% endif %}</h1>
     </header>{% endif %}
     {% if error %}<p role="alert">{{ error }}</p>{% endif %}
@@ -19,26 +19,15 @@
       <div class="guest-question-meta"><span>{{ mission.subject.name }} · {{ practice_label|default:mission.course }}</span><strong>{{ number }} / 5</strong></div>
       <progress class="guest-progress" value="{{ number }}" max="5" aria-label="현재 문제 진행 상황">{{ number }} / 5</progress>
       {% if beginner_intro %}<aside class="guest-concept-intro"><p class="guest-eyebrow">개념부터 확인하고 연습해요</p><p>{{ beginner_intro }}</p></aside>{% endif %}
-      {% include "core/includes/question_prompt.html" with prompt=mission.prompt %}
-      <form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}">
+      {% if not pilot_first or not graded %}{% include "core/includes/question_prompt.html" with prompt=mission.prompt %}{% endif %}
+      <form method="post"{% if pilot_first and not graded and not user.is_authenticated %} class="guest-first-answer"{% endif %}>{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}">
         <input type="hidden" name="step" value="{{ step }}">
-        {% if pilot_first and graded %}<details><summary>전체 보기 확인</summary>{% endif %}
-        <fieldset class="guest-choices">
-          <legend>알맞은 답을 하나 선택해 주세요</legend>
-          {% for choice in choices %}
-            {% if graded %}
-              <div class="guest-choice guest-choice--graded{% if choice.key == mission.correct_answer %} is-correct{% endif %}"><span class="guest-choice-number">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}{% if choice.key == mission.correct_answer %}<strong class="guest-correct-label">정답</strong>{% endif %}</span></div>
-            {% else %}
-              <label class="guest-choice"><input type="radio" name="answer" value="{{ choice.key }}" required><span class="guest-choice-number" aria-hidden="true">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}</span></label>
-            {% endif %}
-          {% endfor %}
-        </fieldset>
-        {% if pilot_first and graded %}</details>{% endif %}
+        {% if not pilot_first or not graded %}{% include "core/includes/guest_answer_choices.html" %}{% endif %}
         {% if graded %}
-          <p role="status"><strong>{% if correct %}정답이에요.{% else %}오답이에요.{% endif %} 정답: {{ mission.correct_answer }}번</strong></p>
-          {% if choice_feedback %}<div class="guest-choice-feedback"><strong>내가 고른 {{ choice_feedback.number }}번 보기에서 확인할 내용</strong><p>{{ choice_feedback.reason }}</p>{% if not choice_feedback.correct %}<p class="meta-text">보기의 내용과 발문이 요구하는 정답을 함께 확인해 보세요.</p>{% endif %}</div>{% endif %}
+          <p class="guest-grade-status{% if correct %} is-correct{% endif %}" role="status"><strong>{% if correct %}정답이에요.{% else %}오답이에요.{% endif %} 정답: {{ mission.correct_answer }}번</strong></p>
+          {% if choice_feedback %}<div class="guest-choice-feedback"><strong>내가 고른 {{ choice_feedback.number }}번 보기에서 확인할 내용</strong><p>{{ choice_feedback.reason }}</p>{% if not choice_feedback.correct and not pilot_first %}<p class="meta-text">보기의 내용과 발문이 요구하는 정답을 함께 확인해 보세요.</p>{% endif %}</div>{% endif %}
           {% if correct %}
-          <section class="guest-confidence" aria-labelledby="guest-confidence-title">
+          <section class="guest-confidence{% if pilot_first %} guest-confidence-compact{% endif %}" aria-labelledby="guest-confidence-title">
             <p id="guest-confidence-title">맞혔지만 확신이 없었나요? <span>선택 사항</span></p>
             <p class="guest-confidence-help">선택한 항목을 다시 누르면 해제돼요.</p>
             <div class="guest-confidence-actions">
@@ -48,14 +37,29 @@
             <p class="guest-confidence-saved" role="status" aria-live="polite">{% if confidence %}✓ 이 체험에 반영했어요. 복습할 문제로 안내합니다.{% endif %}</p>
           </section>
           <input type="hidden" name="action" value="confidence">
-          {% else %}
+          {% elif not pilot_first %}
           <p class="guest-wrong-note">틀린 문제는 체험 결과에서 다시 확인할 수 있어요.</p>
           {% endif %}
-          {% if early_guidance.alternative and not early_bonus %}<p>방금 확인한 구분을 다른 사례에도 적용해 볼까요?</p><button class="sub-button" type="submit" name="action" value="followup_start">조건을 바꾼 사례 1문제 풀기</button><p class="meta-text">비교 문제는 선택 사항이에요. 다섯 문제를 모두 마친 뒤 함께 저장할 수 있어요.</p>{% endif %}
-          {% if not early_bonus %}<button class="main-button" name="action" value="next">{% if number == 5 %}결과 보기{% elif early_guidance.alternative %}비교 없이 다음 문제{% else %}다음 문제{% endif %}</button>{% endif %}
+          <div{% if pilot_first %} class="guest-first-actions"{% endif %}>
+            {% if pilot_first and first_saved %}
+              <div class="guest-saved-confirmation" role="status"><strong>{{ practice_label }} 첫 문제를 저장했어요.</strong>{% if first_saved_day %}<span>복습 예정일 {{ first_saved_day|date:"n월 j일" }}</span>{% endif %}
+                <a href="{% url 'study_library' %}?mode=review&amp;course={{ mission.course|urlencode }}&amp;chapter={{ mission.chapter_code|urlencode }}">공인중개사 복습 목록 보기</a>
+              </div>
+            {% endif %}
+            {% if pilot_first and not first_saved %}<button class="sub-button guest-first-save" type="submit" form="first-review-form" name="action" value="save_first" data-first-review-button {% if not first_reviewable %}hidden{% endif %}>이 문제를 {{ first_review_day|date:"n월 j일" }} 복습에 저장</button>{% endif %}
+            {% if early_guidance.alternative and not early_bonus %}
+              {% if not pilot_first %}<p>방금 확인한 구분을 다른 사례에도 적용해 볼까요?</p>{% endif %}
+              <button class="sub-button" type="submit" name="action" value="followup_start">조건을 바꾼 사례 1문제 풀기</button>
+              {% if not pilot_first %}<p class="meta-text">비교 문제는 선택 사항이에요. 다섯 문제를 모두 마친 뒤 함께 저장할 수 있어요.</p>{% endif %}
+            {% endif %}
+            {% if not early_bonus %}<button class="main-button" name="action" value="next">{% if number == 5 %}결과 보기{% elif early_guidance.alternative and not pilot_first %}비교 없이 다음 문제{% else %}다음 문제{% endif %}</button>{% endif %}
+          </div>
           {% if pilot_first %}
-          {% if first_saved %}<p role="status">이 문제를 저장했어요. 다음 날부터 복습할 수 있습니다. <a href="{% url 'study_library' %}?mode=review">복습 목록 보기</a></p>
-          {% else %}<button class="sub-button" type="submit" form="first-review-form" name="action" value="save_first" data-first-review-button {% if not first_reviewable %}hidden{% endif %}>이 문제를 {{ first_review_day|date:"n월 j일" }} 복습에 저장</button>{% endif %}
+          <details class="guest-question-recap">
+            <summary>문제와 전체 보기</summary>
+            {% include "core/includes/question_prompt.html" with prompt=mission.prompt %}
+            {% include "core/includes/guest_answer_choices.html" %}
+          </details>
           <details class="guest-feedback"><summary>상세 해설과 법령 근거</summary>
           {% endif %}
           <div class="guest-feedback">
@@ -64,8 +68,10 @@
           <p>{{ mission.explanation|linebreaksbr }}</p>{% if question_details %}<div class="guest-key-condition"><span>판단을 가르는 핵심 조건</span><p>{{ question_details.condition }}</p></div>{% endif %}{% question_evidence mission %}</div>
           {% if pilot_first %}</details>{% endif %}
         {% else %}
-          <p class="meta-text">보기를 선택한 뒤 답안 제출을 눌러 주세요. 제출 전에는 선택을 바꿀 수 있어요.</p>
-          <p><button type="submit" class="main-button" name="action" value="answer">답안 제출</button></p>
+          <div class="guest-submit">
+            <p class="meta-text">제출 전에는 선택을 바꿀 수 있어요.</p>
+            <button type="submit" class="main-button" name="action" value="answer">답안 제출</button>
+          </div>
         {% endif %}
       </form>
       {% if pilot_first and graded and not first_saved %}
@@ -117,6 +123,6 @@
   </section>
 
 </main>
-<script src="{% static 'core/guest_practice.js' %}?v=conversion-1" defer></script>
-<script src="{% static 'core/study_share.js' %}?v=conversion-1" defer></script>
+<script src="{% static 'core/guest_practice.js' %}?v=conversion-2" defer></script>
+<script src="{% static 'core/study_share.js' %}?v=conversion-2" defer></script>
 {% endblock %}

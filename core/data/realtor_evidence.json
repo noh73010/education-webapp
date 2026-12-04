@@ -74545,39 +74545,39 @@
       {
         "option": 1,
         "truth": "옳음",
-        "reason": "400-250=150만원3개월"
+        "reason": "재산세 400만 원에서 250만 원을 빼면 150만 원까지 분납할 수 있어요. 기한은 원래 납부기한이 지난 날부터 3개월 이내입니다."
       },
       {
         "option": 2,
         "truth": "틀림",
-        "reason": "500이하절반아님"
+        "reason": "절반 기준은 500만 원을 초과할 때 적용해요. 이 사례에서는 400만 원에서 250만 원을 뺀 150만 원이 한도입니다."
       },
       {
         "option": 3,
         "truth": "틀림",
-        "reason": "기한3개월이지2아님"
+        "reason": "분납할 수 있는 최대 금액은 150만 원이에요. 분납기한은 원래 납부기한이 지난 날부터 3개월 이내입니다."
       },
       {
         "option": 4,
         "truth": "틀림",
-        "reason": "분납250아님"
+        "reason": "250만 원은 남겨 두어야 할 금액이에요. 납부세액 400만 원에서 이를 빼면 분납 한도는 150만 원입니다."
       },
       {
         "option": 5,
         "truth": "틀림",
-        "reason": "전액6개월아님"
+        "reason": "이 재산세는 최대 150만 원을 분납할 수 있어요. 분납기한은 원래 납부기한이 지난 날부터 3개월 이내입니다."
       }
     ],
     "sources": [
       {
-        "url": "https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C121%EC%A1%B0&lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11",
-        "label": "본문직접열람:116조",
-        "version": "지방세령시행2026-10-01 령36736호 또는지방세법현행전문"
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029491453",
+        "label": "지방세법 제118조",
+        "version": "2026년 7월 1일 시행"
       },
       {
-        "url": "https://www.law.go.kr/LSW/lsLinkProc.do?joLnkStr=%EC%A0%9C121%EC%A1%B0&lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11",
-        "label": "직접읽음:116조",
-        "version": "공식본문 또는지방세연구원현행전문,시행본·해당조문개정일함께확인"
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031061423",
+        "label": "지방세법 시행령 제116조",
+        "version": "2026년 12월 3일 시행"
       }
     ],
     "basis": "문항에 명시된 날짜 우선. 별도 날짜가 없는 문항은 2026년 11월 검수 당시 시행 법령을 기준으로 검토했습니다.",

@@ -5,6 +5,7 @@ from datetime import timedelta
 from django.utils import timezone
 from core.models import Attempt, UserEvent
 from core.services.study_topics import TOPICS
+from core.services.trial_analytics import SOCIAL_PROVIDERS, SOCIAL_STAGES, TAX_CAMPAIGN
 
 STAGES = ('start', 'first_answer', 'complete', 'followup_answer', 'save_click', 'auth_arrival', 'auth_success', 'auth_return', 'saved')
 
@@ -16,11 +17,17 @@ def trial_cohorts(start, end):
         run = event.metadata.get('run')
         if isinstance(run, str) and run and run not in runs:
             runs[run] = {'start': event.created_at, 'topic': event.metadata.get('topic', 'general'), 'source': event.metadata.get('entry_source', 'unknown'), 'experience': event.metadata.get('experience', 'legacy'), 'stages': {'start'}}
-    for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES],
+    provider_runs = defaultdict(set)
+    for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES + SOCIAL_STAGES],
                                          metadata__run__in=list(runs)).order_by('created_at'):
         run = runs[event.metadata['run']]
         if event.created_at >= run['start']:
-            run['stages'].add(event.event_type.removeprefix('trial_'))
+            stage = event.event_type.removeprefix('trial_')
+            provider = event.metadata.get('provider')
+            if stage in SOCIAL_STAGES and provider in SOCIAL_PROVIDERS:
+                provider_runs[(provider, stage)].add(event.metadata['run'])
+            else:
+                run['stages'].add(stage)
     saves = UserEvent.objects.filter(event_type__in=('guest_practice_saved', 'guest_first_saved'), metadata__run__in=list(runs), user__isnull=False).order_by('created_at', 'pk')
     saved_runs = set()
     for save in saves:
@@ -47,4 +54,16 @@ def trial_cohorts(start, end):
                      'save_rate': round(counts[-1] / len(members) * 100, 1),
                      'eligible': sum(run.get('eligible', False) for run in members),
                      'reviewed': sum(run.get('reviewed', False) for run in members)})
-    return {'rows': rows, 'total': len(runs)}
+    social_rows = [(label, [len(provider_runs[(provider, stage)]) for stage in SOCIAL_STAGES])
+                   for provider, label in SOCIAL_PROVIDERS.items()]
+    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows}
+
+
+def tax_campaign_summary(start, end):
+    events = UserEvent.objects.filter(created_at__date__range=(start, end))
+    arrivals = set(events.filter(event_type='trial_campaign_arrival', metadata__campaign=TAX_CAMPAIGN)
+                   .values_list('metadata__arrival', flat=True))
+    started = set(events.filter(event_type='trial_start', metadata__campaign_arrival__in=arrivals)
+                  .values_list('metadata__campaign_arrival', flat=True))
+    return {'arrivals': len(arrivals), 'started': len(started),
+            'start_rate': round(len(started) / len(arrivals) * 100, 1) if arrivals else None}

@@ -14,12 +14,24 @@
       {% if visit_exclusion_count %}<button type="submit" name="action" value="clear_exclusions">모든 제외 설정 해제</button>{% endif %}
     </form>
     <p class="meta-text">등록 이후 같은 IP의 비회원 방문을 집계하지 않습니다. 이 브라우저는 로그아웃하거나 IP가 바뀌어도 제외되며, 제외 쿠키는 1년간 유지됩니다. 다른 브라우저·네트워크에서는 다시 등록해 주세요.</p>
-    <p class="meta-text">같은 공인 IP를 공유하는 다른 사람의 방문도 제외될 수 있습니다. 사용하지 않는 IP가 남지 않도록 네트워크가 바뀌면 기존 설정을 해제하고 다시 등록해 주세요. 과거 기록에는 IP가 없어 소급 삭제하지 않습니다. 아래 체험별 행동 횟수에는 이 설정이 적용되지 않습니다.</p>
+    <p class="meta-text">같은 공인 IP를 공유하는 다른 사람의 방문도 제외될 수 있습니다. 사용하지 않는 IP가 남지 않도록 네트워크가 바뀌면 기존 설정을 해제하고 다시 등록해 주세요. 제외 설정은 새 비회원 방문, 캠페인 도착, 주제별 체험 단계에 적용됩니다.</p>
   </section>
   <section class="card"><h2>주제별 체험 전환</h2><p>{{ funnel_start|date:"Y-m-d" }} ~ {{ funnel_end|date:"Y-m-d" }}에 시작한 {{ trial_cohorts.total }}개 체험의 현재까지 진행입니다. 같은 체험 ID를 연결해 각 단계를 한 번만 셉니다. 한 사람이 여러 번 시작할 수 있습니다.</p>
   <div class="table-scroll"><table class="data-table"><thead><tr><th>주제·경로</th><th>시작 방식</th><th>시작</th><th>첫 답안</th><th>5문제 완료</th><th>추가 문제 제출</th><th>저장 클릭</th><th>로그인 화면</th><th>인증 성공</th><th>체험 복귀</th><th>저장 완료</th><th>시작 대비 저장률</th><th>다음날 복습 / 대상</th></tr></thead><tbody>{% for row in trial_cohorts.rows %}<tr><th>{{ row.label }}<br><small>{{ row.source }}</small></th><td>{{ row.experience }}</td>{% for count in row.counts %}<td>{{ count }}</td>{% endfor %}<td>{{ row.save_rate }}%</td><td>{{ row.reviewed }} / {{ row.eligible }}</td></tr>{% empty %}<tr><td colspan="13">선택 기간에 연결할 체험 기록이 없습니다.</td></tr>{% endfor %}</tbody></table></div>
   <p>다음날 복습은 복습 대상이 있고 다음 날이 끝난 저장 건에서, 원래 저장한 문제를 다시 푼 경우입니다. 새 사례에서의 적용 성과는 개인 공부 계획의 학습 변화에서 구분해 확인합니다.</p>
   <p>로그인 이력이 있는 일반 계정 {{ logged_in_learners }}개 / 유료화 검토 목표 100개. 현재 모든 기능은 무료입니다.</p>
+  </section>
+  <section class="card">
+    <h2>소셜 인증 진행</h2>
+    <p>위 기간에 시작한 체험을 기준으로 인증 제공자별 각 단계를 한 번씩 집계합니다. 같은 체험에서 취소 후 다시 시도할 수 있습니다. 취소·오류는 앱에서 확인한 콜백 기준입니다.</p>
+    <div class="table-scroll"><table class="data-table"><thead><tr><th>로그인 방법</th><th>인증 시작</th><th>취소</th><th>오류</th></tr></thead><tbody>
+      {% for label, counts in trial_cohorts.social_rows %}<tr><th scope="row">{{ label }}</th>{% for count in counts %}<td>{{ count }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+  <section class="card">
+    <h2>네이버 배포용 세법 분납 링크</h2>
+    <p>도착 {{ tax_campaign.arrivals }}건 · 체험 시작 {{ tax_campaign.started }}건{% if tax_campaign.start_rate != None %} · 시작률 {{ tax_campaign.start_rate }}%{% endif %}</p>
+    <p class="meta-text">전용 링크를 열고 화면 표시를 확인한 비회원 브라우저 세션을 하루 한 번 셉니다. 같은 날 해당 화면에서 체험을 여러 번 시작해도 1건으로 집계합니다.</p>
   </section>
   <section class="card">
     <h2 class="card-title">5문제 체험 → 복습 흐름</h2>

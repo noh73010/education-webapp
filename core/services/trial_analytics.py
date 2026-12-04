@@ -1,0 +1,62 @@
+from uuid import uuid4
+
+from django.utils import timezone
+
+from core.models import UserEvent
+from core.services.analytics import record_event
+from core.services.visit_stats import is_visit_excluded, is_visit_stats_owner
+
+TRIAL_SESSION_KEY = "guest_practice"
+SOCIAL_PROVIDERS = {"google": "Google", "naver": "네이버"}
+SOCIAL_STAGES = ("auth_provider_start", "auth_cancelled", "auth_error")
+TAX_CAMPAIGN = "tax-split"
+CAMPAIGN_SESSION_KEY = "tax_campaign_arrival"
+
+
+def pending_trial_save(request):
+    state = request.session.get(TRIAL_SESSION_KEY) or {}
+    return state if state.get("id") and state.get("save_after_login") == state["id"] else None
+
+
+def excludes_trial_analytics(request, user):
+    return (is_visit_excluded(request) or is_visit_stats_owner(user)
+            or request.headers.get("DNT") == "1" or request.headers.get("Sec-GPC") == "1")
+
+
+def track_trial(request, state, stage, *, user=None, provider=None):
+    user = user if user is not None else request.user
+    if excludes_trial_analytics(request, user):
+        return
+    metadata = {
+        "run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
+        "subject": state.get("subject", ""), "topic": state.get("topic", "general"),
+        "experience": state.get("experience", "legacy"), "entry_source": state.get("entry_source", "unknown"),
+    }
+    if stage == "start" and state.get("campaign_arrival"):
+        metadata["campaign_arrival"] = state["campaign_arrival"]
+    if provider in SOCIAL_PROVIDERS:
+        metadata["provider"] = provider
+    record_event(user, "trial_" + stage, page="guest_practice", metadata=metadata)
+
+
+def tax_campaign_arrival(request, topic, source, campaign, *, landing=False):
+    if (topic, source, campaign) != ("tax-installments", "naver", TAX_CAMPAIGN):
+        return None
+    if request.user.is_authenticated or excludes_trial_analytics(request, request.user):
+        return None
+    day = timezone.localdate().isoformat()
+    marker = request.session.get(CAMPAIGN_SESSION_KEY) or {}
+    if marker.get("day") == day:
+        return marker["id"]
+    if landing:
+        arrival = uuid4().hex
+        request.session[CAMPAIGN_SESSION_KEY] = {"day": day, "id": arrival}
+        return arrival
+    return None
+
+
+def confirm_tax_campaign_arrival(request):
+    arrival = tax_campaign_arrival(request, "tax-installments", "naver", request.POST.get("campaign"))
+    if arrival and not UserEvent.objects.filter(event_type="trial_campaign_arrival", metadata__arrival=arrival).exists():
+        record_event(None, "trial_campaign_arrival", page="study_topic",
+                     metadata={"campaign": TAX_CAMPAIGN, "arrival": arrival})

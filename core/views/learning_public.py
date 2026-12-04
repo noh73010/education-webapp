@@ -9,6 +9,7 @@ from django.views.decorators.http import require_safe
 from core.models import Mission
 from core.services.question_evidence import evidence_catalog, question_evidence
 from core.services.study_topics import TOPICS, topic_sample
+from core.services.trial_analytics import TAX_CAMPAIGN, tax_campaign_arrival
 
 
 @require_safe
@@ -18,9 +19,14 @@ def study_topic(request, topic):
         raise Http404
     from core.views.guest_practice import eligible, playable_guest_question
     sample = topic_sample(topic, eligible(), playable_guest_question)
+    source = request.GET.get('source')
+    campaign_arrival = request.method == 'GET' and sample and tax_campaign_arrival(
+        request, topic, source, request.GET.get('campaign'), landing=True,
+    )
     return render(request, 'core/study_topic.html', {
         'topic': definition, 'topic_code': topic, 'available': bool(sample),
-        'entry_source': request.GET.get('source') if request.GET.get('source') in ('naver', 'share') else 'topic',
+        'entry_source': source if source in ('naver', 'share') else 'topic',
+        'trial_campaign': TAX_CAMPAIGN if campaign_arrival else '',
         'canonical_url': request.build_absolute_uri(reverse('study_topic', args=[topic])),
     })
 

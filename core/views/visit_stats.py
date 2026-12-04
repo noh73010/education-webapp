@@ -16,7 +16,8 @@ from django.views.decorators.http import require_POST
 from core.models import Attempt, DailyVisit, UserEvent, VisitIPExclusion
 from core.services.analytics import record_event
 from core.services.guest_focus import trial_funnel
-from core.services.trial_cohorts import trial_cohorts
+from core.services.trial_analytics import confirm_tax_campaign_arrival
+from core.services.trial_cohorts import tax_campaign_summary, trial_cohorts
 from core.views.guest_practice import BLOG_COURSES, BLOG_REPORT_LABELS
 from core.services.visit_stats import (
     daily_visit_report, is_visit_stats_owner, parse_report_end_day,
@@ -40,6 +41,7 @@ def confirm_guest_visit(request):
     previous = request.session.get(marker)
     if previous != day and record_event(None, marker, metadata={"returning": bool(previous)}):
         request.session[marker] = day
+    confirm_tax_campaign_arrival(request)
     return HttpResponse(status=204)
 
 
@@ -125,6 +127,7 @@ def visit_stats(request):
         "visit_exclusion_count": VisitIPExclusion.objects.count(),
         "trial_funnel": trial_funnel(funnel_start, funnel_end),
         "trial_cohorts": trial_cohorts(funnel_start, funnel_end),
+        "tax_campaign": tax_campaign_summary(funnel_start, funnel_end),
         "logged_in_learners": User.objects.filter(last_login__isnull=False, is_staff=False).exclude(email__iexact=settings.VISITOR_STATS_OWNER_EMAIL).count(),
         "funnel_days": funnel_days,
         "funnel_start": funnel_start,

@@ -105,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 {% if not user.is_authenticated %}
-<div id="guest-visit-check" hidden data-url="{% url 'confirm_guest_visit' %}">{% csrf_token %}</div>
+<div id="guest-visit-check" hidden data-url="{% url 'confirm_guest_visit' %}"{% if trial_campaign %} data-campaign="{{ trial_campaign }}"{% endif %}>{% csrf_token %}</div>
 <script>
 (() => {
     const check = document.getElementById('guest-visit-check');
@@ -117,6 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
         fetch(check.dataset.url, {
             method: 'POST', credentials: 'same-origin', keepalive: true,
             headers: {'X-CSRFToken': token.value},
+            body: check.dataset.campaign ? new URLSearchParams({campaign: check.dataset.campaign}) : undefined,
         }).catch(() => {});
     }
     document.addEventListener('visibilitychange', confirmVisit);

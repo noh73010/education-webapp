@@ -1,5 +1,5 @@
 from types import SimpleNamespace
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 from unittest.mock import patch
 
 from allauth.account.models import EmailAddress
@@ -7,10 +7,12 @@ from allauth.socialaccount.models import SocialAccount, SocialLogin
 from django.contrib.auth import get_user_model
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from core.adapters import SocialAccountAdapter
 from core.forms import SocialSignupForm
 from core.models import UserAccess, UserEvent
+from core.services.trial_cohorts import trial_cohorts
 
 
 User = get_user_model()
@@ -230,24 +232,45 @@ class SocialLoginTests(TestCase):
         self.assertEqual(result['Location'], reverse('login'))
 
     @override_settings(**SOCIAL_PROVIDER_SETTINGS)
+    def test_pending_trial_distinguishes_verified_provider_callbacks_in_report(self):
+        run = 'pending-review-test'
+        session = self.client.session
+        session['guest_practice'] = {'id': run, 'save_after_login': run}
+        session.save()
+        UserEvent.objects.create(event_type='trial_start', metadata={'run': run})
+
+        for provider, error in (('google', 'access_denied'), ('google', 'access_denied'), ('naver', 'server_error')):
+            started = self.client.post(reverse(f'{provider}_login'), {'next': reverse('guest_practice')})
+            state = parse_qs(urlparse(started['Location']).query)['state'][0]
+            self.client.get(reverse(f'{provider}_callback'), {'state': state, 'error': error})
+
+        today = timezone.localdate()
+        self.assertEqual(trial_cohorts(today, today)['social_rows'], [('Google', [1, 1, 0]), ('네이버', [1, 0, 1])])
+
+    @override_settings(**SOCIAL_PROVIDER_SETTINGS)
     def test_provider_success_and_relogin_keep_guest_return_without_duplicate_user(self):
-        from urllib.parse import urlencode
-        def identity():
-            return SocialLogin(user=User(email='verified-audit@example.com'),
-                account=SocialAccount(provider='google', uid='verified-audit-uid'),
-                email_addresses=[EmailAddress(email='verified-audit@example.com', verified=True, primary=True)],
-                provider=SocialAccountAdapter().get_provider(RequestFactory().get('/'), 'google'))
-        for _ in range(2):
-            self.client.logout()
-            start=self.client.post(reverse('google_login')+'?'+urlencode({'next':'/practice/'}))
-            state=parse_qs(urlparse(start['Location']).query)['state'][0]
-            with patch('allauth.socialaccount.providers.google.views.GoogleOAuth2Adapter.get_access_token_data', return_value={'access_token':'local-test-token'}), patch('allauth.socialaccount.providers.google.views.GoogleOAuth2Adapter.complete_login', return_value=identity()):
-                result=self.client.get(reverse('google_callback'),{'state':state,'code':'local-test-code'})
-            self.assertEqual(result.status_code,302)
-            self.assertEqual(result['Location'],'/practice/')
-            self.assertIn('_auth_user_id',self.client.session)
-        self.assertEqual(SocialAccount.objects.filter(provider='google',uid='verified-audit-uid').count(),1)
-        self.assertEqual(User.objects.filter(email='verified-audit@example.com').count(),1)
+        for provider, name in (('google', 'GoogleOAuth2Adapter'), ('naver', 'NaverOAuth2Adapter')):
+            email = f'verified-{provider}@example.com'
+            adapter = f'allauth.socialaccount.providers.{provider}.views.{name}'
+            for _ in range(2):
+                self.client.logout()
+                session = self.client.session
+                session['guest_practice'] = {'id': provider, 'save_after_login': provider, 'save_first_pending': True}
+                session.save()
+                identity = SocialLogin(user=User(email=email), account=SocialAccount(provider=provider, uid='verified-audit-uid'),
+                    email_addresses=[EmailAddress(email=email, verified=True, primary=True)],
+                    provider=SocialAccountAdapter().get_provider(RequestFactory().get('/'), provider))
+                start = self.client.post(reverse(f'{provider}_login'), {'next': reverse('guest_practice')})
+                state = parse_qs(urlparse(start['Location']).query)['state'][0]
+                with patch(f'{adapter}.get_access_token_data', return_value={'access_token': 'local-test-token'}), \
+                        patch(f'{adapter}.complete_login', return_value=identity):
+                    result = self.client.get(reverse(f'{provider}_callback'), {'state': state, 'code': 'local-test-code'})
+                self.assertEqual(result.status_code, 302)
+                self.assertEqual(result['Location'], reverse('guest_practice'))
+                self.assertIn('_auth_user_id', self.client.session)
+                self.assertTrue(self.client.session['guest_practice']['save_first_pending'])
+            self.assertEqual(SocialAccount.objects.filter(provider=provider, uid='verified-audit-uid').count(), 1)
+            self.assertEqual(User.objects.filter(email=email).count(), 1)
 
     @override_settings(**SOCIAL_PROVIDER_SETTINGS)
     def test_login_has_compact_accessible_fields_and_preserves_destination(self):
