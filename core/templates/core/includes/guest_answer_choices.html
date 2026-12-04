@@ -1,8 +1,8 @@
 <fieldset class="guest-choices">
-  <legend>알맞은 답을 하나 선택해 주세요</legend>
+  <legend>{% if graded %}보기와 정답{% else %}알맞은 답을 하나 선택해 주세요{% endif %}</legend>
   {% for choice in choices %}
     {% if graded %}
-      <div class="guest-choice guest-choice--graded{% if choice.key == mission.correct_answer %} is-correct{% endif %}"><span class="guest-choice-number">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}{% if choice.key == mission.correct_answer %}<strong class="guest-correct-label">정답</strong>{% endif %}</span></div>
+      <div class="guest-choice guest-choice--graded{% if choice.key == mission.correct_answer %} is-correct{% endif %}"><span class="guest-choice-number">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}{% if choice.key == selected_answer %}<strong class="guest-answer-label">내 답</strong>{% endif %}{% if choice.key == mission.correct_answer %}<strong class="guest-correct-label">정답</strong>{% endif %}</span></div>
     {% else %}
       <label class="guest-choice"><input type="radio" name="answer" value="{{ choice.key }}" required><span class="guest-choice-number" aria-hidden="true">{{ choice.key }}</span><span class="guest-choice-text">{{ choice.label }}</span></label>
     {% endif %}

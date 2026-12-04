@@ -67,3 +67,18 @@ def tax_campaign_summary(start, end):
                   .values_list('metadata__campaign_arrival', flat=True))
     return {'arrivals': len(arrivals), 'started': len(started),
             'start_rate': round(len(started) / len(arrivals) * 100, 1) if arrivals else None}
+
+
+def home_resume_summary(start, end):
+    events = UserEvent.objects.filter(created_at__date__range=(start, end),
+                                      event_type__in=('trial_home_resume_offered', 'trial_resume_from_home'))
+    offered = set()
+    resumed = set()
+    for stage, run in events.values_list('event_type', 'metadata__run').iterator():
+        if stage == 'trial_home_resume_offered':
+            offered.add(run)
+        else:
+            resumed.add(run)
+    returned = len(offered & resumed)
+    return {'offered': len(offered), 'returned': returned,
+            'return_rate': round(returned / len(offered) * 100, 1) if offered else None}

@@ -16,7 +16,7 @@ class LandingPageTests(TestCase):
         response = self.client.get(reverse("landing"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "오늘 푼 문제를,")
+        self.assertContains(response, "자격증 문제, 가입 없이 풀어보세요")
         self.assertNotContains(response, "core/illustrations/learning-journey.png")
         self.assertContains(response, f'href="{reverse("guest_practice")}"')
         self.assertContains(response, "자격증 선택")

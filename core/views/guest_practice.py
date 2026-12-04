@@ -8,6 +8,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
@@ -122,6 +123,31 @@ def eligible():
     ).exclude(review_status=Mission.REVIEW_CONFIRMED_ERROR).exclude(course="").exclude(explanation="")
 
 
+def current_guest_missions(state):
+    """Resume only if every question is still available at the version served."""
+    if not state:
+        return {}
+    questions = state["questions"]
+    missions = eligible().in_bulk([pk for pk, _ in questions])
+    return missions if all(pk in missions and missions[pk].content_version == version for pk, version in questions) else {}
+
+
+def guest_resume(request, *, state=None, missions=None):
+    if request.user.is_authenticated:
+        return None
+    if state is None:
+        state = request.session.get(KEY)
+    if missions is None:
+        missions = current_guest_missions(state)
+    if not state or not missions:
+        return None
+    step = state["step"]
+    mission = missions[state["questions"][min(step, SIZE - 1)][0]]
+    return {"id": state["id"], "topic": state.get("topic"), "subject": mission.subject.name,
+            "label": state.get("practice_label") or mission.course, "number": step + 1,
+            "size": SIZE, "finished": step == SIZE, "graded": len(state["answers"]) > step}
+
+
 def practice_courses():
     rows = []
     for row in eligible().values("subject__code", "subject__name", "course").distinct():
@@ -199,6 +225,7 @@ def guest_practice(request):
     state = request.session.get(KEY)
     action = request.POST.get("action")
     error = ""
+    recovery_topic = ""
     blog_code = request.GET.get("blog")
     preferred = BLOG_COURSES.get(blog_code)
     lesson = {"reorder-point": ("logistics", "물류관리론"),
@@ -216,6 +243,12 @@ def guest_practice(request):
         request.session[KEY] = state
     if action == "start":
         from core.services.study_topics import TOPICS, topic_sample
+        if (state and state["answers"] and not request.user.is_authenticated
+                and request.POST.get("replace_run") != state["id"] and current_guest_missions(state)):
+            return render(request, "core/guest_practice_conflict.html", {
+                "error": "이 브라우저에 풀던 문제가 있어요. 이어서 풀거나 다른 과목을 골라 새로 시작할 수 있어요.",
+                "new_url": reverse("guest_practice") + "?choose=1",
+            }, status=409)
         topic_code = request.POST.get("topic", "")
         topic = TOPICS.get(topic_code)
         experience = request.POST.get("experience", "legacy")
@@ -272,22 +305,29 @@ def guest_practice(request):
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")
         error = "이 과목의 맛보기 문제는 아직 준비 중입니다. 다른 과목을 선택해 주세요."
-    if action in ("answer", "confidence", "next", "save", "followup_start", "followup_answer", "save_first") and (
+    if action in ("answer", "confidence", "next", "save", "followup_start", "followup_answer", "save_first", "show_concept") and (
         not state or request.POST.get("run_id") != state["id"]
     ):
         message = "다른 탭에서 맛보기를 다시 시작했거나 체험이 종료됐어요. 현재 체험으로 돌아가 주세요."
         if request.headers.get("X-Requested-With") == "XMLHttpRequest":
             return JsonResponse({"saved": False, "error": message}, status=409)
         return render(request, "core/guest_practice_conflict.html", {"error": message}, status=409)
-    if state:
-        missions = eligible().in_bulk([pk for pk, _ in state["questions"]])
-        if any(pk not in missions or missions[pk].content_version != version for pk, version in state["questions"]):
-            request.session.pop(KEY)
-            state = None
-            error = "문제가 업데이트되었습니다. 맛보기를 다시 시작해 주세요."
+    missions = current_guest_missions(state)
+    if state and not missions:
+        from core.services.study_topics import TOPICS
+        recovery_topic = state.get("topic") if state.get("topic") in TOPICS else ""
+        request.session.pop(KEY)
+        state = None
+        if not error:
+            error = "문제가 업데이트됐어요. 같은 주제에서 새 체험을 시작할 수 있어요."
     if state and action != "start" and not (request.method == "GET" and (request.GET.get("choose") == "1" or preferred)):
         step = state["step"]
         answers = state["answers"]
+        assisted = state.get("experience") == "beginner" or state.get("concept_opened", False)
+        if request.method == "GET" and not request.user.is_authenticated and request.GET.get("resume") in ("home", "topic", "chooser"):
+            if step < SIZE and request.GET.get("resume") == "home":
+                track_trial(request, state, "resume_from_home")
+            return redirect(request.path + ("#trial-followup" if state.get("followup", {}).get("early") and step == 0 else ""))
         pilot = state.get("topic") == "tax-installments"
         first_reviewable = pilot and step == 0 and bool(answers) and (
             not answers[0][2] or answers[0][1] in ("guessed", "unsure")
@@ -299,6 +339,7 @@ def guest_practice(request):
                 track_trial(request, state, "save_click")
                 state["save_after_login"] = state["id"]
                 state["save_first_pending"] = True
+                state["pending_review_count"] = 1
                 request.session[KEY] = state
                 return redirect_to_login(request.path)
             first = missions[state["questions"][0][0]]
@@ -310,7 +351,7 @@ def guest_practice(request):
                 if saved is None:
                     attempt = save_attempt(user=request.user, mission=first, submitted_answer=answer,
                                            confidence_level=confidence, is_correct=correct)
-                    if state.get("experience") == "beginner":
+                    if assisted:
                         attempt.learning_evidence = False
                         attempt.save(update_fields=["learning_evidence"])
                     saved = UserEvent.objects.create(user=request.user, event_type="guest_first_saved",
@@ -319,6 +360,7 @@ def guest_practice(request):
             set_current_subject(request, first.subject)
             state.pop("save_first_pending", None)
             state.pop("save_after_login", None)
+            state.pop("pending_review_count", None)
             state["first_saved_user"] = request.user.pk
             state["first_saved_day"] = (timezone.localtime(saved.created_at).date() + timedelta(days=1)).isoformat()
             request.session[KEY] = state
@@ -333,6 +375,11 @@ def guest_practice(request):
                 state["blog_login_click"] = True
                 request.session[KEY] = state
             state["save_after_login"] = state["id"]
+            comparison = state.get("followup", {})
+            state["pending_review_count"] = sum(not correct or confidence in ("guessed", "unsure")
+                                                for _, confidence, correct in answers)
+            if "answer" in comparison and not comparison.get("correct"):
+                state["pending_review_count"] += 1
             request.session[KEY] = state
             return redirect_to_login(request.path)
         if action == "save" and step == SIZE:
@@ -360,7 +407,7 @@ def guest_practice(request):
                             continue
                         saved_attempt = save_attempt(user=request.user, mission=saved_mission, submitted_answer=answer,
                                      confidence_level=confidence, is_correct=correct)
-                        if state.get('experience') == 'beginner' and saved_mission.pk in assisted_ids:
+                        if assisted and saved_mission.pk in assisted_ids:
                             saved_attempt.learning_evidence = False
                             saved_attempt.save(update_fields=['learning_evidence'])
                     metadata = {"run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
@@ -417,6 +464,10 @@ def guest_practice(request):
                         return redirect(request.path + '#trial-followup')
                     error = '비교 문제의 답을 선택해 주세요.'
                 early_bonus = bonus_context(extra, extra_mission, mission)
+            if action == "show_concept" and step == 0 and not graded:
+                state["concept_opened"] = True
+                request.session[KEY] = state
+                return redirect(request.path + "#trial-concept")
             if action == "answer" and not graded and request.POST.get("step") == str(step):
                 answer = request.POST.get("answer")
                 confidence = request.POST.get("confidence", "")
@@ -435,6 +486,9 @@ def guest_practice(request):
                 if request.headers.get("X-Requested-With") != "XMLHttpRequest" and selected == answers[step][1]:
                     selected = ""
                 answers[step][1] = selected
+                if step == 0 and not selected and state.pop("save_first_pending", False):
+                    state.pop("save_after_login", None)
+                    state.pop("pending_review_count", None)
                 request.session[KEY] = state
                 if request.headers.get("X-Requested-With") == "XMLHttpRequest":
                     return JsonResponse({"saved": True, "confidence": answers[step][1]})
@@ -446,6 +500,7 @@ def guest_practice(request):
                     state["comparison_skipped"] = True
                 if state.pop("save_first_pending", False):
                     state.pop("save_after_login", None)
+                    state.pop("pending_review_count", None)
                 state["step"] += 1
                 if state["step"] == SIZE:
                     track_trial(request, state, "complete")
@@ -458,14 +513,15 @@ def guest_practice(request):
                 "practice_label": state.get("practice_label"), "focus_info": focus_info(mission) if graded else None,
                 "question_details": question_details(mission) if graded else None, "question_source": question_source(mission),
                 "graded": graded, "correct": graded and answers[step][2],
+                "selected_answer": answers[step][0] if graded else "",
                 "confidence": answers[step][1] if graded else "", "error": error,
                 "choice_feedback": choice_feedback(mission, answers[step][0]) if graded else None,
-                "beginner_intro": beginner_intro(mission) if step == 0 and not graded and state.get('experience') == 'beginner' else None,
+                "beginner_intro": beginner_intro(mission) if step == 0 and not graded and assisted else None,
                 "early_guidance": early_guidance, "early_bonus": early_bonus,
                 "pilot_first": pilot and step == 0,
                 "first_reviewable": first_reviewable,
                 "first_saved": request.user.is_authenticated and state.get("first_saved_user") == request.user.pk,
-                "auto_save_first": request.user.is_authenticated and state.get("save_first_pending"),
+                "auto_save_first": first_reviewable and request.user.is_authenticated and state.get("save_first_pending"),
                 "first_review_day": timezone.localdate() + timedelta(days=1),
                 "first_saved_day": date.fromisoformat(state["first_saved_day"]) if state.get("first_saved_day") else None,
             })
@@ -514,7 +570,7 @@ def guest_practice(request):
             "auto_save": request.user.is_authenticated and state.get("save_after_login") == state["id"], "course": state.get("practice_label") or review[0]["mission"].course,
             "share_realtor": review[0]["mission"].subject.code == "realtor",
             "review_count": sum(not row[2] or row[1] in ("guessed", "unsure") for row in answers) + int(bool(bonus and bonus["graded"] and not bonus["correct"])),
-            "beginner_practice": state.get("experience") == "beginner",
+            "beginner_practice": assisted,
             "review_day": timezone.localdate() + timedelta(days=1),
             "comparison_skipped": state.get("comparison_skipped"),
             "finished": True, "score": sum(row[2] for row in answers),
@@ -526,6 +582,7 @@ def guest_practice(request):
         blog_subject(blog_code), preferred, BLOG_CHAPTERS.get(blog_code, ""), blog_code,
     )
     return render(request, "core/guest_practice.html", {"courses": courses, "error": error, "preferred": preferred,
+                  "resume": guest_resume(request, state=state, missions=missions), "recovery_topic": recovery_topic,
                   "article_practice_unavailable": article_practice_unavailable,
                   "fee_calculation_intro": blog_code == "realtor-naver-fees" and not article_practice_unavailable,
                   "preferred_label": BLOG_LABELS.get(blog_code, preferred), "preferred_blog": blog_code if blog_code in BLOG_COURSES else "",

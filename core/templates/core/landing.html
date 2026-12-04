@@ -10,59 +10,67 @@
 <meta name="naver-site-verification" content="21125d853f979fadbed3cb83df3e6bbc92581ffd">
 <meta name="msvalidate.01" content="CBD1064B5FCCA4FB50487E0DA5E6B20C">
 {% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261203-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1">{% endblock %}
 {% block body_class %}landing-page{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20261128-1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=public-entry-1">{% endblock %}
 
 {% block content %}
 
 <main class="landing-main">
-<section class="landing-hero" aria-labelledby="landing-title">
-  <div class="landing-copy">
-    <p class="landing-eyebrow">합격한걸음 · 가볍게 시작하는 자격증 공부</p>
-    <h1 id="landing-title">오늘 푼 문제를,<br><em>내 복습</em>으로 이어가세요.</h1>
-    <p class="landing-lead">먼저 가입 없이 5문제를 풀어보세요.<br>로그인하면 오답과 헷갈린 정답을 내 기록으로 남기고,<br>다음 방문에도 이어서 복습할 수 있어요.</p>
-    {% if user.is_authenticated %}
-      <a class="landing-hero-action" href="#subject-selection-title">학습할 자격증 고르기 <span aria-hidden="true">↓</span></a>
-      <a class="trial-secondary-link" href="{% url 'guest_practice' %}">5문제 맛보기 체험하기 →</a>
-    {% elif trials %}
-      <form method="post" action="{% url 'guest_practice' %}" class="landing-trial-form">
-        {% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="entry_mode" value="focus"><input type="hidden" name="entry_source" value="home">
-        <fieldset class="trial-subjects"><legend>어떤 시험을 준비하고 있나요?</legend>
-          {% for trial in trials %}<label class="trial-subject"><input type="radio" name="subject" value="{{ trial.subject.code }}" {% if forloop.first %}checked{% endif %} required><span><strong>{{ trial.subject.name }}</strong><small>{{ trial.label }}부터</small></span></label>{% endfor %}
-        </fieldset>
-        {% include "core/includes/trial_experience.html" %}
-        <button type="submit" class="landing-hero-action">가입 없이 5문제 시작하기 <span aria-hidden="true">→</span></button>
-        <p class="trial-reassurance">문제·해설·추가 풀이까지 무료 체험 · 저장은 원할 때</p>
-      </form>
-    {% else %}
-      <a class="landing-hero-action" href="{% url 'guest_practice' %}">로그인 없이 5문제 풀기 →</a>
-    {% endif %}
-  </div>
+<div class="landing-entry-grid">
+  <section class="landing-hero" aria-labelledby="landing-title">
+    <div class="landing-copy">
+      {% if user.is_authenticated %}
+        <h1 id="landing-title">오늘은 무엇을 공부할까요?</h1>
+        <a class="landing-hero-action" href="#subject-selection-title">학습할 자격증 고르기 <span aria-hidden="true">↓</span></a>
+        <a class="trial-secondary-link" href="{% url 'guest_practice' %}">5문제 체험하기</a>
+      {% elif resume %}
+        <h1 id="landing-title">{% if resume.finished %}오늘 푼 문제를 돌아보세요{% else %}풀던 문제부터 이어가세요{% endif %}</h1>
+        {% include 'core/includes/guest_resume_status.html' %}
+        <a class="landing-hero-action" href="{% url 'guest_practice' %}?resume=home">{% if resume.finished %}체험 결과 다시 보기{% else %}풀던 문제 이어하기{% endif %}</a>
+        <a class="trial-secondary-link" href="{% url 'guest_practice' %}?choose=1">다른 과목 풀기</a>
+      {% else %}
+        <h1 id="landing-title">자격증 문제, 가입 없이 풀어보세요</h1>
+        {% if trials %}
+          <form method="post" action="{% url 'guest_practice' %}" class="landing-trial-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="start">
+            <input type="hidden" name="entry_mode" value="focus">
+            <input type="hidden" name="entry_source" value="home">
+            <fieldset class="trial-subjects">
+              <legend>준비하는 시험</legend>
+              {% for trial in trials %}<label class="trial-subject"><input type="radio" name="subject" value="{{ trial.subject.code }}" {% if forloop.first %}checked{% endif %} required><span><strong>{{ trial.subject.name }}</strong><small>{{ trial.label }}부터</small></span></label>{% endfor %}
+            </fieldset>
+            <button type="submit" class="landing-hero-action">가입 없이 5문제 풀기 <span aria-hidden="true">→</span></button>
+            <p class="trial-reassurance">첫 문제부터 정답과 해설을 확인할 수 있어요.</p>
+            {% include 'core/includes/guest_concept_option.html' %}
+          </form>
+        {% else %}
+          <a class="landing-hero-action" href="{% url 'guest_practice' %}">가입 없이 5문제 풀기</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </section>
+  <section class="landing-example landing-topics" id="study-topics" aria-labelledby="topic-title">
+    <h2 id="topic-title">헷갈리는 주제부터 풀기</h2>
+    <div class="landing-topic-links">
+      <a class="sub-button" href="{% url 'study_topic' 'civil-cancellation' %}">민법 · 무효와 취소</a>
+      <a class="sub-button" href="{% url 'study_topic' 'public-law-bcr' %}">공법 · 건폐율과 지역별 조건</a>
+      <a class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a>
+    </div>
+  </section>
   {% if trials %}
-  <aside class="landing-save-preview" aria-label="로그인 후 이어지는 학습 기능">
-    <p class="preview-caption">로그인하면 이어지는 내 공부</p>
-    <h2>다시 찾지 않아도,<br>내가 남긴 문제부터.</h2>
-    <div class="preview-benefit"><span aria-hidden="true">01</span><div><strong>오답과 헷갈린 답 보관</strong><p>맞혔어도 확신이 없던 문제까지 모아요.</p></div></div>
-    <div class="preview-benefit"><span aria-hidden="true">02</span><div><strong>다음 복습을 쉽게 시작</strong><p>기록을 바탕으로 복습할 문제를 안내해요.</p></div></div>
-    <div class="preview-benefit"><span aria-hidden="true">03</span><div><strong>내 풀이 기록 이어보기</strong><p>언제 무엇을 풀었는지 다시 확인해요.</p></div></div>
-    <details class="landing-question-peek"><summary>어떤 문제인지 먼저 살펴보기</summary>
-    {% for trial in trials %}<article class="trial-preview" data-subject="{{ trial.subject.code }}"><p class="trial-preview-course">{{ trial.label }} · 실제 맛보기 문제</p>{% include "core/includes/question_prompt.html" with prompt=trial.mission.prompt %}<p class="preview-caption">정답과 해설은 직접 풀고 확인해요.</p></article>{% endfor %}
-    </details>
-  </aside>
+    <aside class="landing-save-preview" aria-labelledby="landing-review-title">
+      <p class="preview-caption">복습 목록 예시</p>
+      <h2 id="landing-review-title">다시 볼 문제를 한곳에</h2>
+      <div class="landing-review-example"><strong>오답 1문제 · 헷갈린 정답 1문제</strong><span>복습 예정일 · 저장한 다음 날</span></div>
+      <p>로그인하면 다시 보고 싶은 문제와 복습 예정일을 내 기록에서 확인할 수 있어요.</p>
+      <details class="landing-question-peek"><summary>실제 체험 문제 살펴보기</summary>
+        {% for trial in trials %}<article class="trial-preview"><p class="trial-preview-course">{{ trial.subject.name }} · {{ trial.label }}</p>{% include 'core/includes/question_prompt.html' with prompt=trial.mission.prompt %}</article>{% endfor %}
+      </details>
+    </aside>
   {% endif %}
-</section>
-
-<section class="landing-example" aria-labelledby="topic-title"><h2 id="topic-title">헷갈리는 주제부터 시작하기</h2><p>가입 없이 주제별 5문제를 풀고 판단 조건을 비교해 보세요.</p><a class="sub-button" href="{% url 'study_topic' 'civil-cancellation' %}">민법 · 무효와 취소</a><a class="sub-button" href="{% url 'study_topic' 'public-law-bcr' %}">공법 · 건폐율과 지역별 조건</a><a class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a></section>
-<section class="landing-example"><h2>내 복습 목록은 이렇게 이어져요</h2><p class="preview-caption">기능 설명을 위한 예시입니다.</p><div class="preview-benefit"><div><strong>오답 1개 · 헷갈린 정답 1개</strong><p>저장하면 두 문제의 복습 예정일을 확인하고, 다음 방문에 공부 계획에서 이어갈 수 있어요.</p></div></div><p>시간이 지난 뒤 같은 문제를 다시 맞힌 기록과 처음 보는 다른 문제에서 확인한 기록을 구분해요.</p><a href="{% url 'study_topic' 'civil-cancellation' %}">민법 체험과 복습 화면 예시 보기</a></section>
-
-<section class="landing-benefits" aria-label="맛보기에서 확인할 수 있는 것">
-  <article><span>01</span><div><h2>풀면서 바로 이해</h2><p>정답과 해설을 한 문제씩 확인해요.</p></div></article>
-  <article><span>02</span><div><h2>판단을 가르는 조건 확인</h2><p>내 답과 정답을 비교하고 핵심 조건을 짚어요.</p></div></article>
-  <article><span>03</span><div><h2>다른 문제로 한 번 더</h2><p>가입 없이 추가 문제까지. 기록은 원할 때 저장해요.</p></div></article>
-</section>
-
-<section class="landing-account-value" aria-labelledby="account-value-title"><div><p class="landing-eyebrow">체험은 바로, 저장은 선택</p><h2 id="account-value-title">로그인할 이유가 생긴 다음에,<br>내 기록으로 남기세요.</h2></div><p>문제와 해설을 보는 데는 로그인이 필요 없어요. 방금 푼 기록을 계속 보관하고 싶다면 로그인하세요. 오답과 헷갈린 정답을 모아 다음 복습으로 이어줍니다.</p></section>
+</div>
 
 <section class="landing-example" aria-labelledby="public-example-title">
   <h2 id="public-example-title">대표 문제와 해설 보기</h2>

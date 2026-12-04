@@ -2,12 +2,8 @@ body.auth-login-page { max-width: 1180px; background: #f4f6f2; padding: 20px 20p
 .auth-entry { width: min(100%, 440px); margin: 48px auto 20px; }
 .auth-panel { background: #fff; border: 1px solid #dfe6df; border-radius: 20px; padding: 34px; box-shadow: 0 12px 40px #253f3108; }
 .auth-panel-heading { margin-bottom: 26px; text-align: center; }
-body.auth-login-page a.auth-wordmark { display: inline-flex; align-items: center; gap: 8px; color: #2c4c3c; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
-.auth-brand-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #eaf2e9; color: #245c4d; }
 .auth-panel-heading h1 { margin: 22px 0 12px; color: #23382e; font-size: clamp(23px, 4vw, 28px); line-height: 1.4; font-weight: 700; letter-spacing: -.04em; }
 .auth-panel-heading p { margin: 0; color: #5c6b62; font-size: 14px; line-height: 1.8; }
-.auth-panel-heading .auth-kicker { margin-top: 22px; font-size: 12px; color: #245c4d; }
-.auth-panel-heading .auth-kicker + h1 { margin-top: 10px; }
 .auth-section-label { margin: 0 0 12px; color: #526259; font-size: 12px; font-weight: 600; text-align: center; }
 body.auth-login-page .social-login-buttons { display: grid; gap: 10px; }
 body.auth-login-page .social-login-buttons form { margin: 0; }
@@ -35,3 +31,16 @@ body.auth-login-page .auth-guest-link { display: block; margin-top: 22px; color:
 .auth-error { margin-bottom: 20px; padding: 12px 14px; border: 1px solid #e6cbbf; border-radius: 9px; background: #fcf2ec; color: #8e4b35; font-size: 13px; line-height: 1.7; }
 @media(max-width:600px) { body.auth-login-page { padding: 12px 14px 28px; }.auth-entry { margin-top: 24px; }.auth-panel { padding: 26px 22px; border-radius: 16px; }.auth-panel-heading { margin-bottom: 22px; }.auth-panel-heading h1 { margin-top: 18px; }.auth-divider { margin: 22px 0; } }
 @media(prefers-reduced-motion:reduce) { body.auth-login-page * { transition: none !important; } }
+
+body.auth-login-page .auth-panel-heading .auth-guest-link {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-top: 6px;
+  color: #245c4d; font-size: 14px; text-decoration: underline; text-underline-offset: 4px;
+}
+.auth-continue-note { margin: 8px 0; color: #526259; font-size: 13px; text-align: center; }
+.auth-support-actions { display: grid; gap: 8px; }
+.auth-support-actions a { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+@media(max-width: 600px) {
+  .auth-entry { margin-top: 16px; }
+  .auth-panel-heading { margin-bottom: 15px; }
+  .auth-panel-heading h1 { margin-top: 12px; }
+}

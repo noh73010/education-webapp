@@ -12,6 +12,7 @@ class BlogGuestLinksTests(TestCase):
         )
         url = reverse("guest_practice")
         for example, post, subject_code, course, chapter in cases:
+            self.client.cookies.clear()
             subject, _ = Subject.objects.get_or_create(code=subject_code, defaults={"name": subject_code})
             for index in range(5):
                 Mission.objects.create(subject=subject, course=course, chapter_code=chapter,
@@ -89,7 +90,7 @@ class BlogGuestLinksTests(TestCase):
         })
         chooser = self.client.get(url, {"choose": "1"})
         self.assertEqual([row["course"] for row in chooser.context["courses"]], ["부동산공시법", "부동산세법"])
-        self.client.post(url, {"action": "start", "subject": "realtor", "course": "부동산세법"})
+        self.client.post(url, {"action": "start", "subject": "realtor", "course": "부동산세법", "replace_run": state["id"]})
         state = self.client.session["guest_practice"]
         self.assertEqual(state["practice_label"], "부동산세법")
         self.assertEqual(set(Mission.objects.filter(pk__in=[pk for pk, _ in state["questions"]]).values_list("chapter_code", flat=True)), {"RE06-02"})

@@ -61,8 +61,9 @@ class LearningPriorityTests(TestCase):
 
     def test_topics_start_with_the_promised_anchor_and_no_answer_leak(self):
         for code, topic in TOPICS.items():
+            self.client.cookies.clear()
             response = self.client.get(reverse('study_topic', args=[code]), {'source': 'naver'})
-            self.assertContains(response, '가입 없이 이 주제 5문제 시작')
+            self.assertContains(response, f'{topic["short_title"]} 5문제 풀기')
             self.assertNotContains(response, '보기별 판단 근거')
             self.client.post(reverse('guest_practice'), {'action': 'start', 'topic': code, 'entry_source': 'naver'})
             state = self.client.session['guest_practice']

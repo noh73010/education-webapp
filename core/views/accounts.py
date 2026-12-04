@@ -9,12 +9,26 @@ from django.utils import timezone
 from django.contrib.auth.views import LoginView
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from core.forms import SignupForm
 from core.models import UserAccess
 from core.services.analytics import record_event
 from core.services.trial_analytics import pending_trial_save, track_trial
+
+
+def trial_save_context(request, next_url):
+    state = pending_trial_save(request)
+    if not state or next_url != reverse("guest_practice"):
+        return {}
+    return {
+        "trial_save_pending": True,
+        "trial_first_pending": state.get("save_first_pending"),
+        "trial_save_topic": state.get("practice_label"),
+        "trial_pending_review_count": state.get("pending_review_count"),
+        "trial_review_day": timezone.localdate() + timedelta(days=1),
+    }
 
 
 @receiver(user_logged_in, dispatch_uid="trial_auth_success")
@@ -56,6 +70,7 @@ def signup(request):
         form = SignupForm()
 
     return render(request, "registration/signup.html", {
+        **trial_save_context(request, next_url),
         "form": form,
         "next": next_url,
         "social_login_providers": settings.SOCIAL_LOGIN_PROVIDERS,
@@ -73,12 +88,9 @@ class AnalyticsLoginView(LoginView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["social_login_providers"] = settings.SOCIAL_LOGIN_PROVIDERS
-        state = pending_trial_save(self.request)
-        if state and context.get("next") == "/practice/":
-            track_trial(self.request, state, "auth_arrival")
-            context["trial_first_pending"] = state.get("save_first_pending")
-            context["trial_save_topic"] = state.get("practice_label")
-            context["trial_review_day"] = timezone.localdate() + timedelta(days=1)
+        context.update(trial_save_context(self.request, context.get("next")))
+        if context.get("trial_save_pending"):
+            track_trial(self.request, pending_trial_save(self.request), "auth_arrival")
 
         return context
 

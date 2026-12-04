@@ -111,7 +111,7 @@ class GuestFocusTests(TestCase):
     def test_old_run_cannot_start_or_answer_followup(self):
         self.complete(wrong=1)
         old = self.client.session["guest_practice"]["id"]
-        self.post("start", subject="realtor", entry_mode="focus")
+        self.post("start", subject="realtor", entry_mode="focus", replace_run=old)
         for action in ("followup_start", "followup_answer"):
             self.assertEqual(self.post(action, run_id=old, answer="1").status_code, 409)
 

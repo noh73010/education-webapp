@@ -1,19 +1,20 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% block body_class %}guest-page auth-page auth-login-page auth-signup-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-3"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=20261128-3"><link rel="stylesheet" href="{% static 'core/auth_signup.css' %}?v=20261201-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_signup.css' %}?v=20261201-1">{% endblock %}
 {% block title %}회원가입 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="auth-entry">
   <section class="auth-panel" aria-labelledby="signup-title">
     <header class="auth-panel-heading">
-      <a class="auth-wordmark" href="{% url 'landing' %}"><span class="auth-brand-mark" aria-hidden="true">✓</span>합격한걸음</a>
-      <h1 id="signup-title">내 공부가 쌓이는 시작</h1>
-      {% if request.session.guest_practice.save_after_login %}
-        <p>방금 푼 문제와 헷갈린 정답을 보관하고,<br>다음 복습으로 이어가세요.</p>
+      {% if trial_save_pending %}
+        <h1 id="signup-title">{% if trial_pending_review_count %}다시 볼 문제 {{ trial_pending_review_count }}개 저장{% else %}오늘 풀이 저장{% endif %}</h1>
+        <p>{% if trial_pending_review_count %}{{ trial_save_topic|default:"복습 목록" }} · {{ trial_review_day|date:"n월 j일" }} 복습{% else %}무료 계정을 만들고 오늘 푼 문제를 보관하세요.{% endif %}</p>
       {% else %}
-        <p>오답과 헷갈린 정답을 모아두고,<br>다음 공부를 편하게 시작하세요.</p>
+        <h1 id="signup-title">합격한걸음 무료 회원가입</h1>
+        <p>오답과 헷갈린 정답을 모아두고 다음 공부를 이어가세요.</p>
       {% endif %}
+      {% include 'registration/includes/guest_auth_link.html' %}
     </header>
     {% include 'registration/includes/social_login_buttons.html' with social_login_mode='signup' compact=True %}
     {% if social_login_providers %}<div class="auth-divider"><span>또는 아이디로 회원가입</span></div>{% endif %}
@@ -52,7 +53,6 @@
       <a href="{% url 'inquiry' %}">문의하기</a>
     </footer>
   </section>
-  <a class="auth-guest-link" href="{% url 'guest_practice' %}">가입 전에 5문제 먼저 풀어보기 <span aria-hidden="true">↗</span></a>
 </main>
 <script src="{% static 'core/auth_login.js' %}?v=20261201-1" defer></script>
 {% endblock %}

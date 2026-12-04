@@ -1,11 +1,10 @@
 {% load question_evidence %}
 {% if beginner_practice %}<p class="meta-text">개념 설명을 먼저 읽고 푼 첫 문제와 비교 문제는 연습 기록으로 보관합니다.</p>{% endif %}
 <div class="guest-result-hero">
-  <div><span class="guest-result-kicker">5문제 체험 완료 · {{ course }}</span><h1>오늘 발견한 것을,<br>다음 공부로 이어가세요.</h1><p>내 답을 확인하고, 다시 볼 문제만 남겨두세요.</p><p class="guest-result-summary">5문제 중 {{ score }}문제 정답</p></div>
+  <div><span class="guest-result-kicker">5문제 체험 완료 · {{ course }}</span><h1>5문제 풀이 결과</h1><p class="guest-result-summary">5문제 중 {{ score }}문제 정답</p></div>
   <div class="guest-result-stats" aria-label="첫 5문제 학습 결과"><div><strong>{{ score }}<small>/5</small></strong><span>정답</span></div><div><strong>{{ wrong }}</strong><span>오답</span></div><div><strong>{{ uncertain }}</strong><span>헷갈린 정답</span></div></div>
 </div>
 <div class="guest-result-grid">
-  {% include "core/includes/guest_save_card.html" %}
   <section class="guest-insight" aria-labelledby="insight-title">
     <p class="guest-eyebrow">{% if guidance.needs_review %}이번 풀이에서 다시 확인할 부분{% else %}첫 5문제는 모두 정답이에요{% endif %}</p>
     <h2 id="insight-title">{{ guidance.title }}</h2>
@@ -18,6 +17,7 @@
     <p class="guest-evidence-note">이 결과는 이번 풀이에서 확인한 내용입니다. 선택한 답만으로 오답 원인이나 전체 실력을 단정하지 않아요.</p>
     {% question_evidence guidance.mission %}
   </section>
+  {% include 'core/includes/guest_save_card.html' %}
   {% if bonus %}{% include 'core/includes/guest_comparison.html' %}{% endif %}
   <details class="guest-review-list" id="review-title"><summary><span>5문제 전체 풀이</span><small>내 답·정답·해설을 다시 확인해요</small></summary>
     {% for item in review %}<article class="guest-review-item" id="review-{{ item.number }}"><div class="guest-review-meta"><strong>문제 {{ item.number }}</strong><span class="guest-result-badge {% if not item.correct %}is-wrong{% elif item.uncertain %}is-uncertain{% else %}is-correct{% endif %}">{% if not item.correct %}오답 · 복습 추천{% elif item.uncertain %}정답 · 다시 확인{% else %}정답{% endif %}</span></div>

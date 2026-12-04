@@ -146,3 +146,51 @@ body.guest-page .guest-practice button.guest-confidence-button[aria-pressed="tru
 .guest-experience label { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #dce5dd; border-radius: 10px; margin: 6px 0; font-size: 14px; background: #fff; }
 .guest-experience input[type=radio] { width: 18px; height: 18px; min-height: 18px; margin: 0; padding: 0; flex: 0 0 18px; accent-color: #245c4d; }
 .guest-experience small { color: #52655c; }
+
+body.landing-page .mobile-menu-toggle, body.guest-page .mobile-menu-toggle {
+  min-height: 44px; background: #fff; color: var(--fv-green); border: 1px solid #afc1b4;
+}
+body.landing-page .nav-auth-button-primary, body.guest-page .nav-auth-button-primary {
+  background: #fff; color: var(--fv-green); border: 1px solid #afc1b4; box-shadow: none;
+}
+.guest-resume-status { margin: 14px 0; color: var(--fv-ink); }
+.guest-resume-status span { display: block; margin-top: 4px; color: var(--fv-muted); font-size: 14px; }
+.guest-replace-notice { margin: 12px 0; padding: 10px 12px; border-left: 3px solid #9ab3a2; background: #f1f5ef; color: var(--fv-ink); font-size: 14px; }
+.guest-concept-option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-size: 14px; color: var(--fv-muted); cursor: pointer; }
+body .guest-concept-option input[type="checkbox"] { width: 18px; height: 18px; min-height: 18px; padding: 0; margin: 0; flex: none; accent-color: var(--fv-green); }
+
+.landing-entry-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 24px 40px; padding: 34px 0 24px; }
+body.landing-page .landing-entry-grid .landing-hero { display: block; padding: 0; }
+body.landing-page .landing-entry-grid #landing-title { font-size: clamp(29px, 4vw, 44px); line-height: 1.27; }
+body.landing-page .landing-entry-grid .landing-trial-form { margin-top: 18px; }
+.landing-entry-grid .trial-subjects legend { margin-bottom: 8px; }
+.landing-entry-grid .trial-subject { min-width: 0; }
+.landing-entry-grid .landing-hero-action { margin-top: 12px; }
+.landing-entry-grid .trial-reassurance { margin: 8px 0 0; }
+.landing-entry-grid .landing-save-preview { grid-column: 2; grid-row: 1; min-width: 0; }
+.landing-entry-grid .landing-topics { grid-column: 1 / -1; margin: 0; }
+.landing-topic-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.landing-topic-links a { margin: 0; }
+.landing-review-example { display: grid; gap: 5px; padding: 14px; border-radius: 10px; background: var(--fv-tint); }
+.landing-review-example span { color: var(--fv-muted); font-size: 14px; }
+.landing-entry-grid .trial-secondary-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 6px; }
+
+.public-topic-intro h1 { margin: 8px 0 14px; font-size: clamp(27px, 4vw, 36px); line-height: 1.3; word-break: keep-all; }
+.public-topic-intro form { margin: 14px 0 0; }
+.public-topic-intro .main-button { display: flex; justify-content: center; align-items: center; width: 100%; margin: 12px 0 0; text-decoration: none; }
+.public-topic-restart { margin-top: 16px; }
+.public-topic-restart summary { cursor: pointer; color: var(--fv-green); }
+.public-topic-review h2 { margin: 0 0 8px; font-size: 20px; }
+.public-topic-review p { margin: 0; }
+.public-topic-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.public-topic-links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+
+@media(max-width: 800px) {
+  .landing-entry-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 20px; }
+  .landing-entry-grid .landing-save-preview, .landing-entry-grid .landing-topics { grid-column: auto; grid-row: auto; }
+  .landing-topic-links { display: grid; }
+}
+body.landing-page .landing-topics .landing-topic-links a { justify-content: flex-start; min-height: 44px; padding: 9px 14px; border: 1px solid #afc1b4; border-radius: 10px; background: #fff; color: var(--fv-green); }
+body.landing-page .landing-topics .landing-topic-links a:hover { background: var(--fv-tint); }
+body.landing-page .landing-topics h2, body.landing-page .landing-save-preview h2, body.guest-page .public-topic h1, body.guest-page .public-topic h2 { color: var(--fv-ink); }
+body.guest-page .guest-progress::-webkit-progress-bar { background: #e7eee7; }

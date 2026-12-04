@@ -1,35 +1,34 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% block body_class %}guest-page auth-page auth-login-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261128-3"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=20261128-3">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=public-entry-1">{% endblock %}
 {% block title %}로그인 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="auth-entry">
   <section class="auth-panel" aria-labelledby="login-title">
     <header class="auth-panel-heading">
-      <a class="auth-wordmark" href="{% url 'landing' %}"><span class="auth-brand-mark" aria-hidden="true">✓</span>합격한걸음</a>
       {% if trial_first_pending %}
         <h1 id="login-title">다시 볼 문제 1개 저장</h1>
         <p>{{ trial_save_topic }} · {{ trial_review_day|date:"n월 j일" }} 복습</p>
-      {% elif request.session.guest_practice.save_after_login %}
-        <p class="auth-kicker">방금 푼 기록을 이어서</p><h1 id="login-title">오늘 풀이를<br>내 기록으로 남기세요.</h1><p>로그인하면 방금 푼 기록을 저장하고<br>복습 목록에서 확인할 수 있어요.</p>
+      {% elif trial_save_pending %}
+        <h1 id="login-title">{% if trial_pending_review_count %}다시 볼 문제 {{ trial_pending_review_count }}개 저장{% else %}오늘 풀이 저장{% endif %}</h1><p>{% if trial_pending_review_count %}{{ trial_save_topic|default:"복습 목록" }} · {{ trial_review_day|date:"n월 j일" }} 복습{% else %}로그인하면 방금 푼 문제를 내 학습 기록에서 확인할 수 있어요.{% endif %}</p>
       {% else %}
-        <h1 id="login-title">내 공부, 이어서 시작해요.</h1><p>남겨둔 문제와 학습 기록을<br>로그인 한 번으로 다시 만나세요.</p>
+        <h1 id="login-title">합격한걸음 로그인</h1><p>저장한 문제와 학습 기록을 이어서 보세요.</p>
       {% endif %}
+      {% include 'registration/includes/guest_auth_link.html' %}
     </header>
     {% include 'registration/includes/social_login_buttons.html' with social_login_mode='login' compact=True %}
-    {% if social_login_providers and request.session.guest_practice.save_after_login %}<p class="auth-section-label">처음 이용해도 소셜 계정으로 무료 가입하고 풀이로 돌아올 수 있어요.</p>{% endif %}
+    {% if social_login_providers and trial_save_pending %}<p class="auth-continue-note">처음 이용해도 소셜 계정으로 계속하면 풀이를 저장할 수 있어요.</p>{% endif %}
     {% if social_login_providers %}<div class="auth-divider"><span>또는 아이디로 로그인</span></div>{% endif %}
     {% if form.errors %}<div class="auth-error" id="login-error" role="alert">아이디 또는 비밀번호가 올바르지 않습니다. 다시 확인해 주세요.</div>{% endif %}
     <form method="post" id="login-form" class="auth-credentials">
       {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
       <div class="auth-field"><label for="{{ form.username.id_for_label }}">아이디</label>{{ form.username }}</div>
       <div class="auth-field"><label for="{{ form.password.id_for_label }}">비밀번호</label><div class="auth-password-field">{{ form.password }}<button class="auth-password-toggle" type="button" data-password-toggle aria-controls="{{ form.password.id_for_label }}" aria-pressed="false" aria-label="비밀번호 표시">보기</button></div></div>
-      <button type="submit" class="main-button auth-submit">{% if request.session.guest_practice.save_after_login %}로그인하고 풀이 저장{% else %}로그인{% endif %}<span aria-hidden="true">→</span></button>
+      <button type="submit" class="main-button auth-submit">{% if trial_save_pending %}로그인하고 풀이 저장{% else %}로그인{% endif %}<span aria-hidden="true">→</span></button>
     </form>
     <p class="auth-signup">처음 오셨나요? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">회원가입</a></p>
   </section>
-  <a class="auth-guest-link" href="{% url 'guest_practice' %}">{% if request.session.guest_practice.save_after_login %}체험으로 돌아가기{% else %}로그인 없이 5문제 먼저 풀어보기{% endif %} <span aria-hidden="true">↗</span></a>
 </main>
 <script src="{% static 'core/auth_login.js' %}?v=20261128-3" defer></script>
 {% endblock %}

@@ -27,7 +27,7 @@
 
 <nav class="top-nav" aria-label="주요 메뉴">
     <div class="nav-head">
-        <a href="{% url 'landing' %}" class="nav-brand">자격증 시험 학습</a>
+        <a href="{% url 'landing' %}" class="nav-brand">합격한걸음</a>
         <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-nav">
             ☰ 메뉴
         </button>
@@ -42,6 +42,9 @@
             <a href="{% url 'exam_start' %}" class="sub-link">모의고사</a>
             <a href="{% url 'stats' %}" class="sub-link">학습 기록</a>
         </div>
+        {% elif not user.is_authenticated %}
+        <a href="{% url 'guest_practice' %}" class="sub-link">무료 문제 풀기</a>
+        <a href="{% url 'landing' %}#study-topics" class="sub-link">주제별 체험</a>
         {% endif %}
         <details class="nav-utility-menu">
           <summary>안내·계정</summary>
@@ -101,11 +104,18 @@ document.addEventListener("DOMContentLoaded", function () {
         const isOpen = menu.classList.toggle("is-open");
         toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
+    const nav = toggle.closest('nav');
+    nav.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape' || !menu.classList.contains('is-open')) return;
+        menu.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+    });
 });
 </script>
 
 {% if not user.is_authenticated %}
-<div id="guest-visit-check" hidden data-url="{% url 'confirm_guest_visit' %}"{% if trial_campaign %} data-campaign="{{ trial_campaign }}"{% endif %}>{% csrf_token %}</div>
+<div id="guest-visit-check" hidden data-url="{% url 'confirm_guest_visit' %}"{% if trial_campaign %} data-campaign="{{ trial_campaign }}"{% endif %}{% if resume and not resume.finished and request.resolver_match.url_name == 'landing' %} data-resume="{{ resume.id }}"{% endif %}>{% csrf_token %}</div>
 <script>
 (() => {
     const check = document.getElementById('guest-visit-check');
@@ -114,10 +124,13 @@ document.addEventListener("DOMContentLoaded", function () {
     function confirmVisit() {
         if (document.visibilityState !== 'visible') return;
         document.removeEventListener('visibilitychange', confirmVisit);
+        const body = new URLSearchParams();
+        if (check.dataset.campaign) body.set('campaign', check.dataset.campaign);
+        if (check.dataset.resume) body.set('resume', check.dataset.resume);
         fetch(check.dataset.url, {
             method: 'POST', credentials: 'same-origin', keepalive: true,
             headers: {'X-CSRFToken': token.value},
-            body: check.dataset.campaign ? new URLSearchParams({campaign: check.dataset.campaign}) : undefined,
+            body,
         }).catch(() => {});
     }
     document.addEventListener('visibilitychange', confirmVisit);

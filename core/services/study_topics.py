@@ -2,18 +2,21 @@
 TOPICS = {
     'civil-cancellation': {
         'title': '민법 · 무효와 취소',
+        'short_title': '민법',
         'description': '추인·취소·제3자 보호를 가르는 조건을 5문제로 확인해요.',
         'course': '민법 및 민사특별법',
         'ids': ['REALTOR-RE02-01-REALTOR-36-1-1-' + n for n in ('0049', '0050', '0042', '0045', '0046')],
     },
     'public-law-bcr': {
         'title': '공법 · 건폐율과 지역별 조건',
+        'short_title': '공법',
         'description': '건폐율 특례와 지역·지구 조건을 구분하고 다른 사례에 적용해요.',
         'course': '부동산공법',
         'ids': ['REALTOR-RE04-02-REALTOR-' + n for n in ('36-2-1-0050', '35-2-1-0044', '36-2-1-0044', '36-2-1-0052', '35-2-1-0050')],
     },
     'tax-installments': {
         'title': '세법 · 분납과 납세의무자',
+        'short_title': '세법',
         'description': '재산세와 종합부동산세의 분납기간, 납세의무자의 예외를 확인해요.',
         'course': '부동산공시법 및 부동산세법',
         'ids': ['REALTOR-RE06-' + n for n in ('04-REALTOR-36-2-2-0028', '04-REALTOR-36-2-2-0029', '02-REALTOR-35-2-2-0031', '02-REALTOR-35-2-2-0029', '05-REALTOR-35-2-2-0028')],

@@ -58,3 +58,43 @@ if (saveContinuation) {
   if (typeof saveContinuation.requestSubmit === 'function') saveContinuation.requestSubmit(submit);
   else submit.click();
 }
+
+// Keep a single unsubmitted selection in this tab while the same question is open.
+const questionForm = document.getElementById('guest-question-form');
+if (questionForm) {
+  const draftKey = 'passstep-guest-answer';
+  const question = questionForm.elements.run_id.value + ':' + questionForm.elements.step.value;
+  const choices = Array.from(questionForm.querySelectorAll('input[name="answer"]'));
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(draftKey));
+    const savedChoice = draft && draft.question === question && choices.find(choice => choice.value === draft.answer);
+    if (savedChoice) savedChoice.checked = true;
+    else sessionStorage.removeItem(draftKey);
+  } catch (_) {
+    // Native answer selection remains available with browser storage disabled.
+  }
+  questionForm.addEventListener('change', function (event) {
+    if (!choices.includes(event.target)) return;
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({question, answer: event.target.value}));
+    } catch (_) {
+      // The browser may disallow local session storage.
+    }
+  });
+
+  const status = questionForm.querySelector('[data-guest-submit-status]');
+  let submitting = false;
+  questionForm.addEventListener('submit', function (event) {
+    if (!status || event.submitter?.value !== 'answer') return;
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+    submitting = true;
+    status.textContent = '답안을 채점 중이에요…';
+  });
+  if (status) window.addEventListener('pageshow', function () {
+    submitting = false;
+    status.textContent = '제출 전에는 선택을 바꿀 수 있어요.';
+  });
+}

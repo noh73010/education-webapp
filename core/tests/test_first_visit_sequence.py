@@ -11,7 +11,7 @@ from core.models import Mission, Subject, Attempt, UserEvent
 from core.management.commands.import_missions import build_choice_schema
 from core.services.concept_catalog import catalog, sync_guided_concepts
 from core.services.study_topics import TOPICS
-from core.services.trial_cohorts import tax_campaign_summary
+from core.services.trial_cohorts import home_resume_summary, tax_campaign_summary
 
 
 class FirstVisitSequenceTests(TestCase):
@@ -49,7 +49,7 @@ class FirstVisitSequenceTests(TestCase):
 
     def test_first_answer_feedback_and_early_comparison_are_optional_and_exactly_once(self):
         self.start()
-        self.assertNotContains(self.client.get(reverse('guest_practice')), '개념부터 확인하고 연습해요')
+        self.assertNotContains(self.client.get(reverse('guest_practice')), 'id="trial-concept"')
         self.answer(wrong=True)
         page = self.client.get(reverse('guest_practice'))
         self.assertIsNotNone(page.context['choice_feedback'])
@@ -82,7 +82,7 @@ class FirstVisitSequenceTests(TestCase):
 
     def test_beginner_hints_are_saved_as_assisted_practice(self):
         self.start('beginner')
-        self.assertContains(self.client.get(reverse('guest_practice')), '개념부터 확인하고 연습해요')
+        self.assertContains(self.client.get(reverse('guest_practice')), 'id="trial-concept"')
         self.answer()
         self.post('followup_start')
         state = self.client.session['guest_practice']
@@ -191,3 +191,60 @@ class FirstVisitSequenceTests(TestCase):
         self.assertNotContains(opted_out.get(landing, params), 'data-campaign="tax-split"')
         opted_out.post(confirm, {'campaign': 'tax-split'})
         self.assertEqual(tax_campaign_summary(today, today)['arrivals'], 2)
+
+    def test_home_and_matching_topic_resume_the_same_question_before_and_after_grading(self):
+        self.start(topic='tax-installments')
+        run = self.client.session['guest_practice']['id']
+        practice = reverse('guest_practice')
+        landing = reverse('landing')
+        topic = reverse('study_topic', args=['tax-installments'])
+        self.assertContains(self.client.get(landing), '답안 제출 전')
+        for _ in range(2):
+            self.client.post(reverse('confirm_guest_visit'), {'resume': run})
+        self.assertRedirects(self.client.get(practice, {'resume': 'home'}), practice)
+        self.answer(wrong=True)
+        for url in (landing, topic):
+            page = self.client.get(url)
+            self.assertContains(page, '풀던 문제 이어하기')
+            self.assertContains(page, '채점 완료')
+        page = self.client.get(practice, {'resume': 'topic'}, follow=True)
+        self.assertTrue(page.context['graded'])
+        self.assertEqual(self.client.session['guest_practice']['id'], run)
+        today = timezone.localdate()
+        self.assertEqual(home_resume_summary(today, today), {'offered': 1, 'returned': 1, 'return_rate': 100.0})
+
+    def test_start_requires_the_current_run_when_replacing_existing_answers(self):
+        self.start(topic='tax-installments')
+        self.answer(wrong=True)
+        run = self.client.session['guest_practice']['id']
+        topic = reverse('study_topic', args=['civil-cancellation'])
+        self.assertContains(self.client.get(topic), f'name="replace_run" value="{run}"')
+        self.assertContains(self.post('start', topic='civil-cancellation'), '이 브라우저에 풀던 문제가 있어요', status_code=409)
+        self.assertEqual(self.client.session['guest_practice']['id'], run)
+        self.post('start', topic='civil-cancellation', replace_run=run)
+        self.assertEqual(self.client.session['guest_practice']['topic'], 'civil-cancellation')
+        self.assertNotEqual(self.client.session['guest_practice']['id'], run)
+
+    def test_stale_questions_are_not_offered_for_resume_and_can_restart_the_topic(self):
+        self.start(topic='tax-installments')
+        mission = Mission.objects.get(pk=self.client.session['guest_practice']['questions'][0][0])
+        Mission.objects.filter(pk=mission.pk).update(content_version=mission.content_version + 1)
+        self.assertNotContains(self.client.get(reverse('landing')), '풀던 문제 이어하기')
+        page = self.client.get(reverse('guest_practice'))
+        topic_url = reverse('study_topic', args=['tax-installments'])
+        self.assertContains(page, f'<a class="sub-button" href="{topic_url}">같은 주제로 다시 시작</a>', html=True)
+
+    def test_opt_in_concept_on_first_question_preserves_navigation_and_marks_assistance(self):
+        self.start(topic='tax-installments')
+        response = self.post('show_concept')
+        self.assertRedirects(response, reverse('guest_practice') + '#trial-concept')
+        self.assertContains(self.client.get(reverse('guest_practice')), 'id="trial-concept"')
+        self.answer(wrong=True)
+        self.post('save_first')
+        signup = self.client.get(reverse('signup'), {'next': reverse('guest_practice')})
+        self.assertContains(signup, '다시 볼 문제 1개 저장')
+        self.assertContains(signup, '체험으로 돌아가기')
+        user = get_user_model().objects.create_user('optional-concept-learner')
+        self.client.force_login(user)
+        self.post('save_first')
+        self.assertFalse(Attempt.objects.get(user=user).learning_evidence)

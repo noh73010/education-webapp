@@ -1,0 +1,4 @@
+{% if resume %}
+  <input type="hidden" name="replace_run" value="{{ resume.id }}">
+  <p class="guest-replace-notice">새 체험을 시작하면 이 브라우저의 이전 체험이 바뀝니다. <a href="{% url 'guest_practice' %}?resume={{ resume_source }}">{% if resume.finished %}기존 결과 보기{% else %}풀던 문제 이어하기{% endif %}</a></p>
+{% endif %}

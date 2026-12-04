@@ -17,7 +17,7 @@ def study_topic(request, topic):
     definition = TOPICS.get(topic)
     if not definition:
         raise Http404
-    from core.views.guest_practice import eligible, playable_guest_question
+    from core.views.guest_practice import eligible, guest_resume, playable_guest_question
     sample = topic_sample(topic, eligible(), playable_guest_question)
     source = request.GET.get('source')
     campaign_arrival = request.method == 'GET' and sample and tax_campaign_arrival(
@@ -25,6 +25,7 @@ def study_topic(request, topic):
     )
     return render(request, 'core/study_topic.html', {
         'topic': definition, 'topic_code': topic, 'available': bool(sample),
+        'resume': guest_resume(request),
         'entry_source': source if source in ('naver', 'share') else 'topic',
         'trial_campaign': TAX_CAMPAIGN if campaign_arrival else '',
         'canonical_url': request.build_absolute_uri(reverse('study_topic', args=[topic])),

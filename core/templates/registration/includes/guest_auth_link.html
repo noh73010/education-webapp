@@ -1,0 +1,1 @@
+<a class="auth-guest-link" href="{% url 'guest_practice' %}">{% if trial_save_pending or request.session.guest_practice %}체험으로 돌아가기{% else %}가입 없이 5문제 풀기{% endif %} <span aria-hidden="true">→</span></a>
