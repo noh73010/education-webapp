@@ -7,6 +7,22 @@ from core.services.trial_cohorts import promotion_arrival_summary, trial_cohorts
 
 
 class BlogGuestLinksTests(TestCase):
+    def test_qualification_campaign_scopes_chooser_without_requiring_tracking(self):
+        for code, name, course in (("realtor", "공인중개사", "부동산공법"),
+                                   ("logistics", "물류관리사", "물류관리론")):
+            subject, _ = Subject.objects.get_or_create(code=code, defaults={"name": name})
+            Mission.objects.create(subject=subject, course=course, external_id=f"scope-{code}",
+                title="Example", prompt="Example", question_type="choice_one",
+                correct_answer="1", answer_schema="1|One", explanation="Explanation")
+        url = reverse("guest_practice")
+        response = self.client.get(url, {"utm_source": "youtube", "utm_medium": "social",
+                                         "utm_campaign": "logistics-practice"}, HTTP_SEC_GPC="1")
+        self.assertContains(response, "물류관리사 과목별 무료 5문제")
+        self.assertContains(response, "다른 자격증도 보기")
+        self.assertNotContains(response, 'value="realtor|부동산공법"')
+        self.assertFalse(response.context["promotion_entry_token"])
+        self.assertContains(self.client.get(url, {"utm_campaign": "social-practice"}), 'value="realtor|부동산공법"')
+
     def test_allowlisted_utm_survives_start_redirect_and_counts_same_run(self):
         subject, _ = Subject.objects.get_or_create(code="logistics", defaults={"name": "물류관리사"})
         course = "물류관리론"

@@ -17,6 +17,21 @@
     {% endfor %}
     <h3>채널별 무료 5문제 주소</h3>
     <p class="meta-text">이 링크는 표시된 채널의 전용 주소입니다. 검색 표시 링크는 실제 검색엔진 자연 유입을 뜻하지 않습니다.</p>
+    <div id="promotion-builder" hidden>
+      <p><label for="promotion-channel">채널</label>
+        <select id="promotion-channel">{% for label, url in channel_links %}<option value="{{ url }}">{{ label }}</option>{% endfor %}</select>
+      </p>
+      <p><label for="promotion-campaign">공개 자격증</label>
+        <select id="promotion-campaign">{% for code, label in campaign_types %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select>
+      </p>
+      <p><label for="promotion-variant">홍보 문구 구분</label>
+        <select id="promotion-variant"><option value="">기본</option>{% for code, label in campaign_content_types %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select>
+      </p>
+      <p><label for="promotion-generated">조합한 주소</label><br>
+        <input id="promotion-generated" type="url" readonly size="48" style="max-width:100%;box-sizing:border-box">
+        <button type="button" data-copy-promotion="promotion-generated">조합 주소 복사</button>
+      </p>
+    </div>
     {% for label, url in channel_links %}
       <p>
         <label for="channel-link-{{ forloop.counter }}">{{ label }}</label><br>
@@ -25,7 +40,7 @@
       </p>
     {% endfor %}
     <p id="promotion-copy-status" role="status"></p>
-    <script src="{% static 'core/promotion_links.js' %}" defer></script>
+    <script src="{% static 'core/promotion_links.js' %}?v=campaign-builder-1" defer></script>
   </details>
   <section class="card">
     <h2>채널 표시 링크: 도착 대비 시작</h2>

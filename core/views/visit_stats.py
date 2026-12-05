@@ -19,7 +19,7 @@ from core.models import Attempt, DailyVisit, UserEvent, VisitIPExclusion
 from core.services.analytics import record_event
 from core.services.guest_focus import trial_funnel
 from core.services.trial_analytics import (
-    TRIAL_SESSION_KEY, UTM_CHANNELS, confirm_tax_campaign_arrival, promotion_entry,
+    TRIAL_SESSION_KEY, UTM_CHANNELS, UTM_CAMPAIGN_LABELS, UTM_CONTENT_LABELS, confirm_tax_campaign_arrival, promotion_entry,
     record_promotion_arrival, track_trial,
 )
 from core.services.trial_cohorts import home_resume_summary, promotion_arrival_summary, tax_campaign_summary, trial_cohorts
@@ -175,6 +175,8 @@ def visit_stats(request):
                       for code, name in BLOG_COURSES.items()],
         "promotion_links": list(promotion_links(request)),
         "channel_links": list(channel_links(request)),
+        "campaign_types": UTM_CAMPAIGN_LABELS.items(),
+        "campaign_content_types": UTM_CONTENT_LABELS.items(),
         "today": daily_visit_report(days=1)[0],
         "yesterday": daily_visit_report(end_day=parse_report_end_day(None) - timedelta(days=1), days=1)[0],
         "selected_day": selected_day,

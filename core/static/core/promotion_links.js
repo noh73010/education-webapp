@@ -1,3 +1,20 @@
+const promotionBuilder = document.getElementById("promotion-builder");
+if (promotionBuilder) {
+    const channel = document.getElementById("promotion-channel");
+    const campaign = document.getElementById("promotion-campaign");
+    const variant = document.getElementById("promotion-variant");
+    const output = document.getElementById("promotion-generated");
+    function refreshPromotionUrl() {
+        const url = new URL(channel.value);
+        url.searchParams.set("utm_campaign", campaign.value);
+        if (variant.value) url.searchParams.set("utm_content", variant.value);
+        output.value = url.href;
+    }
+    promotionBuilder.addEventListener("change", refreshPromotionUrl);
+    refreshPromotionUrl();
+    promotionBuilder.hidden = false;
+}
+
 document.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-copy-promotion]");
     if (!button) return;

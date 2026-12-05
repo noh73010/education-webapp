@@ -25,8 +25,19 @@ UTM_CHANNELS = {
     ("kakao", "share"): ("kakao", "카카오톡"),
     ("community", "referral"): ("community", "커뮤니티"),
 }
-UTM_CAMPAIGNS = frozenset(("guest-five", "realtor-practice", "logistics-practice"))
-UTM_CONTENTS = frozenset(("convenience", "variation", "learning"))
+UTM_CAMPAIGN_LABELS = {
+    "guest-five": "공인중개사·물류관리사",
+    "realtor-practice": "공인중개사",
+    "logistics-practice": "물류관리사",
+}
+UTM_CONTENT_LABELS = {
+    "convenience": "가입 없이 시작",
+    "variation": "기출변형 연습",
+    "learning": "헷갈린 개념 확인",
+}
+UTM_CAMPAIGNS = UTM_CAMPAIGN_LABELS.keys()
+UTM_CONTENTS = UTM_CONTENT_LABELS.keys()
+UTM_SUBJECTS = {"realtor-practice": "realtor", "logistics-practice": "logistics"}
 
 
 def promotion_entry_token(request):

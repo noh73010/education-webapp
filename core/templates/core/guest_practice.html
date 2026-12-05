@@ -85,7 +85,7 @@
         <form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}"><input type="hidden" name="step" value="{{ step }}"><button class="main-button" name="action" value="next">{% if early_bonus.graded %}다음 문제{% else %}비교 문제는 나중에 풀고 다음으로{% endif %}</button></form>
       {% endif %}
     {% else %}
-      <h1 class="section-title">과목별 무료 5문제</h1>
+      <h1 class="section-title">{% if campaign_subject_name %}{{ campaign_subject_name }} {% endif %}과목별 무료 5문제</h1>
       <p class="guest-intro">보고 싶은 과목을 고르고 가입 없이 풀어보세요.</p>
       {% if recovery_topic %}<p><a class="sub-button" href="{% url 'study_topic' recovery_topic %}">같은 주제로 다시 시작</a></p>{% endif %}
       {% if resume %}
@@ -127,6 +127,7 @@
         <p>아직 준비된 맛보기 문제가 없습니다.</p>
       {% endfor %}
       </form>
+      {% if campaign_subject_name %}<p><a href="{% url 'guest_practice' %}?choose=1">다른 자격증도 보기</a></p>{% endif %}
       <p class="guest-rotation-note">문제는 한국시간 자정에 바뀌어요. 준비된 문제가 5개뿐인 과목은 같은 문제가 나옵니다.</p>
     {% endif %}
     {% if mission or finished %}<p class="guest-back"><a href="?choose=1">다른 과목 선택</a></p>{% endif %}

@@ -24,7 +24,7 @@ from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
 from core.services.trial_analytics import (
-    TRIAL_SESSION_KEY as KEY, excludes_trial_analytics, promotion_entry, promotion_entry_token, record_promotion_arrival,
+    TRIAL_SESSION_KEY as KEY, UTM_SUBJECTS, excludes_trial_analytics, promotion_entry, promotion_entry_token, record_promotion_arrival,
     tax_campaign_arrival, track_trial,
 )
 
@@ -586,10 +586,18 @@ def guest_practice(request):
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),
         })
     courses = practice_courses()
+    campaign_subject = UTM_SUBJECTS.get(request.GET.get("utm_campaign")) if not blog_code and not lesson else None
+    if campaign_subject:
+        targeted_courses = [item for item in courses if item["subject__code"] == campaign_subject]
+        if targeted_courses:
+            courses = targeted_courses
+        else:
+            campaign_subject = None
     article_practice_unavailable = blog_code in NAVER_ARTICLE_CODES and not article_sample(
         blog_subject(blog_code), preferred, BLOG_CHAPTERS.get(blog_code, ""), blog_code,
     )
     return render(request, "core/guest_practice.html", {"courses": courses, "error": error, "preferred": preferred,
+                  "campaign_subject_name": courses[0]["subject__name"] if campaign_subject else "",
                   "promotion_entry_token": promotion_entry_token(request) if not blog_code else "",
                   "resume": guest_resume(request, state=state, missions=missions), "recovery_topic": recovery_topic,
                   "article_practice_unavailable": article_practice_unavailable,

@@ -67,6 +67,10 @@ class VisitStatsTests(TestCase):
         self.client.force_login(self.owner)
         report = self.client.get(url, {"campaign": "external.example"})
         self.assertContains(report, "홍보용 링크 복사")
+        self.assertContains(report, 'id="promotion-builder"')
+        self.assertContains(report, 'value="logistics-practice"')
+        self.assertContains(report, 'value="learning"')
+        self.assertNotContains(report, 'value="social-practice"')
         self.assertNotContains(report, "external.example")
         guest = Client()
         for label, link in report.context["promotion_links"]:
