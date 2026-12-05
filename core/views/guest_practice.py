@@ -23,7 +23,7 @@ from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
-from core.services.trial_analytics import TRIAL_SESSION_KEY as KEY, tax_campaign_arrival, track_trial
+from core.services.trial_analytics import TRIAL_SESSION_KEY as KEY, excludes_trial_analytics, tax_campaign_arrival, track_trial
 
 SIZE = 5
 
@@ -112,8 +112,9 @@ def blog_subject(code):
     return "realtor" if (code or "").startswith("realtor-") else "logistics"
 
 
-def track_blog(stage, course):
-    record_event(None, f"blog_guest_{stage}", page="guest_practice", metadata={"course": course})
+def track_blog(request, stage, course):
+    if not excludes_trial_analytics(request, request.user):
+        record_event(None, f"blog_guest_{stage}", page="guest_practice", metadata={"course": course})
 
 
 def eligible():
@@ -235,10 +236,10 @@ def guest_practice(request):
         preferred = lesson[1]
     if request.method == "GET" and blog_code in BLOG_COURSES and not request.user.is_authenticated:
         if request.session.get(BLOG_SESSION) != blog_code:
-            track_blog("arrival", blog_code)
+            track_blog(request, "arrival", blog_code)
             request.session[BLOG_SESSION] = blog_code
     if request.user.is_authenticated and state and state.get("blog") and state["step"] == SIZE and not state.get("blog_login"):
-        track_blog("login", state["blog"])
+        track_blog(request, "login", state["blog"])
         state["blog_login"] = True
         request.session[KEY] = state
     if action == "start":
@@ -286,7 +287,7 @@ def guest_practice(request):
             if request.user.is_authenticated or sample[0].subject.code != blog_subject(blog) or BLOG_COURSES.get(blog) != sample[0].course or (blog in BLOG_CHAPTERS or blog in NAVER_ARTICLE_CODES) and source != blog:
                 blog = None
             if blog:
-                track_blog("start", blog)
+                track_blog(request, "start", blog)
             practice_label = BLOG_LABELS.get(source) or next((label for label, prefix in REALTOR_SPLIT.items()
                                    if prefix == (chapter or BLOG_CHAPTERS.get(source))), "")
             if topic:
@@ -371,7 +372,7 @@ def guest_practice(request):
                 state["save_click"] = True
                 request.session[KEY] = state
             if state.get("blog") and not state.get("blog_login_click"):
-                track_blog("login_click", state["blog"])
+                track_blog(request, "login_click", state["blog"])
                 state["blog_login_click"] = True
                 request.session[KEY] = state
             state["save_after_login"] = state["id"]
@@ -419,7 +420,7 @@ def guest_practice(request):
                     UserEvent.objects.create(user=request.user, event_type="guest_practice_saved", metadata=metadata)
                     track_trial(request, state, "saved")
                     if state.get("blog"):
-                        track_blog("saved", state["blog"])
+                        track_blog(request, "saved", state["blog"])
             set_current_subject(request, missions[state["questions"][0][0]].subject)
             request.session.pop(KEY, None)
             messages.success(request, "오늘 풀이를 내 학습 기록에 저장했어요. 오답과 헷갈린 정답은 저장 다음날부터 복습 대상으로 안내합니다.")
@@ -475,7 +476,7 @@ def guest_practice(request):
                     if step == 0:
                         track_trial(request, state, "first_answer")
                     if step == 0 and state.get("blog"):
-                        track_blog("first_answer", state["blog"])
+                        track_blog(request, "first_answer", state["blog"])
                     answers.append([answer, confidence if answer == mission.correct_answer else "", answer == mission.correct_answer])
                     request.session[KEY] = state
                     return redirect("guest_practice")
@@ -505,7 +506,7 @@ def guest_practice(request):
                 if state["step"] == SIZE:
                     track_trial(request, state, "complete")
                 if state["step"] == SIZE and state.get("blog"):
-                    track_blog("complete", state["blog"])
+                    track_blog(request, "complete", state["blog"])
                 request.session[KEY] = state
                 return redirect("guest_practice")
             return render(request, "core/guest_practice.html", {

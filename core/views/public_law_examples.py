@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.urls import reverse
 from django.views.decorators.http import require_safe
 from django.views.decorators.cache import never_cache
 
@@ -44,9 +45,25 @@ def public_law_example(request, topic):
     campaign = example["blog_campaign"] if request.GET.get("source") == "naver" else example["campaign"]
     if topic == "land-readjustment" and request.GET.get("post") == "224485302550":
         campaign = "realtor-post-224485302550"
-    if request.method == "GET" and not request.user.is_authenticated:
+    track_example_arrival(request, campaign)
+    canonical = request.build_absolute_uri(reverse(topic.replace("-", "_")))
+    return render(request, "core/public_law_example.html", {**example, "campaign": campaign, "canonical_url": canonical})
+
+
+def track_example_arrival(request, campaign):
+    if campaign and request.method == "GET" and not request.user.is_authenticated:
         seen = request.session.get("public_quiz_arrivals", [])
         if campaign not in seen:
-            track_blog("quiz_arrival", campaign)
+            track_blog(request, "quiz_arrival", campaign)
             request.session["public_quiz_arrivals"] = [*seen, campaign]
-    return render(request, "core/public_law_example.html", {**example, "campaign": campaign})
+
+
+@never_cache
+@require_safe
+def reorder_point(request):
+    campaign = "logistics-post-224375966307" if request.GET.get("post") == "224375966307" else None
+    track_example_arrival(request, campaign)
+    return render(request, "core/reorder_point.html", {
+        "campaign": campaign,
+        "canonical_url": request.build_absolute_uri(reverse("reorder_point")),
+    })

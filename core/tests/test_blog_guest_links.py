@@ -5,6 +5,17 @@ from core.models import Mission, Subject, UserEvent
 
 
 class BlogGuestLinksTests(TestCase):
+    def test_campaign_events_honor_browser_privacy_signals_without_breaking_navigation(self):
+        for headers in ({"HTTP_DNT": "1"}, {"HTTP_SEC_GPC": "1"}):
+            self.client.cookies.clear()
+            code = "logistics-post-224375966307"
+            self.assertContains(
+                self.client.get(reverse("reorder_point"), {"post": "224375966307"}, **headers),
+                f"?blog={code}",
+            )
+            self.assertEqual(self.client.get(reverse("guest_practice"), {"blog": code}, **headers).status_code, 200)
+        self.assertFalse(UserEvent.objects.filter(event_type__startswith="blog_guest_").exists())
+
     def test_representative_post_links_count_the_first_answer_separately(self):
         cases = (
             ("land_readjustment", "224485302550", "realtor", "부동산공법", "RE04-04"),
@@ -20,7 +31,14 @@ class BlogGuestLinksTests(TestCase):
                     correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
             code = f"{subject_code}-post-{post}"
             self.assertNotContains(self.client.get(reverse(example), {"post": "other"}), f"?blog={code}")
-            self.assertContains(self.client.get(reverse(example), {"post": post}), f"?blog={code}")
+            events = UserEvent.objects.filter(event_type="blog_guest_quiz_arrival", metadata__course=code)
+            self.client.head(reverse(example), {"post": post})
+            self.assertFalse(events.exists())
+            for _ in range(2):
+                response = self.client.get(reverse(example), {"post": post})
+                self.assertContains(response, f"?blog={code}")
+                self.assertContains(response, f'<link rel="canonical" href="http://testserver{reverse(example)}">')
+            self.assertEqual(events.count(), 1)
             self.assertContains(self.client.get(url, {"blog": code}), f'value="{code}"')
             self.client.post(url, {"action": "start", "subject": subject_code, "course": course, "blog": code})
             run = self.client.session["guest_practice"]

@@ -9,7 +9,7 @@ from core.services.content_review import content_fingerprint
 
 @lru_cache(maxsize=1)
 def catalog():
-    return json.loads((Path(__file__).resolve().parents[1]/'data/guided_concepts.json').read_text())
+    return json.loads((Path(__file__).resolve().parents[1]/'data/guided_concepts.json').read_text(encoding="utf-8"))
 
 
 def concept_link_current(mission):
