@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 {% if not user.is_authenticated %}
-<div id="guest-visit-check" hidden data-url="{% url 'confirm_guest_visit' %}"{% if trial_campaign %} data-campaign="{{ trial_campaign }}"{% endif %}{% if resume and not resume.finished and request.resolver_match.url_name == 'landing' %} data-resume="{{ resume.id }}"{% endif %}>{% csrf_token %}</div>
+<div id="guest-visit-check" hidden data-url="{% url 'confirm_guest_visit' %}"{% if promotion_entry_token %} data-promotion="{{ promotion_entry_token }}"{% endif %}{% if trial_campaign %} data-campaign="{{ trial_campaign }}"{% endif %}{% if resume and not resume.finished and request.resolver_match.url_name == 'landing' %} data-resume="{{ resume.id }}"{% endif %}>{% csrf_token %}</div>
 <script>
 (() => {
     const check = document.getElementById('guest-visit-check');
@@ -126,6 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.removeEventListener('visibilitychange', confirmVisit);
         const body = new URLSearchParams();
         if (check.dataset.campaign) body.set('campaign', check.dataset.campaign);
+        if (check.dataset.promotion) body.set('promotion_entry', check.dataset.promotion);
         if (check.dataset.resume) body.set('resume', check.dataset.resume);
         fetch(check.dataset.url, {
             method: 'POST', credentials: 'same-origin', keepalive: true,

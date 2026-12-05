@@ -24,7 +24,7 @@ from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
 from core.services.trial_analytics import (
-    TRIAL_SESSION_KEY as KEY, excludes_trial_analytics, promotion_entry, promotion_entry_token,
+    TRIAL_SESSION_KEY as KEY, excludes_trial_analytics, promotion_entry, promotion_entry_token, record_promotion_arrival,
     tax_campaign_arrival, track_trial,
 )
 
@@ -308,6 +308,7 @@ def guest_practice(request):
                 request.session[KEY]["campaign_arrival"] = arrival
             promotion = promotion_entry(request) if not topic and not blog and not source else None
             if promotion and promotion["campaign"] in ("guest-five", f"{subject}-practice"):
+                record_promotion_arrival(promotion)
                 request.session[KEY]["promotion"] = promotion
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")

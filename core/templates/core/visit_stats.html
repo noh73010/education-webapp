@@ -28,6 +28,16 @@
     <script src="{% static 'core/promotion_links.js' %}" defer></script>
   </details>
   <section class="card">
+    <h2>채널 표시 링크: 도착 대비 시작</h2>
+    <p class="meta-text">{{ funnel_start|date:"Y-m-d" }} ~ {{ funnel_end|date:"Y-m-d" }} · 확인된 도착을 브라우저·날짜·채널·캠페인·문구마다 한 번 셉니다. 같은 도착에서 반복 시작해도 이 표에서는 한 건입니다. 순이용자 수가 아닙니다.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>채널 표시</th><th>캠페인</th><th>문구</th><th>확인된 도착</th><th>시작한 도착</th><th>시작률</th></tr></thead>
+      <tbody>{% for label, campaign, content, total, started, rate in promotion_arrivals %}
+        <tr><th scope="row">{{ label }}</th><td>{{ campaign }}</td><td>{{ content }}</td><td>{{ total }}</td><td>{{ started }}</td><td>{{ rate }}%</td></tr>
+      {% empty %}<tr><td colspan="6">선택 기간에 확인된 채널 표시 도착이 없습니다.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="card">
     <h2>채널 표시 링크의 체험 성과</h2>
     <p class="meta-text">아래 선택 기간에 시작한 같은 체험을 기준으로 집계합니다. 방문자 수나 실제 자연 검색 유입으로 해석하지 않습니다.</p>
     <div class="table-scroll"><table class="data-table">

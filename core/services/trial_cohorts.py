@@ -72,6 +72,28 @@ def trial_cohorts(start, end):
     return {'rows': rows, 'total': len(runs), 'social_rows': social_rows, 'promotion_rows': promotion_rows}
 
 
+def promotion_arrival_summary(start, end):
+    arrivals = {}
+    channels = dict(UTM_CHANNELS.values())
+    events = UserEvent.objects.filter(event_type="trial_promotion_arrival", created_at__date__range=(start, end))
+    for event in events.order_by("created_at", "pk").iterator():
+        attrs = event.metadata
+        key = attrs.get("arrival")
+        group = (attrs.get("channel"), attrs.get("campaign"), attrs.get("content", ""))
+        if key and group[0] in channels and group[1] in UTM_CAMPAIGNS and (not group[2] or group[2] in UTM_CONTENTS):
+            arrivals.setdefault(key, group)
+    started = set(UserEvent.objects.filter(
+        event_type="trial_start", metadata__promotion__arrival__in=list(arrivals),
+        created_at__date__range=(start, end + timedelta(days=1)),
+    ).values_list("metadata__promotion__arrival", flat=True)) if arrivals else set()
+    counts = defaultdict(lambda: [0, 0])
+    for key, group in arrivals.items():
+        counts[group][0] += 1
+        counts[group][1] += key in started
+    return [(channels[channel], campaign, content or "기본", total, count, round(100 * count / total, 1))
+            for (channel, campaign, content), (total, count) in sorted(counts.items())]
+
+
 def tax_campaign_summary(start, end):
     events = UserEvent.objects.filter(created_at__date__range=(start, end))
     arrivals = set(events.filter(event_type='trial_campaign_arrival', metadata__campaign=TAX_CAMPAIGN)

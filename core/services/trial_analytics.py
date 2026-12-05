@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from django.core import signing
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
 from core.models import UserEvent
 from core.services.analytics import record_event
@@ -13,6 +14,7 @@ SOCIAL_STAGES = ("auth_provider_start", "auth_cancelled", "auth_error")
 TAX_CAMPAIGN = "tax-split"
 CAMPAIGN_SESSION_KEY = "tax_campaign_arrival"
 UTM_SALT = "guest-practice-utm-v1"
+UTM_SESSION = "guest_promotion_seed"
 UTM_CHANNELS = {
     ("naver", "blog"): ("naver-blog", "네이버 블로그"),
     ("naver", "cafe"): ("naver-cafe", "네이버 카페"),
@@ -37,7 +39,18 @@ def promotion_entry_token(request):
     attribution = {"channel": channel[0], "campaign": campaign}
     if request.GET.get("utm_content") in UTM_CONTENTS:
         attribution["content"] = request.GET["utm_content"]
+    seed = request.session.get(UTM_SESSION)
+    if not seed:
+        seed = request.session[UTM_SESSION] = uuid4().hex
+    day = timezone.localdate().isoformat()
+    attribution["arrival"] = promotion_arrival_key(seed, attribution, day)
+    attribution["day"] = day
     return signing.dumps(attribution, salt=UTM_SALT)
+
+
+def promotion_arrival_key(seed, attrs, day):
+    dimensions = (seed, day, attrs["channel"], attrs["campaign"], attrs.get("content", ""))
+    return salted_hmac(UTM_SALT, "|".join(dimensions), algorithm="sha256").hexdigest()
 
 
 def promotion_entry(request):
@@ -45,9 +58,21 @@ def promotion_entry(request):
     if not token or len(token) > 400 or request.user.is_authenticated or excludes_trial_analytics(request, request.user):
         return None
     try:
-        return signing.loads(token, salt=UTM_SALT, max_age=7200)
+        attrs = signing.loads(token, salt=UTM_SALT, max_age=7200)
     except signing.BadSignature:
         return None
+    seed = request.session.get(UTM_SESSION)
+    day = attrs.pop("day", None)
+    if not seed or not day or attrs.get("arrival") != promotion_arrival_key(seed, attrs, day):
+        return None
+    return attrs
+
+
+def record_promotion_arrival(promotion):
+    if promotion and not UserEvent.objects.filter(
+        event_type="trial_promotion_arrival", metadata__arrival=promotion["arrival"]
+    ).exists():
+        record_event(None, "trial_promotion_arrival", page="guest_practice", metadata=promotion)
 
 
 def pending_trial_save(request):

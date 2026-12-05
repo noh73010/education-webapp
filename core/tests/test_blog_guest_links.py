@@ -1,9 +1,9 @@
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
 from core.models import Mission, Subject, UserEvent
-from core.services.trial_cohorts import trial_cohorts
+from core.services.trial_cohorts import promotion_arrival_summary, trial_cohorts
 
 
 class BlogGuestLinksTests(TestCase):
@@ -21,14 +21,27 @@ class BlogGuestLinksTests(TestCase):
         self.assertFalse(self.client.get(url, params, HTTP_SEC_GPC="1").context["promotion_entry_token"])
         token = self.client.get(url, params).context["promotion_entry_token"]
         self.assertTrue(token)
+        event = UserEvent.objects.filter(event_type="trial_promotion_arrival")
+        confirm = reverse("confirm_guest_visit")
+        today = timezone.localdate()
+        self.assertFalse(event.exists())
+        for _ in range(2):
+            fresh_token = self.client.get(url, params).context["promotion_entry_token"]
+            self.client.post(confirm, {"promotion_entry": fresh_token})
+        self.assertEqual(event.count(), 1)
+        self.assertEqual(promotion_arrival_summary(today, today), [("유튜브", "guest-five", "learning", 1, 0, 0.0)])
+        other = Client()
+        other.get(url, params)
+        other.post(confirm, {"promotion_entry": token})
+        self.assertEqual(event.count(), 1)
         self.client.post(url, {"action": "start", "subject": subject.code, "course": course, "promotion_entry": token})
         run = self.client.session["guest_practice"]
-        self.assertEqual(run["promotion"], {"channel": "youtube", "campaign": "guest-five", "content": "learning"})
+        self.assertEqual(run["promotion"], {"channel": "youtube", "campaign": "guest-five", "content": "learning", "arrival": event.get().metadata["arrival"]})
         for step in range(5):
             for action in ("answer", "next"):
                 self.client.post(url, {"action": action, "run_id": run["id"], "step": step, "answer": "1"})
-        today = timezone.localdate()
         self.assertEqual(trial_cohorts(today, today)["promotion_rows"], [("유튜브", "guest-five", "learning", [1, 1, 1])])
+        self.assertEqual(promotion_arrival_summary(today, today), [("유튜브", "guest-five", "learning", 1, 1, 100.0)])
         self.assertFalse(UserEvent.objects.filter(metadata__icontains="private@example.invalid").exists())
 
     def test_campaign_events_honor_browser_privacy_signals_without_breaking_navigation(self):
