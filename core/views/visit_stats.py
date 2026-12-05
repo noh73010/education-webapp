@@ -1,5 +1,6 @@
 from collections import Counter
 from datetime import timedelta
+from urllib.parse import urlencode
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -8,6 +9,7 @@ from django.db.models import Count
 from django.conf import settings
 from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render, redirect
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
@@ -24,6 +26,23 @@ from core.services.visit_stats import (
     is_visit_excluded, visit_exclusion_status, visit_ip_hash,
     VISIT_EXCLUSION_COOKIE, VISIT_EXCLUSION_SALT, VISIT_EXCLUSION_MAX_AGE,
 )
+
+
+def promotion_links(request):
+    """Only offer destinations already supported by the public practice flow."""
+    examples = (
+        ("realtor-post-224485302550", "land_readjustment", "224485302550"),
+        ("logistics-post-224375966307", "reorder_point", "224375966307"),
+    )
+    practice = ("realtor-naver-fees", "realtor-naver-assistant")
+    for code, view, post in examples:
+        yield BLOG_REPORT_LABELS[code], request.build_absolute_uri(
+            reverse(view) + "?" + urlencode({"post": post})
+        )
+    for code in practice:
+        yield BLOG_REPORT_LABELS[code], request.build_absolute_uri(
+            reverse("guest_practice") + "?" + urlencode({"blog": code})
+        )
 
 
 @never_cache
@@ -143,6 +162,7 @@ def visit_stats(request):
         "guest_returns": guest_visits.filter(metadata__returning=True).count(),
         "blog_rows": [(BLOG_REPORT_LABELS.get(code, name), [counts.get((code, f"blog_guest_{stage}"), 0) for stage in stages] + [reviews[code]])
                       for code, name in BLOG_COURSES.items()],
+        "promotion_links": list(promotion_links(request)),
         "today": daily_visit_report(days=1)[0],
         "yesterday": daily_visit_report(end_day=parse_report_end_day(None) - timedelta(days=1), days=1)[0],
         "selected_day": selected_day,

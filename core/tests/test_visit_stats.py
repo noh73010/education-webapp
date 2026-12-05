@@ -60,6 +60,22 @@ class VisitStatsTests(TestCase):
         self.client.force_login(self.owner)
         self.assertEqual(self.client.get(reverse("visit_stats")).status_code, 404)
 
+    def test_promotion_links_are_owner_only_and_point_to_supported_public_routes(self):
+        url = reverse("visit_stats")
+        self.client.force_login(self.learner)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(self.owner)
+        report = self.client.get(url, {"campaign": "external.example"})
+        self.assertContains(report, "홍보용 링크 복사")
+        self.assertNotContains(report, "external.example")
+        guest = Client()
+        for label, link in report.context["promotion_links"]:
+            self.assertTrue(link.startswith("http://testserver/"))
+            response = guest.get(link.removeprefix("http://testserver"))
+            self.assertEqual(response.status_code, 200, label)
+        self.assertContains(report, "?post=224485302550")
+        self.assertContains(report, "?post=224375966307")
+
     def test_guest_visit_is_deduplicated_and_next_day_is_returning(self):
         landing = reverse("landing")
         confirm = reverse("confirm_guest_visit")
