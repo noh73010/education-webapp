@@ -57,12 +57,11 @@ from core.views.final_cards import final_cards
 from core.views.account_settings import account_settings
 from core.views.learning_experience import problem_report, learning_start, diagnostic_result, save_mission_draft
 from core.views.exams import exam_draft, exam_question_review
-from core.views.seo import ads_txt, robots_txt, sitemap_xml
+from core.views.seo import PublicSearchPage, ads_txt, robots_txt, sitemap_xml
 from core.views.public_law_examples import public_law_example, reorder_point
 from core.views.visit_stats import confirm_guest_visit, visit_stats
 from core.views.stats import wrong_reason_attempts
 from core.views.guest_practice import guest_practice
-from django.views.generic import TemplateView
 
 from core.views.efficient_learning import study_library, learning_signal, next_learning_mission
 
@@ -83,10 +82,10 @@ urlpatterns = [
     path("study-library/", study_library, name="study_library"),
     path("missions/<int:mission_id>/learning-signal/", learning_signal, name="learning_signal"),
     path("practice/", guest_practice, name="guest_practice"),
-    path("study-examples/", TemplateView.as_view(template_name="core/study_examples.html"), name="study_examples"),
-    path("realtor/study-quiz/", TemplateView.as_view(template_name="core/realtor_study_kit.html"), name="realtor_study_kit"),
+    path("study-examples/", PublicSearchPage.as_view(template_name="core/study_examples.html"), name="study_examples"),
+    path("realtor/study-quiz/", PublicSearchPage.as_view(template_name="core/realtor_study_kit.html"), name="realtor_study_kit"),
     path("study-examples/reorder-point/", reorder_point, name="reorder_point"),
-    path("study-examples/building-ratios/", TemplateView.as_view(template_name="core/building_ratios.html"), name="building_ratios"),
+    path("study-examples/building-ratios/", PublicSearchPage.as_view(template_name="core/building_ratios.html"), name="building_ratios"),
     path("study-examples/land-zones/", public_law_example, {"topic": "land-zones"}, name="land_zones"),
     path("study-examples/land-readjustment/", public_law_example, {"topic": "land-readjustment"}, name="land_readjustment"),
     path("ads.txt", ads_txt, name="ads_txt"),

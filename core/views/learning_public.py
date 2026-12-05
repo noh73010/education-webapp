@@ -62,7 +62,10 @@ def content_corrections(request):
                          'prompt': mission.prompt, 'history': evidence['history'],
                          'answer_changed': answer_changed, 'summary': summary, 'guidance': guidance,
                          'checked_on': evidence.get('reviewed_on', '')})
-    return render(request, 'core/content_corrections.html', {'rows': rows})
+    return render(request, 'core/content_corrections.html', {
+        'rows': rows,
+        'canonical_url': request.build_absolute_uri(reverse('content_corrections')),
+    })
 
 
 @login_required

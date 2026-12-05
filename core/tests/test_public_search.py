@@ -3,6 +3,7 @@ from xml.etree import ElementTree
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from core.models import UserEvent
+from core.views.seo import PUBLIC_PAGES
 
 
 class PublicSearchTests(TestCase):
@@ -36,9 +37,9 @@ class PublicSearchTests(TestCase):
 
     @override_settings(ALLOWED_HOSTS=["example.com", "testserver"])
     def test_public_pages_have_search_metadata(self):
-        for name in ("landing", "service_info", "content_sources", "privacy_info", "realtor_study_kit"):
+        for name in PUBLIC_PAGES:
             with self.subTest(name=name):
-                response = self.client.get(reverse(name), HTTP_HOST="example.com")
+                response = self.client.get(reverse(name), {"utm_source": "naver"}, HTTP_HOST="example.com")
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, '<meta name="robots" content="index, follow">')
                 self.assertContains(response, '<meta name="description" content="')
@@ -46,6 +47,7 @@ class PublicSearchTests(TestCase):
                     response,
                     f'<link rel="canonical" href="http://example.com{reverse(name)}">',
                 )
+                self.assertContains(response, '<link rel="canonical"', count=1)
 
     def test_login_is_not_marked_for_indexing(self):
         response = self.client.get(reverse("login"))

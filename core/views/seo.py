@@ -2,9 +2,19 @@ from django.http import HttpResponse
 from django.urls import reverse
 from django.utils.html import escape
 from django.views.decorators.http import require_safe
+from django.views.generic import TemplateView
 
 
 PUBLIC_PAGES = ("landing", "service_info", "study_examples", "realtor_study_kit", "reorder_point", "building_ratios", "land_zones", "land_readjustment", "content_sources", "privacy_info", "content_corrections")
+
+
+class PublicSearchPage(TemplateView):
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["canonical_url"] = self.request.build_absolute_uri(
+            reverse(self.request.resolver_match.url_name)
+        )
+        return context
 
 
 @require_safe
