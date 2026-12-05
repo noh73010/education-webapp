@@ -23,7 +23,10 @@ from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
-from core.services.trial_analytics import TRIAL_SESSION_KEY as KEY, excludes_trial_analytics, tax_campaign_arrival, track_trial
+from core.services.trial_analytics import (
+    TRIAL_SESSION_KEY as KEY, excludes_trial_analytics, promotion_entry, promotion_entry_token,
+    tax_campaign_arrival, track_trial,
+)
 
 SIZE = 5
 
@@ -303,6 +306,9 @@ def guest_practice(request):
             arrival = tax_campaign_arrival(request, topic_code, entry_source, request.POST.get("campaign"))
             if arrival:
                 request.session[KEY]["campaign_arrival"] = arrival
+            promotion = promotion_entry(request) if not topic and not blog and not source else None
+            if promotion and promotion["campaign"] in ("guest-five", f"{subject}-practice"):
+                request.session[KEY]["promotion"] = promotion
             track_trial(request, request.session[KEY], "start")
             return redirect("guest_practice")
         error = "이 과목의 맛보기 문제는 아직 준비 중입니다. 다른 과목을 선택해 주세요."
@@ -583,6 +589,7 @@ def guest_practice(request):
         blog_subject(blog_code), preferred, BLOG_CHAPTERS.get(blog_code, ""), blog_code,
     )
     return render(request, "core/guest_practice.html", {"courses": courses, "error": error, "preferred": preferred,
+                  "promotion_entry_token": promotion_entry_token(request) if not blog_code else "",
                   "resume": guest_resume(request, state=state, missions=missions), "recovery_topic": recovery_topic,
                   "article_practice_unavailable": article_practice_unavailable,
                   "fee_calculation_intro": blog_code == "realtor-naver-fees" and not article_practice_unavailable,

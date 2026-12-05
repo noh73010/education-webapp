@@ -5,7 +5,7 @@ from datetime import timedelta
 from django.utils import timezone
 from core.models import Attempt, UserEvent
 from core.services.study_topics import TOPICS
-from core.services.trial_analytics import SOCIAL_PROVIDERS, SOCIAL_STAGES, TAX_CAMPAIGN
+from core.services.trial_analytics import SOCIAL_PROVIDERS, SOCIAL_STAGES, TAX_CAMPAIGN, UTM_CHANNELS, UTM_CAMPAIGNS, UTM_CONTENTS
 
 STAGES = ('start', 'first_answer', 'complete', 'followup_answer', 'save_click', 'auth_arrival', 'auth_success', 'auth_return', 'saved')
 
@@ -17,6 +17,7 @@ def trial_cohorts(start, end):
         run = event.metadata.get('run')
         if isinstance(run, str) and run and run not in runs:
             runs[run] = {'start': event.created_at, 'topic': event.metadata.get('topic', 'general'), 'source': event.metadata.get('entry_source', 'unknown'), 'experience': event.metadata.get('experience', 'legacy'), 'stages': {'start'}}
+            runs[run]['promotion'] = event.metadata.get('promotion') or {}
     provider_runs = defaultdict(set)
     for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES + SOCIAL_STAGES],
                                          metadata__run__in=list(runs)).order_by('created_at'):
@@ -56,7 +57,19 @@ def trial_cohorts(start, end):
                      'reviewed': sum(run.get('reviewed', False) for run in members)})
     social_rows = [(label, [len(provider_runs[(provider, stage)]) for stage in SOCIAL_STAGES])
                    for provider, label in SOCIAL_PROVIDERS.items()]
-    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows}
+    channels = dict(UTM_CHANNELS.values())
+    promotion_groups = defaultdict(list)
+    for run in runs.values():
+        attrs = run['promotion']
+        channel, campaign = attrs.get('channel'), attrs.get('campaign')
+        content = attrs.get('content', '')
+        if channel in channels and campaign in UTM_CAMPAIGNS and (not content or content in UTM_CONTENTS):
+            promotion_groups[(channel, campaign, content)].append(run)
+    promotion_rows = [(channels[channel], campaign, content or '기본',
+                       [sum(stage in run['stages'] for run in members)
+                        for stage in ('start', 'first_answer', 'complete')])
+                      for (channel, campaign, content), members in sorted(promotion_groups.items())]
+    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows, 'promotion_rows': promotion_rows}
 
 
 def tax_campaign_summary(start, end):

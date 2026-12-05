@@ -101,6 +101,7 @@
           <input type="hidden" name="subject" value="{{ preferred_subject }}">
           <input type="hidden" name="course" value="{{ preferred }}">
           {% if preferred_blog %}<input type="hidden" name="blog" value="{{ preferred_blog }}">{% endif %}
+          {% if promotion_entry_token %}<input type="hidden" name="promotion_entry" value="{{ promotion_entry_token }}">{% endif %}
           {% include 'core/includes/guest_replace_notice.html' with resume_source='chooser' %}
           {% include 'core/includes/trial_experience.html' %}
           <button class="main-button" name="action" value="start">{{ preferred_label }} 맛보기 5문제 시작</button>
@@ -109,6 +110,7 @@
       <p class="guest-course-caption">{% if preferred %}다른 과목으로 시작하기{% else %}과목별 무료 5문제{% endif %}</p>
       <form method="post" action="{% url 'guest_practice' %}" class="guest-course-chooser">{% csrf_token %}
       <input type="hidden" name="action" value="start">
+      {% if promotion_entry_token %}<input type="hidden" name="promotion_entry" value="{{ promotion_entry_token }}">{% endif %}
       {% include 'core/includes/guest_replace_notice.html' with resume_source='chooser' %}
       {% include 'core/includes/trial_experience.html' %}
       {% regroup courses by subject__name as subjects %}

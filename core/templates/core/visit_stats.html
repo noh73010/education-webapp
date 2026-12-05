@@ -15,9 +15,28 @@
         <button type="button" data-copy-promotion="promotion-link-{{ forloop.counter }}">주소 복사</button>
       </p>
     {% endfor %}
+    <h3>채널별 무료 5문제 주소</h3>
+    <p class="meta-text">이 링크는 표시된 채널의 전용 주소입니다. 검색 표시 링크는 실제 검색엔진 자연 유입을 뜻하지 않습니다.</p>
+    {% for label, url in channel_links %}
+      <p>
+        <label for="channel-link-{{ forloop.counter }}">{{ label }}</label><br>
+        <input id="channel-link-{{ forloop.counter }}" type="url" value="{{ url }}" readonly size="48" style="max-width:100%;box-sizing:border-box">
+        <button type="button" data-copy-promotion="channel-link-{{ forloop.counter }}">채널 주소 복사</button>
+      </p>
+    {% endfor %}
     <p id="promotion-copy-status" role="status"></p>
     <script src="{% static 'core/promotion_links.js' %}" defer></script>
   </details>
+  <section class="card">
+    <h2>채널 표시 링크의 체험 성과</h2>
+    <p class="meta-text">아래 선택 기간에 시작한 같은 체험을 기준으로 집계합니다. 방문자 수나 실제 자연 검색 유입으로 해석하지 않습니다.</p>
+    <div class="table-scroll"><table class="data-table">
+      <thead><tr><th>채널 표시</th><th>캠페인</th><th>문구</th><th>시작</th><th>첫 답안</th><th>완료</th></tr></thead>
+      <tbody>{% for label, campaign, content, counts in trial_cohorts.promotion_rows %}
+        <tr><th scope="row">{{ label }}</th><td>{{ campaign }}</td><td>{{ content }}</td>{% for count in counts %}<td>{{ count }}</td>{% endfor %}</tr>
+      {% empty %}<tr><td colspan="6">선택 기간에 기록된 채널 표시 체험이 없습니다.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
   <section class="card" aria-labelledby="visit-exclusion-title">
     <h2 id="visit-exclusion-title">내 방문 제외</h2>
     <p>현재 IP: <b>{{ visit_client_ip|default:"확인할 수 없음" }}</b> · {% if visit_ip_excluded %}제외 중{% else %}미등록{% endif %}</p>

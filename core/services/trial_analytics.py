@@ -1,5 +1,6 @@
 from uuid import uuid4
 
+from django.core import signing
 from django.utils import timezone
 
 from core.models import UserEvent
@@ -11,6 +12,42 @@ SOCIAL_PROVIDERS = {"google": "Google", "naver": "네이버"}
 SOCIAL_STAGES = ("auth_provider_start", "auth_cancelled", "auth_error")
 TAX_CAMPAIGN = "tax-split"
 CAMPAIGN_SESSION_KEY = "tax_campaign_arrival"
+UTM_SALT = "guest-practice-utm-v1"
+UTM_CHANNELS = {
+    ("naver", "blog"): ("naver-blog", "네이버 블로그"),
+    ("naver", "cafe"): ("naver-cafe", "네이버 카페"),
+    ("naver", "organic"): ("naver-organic", "네이버 검색 표시"),
+    ("google", "organic"): ("google-organic", "Google 검색 표시"),
+    ("youtube", "social"): ("youtube", "유튜브"),
+    ("instagram", "social"): ("instagram", "인스타그램"),
+    ("kakao", "share"): ("kakao", "카카오톡"),
+    ("community", "referral"): ("community", "커뮤니티"),
+}
+UTM_CAMPAIGNS = frozenset(("guest-five", "realtor-practice", "logistics-practice"))
+UTM_CONTENTS = frozenset(("convenience", "variation", "learning"))
+
+
+def promotion_entry_token(request):
+    if request.method != "GET" or request.user.is_authenticated or excludes_trial_analytics(request, request.user):
+        return ""
+    channel = UTM_CHANNELS.get((request.GET.get("utm_source"), request.GET.get("utm_medium")))
+    campaign = request.GET.get("utm_campaign")
+    if not channel or campaign not in UTM_CAMPAIGNS:
+        return ""
+    attribution = {"channel": channel[0], "campaign": campaign}
+    if request.GET.get("utm_content") in UTM_CONTENTS:
+        attribution["content"] = request.GET["utm_content"]
+    return signing.dumps(attribution, salt=UTM_SALT)
+
+
+def promotion_entry(request):
+    token = request.POST.get("promotion_entry", "")
+    if not token or len(token) > 400 or request.user.is_authenticated or excludes_trial_analytics(request, request.user):
+        return None
+    try:
+        return signing.loads(token, salt=UTM_SALT, max_age=7200)
+    except signing.BadSignature:
+        return None
 
 
 def pending_trial_save(request):
@@ -34,6 +71,8 @@ def track_trial(request, state, stage, *, user=None, provider=None):
     }
     if stage == "start" and state.get("campaign_arrival"):
         metadata["campaign_arrival"] = state["campaign_arrival"]
+    if state.get("promotion"):
+        metadata["promotion"] = state["promotion"]
     if provider in SOCIAL_PROVIDERS:
         metadata["provider"] = provider
     record_event(user, "trial_" + stage, page="guest_practice", metadata=metadata)

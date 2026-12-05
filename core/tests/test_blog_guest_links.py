@@ -1,10 +1,36 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from core.models import Mission, Subject, UserEvent
+from core.services.trial_cohorts import trial_cohorts
 
 
 class BlogGuestLinksTests(TestCase):
+    def test_allowlisted_utm_survives_start_redirect_and_counts_same_run(self):
+        subject, _ = Subject.objects.get_or_create(code="logistics", defaults={"name": "물류관리사"})
+        course = "물류관리론"
+        for i in range(5):
+            Mission.objects.create(subject=subject, course=course, external_id=f"promo-{i}",
+                title="Example", prompt="Example", question_type="choice_one", correct_answer="1",
+                answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+        url = reverse("guest_practice")
+        params = {"utm_source": "youtube", "utm_medium": "social", "utm_campaign": "guest-five",
+                  "utm_content": "learning", "utm_term": "private@example.invalid"}
+        self.assertFalse(self.client.get(url, dict(params, utm_source="untrusted")).context["promotion_entry_token"])
+        self.assertFalse(self.client.get(url, params, HTTP_SEC_GPC="1").context["promotion_entry_token"])
+        token = self.client.get(url, params).context["promotion_entry_token"]
+        self.assertTrue(token)
+        self.client.post(url, {"action": "start", "subject": subject.code, "course": course, "promotion_entry": token})
+        run = self.client.session["guest_practice"]
+        self.assertEqual(run["promotion"], {"channel": "youtube", "campaign": "guest-five", "content": "learning"})
+        for step in range(5):
+            for action in ("answer", "next"):
+                self.client.post(url, {"action": action, "run_id": run["id"], "step": step, "answer": "1"})
+        today = timezone.localdate()
+        self.assertEqual(trial_cohorts(today, today)["promotion_rows"], [("유튜브", "guest-five", "learning", [1, 1, 1])])
+        self.assertFalse(UserEvent.objects.filter(metadata__icontains="private@example.invalid").exists())
+
     def test_campaign_events_honor_browser_privacy_signals_without_breaking_navigation(self):
         for headers in ({"HTTP_DNT": "1"}, {"HTTP_SEC_GPC": "1"}):
             self.client.cookies.clear()

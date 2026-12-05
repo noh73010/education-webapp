@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from core.models import Attempt, DailyVisit, UserEvent, VisitIPExclusion
 from core.services.analytics import record_event
 from core.services.guest_focus import trial_funnel
-from core.services.trial_analytics import TRIAL_SESSION_KEY, confirm_tax_campaign_arrival, track_trial
+from core.services.trial_analytics import TRIAL_SESSION_KEY, UTM_CHANNELS, confirm_tax_campaign_arrival, track_trial
 from core.services.trial_cohorts import home_resume_summary, tax_campaign_summary, trial_cohorts
 from core.views.guest_practice import BLOG_COURSES, BLOG_REPORT_LABELS, SIZE
 from core.services.visit_stats import (
@@ -43,6 +43,12 @@ def promotion_links(request):
         yield BLOG_REPORT_LABELS[code], request.build_absolute_uri(
             reverse("guest_practice") + "?" + urlencode({"blog": code})
         )
+
+
+def channel_links(request):
+    for (source, medium), (_, label) in UTM_CHANNELS.items():
+        params = {"utm_source": source, "utm_medium": medium, "utm_campaign": "guest-five"}
+        yield label, request.build_absolute_uri(reverse("guest_practice") + "?" + urlencode(params))
 
 
 @never_cache
@@ -163,6 +169,7 @@ def visit_stats(request):
         "blog_rows": [(BLOG_REPORT_LABELS.get(code, name), [counts.get((code, f"blog_guest_{stage}"), 0) for stage in stages] + [reviews[code]])
                       for code, name in BLOG_COURSES.items()],
         "promotion_links": list(promotion_links(request)),
+        "channel_links": list(channel_links(request)),
         "today": daily_visit_report(days=1)[0],
         "yesterday": daily_visit_report(end_day=parse_report_end_day(None) - timedelta(days=1), days=1)[0],
         "selected_day": selected_day,
