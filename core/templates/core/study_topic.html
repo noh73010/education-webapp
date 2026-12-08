@@ -12,6 +12,9 @@
     <p class="guest-eyebrow">공인중개사 · 가입 없이 무료 체험</p>
     <h1>{{ topic.title }}</h1>
     <p>{{ topic.description }}</p>
+    {% if topic_code == 'tax-installments' %}
+      <p><a class="sub-button" href="{% url 'tax_clinic' %}?source={{ entry_source|urlencode }}">분납 조건 비교 3문제</a></p>
+    {% endif %}
     {% if resume.topic == topic_code %}
       {% include 'core/includes/guest_resume_status.html' %}
       <a class="main-button" href="{% url 'guest_practice' %}?resume=topic">{% if resume.finished %}체험 결과 다시 보기{% else %}풀던 문제 이어하기{% endif %}</a>

@@ -7,7 +7,9 @@
 <main class="auth-entry">
   <section class="auth-panel" aria-labelledby="signup-title">
     <header class="auth-panel-heading">
-      {% if trial_save_pending %}
+      {% if tax_clinic_save_pending %}
+        <h1 id="signup-title">분납 복습 저장</h1><p>저장한 문제는 내일부터, 새 사례는 저장한 날로부터 3일 뒤에 풀 수 있어요.</p>
+      {% elif trial_save_pending %}
         <h1 id="signup-title">{% if trial_pending_review_count %}다시 볼 문제 {{ trial_pending_review_count }}개 저장{% else %}오늘 풀이 저장{% endif %}</h1>
         <p>{% if trial_pending_review_count %}{{ trial_save_topic|default:"복습 목록" }} · {{ trial_review_day|date:"n월 j일" }} 복습{% else %}무료 계정을 만들고 오늘 푼 문제를 보관하세요.{% endif %}</p>
       {% else %}

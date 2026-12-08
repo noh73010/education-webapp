@@ -19,6 +19,7 @@ from core.services.subjects import (
 from core.services.access import premium_gating_enabled
 from core.services.content_sources import logistics_source_notices, realtor_source_notices
 from core.services.exam_dates import exam_countdown
+from core.services.tax_clinic import plan_for, plan_status
 
 
 def landing(request):
@@ -56,6 +57,7 @@ def landing(request):
                 break
     return render(request, "core/landing.html", {
         "saved_trial_review": saved_review,
+        "tax_clinic_status": plan_status(plan_for(request.user)),
         "trials": trials,
         "subjects": subjects,
         "resume": guest_resume(request),
@@ -155,6 +157,7 @@ def realtor_home(request):
     return render(request, "core/realtor_home.html", {
         "current_subject": subject,
         "today_review": review_plan(request.user, subject),
+        "tax_clinic_status": plan_status(plan_for(request.user)),
         "saved_trial_review": review_plan(request.user, subject, limit=3, saved_trial=True),
         "weekly_changes": weekly_changes(request.user, subject),
         "study_path": path,

@@ -1,0 +1,18 @@
+{% if tax_clinic_status %}
+<section class="card">
+  <h2>세법 분납 복습</h2>
+  {% if tax_clinic_status.transfer_open and not tax_clinic_status.transfer %}
+    <a class="main-button" href="{% url 'tax_clinic_review' %}?check=transfer">처음 보는 분납 사례 풀기</a>
+  {% elif tax_clinic_status.review_open and not tax_clinic_status.review %}
+    <a class="main-button" href="{% url 'tax_clinic_review' %}">저장한 분납 문제 다시 풀기</a>
+  {% elif tax_clinic_status.transfer %}
+    <a href="{% url 'tax_clinic_review' %}?check=transfer">분납 새 사례 결과 보기</a>
+  {% elif tax_clinic_status.review %}
+    <p>새 사례는 {{ tax_clinic_status.transfer_day|date:"n월 j일" }}부터 풀 수 있어요.</p>
+    <a href="{% url 'tax_clinic_review' %}">같은 문제 복습 결과 보기</a>
+  {% else %}
+    <p>같은 문제 복습은 {{ tax_clinic_status.review_day|date:"n월 j일" }}에 열려요.</p>
+    <a href="{% url 'tax_clinic_review' %}">복습 일정 보기</a>
+  {% endif %}
+</section>
+{% endif %}

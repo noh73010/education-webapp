@@ -92,6 +92,14 @@
     </tbody></table></div>
   </section>
   <section class="card">
+    <h2>세법 분납 조건 비교 3문제</h2>
+    {% with counts=trial_cohorts.clinic_counts %}
+    <p>시작 {{ counts.start|default:0 }} · 첫 제출 {{ counts.first_answer|default:0 }} · 완료 {{ counts.complete|default:0 }} · 복습 저장 {{ counts.saved|default:0 }}</p>
+    <p>같은 문제 복습 제출 {{ counts.clinic_review|default:0 }} · 새 사례 제출 {{ counts.clinic_transfer|default:0 }}</p>
+    {% endwith %}
+    <p class="meta-text">선택 기간에 시작한 체험 기준이에요. 나중에 제출한 복습과 새 사례도 같은 체험에 연결합니다.</p>
+  </section>
+  <section class="card">
     <h2>네이버 배포용 세법 분납 링크</h2>
     <p>도착 {{ tax_campaign.arrivals }}건 · 체험 시작 {{ tax_campaign.started }}건{% if tax_campaign.start_rate != None %} · 시작률 {{ tax_campaign.start_rate }}%{% endif %}</p>
     <p class="meta-text">전용 링크를 열고 화면 표시를 확인한 비회원 브라우저 세션을 하루 한 번 셉니다. 같은 날 해당 화면에서 체험을 여러 번 시작해도 1건으로 집계합니다.</p>

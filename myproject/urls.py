@@ -1,3 +1,4 @@
+from core.views.tax_clinic import tax_clinic, tax_clinic_review
 from core.views.study_plan import study_plan, study_plan_start
 from django.contrib import admin
 from django.urls import include, path
@@ -73,6 +74,8 @@ urlpatterns = [
     path("review/calendar/", review_calendar, name="review_calendar"),
     path("study-cards/<slug:topic>/", study_card, name="study_card"),
     path("study-topics/<slug:topic>/", study_topic, name="study_topic"),
+    path("study-topics/tax-installments/clinic/", tax_clinic, name="tax_clinic"),
+    path("study-topics/tax-installments/clinic/review/", tax_clinic_review, name="tax_clinic_review"),
     path("content-corrections/<int:mission_id>/practice/", corrected_question, name="corrected_question"),
     path("content-corrections/", content_corrections, name="content_corrections"),
     path("analytics/guest-visit/", confirm_guest_visit, name="confirm_guest_visit"),

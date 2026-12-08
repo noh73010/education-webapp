@@ -37,6 +37,7 @@ def promotion_links(request):
         ("realtor-post-224485302550", "land_readjustment", "224485302550"),
         ("logistics-post-224375966307", "reorder_point", "224375966307"),
     )
+    yield "네이버 · 세법 분납 조건 비교 3문제", request.build_absolute_uri(reverse("tax_clinic") + "?source=naver")
     yield "네이버 · 세법 분납 실험", request.build_absolute_uri(
         reverse("study_topic", args=["tax-installments"]) + "?" + urlencode({"source": "naver", "campaign": TAX_CAMPAIGN})
     )

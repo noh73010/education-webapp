@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}세법 분납 복습 | 합격한걸음{% endblock %}
+{% block body_class %}guest-page{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}">{% endblock %}
+{% block content %}
+<main class="page-shell compact-page guest-practice">
+<section class="card guest-practice-card">
+  <p class="guest-eyebrow">공인중개사 · 세법 분납</p>
+  <h1 class="section-title">{% if transfer %}새 사례로 확인{% else %}저장한 문제 다시 풀기{% endif %}</h1>
+  {% if question %}
+    {% include 'core/includes/tax_clinic_question.html' %}
+    {% if outcome %}
+      {% include 'core/includes/tax_clinic_feedback.html' %}
+      {% if transfer %}<p>시간이 지난 뒤 처음 제시된 사례의 금액과 기간을 각각 기록했어요.</p>{% else %}<p>같은 문제의 복습 결과를 저장했어요.</p>{% endif %}
+    {% else %}
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="plan" value="{{ plan.pk }}">
+        {% include 'core/includes/tax_clinic_options.html' %}
+        <button class="main-button" type="submit">답안 제출</button>
+      </form>
+    {% endif %}
+  {% elif transfer and not status.review %}
+    <p>저장한 문제를 먼저 풀어 주세요.</p>
+    <p><a class="sub-button" href="{% url 'tax_clinic_review' %}">같은 문제 복습 열기</a></p>
+  {% elif transfer %}
+    <p>{{ status.transfer_day|date:"n월 j일" }}부터 새 사례가 열려요.</p>
+  {% else %}
+    <p>저장했어요. {{ status.review_day|date:"n월 j일" }}부터 같은 문제를 다시 풀 수 있어요.</p>
+  {% endif %}
+  {% if not transfer and status.review %}
+    {% if status.transfer_open %}<p><a class="main-button" href="{% url 'tax_clinic_review' %}?check=transfer">{% if status.transfer %}새 사례 결과 보기{% else %}처음 보는 사례 풀기{% endif %}</a></p>
+    {% else %}<p>새 사례는 {{ status.transfer_day|date:"n월 j일" }}부터 풀 수 있어요.</p>{% endif %}
+  {% endif %}
+  <p><a href="{% url 'landing' %}">홈으로</a></p>
+</section>
+</main>
+{% endblock %}

@@ -1,10 +1,11 @@
 """Count stages for the same runs, grouped by the date each run started."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import timedelta
 
 from django.utils import timezone
 from core.models import Attempt, UserEvent
 from core.services.study_topics import TOPICS
+from core.services.tax_clinic import TOPIC as TAX_CLINIC_TOPIC
 from core.services.trial_analytics import SOCIAL_PROVIDERS, SOCIAL_STAGES, TAX_CAMPAIGN, UTM_CHANNELS, UTM_CAMPAIGNS, UTM_CONTENTS
 
 STAGES = ('start', 'first_answer', 'complete', 'followup_answer', 'save_click', 'auth_arrival', 'auth_success', 'auth_return', 'saved')
@@ -21,7 +22,7 @@ def trial_cohorts(start, end):
             if runs[run]['topic'] == 'tax-installments' and event.metadata.get('campaign_arrival'):
                 runs[run]['source'] = 'naver-tax-split'
     provider_runs = defaultdict(set)
-    for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES + SOCIAL_STAGES],
+    for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES + SOCIAL_STAGES + ("clinic_review", "clinic_transfer")],
                                          metadata__run__in=list(runs)).order_by('created_at'):
         run = runs[event.metadata['run']]
         if event.created_at >= run['start']:
@@ -53,7 +54,7 @@ def trial_cohorts(start, end):
     rows = []
     for (code, source, experience), members in sorted(topics.items()):
         counts = [sum(stage in run['stages'] for run in members) for stage in STAGES]
-        rows.append({'label': TOPICS.get(code, {}).get('title', '일반 체험·기존 기록'), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'naver-tax-split': '네이버 세법 분납 전용 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
+        rows.append({'label': ('세법 분납 조건 비교 3문제' if code == TAX_CLINIC_TOPIC else TOPICS.get(code, {}).get('title', '일반 체험·기존 기록')), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'naver-tax-split': '네이버 세법 분납 전용 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
                      'save_rate': round(counts[-1] / len(members) * 100, 1),
                      'eligible': sum(run.get('eligible', False) for run in members),
                      'reviewed': sum(run.get('reviewed', False) for run in members)})
@@ -71,7 +72,10 @@ def trial_cohorts(start, end):
                        [sum(stage in run['stages'] for run in members)
                         for stage in ('start', 'first_answer', 'complete')])
                       for (channel, campaign, content), members in sorted(promotion_groups.items())]
-    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows, 'promotion_rows': promotion_rows}
+    clinic_counts = Counter(stage for run in runs.values() if run['topic'] == TAX_CLINIC_TOPIC
+                           for stage in run['stages'])
+    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows, 'promotion_rows': promotion_rows,
+            'clinic_counts': dict(clinic_counts)}
 
 
 def promotion_arrival_summary(start, end):

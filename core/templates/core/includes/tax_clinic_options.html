@@ -1,0 +1,7 @@
+<fieldset class="guest-choices"><legend>금액과 기간을 고르세요</legend>
+  {% for value, amount, deadline in question.choices %}
+  <label class="guest-choice"><input type="radio" name="answer" value="{{ value }}" required>
+    <span>{{ amount }}만 원 · {{ deadline }}개월 이내</span>
+  </label>
+  {% endfor %}
+</fieldset>

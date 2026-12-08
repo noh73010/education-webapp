@@ -17,7 +17,8 @@
 {% block content %}
 
 <main class="landing-main">
-{% include 'core/includes/saved_trial_review.html' %}
+{% include 'core/includes/tax_clinic_home.html' %}
+  {% include 'core/includes/saved_trial_review.html' %}
 <div class="landing-entry-grid">
   <section class="landing-hero" aria-labelledby="landing-title">
     <div class="landing-copy">
@@ -57,6 +58,7 @@
     <div class="landing-topic-links">
       <a class="sub-button" href="{% url 'study_topic' 'civil-cancellation' %}">민법 · 무효와 취소</a>
       <a class="sub-button" href="{% url 'study_topic' 'public-law-bcr' %}">공법 · 건폐율과 지역별 조건</a>
+      <a class="sub-button" href="{% url 'tax_clinic' %}?source=home">세법 · 분납 조건 비교 3문제</a>
       <a class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a>
     </div>
   </section>

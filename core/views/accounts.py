@@ -15,10 +15,13 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from core.forms import SignupForm
 from core.models import UserAccess
 from core.services.analytics import record_event
+from core.services.tax_clinic import SESSION_KEY as TAX_CLINIC_SESSION
 from core.services.trial_analytics import pending_trial_save, track_trial
 
 
 def trial_save_context(request, next_url):
+    if next_url == reverse("tax_clinic") and request.session.get(TAX_CLINIC_SESSION, {}).get("pending_save"):
+        return {"tax_clinic_save_pending": True}
     state = pending_trial_save(request)
     if not state or next_url != reverse("guest_practice"):
         return {}
