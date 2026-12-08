@@ -2,9 +2,9 @@
 {% load static %}
 {% block title %}세법 분납 조건 비교 3문제 | 합격한걸음{% endblock %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1">{% endblock %}
 {% block content %}
-<main class="page-shell compact-page guest-practice">
+<main class="page-shell compact-page guest-practice tax-clinic">
 <section class="card guest-practice-card">
   <p class="guest-eyebrow">공인중개사 · 부동산세법</p>
   <h1 class="section-title">세법 분납 조건 비교</h1>
@@ -14,9 +14,13 @@
       <input type="hidden" name="source" value="{{ source|default_if_none:'' }}">
       <button class="main-button" name="action" value="start">가입 없이 3문제 풀기</button>
     </form>
-    <p><a href="{% url 'study_topic' 'tax-installments' %}">세법 5문제 체험 보기</a></p>
+    <p class="tax-clinic-note">로그인 없이 채점과 해설까지 볼 수 있어요. 채점하면 적용 근거도 확인할 수 있어요.</p>
+    <div class="first-visit-links">
+      <a href="{% url 'content_sources' %}">출처 및 검수 안내</a>
+      <a href="{% url 'study_topic' 'tax-installments' %}">세법 5문제 체험 보기</a>
+    </div>
   {% elif question %}
-    <p>문제 {{ run.step|add:1 }} / {{ size }}</p>
+    <p class="tax-clinic-note">사례 {{ run.step|add:1 }} / {{ size }}</p>
     <progress class="guest-progress" value="{{ run.step|add:1 }}" max="{{ size }}" aria-label="진행 상황"></progress>
     {% include 'core/includes/tax_clinic_question.html' %}
     <form method="post">
@@ -31,21 +35,33 @@
     </form>
   {% else %}
     <h2>이번에 확인한 판단</h2>
-    <p>분납액 <strong>{{ amount_score }}/{{ size }}</strong> · 분납기간 <strong>{{ term_score }}/{{ size }}</strong></p>
-    <p>{% if amount_score < size and term_score < size %}금액과 기간을 한 가지씩 나눠 다시 확인해 보세요.
-       {% elif term_score < size %}분납액은 모두 맞혔어요. 세목에 따라 달라지는 분납기간을 다시 확인해 보세요.
-       {% elif amount_score < size %}분납기간은 모두 맞혔어요. 납부세액에서 분납 한도를 계산하는 부분을 다시 확인해 보세요.
-       {% else %}세 사례 모두에서 금액과 기간을 맞혔어요. 며칠 뒤 다른 사례에서도 구분할 수 있는지 확인할 수 있어요.{% endif %}</p>
-    <details><summary>사례별 내 답과 근거</summary>
-      {% for outcome in outcomes %}<h3>{{ outcome.question.tax }} {{ outcome.question.total }}만 원</h3>{% include 'core/includes/tax_clinic_feedback.html' %}{% endfor %}
-    </details>
+    <dl class="tax-clinic-scores">
+      <div><dt>분납액</dt><dd><strong>{{ amount_score }}/{{ size }}</strong> 정답</dd></div>
+      <div><dt>분납기간</dt><dd><strong>{{ term_score }}/{{ size }}</strong> 정답</dd></div>
+    </dl>
+    {% if amount_missed or term_missed %}
+      <p>이번 {{ size }}문제에서 {% if amount_missed %}{{ amount_missed }}문제의 분납액{% endif %}{% if amount_missed and term_missed %}, {% endif %}{% if term_missed %}{{ term_missed }}문제의 분납기간{% endif %}을 정답과 다르게 골랐어요.</p>
+    {% else %}
+      <p>이번 {{ size }}문제에서 분납액과 분납기간을 모두 맞혔어요.</p>
+    {% endif %}
+    <section class="tax-clinic-recap" aria-labelledby="tax-clinic-recap-title">
+      <h3 id="tax-clinic-recap-title">사례별 내 답과 근거</h3>
+      {% for outcome in outcomes %}
+        <details>
+          <summary>사례 {{ outcome.question.number }} · {{ outcome.question.tax }} {{ outcome.question.total }}만 원{% if not outcome.amount_ok or not outcome.term_ok %} <strong>다시 볼 해설</strong>{% endif %}</summary>
+          {% include 'core/includes/tax_clinic_feedback.html' %}
+        </details>
+      {% endfor %}
+    </section>
     {% if plan %}
+      <p>계정에 저장한 분납 복습이 있어요.</p>
       <a class="main-button" href="{% url 'tax_clinic_review' %}">저장한 분납 복습 열기</a>
     {% else %}
-      <p>내일 같은 문제를 다시 풀고, 저장한 날로부터 3일 뒤에는 해설 없이 새 사례로 확인할 수 있어요.</p>
+      <h3>분납 복습 저장</h3>
+      {% include 'core/includes/tax_clinic_schedule.html' %}
       <form id="tax-clinic-save" method="post"{% if user.is_authenticated and run.pending_save %} data-save-on-return{% endif %}>
         {% include 'core/includes/tax_clinic_run_fields.html' %}
-        <button class="main-button" name="action" value="save">{% if user.is_authenticated %}분납 복습 저장{% else %}로그인하고 분납 복습 저장{% endif %}</button>
+        <button class="main-button" name="action" value="save">{% if user.is_authenticated %}분납 복습 저장{% else %}로그인하고 복습 저장{% endif %}</button>
       </form>
       {% if user.is_authenticated and run.pending_save %}
       <script>const form = document.getElementById('tax-clinic-save'); if (form.requestSubmit) form.requestSubmit(form.querySelector('button'));</script>

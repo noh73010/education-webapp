@@ -194,3 +194,31 @@ body.landing-page .landing-topics .landing-topic-links a { justify-content: flex
 body.landing-page .landing-topics .landing-topic-links a:hover { background: var(--fv-tint); }
 body.landing-page .landing-topics h2, body.landing-page .landing-save-preview h2, body.guest-page .public-topic h1, body.guest-page .public-topic h2 { color: var(--fv-ink); }
 body.guest-page .guest-progress::-webkit-progress-bar { background: #e7eee7; }
+
+.first-visit-links { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.first-visit-links a,
+.tax-clinic .tax-clinic-basis a,
+.tax-clinic .tax-clinic-report a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fv-green);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+body.guest-page .tax-clinic .tax-clinic-note { color: var(--fv-muted); margin-bottom: 8px; }
+.tax-clinic .tax-clinic-basis { margin: 12px 0 0; padding-top: 6px; border-top: 1px solid #cbdcd0; }
+.tax-clinic-basis strong { display: block; font-size: 14px; }
+.tax-clinic-basis a { margin-right: 12px; }
+.tax-clinic .tax-clinic-report { margin: 0 0 12px; }
+.tax-clinic-scores { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tax-clinic-scores div { flex: 1 1 110px; padding: 10px 14px; border-radius: 10px; background: var(--fv-tint); }
+.tax-clinic-scores dt { font-size: 14px; color: var(--fv-muted); }
+.tax-clinic-scores dd { margin: 2px 0 0; color: var(--fv-ink); }
+.tax-clinic-recap { margin: 22px 0; padding-bottom: 10px; border-bottom: 1px solid #dce5dc; }
+.tax-clinic-recap h3 { margin-bottom: 6px; }
+.tax-clinic-recap details + details { border-top: 1px solid #dce5dc; }
+.tax-clinic-recap summary { box-sizing: border-box; min-height: 44px; padding: 10px 0; cursor: pointer; }
+.tax-clinic-recap summary strong { display: inline-block; margin-left: 4px; color: var(--fv-green); font-size: 13px; }
+.tax-clinic :is(a, button, summary, label) { scroll-margin-bottom: 100px; }

@@ -2,9 +2,9 @@
 {% load static %}
 {% block title %}세법 분납 복습 | 합격한걸음{% endblock %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1">{% endblock %}
 {% block content %}
-<main class="page-shell compact-page guest-practice">
+<main class="page-shell compact-page guest-practice tax-clinic">
 <section class="card guest-practice-card">
   <p class="guest-eyebrow">공인중개사 · 세법 분납</p>
   <h1 class="section-title">{% if transfer %}새 사례로 확인{% else %}저장한 문제 다시 풀기{% endif %}</h1>
@@ -21,7 +21,7 @@
       </form>
     {% endif %}
   {% elif transfer and not status.review %}
-    <p>저장한 문제를 먼저 풀어 주세요.</p>
+    <p>같은 문제 복습을 마치면 {{ status.transfer_day|date:"n월 j일" }}부터 새 사례를 풀 수 있어요.</p>
     <p><a class="sub-button" href="{% url 'tax_clinic_review' %}">같은 문제 복습 열기</a></p>
   {% elif transfer %}
     <p>{{ status.transfer_day|date:"n월 j일" }}부터 새 사례가 열려요.</p>

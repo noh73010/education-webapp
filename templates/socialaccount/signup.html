@@ -2,11 +2,12 @@
 {% load static %}
 {% block title %}소셜 로그인 확인{% endblock %}
 {% block body_class %}guest-page auth-page auth-login-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=public-entry-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=review-trust-1">{% endblock %}
 
 {% block content %}
 <main class="auth-entry">
   <section class="auth-panel">
+    {% url 'tax_clinic' as clinic_url %}
     {% if account.provider == 'naver' %}
       <p class="eyebrow">네이버 인증 완료</p>
     {% elif account.provider == 'google' %}
@@ -20,19 +21,23 @@
     {% if form.has_existing_email %}
       <h1 class="section-title">이미 사용 중인 회원 정보예요</h1>
       <p>소셜 인증은 정상적으로 완료됐지만, 같은 이메일을 사용하는 회원이 이미 있습니다.</p>
-      <p>기존 로그인 방법으로 먼저 로그인한 뒤 <strong>계정 관리 → 로그인 방법</strong>에서 지금 인증한 계정을 연결해 주세요. 학습 기록도 그대로 유지됩니다.</p>
+      <p>기존 로그인 방법으로 먼저 로그인해 주세요. 로그인 후 <strong>계정 관리 → 로그인 방법</strong>에서 지금 인증한 계정을 연결할 수 있어요.</p>
       <div class="auth-support-actions">
-        <a class="main-button" href="{% url 'login' %}?next={% url 'account_settings' %}">기존 계정으로 로그인</a>
-        <a class="sub-button" href="{% url 'login' %}{% if request.session.guest_practice.save_after_login %}?next={% url 'guest_practice' %}{% endif %}">다른 소셜 계정으로 다시 시도</a>
+        <a class="main-button" href="{% url 'login' %}?next={% if form.sociallogin.state.next == clinic_url %}{{ clinic_url }}{% else %}{% url 'account_settings' %}{% endif %}">기존 계정으로 로그인</a>
+        <a class="sub-button" href="{% url 'login' %}{% if form.sociallogin.state.next == clinic_url %}?next={{ clinic_url }}{% elif request.session.guest_practice.save_after_login %}?next={% url 'guest_practice' %}{% endif %}">다른 소셜 계정으로 다시 시도</a>
       </div>
     {% else %}
       <h1 class="section-title">필요한 계정 정보를 받지 못했어요</h1>
       <p>별도의 아이디나 이메일을 다시 입력받지 않습니다. 소셜 계정에서 이메일 제공에 동의한 뒤 다시 시도해 주세요.</p>
       <div class="auth-support-actions">
-        <a class="main-button" href="{% url 'login' %}{% if request.session.guest_practice.save_after_login %}?next={% url 'guest_practice' %}{% endif %}">로그인 화면으로 돌아가기</a>
+        <a class="main-button" href="{% url 'login' %}{% if form.sociallogin.state.next == clinic_url %}?next={{ clinic_url }}{% elif request.session.guest_practice.save_after_login %}?next={% url 'guest_practice' %}{% endif %}">로그인 화면으로 돌아가기</a>
       </div>
     {% endif %}
-    {% include 'registration/includes/guest_auth_link.html' %}
+    {% if form.sociallogin.state.next == clinic_url %}
+      {% include 'registration/includes/guest_auth_link.html' with tax_clinic_save_pending=True %}
+    {% else %}
+      {% include 'registration/includes/guest_auth_link.html' %}
+    {% endif %}
   </section>
 </main>
 {% endblock %}

@@ -23,7 +23,7 @@ def trial_cohorts(start, end):
                 runs[run]['source'] = 'naver-tax-split'
     provider_runs = defaultdict(set)
     for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES + SOCIAL_STAGES + ("clinic_review", "clinic_transfer")],
-                                         metadata__run__in=list(runs)).order_by('created_at'):
+                                         metadata__run__in=list(runs)).order_by('created_at', 'pk'):
         run = runs[event.metadata['run']]
         if event.created_at >= run['start']:
             stage = event.event_type.removeprefix('trial_')
@@ -32,6 +32,13 @@ def trial_cohorts(start, end):
                 provider_runs[(provider, stage)].add(event.metadata['run'])
             else:
                 run['stages'].add(stage)
+                if run['topic'] == TAX_CLINIC_TOPIC:
+                    day = timezone.localtime(event.created_at).date()
+                    if stage == 'saved':
+                        run.setdefault('clinic_saved_day', day)
+                    elif stage == 'clinic_review' and 'clinic_saved_day' in run:
+                        if day == run['clinic_saved_day'] + timedelta(days=1):
+                            run['stages'].add('clinic_next_day_review')
     saves = UserEvent.objects.filter(event_type__in=('guest_practice_saved', 'guest_first_saved'), metadata__run__in=list(runs), user__isnull=False).order_by('created_at', 'pk')
     saved_runs = set()
     for save in saves:

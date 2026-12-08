@@ -28,6 +28,18 @@ SOURCES = (
 )
 
 
+def trial_context(run):
+    return {"id": run["id"], "topic": TOPIC, "entry_mode": "clinic",
+            "subject": "realtor", "entry_source": run["source"]}
+
+
+def pending_trial(request):
+    run = request.session.get(SESSION_KEY) or {}
+    if run.get("version") == VERSION and run.get("pending_save") and run.get("step") == EXERCISE_SIZE:
+        return trial_context(run)
+    return None
+
+
 def question(case):
     tax, total, months = CASES[case]
     upper_band = total > 500
@@ -36,7 +48,9 @@ def question(case):
     if case in (1, 3):
         amounts.reverse()
     pairs = [(amount, deadline) for deadline in (3, 6) for amount in amounts]
-    return {"tax": tax, "total": total, "months": months, "maximum": maximum, "upper_band": upper_band,
+    return {"number": case + 1, "version": VERSION,
+            "sources": SOURCES[2:] if tax == "종합부동산세" else SOURCES[:2],
+            "tax": tax, "total": total, "months": months, "maximum": maximum, "upper_band": upper_band,
             "choices": [(i, amount, deadline) for i, (amount, deadline) in enumerate(pairs)]}
 
 

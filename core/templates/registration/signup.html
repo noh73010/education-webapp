@@ -1,14 +1,16 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% block body_class %}guest-page auth-page auth-login-page auth-signup-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_signup.css' %}?v=20261201-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1"><link rel="stylesheet" href="{% static 'core/auth_login.css' %}?v=review-trust-1"><link rel="stylesheet" href="{% static 'core/auth_signup.css' %}?v=review-trust-1">{% endblock %}
 {% block title %}회원가입 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="auth-entry">
   <section class="auth-panel" aria-labelledby="signup-title">
     <header class="auth-panel-heading">
       {% if tax_clinic_save_pending %}
-        <h1 id="signup-title">분납 복습 저장</h1><p>저장한 문제는 내일부터, 새 사례는 저장한 날로부터 3일 뒤에 풀 수 있어요.</p>
+        <p class="auth-context">공인중개사 · 세법 분납 조건 비교</p>
+        <h1 id="signup-title">분납 복습 저장</h1>
+        {% include 'core/includes/tax_clinic_schedule.html' %}
       {% elif trial_save_pending %}
         <h1 id="signup-title">{% if trial_pending_review_count %}다시 볼 문제 {{ trial_pending_review_count }}개 저장{% else %}오늘 풀이 저장{% endif %}</h1>
         <p>{% if trial_pending_review_count %}{{ trial_save_topic|default:"복습 목록" }} · {{ trial_review_day|date:"n월 j일" }} 복습{% else %}무료 계정을 만들고 오늘 푼 문제를 보관하세요.{% endif %}</p>
@@ -45,15 +47,11 @@
           {% if field.errors %}<div class="auth-field-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
         </div>
       {% endfor %}
-      <button type="submit" class="main-button auth-submit">무료 계정 만들기 <span aria-hidden="true">→</span></button>
+      <button type="submit" class="main-button auth-submit">{% if tax_clinic_save_pending %}가입하고 복습 저장{% else %}무료 계정 만들기{% endif %} <span aria-hidden="true">→</span></button>
       <p class="auth-data-note">아이디 가입에는 아이디와 비밀번호만 사용합니다.</p>
     </form>
     <p class="auth-signup">이미 계정이 있나요? <a class="signup-login-link" href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">로그인하기</a></p>
-    <footer class="auth-policy-links" aria-label="서비스 및 개인정보 안내">
-      <a href="{% url 'service_info' %}">서비스 소개</a>
-      <a href="{% url 'privacy_info' %}">개인정보 안내</a>
-      <a href="{% url 'inquiry' %}">문의하기</a>
-    </footer>
+    {% include 'registration/includes/auth_policy_links.html' %}
   </section>
 </main>
 <script src="{% static 'core/auth_login.js' %}?v=20261201-1" defer></script>

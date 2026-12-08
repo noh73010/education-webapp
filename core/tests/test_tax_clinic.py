@@ -5,7 +5,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from core.models import UserEvent
+from core.models import Inquiry, UserEvent
 from core.services import tax_clinic as clinic
 from core.services.trial_cohorts import trial_cohorts
 
@@ -27,11 +27,19 @@ class TaxClinicTests(TestCase):
             self.assertContains(pending, "답안 제출")
             self.assertNotContains(pending, "470만 원")
             self.assertNotContains(pending, "정답 ")
+            self.assertNotContains(pending, "적용 근거")
             self.client.post(url, {**fields, "action": "answer", "answer": answer})
+            feedback = self.client.get(url)
+            self.assertContains(feedback, "적용 근거")
+            if step == 1:
+                self.assertContains(feedback, "종합부동산세 분납 안내")
+                self.assertNotContains(feedback, "지방세법 제118조")
             self.client.post(url, {**fields, "action": "next"})
         result = self.client.get(url)
         self.assertEqual(result.context["amount_score"], 3)
         self.assertEqual(result.context["term_score"], 2)
+        self.assertContains(result, "이번 3문제에서 1문제의 분납기간을 정답과 다르게 골랐어요.")
+        self.assertContains(result, "다시 볼 해설", count=1)
         return {"run": run, "step": clinic.EXERCISE_SIZE, "action": "save"}
 
     def test_result_save_and_delayed_private_transfer(self):
@@ -40,7 +48,12 @@ class TaxClinicTests(TestCase):
         review = reverse("tax_clinic_review")
         response = self.client.post(url, fields)
         self.assertEqual(response.status_code, 302)
-        self.assertContains(self.client.get(response["Location"]), "분납 복습 저장")
+        login = self.client.get(response["Location"])
+        self.assertContains(login, "분납 복습 저장")
+        self.assertContains(login, "같은 문제 복습을 마치면 저장일 기준 3일 뒤부터")
+        self.assertContains(login, "개인정보 안내")
+        signup = self.client.get(reverse("signup"), {"next": url})
+        self.assertContains(signup, "같은 문제 복습을 마치면 저장일 기준 3일 뒤부터")
         self.assertTrue(self.client.session[clinic.SESSION_KEY]["pending_save"])
         user = get_user_model().objects.create_user("clinic-user")
         self.client.force_login(user)
@@ -62,8 +75,21 @@ class TaxClinicTests(TestCase):
         self.client.post(transfer, {"plan": saved.pk, "answer": 0})
         self.assertEqual(UserEvent.objects.get(user=user, event_type=clinic.TRANSFERRED).metadata["answer"], 1)
         counts = trial_cohorts(timezone.localdate(), timezone.localdate())["clinic_counts"]
-        self.assertEqual([counts[key] for key in ("start", "first_answer", "complete", "saved",
-                                                 "clinic_review", "clinic_transfer")], [1] * 6)
+        self.assertEqual([counts[key] for key in ("start", "first_answer", "complete", "save_click",
+                                                 "auth_arrival", "auth_success", "saved",
+                                                 "clinic_review", "clinic_transfer")], [1] * 9)
         other = get_user_model().objects.create_user("other-clinic-user")
         self.client.force_login(other)
         self.assertRedirects(self.client.get(transfer), url)
+
+
+    def test_clinic_report_preserves_case_version(self):
+        fields = {"inquiry_type": "bug", "contact": "guest@example.com", "message": "분납기간 확인 요청"}
+        url = reverse("inquiry")
+        report = f"{url}?clinic_case=2&clinic_version={clinic.VERSION}"
+        self.assertContains(self.client.get(report), "세법 분납 조건 비교, 사례 2")
+        self.assertRedirects(self.client.post(report, fields), reverse("inquiry_done"))
+        self.assertEqual(Inquiry.objects.get().message,
+                         f"[세법 분납 조건 비교 · 사례 2 · 버전 {clinic.VERSION}]\n분납기간 확인 요청")
+        stale = f"{url}?clinic_case=2&clinic_version={clinic.VERSION + 1}"
+        self.assertNotContains(self.client.get(stale), "제보 대상")

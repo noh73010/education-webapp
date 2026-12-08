@@ -44,3 +44,12 @@ body.auth-login-page .auth-panel-heading .auth-guest-link {
   .auth-panel-heading { margin-bottom: 15px; }
   .auth-panel-heading h1 { margin-top: 12px; }
 }
+
+.auth-panel-heading .auth-context { color: #245c4d; font-weight: 650; }
+.auth-panel-heading .auth-context + h1 { margin-top: 6px; }
+.auth-panel-heading .tax-clinic-schedule { text-align: left; margin: 0 auto; max-width: 33ch; }
+.auth-policy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin-top: 12px; }
+body.auth-login-page .auth-policy-links a { display: inline-flex; align-items: center; min-height: 44px; color: #245c4d; font-size: 13px; text-underline-offset: 3px; }
+.auth-social .auth-continue-note { margin-bottom: 12px; line-height: 1.6; }
+body.auth-login-page .auth-continue-note a { color: #245c4d; text-underline-offset: 3px; }
+.auth-panel :is(input, a, button) { scroll-margin-bottom: 100px; }

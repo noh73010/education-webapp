@@ -10,6 +10,7 @@ from django.urls import reverse
 
 from core.models import UserAccess
 from core.services.analytics import record_event
+from core.services.tax_clinic import pending_trial as pending_tax_clinic
 from core.services.trial_analytics import SOCIAL_PROVIDERS, pending_trial_save, track_trial
 
 
@@ -18,10 +19,12 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
 
     def generate_state_param(self, state):
         request = self.request
-        if (request and request.resolver_match and request.resolver_match.url_name
-                and request.method == "POST" and state.get("next") == reverse("guest_practice")):
+        if request and request.resolver_match and request.resolver_match.url_name and request.method == "POST":
             provider = request.resolver_match.url_name.removesuffix("_login")
-            trial = pending_trial_save(request)
+            target = state.get("next")
+            trial = pending_tax_clinic(request) if target == reverse("tax_clinic") else (
+                pending_trial_save(request) if target == reverse("guest_practice") else None
+            )
             if provider in SOCIAL_PROVIDERS and trial and state.get("process") == "login":
                 state["trial_run"] = trial["id"]
                 track_trial(request, trial, "auth_provider_start", provider=provider)
@@ -47,7 +50,7 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
                 and url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()})):
             target = ""
         cancelled = error == AuthError.CANCELLED
-        trial = pending_trial_save(request)
+        trial = pending_tax_clinic(request) if target == reverse("tax_clinic") else pending_trial_save(request)
         provider_id = getattr(provider, "id", None)
         if provider_id in SOCIAL_PROVIDERS and trial and state.get("trial_run") == trial["id"]:
             track_trial(request, trial, "auth_cancelled" if cancelled else "auth_error", provider=provider_id)

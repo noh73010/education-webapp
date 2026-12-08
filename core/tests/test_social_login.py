@@ -12,6 +12,7 @@ from django.utils import timezone
 from core.adapters import SocialAccountAdapter
 from core.forms import SocialSignupForm
 from core.models import UserAccess, UserEvent
+from core.services import tax_clinic
 from core.services.trial_cohorts import trial_cohorts
 
 
@@ -222,6 +223,25 @@ class SocialLoginTests(TestCase):
                 replay = self.client.get(reverse(f'{provider}_callback'), {'state': state, 'error': 'access_denied'}, follow=True)
                 self.assertContains(replay, '소셜 로그인을 완료하지 못했어요')
         self.assertEqual(User.objects.count(), before)
+
+    @override_settings(**SOCIAL_PROVIDER_SETTINGS)
+    def test_cancelled_provider_reopens_clinic_login_with_the_result_intact(self):
+        url = reverse("tax_clinic")
+        run = {"id": "clinic-cancel", "version": tax_clinic.VERSION, "source": "home",
+               "step": tax_clinic.EXERCISE_SIZE, "answers": [0, 1, 0], "pending_save": True}
+        session = self.client.session
+        session[tax_clinic.SESSION_KEY] = run
+        session.save()
+
+        start = self.client.post(reverse("google_login"), {"next": url})
+        state = parse_qs(urlparse(start["Location"]).query)["state"][0]
+        callback = self.client.get(reverse("google_callback"), {"state": state, "error": "access_denied"}, follow=True)
+        self.assertContains(callback, "소셜 로그인을 취소했어요")
+        self.assertContains(callback, "분납 체험으로 돌아가기")
+        self.assertContains(self.client.get(url), "다시 볼 해설", count=1)
+        self.assertEqual(self.client.session[tax_clinic.SESSION_KEY], run)
+        self.assertTrue(UserEvent.objects.filter(event_type="trial_auth_cancelled",
+                                                metadata__run=run["id"], metadata__provider="google").exists())
 
     @override_settings(**SOCIAL_PROVIDER_SETTINGS)
     def test_social_error_never_redirects_to_external_next(self):

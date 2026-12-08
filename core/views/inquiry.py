@@ -10,10 +10,16 @@ from core.models import Inquiry
 from core.services.analytics import record_event
 from core.services.access import premium_gating_enabled
 from core.services.inquiry_access import is_inquiry_owner
+from core.services.tax_clinic import CASES, VERSION
 
 
 def inquiry(request):
     gating_enabled = premium_gating_enabled()
+    clinic_case = request.GET.get("clinic_case")
+    clinic_report = (
+        request.GET.get("clinic_version") == str(VERSION)
+        and clinic_case in {str(number) for number in range(1, len(CASES) + 1)}
+    )
     if request.method == "POST":
         form = InquiryForm(
             request.POST,
@@ -22,6 +28,9 @@ def inquiry(request):
         )
         if form.is_valid():
             inquiry_obj = form.save(commit=False)
+            if clinic_report:
+                inquiry_obj.inquiry_type = "bug"
+                inquiry_obj.message = f"[세법 분납 조건 비교 · 사례 {clinic_case} · 버전 {VERSION}]\n{inquiry_obj.message}"
             if request.user.is_authenticated:
                 inquiry_obj.user = request.user
             inquiry_obj.save()
@@ -34,10 +43,15 @@ def inquiry(request):
             )
             return redirect("inquiry_done")
     else:
-        form = InquiryForm(premium_gating_enabled=gating_enabled, user=request.user)
+        form = InquiryForm(
+            initial={"inquiry_type": "bug"} if clinic_report else None,
+            premium_gating_enabled=gating_enabled,
+            user=request.user,
+        )
 
     return render(request, "core/inquiry_form.html", {
         "form": form,
+        "clinic_case": clinic_case if clinic_report else None,
         "premium_gating_enabled": gating_enabled,
     })
 

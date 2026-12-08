@@ -3,7 +3,8 @@
   <p>내 답 {{ outcome.choice.1 }}만 원 · {{ outcome.choice.2 }}개월</p>
   <p>정답 {{ outcome.question.maximum }}만 원 · {{ outcome.question.months }}개월 이내</p>
   <p>{% if outcome.question.upper_band %}이 문제는 재산세가 500만 원을 초과합니다. {{ outcome.question.total }}만 원의 절반이 분납 한도예요.{% else %}이 문제는 납부세액이 250만 원 초과, 500만 원 이하입니다. {{ outcome.question.total }}만 원에서 250만 원을 뺀 금액이 분납 한도예요.{% endif %} {{ outcome.question.tax }}의 분납기간은 원래 납부기한이 지난 날부터 {{ outcome.question.months }}개월 이내입니다.</p>
+  <p class="tax-clinic-basis"><strong>적용 근거</strong>
+    {% for label, url in outcome.question.sources %}<a href="{{ url }}">{{ label }}</a>{% endfor %}
+  </p>
 </div>
-<details class="guest-explanation-details"><summary>법령과 국세청 안내</summary>
-  <ul>{% for label, url in sources %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}</ul>
-</details>
+<p class="tax-clinic-report"><a href="{% url 'inquiry' %}?clinic_case={{ outcome.question.number }}&amp;clinic_version={{ outcome.question.version }}">이 사례 오류 제보</a></p>

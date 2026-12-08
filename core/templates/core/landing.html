@@ -10,7 +10,7 @@
 <meta name="naver-site-verification" content="21125d853f979fadbed3cb83df3e6bbc92581ffd">
 <meta name="msvalidate.01" content="CBD1064B5FCCA4FB50487E0DA5E6B20C">
 {% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1">{% endblock %}
 {% block body_class %}landing-page{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=public-entry-1">{% endblock %}
 
@@ -51,6 +51,12 @@
           <a class="landing-hero-action" href="{% url 'guest_practice' %}">가입 없이 5문제 풀기</a>
         {% endif %}
       {% endif %}
+      {% if not user.is_authenticated %}
+        <div class="first-visit-links">
+          <a href="{% url 'tax_clinic' %}?source=home">공인중개사 · 분납 조건 3문제</a>
+          <a href="{% url 'content_sources' %}">출처 및 검수 안내</a>
+        </div>
+      {% endif %}
     </div>
   </section>
   <section class="landing-example landing-topics" id="study-topics" aria-labelledby="topic-title">
@@ -58,7 +64,7 @@
     <div class="landing-topic-links">
       <a class="sub-button" href="{% url 'study_topic' 'civil-cancellation' %}">민법 · 무효와 취소</a>
       <a class="sub-button" href="{% url 'study_topic' 'public-law-bcr' %}">공법 · 건폐율과 지역별 조건</a>
-      <a class="sub-button" href="{% url 'tax_clinic' %}?source=home">세법 · 분납 조건 비교 3문제</a>
+      {% if user.is_authenticated %}<a class="sub-button" href="{% url 'tax_clinic' %}?source=home">세법 · 분납 조건 비교 3문제</a>{% endif %}
       <a class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a>
     </div>
   </section>

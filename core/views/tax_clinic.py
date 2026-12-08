@@ -15,11 +15,6 @@ from core.services import tax_clinic as clinic
 from core.services.trial_analytics import track_trial
 
 
-def _tracker(run):
-    return {"id": run["id"], "topic": clinic.TOPIC, "entry_mode": "clinic",
-            "subject": "realtor", "entry_source": run["source"]}
-
-
 def _choice(request):
     raw = request.POST.get("answer")
     return int(raw) if raw in ("0", "1", "2", "3") else None
@@ -40,7 +35,7 @@ def tax_clinic(request):
         run = {"id": uuid4().hex, "version": clinic.VERSION, "answers": [], "step": 0,
                "source": source if source in ("naver", "topic", "home") else "direct"}
         request.session[clinic.SESSION_KEY] = run
-        track_trial(request, _tracker(run), "start")
+        track_trial(request, clinic.trial_context(run), "start")
         return redirect("tax_clinic")
     if request.method == "POST":
         if not run or request.POST.get("run") != run["id"]:
@@ -54,13 +49,15 @@ def tax_clinic(request):
                 return HttpResponseBadRequest("답을 하나 골라 주세요.")
             run["answers"].append(answer)
             if step == 0:
-                track_trial(request, _tracker(run), "first_answer")
+                track_trial(request, clinic.trial_context(run), "first_answer")
         elif action == "next" and step < clinic.EXERCISE_SIZE and len(run["answers"]) > step:
             run["step"] += 1
             if run["step"] == clinic.EXERCISE_SIZE:
-                track_trial(request, _tracker(run), "complete")
+                track_trial(request, clinic.trial_context(run), "complete")
         elif action == "save" and step == clinic.EXERCISE_SIZE:
             if not request.user.is_authenticated:
+                if not run.get("pending_save"):
+                    track_trial(request, clinic.trial_context(run), "save_click")
                 run["pending_save"] = True
                 request.session[clinic.SESSION_KEY] = run
                 return redirect_to_login(reverse("tax_clinic"))
@@ -73,7 +70,7 @@ def tax_clinic(request):
                     UserEvent.objects.create(user=request.user, event_type=clinic.SAVED,
                         page="tax_clinic", metadata={"run": run["id"], "source": run["source"],
                         "version": clinic.VERSION, "review_case": first_missed})
-                    track_trial(request, _tracker(run), "saved")
+                    track_trial(request, clinic.trial_context(run), "saved")
             run.pop("pending_save", None)
             request.session[clinic.SESSION_KEY] = run
             return redirect("tax_clinic_review")
@@ -83,7 +80,7 @@ def tax_clinic(request):
         return redirect("tax_clinic")
 
     source = request.GET.get("source")
-    context = {"source": source, "run": run, "size": clinic.EXERCISE_SIZE, "sources": clinic.SOURCES}
+    context = {"source": source, "run": run, "size": clinic.EXERCISE_SIZE}
     if run:
         step = run["step"]
         if step < clinic.EXERCISE_SIZE:
@@ -92,9 +89,14 @@ def tax_clinic(request):
                 context["outcome"] = clinic.outcome(step, run["answers"][step])
         else:
             outcomes = [clinic.outcome(i, answer) for i, answer in enumerate(run["answers"])]
-            context.update(amount_score=sum(row["amount_ok"] for row in outcomes),
-                           term_score=sum(row["term_ok"] for row in outcomes),
-                           outcomes=outcomes, plan=clinic.plan_for(request.user))
+            amount_score = sum(row["amount_ok"] for row in outcomes)
+            term_score = sum(row["term_ok"] for row in outcomes)
+            context.update(
+                amount_score=amount_score, term_score=term_score,
+                amount_missed=clinic.EXERCISE_SIZE - amount_score,
+                term_missed=clinic.EXERCISE_SIZE - term_score,
+                outcomes=outcomes, plan=clinic.plan_for(request.user),
+            )
     return render(request, "core/tax_clinic.html", context)
 
 
@@ -122,12 +124,11 @@ def tax_clinic_review(request):
                 if not UserEvent.objects.filter(user=request.user, event_type=event_type, metadata__plan=plan.pk).exists():
                     UserEvent.objects.create(user=request.user, event_type=event_type, page="tax_clinic",
                                              metadata={"plan": plan.pk, "answer": answer})
-                    track_trial(request, _tracker({"id": plan.metadata["run"], "source": plan.metadata["source"]}),
+                    track_trial(request, clinic.trial_context({"id": plan.metadata["run"], "source": plan.metadata["source"]}),
                                 "clinic_transfer" if transfer else "clinic_review")
         return redirect(reverse("tax_clinic_review") + ("?check=transfer" if transfer else ""))
     return render(request, "core/tax_clinic_review.html", {
         "plan": plan, "status": status, "transfer": transfer,
         "question": clinic.question(case) if open_stage else None,
         "outcome": clinic.outcome(case, submitted.metadata["answer"]) if submitted else None,
-        "sources": clinic.SOURCES,
     })

@@ -95,7 +95,8 @@
     <h2>세법 분납 조건 비교 3문제</h2>
     {% with counts=trial_cohorts.clinic_counts %}
     <p>시작 {{ counts.start|default:0 }} · 첫 제출 {{ counts.first_answer|default:0 }} · 완료 {{ counts.complete|default:0 }} · 복습 저장 {{ counts.saved|default:0 }}</p>
-    <p>같은 문제 복습 제출 {{ counts.clinic_review|default:0 }} · 새 사례 제출 {{ counts.clinic_transfer|default:0 }}</p>
+    <p>비회원 복습 저장 선택 {{ counts.save_click|default:0 }} · 로그인 화면 도착 {{ counts.auth_arrival|default:0 }} · 인증 완료 {{ counts.auth_success|default:0 }}</p>
+    <p>같은 문제 복습 제출 {{ counts.clinic_review|default:0 }} (저장 다음 날 {{ counts.clinic_next_day_review|default:0 }}) · 새 사례 제출 {{ counts.clinic_transfer|default:0 }}</p>
     {% endwith %}
     <p class="meta-text">선택 기간에 시작한 체험 기준이에요. 나중에 제출한 복습과 새 사례도 같은 체험에 연결합니다.</p>
   </section>

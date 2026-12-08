@@ -15,12 +15,12 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from core.forms import SignupForm
 from core.models import UserAccess
 from core.services.analytics import record_event
-from core.services.tax_clinic import SESSION_KEY as TAX_CLINIC_SESSION
+from core.services.tax_clinic import pending_trial as pending_tax_clinic
 from core.services.trial_analytics import pending_trial_save, track_trial
 
 
 def trial_save_context(request, next_url):
-    if next_url == reverse("tax_clinic") and request.session.get(TAX_CLINIC_SESSION, {}).get("pending_save"):
+    if next_url == reverse("tax_clinic") and pending_tax_clinic(request):
         return {"tax_clinic_save_pending": True}
     state = pending_trial_save(request)
     if not state or next_url != reverse("guest_practice"):
@@ -39,6 +39,9 @@ def track_trial_login(sender, request, user, **kwargs):
     state = pending_trial_save(request)
     if state:
         track_trial(request, state, "auth_success", user=user)
+    clinic = pending_tax_clinic(request)
+    if clinic:
+        track_trial(request, clinic, "auth_success", user=user)
 
 
 def signup(request):
@@ -92,6 +95,8 @@ class AnalyticsLoginView(LoginView):
         context = super().get_context_data(**kwargs)
         context["social_login_providers"] = settings.SOCIAL_LOGIN_PROVIDERS
         context.update(trial_save_context(self.request, context.get("next")))
+        if context.get("tax_clinic_save_pending"):
+            track_trial(self.request, pending_tax_clinic(self.request), "auth_arrival")
         if context.get("trial_save_pending"):
             track_trial(self.request, pending_trial_save(self.request), "auth_arrival")
 
