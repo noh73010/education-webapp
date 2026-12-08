@@ -9,6 +9,7 @@
 
 {% if not is_logistics_subject %}{% include 'core/includes/exam_countdown.html' with exam_countdown=personal_coach %}{% endif %}
 
+{% include 'core/includes/saved_trial_review.html' %}
 <div class="home-primary-grid">
 {% if is_logistics_subject %}{% include 'core/includes/logistics_focus.html' %}{% else %}
 <section class="card daily-focus-card coach-summary-card coach-summary-action study-home-hero{% if is_logistics_subject %} study-home-hero--logistics{% endif %} {% if daily_progress.total and daily_progress.done == daily_progress.total %}is-complete{% endif %}">

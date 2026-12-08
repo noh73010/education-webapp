@@ -19,7 +19,7 @@ from core.models import Attempt, DailyVisit, UserEvent, VisitIPExclusion
 from core.services.analytics import record_event
 from core.services.guest_focus import trial_funnel
 from core.services.trial_analytics import (
-    TRIAL_SESSION_KEY, UTM_CHANNELS, UTM_CAMPAIGN_LABELS, UTM_CONTENT_LABELS, confirm_tax_campaign_arrival, promotion_entry,
+    TAX_CAMPAIGN, TRIAL_SESSION_KEY, UTM_CHANNELS, UTM_CAMPAIGN_LABELS, UTM_CONTENT_LABELS, confirm_tax_campaign_arrival, promotion_entry,
     record_promotion_arrival, track_trial,
 )
 from core.services.trial_cohorts import home_resume_summary, promotion_arrival_summary, tax_campaign_summary, trial_cohorts
@@ -36,6 +36,9 @@ def promotion_links(request):
     examples = (
         ("realtor-post-224485302550", "land_readjustment", "224485302550"),
         ("logistics-post-224375966307", "reorder_point", "224375966307"),
+    )
+    yield "네이버 · 세법 분납 실험", request.build_absolute_uri(
+        reverse("study_topic", args=["tax-installments"]) + "?" + urlencode({"source": "naver", "campaign": TAX_CAMPAIGN})
     )
     practice = ("realtor-naver-fees", "realtor-naver-assistant")
     for code, view, post in examples:

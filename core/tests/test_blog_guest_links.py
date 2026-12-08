@@ -7,6 +7,28 @@ from core.services.trial_cohorts import promotion_arrival_summary, trial_cohorts
 
 
 class BlogGuestLinksTests(TestCase):
+    def test_campaign_keeps_existing_trial_until_the_learner_starts_the_target_subject(self):
+        courses = {"realtor": "부동산공법", "logistics": "물류관리론"}
+        for code, course in courses.items():
+            subject, _ = Subject.objects.get_or_create(code=code, defaults={"name": code})
+            for index in range(5):
+                Mission.objects.create(subject=subject, course=course, external_id=f"campaign-{code}-{index}",
+                    title=course, prompt=course, question_type="choice_one", correct_answer="1",
+                    answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+        url = reverse("guest_practice")
+        self.client.post(url, {"action": "start", "subject": "realtor", "course": courses["realtor"]})
+        original = self.client.session["guest_practice"]["id"]
+        for step in range(5):
+            for action in ("answer", "next"):
+                self.client.post(url, {"action": action, "step": step, "run_id": original, "answer": "1"})
+            response = self.client.get(url, {"utm_campaign": "logistics-practice"}, HTTP_DNT="1")
+            self.assertEqual({row["subject__code"] for row in response.context["courses"]}, {"logistics"})
+            self.assertEqual(response.context["resume"]["id"], original)
+            self.assertEqual(response.context["resume"]["finished"], step == 4)
+        self.assertEqual(self.client.session["guest_practice"]["id"], original)
+        self.client.post(url, {"action": "start", "selection": "logistics|물류관리론", "replace_run": original})
+        self.assertEqual(self.client.session["guest_practice"]["subject"], "logistics")
+
     def test_qualification_campaign_scopes_chooser_without_requiring_tracking(self):
         for code, name, course in (("realtor", "공인중개사", "부동산공법"),
                                    ("logistics", "물류관리사", "물류관리론")):

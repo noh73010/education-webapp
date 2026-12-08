@@ -4,6 +4,7 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/realtor.css' %}?v=20261005-1"><link rel="stylesheet" href="{% static 'core/home_ads.css' %}">{% endblock %}
 {% block content %}
 <main class="realtor-page focused-study-home">
+  {% include 'core/includes/saved_trial_review.html' %}
   {% if selected_area %}
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main">

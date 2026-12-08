@@ -1,19 +1,28 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-from core.services.subjects import get_current_subject
-from core.services.daily_review import review_plan
+from core.models import Subject
+from core.services.subjects import get_current_subject, set_current_subject
+from core.services.daily_review import review_plan, start_study_queue
 
 
 @login_required
 @require_POST
 def daily_review_start(request):
     subject, _ = get_current_subject(request)
-    plan = review_plan(request.user, subject)
+    saved_trial = request.POST.get("scope") == "saved-trial"
+    if saved_trial and request.POST.get("subject"):
+        subject = get_object_or_404(Subject, code=request.POST["subject"], is_active=True)
+    plan = review_plan(request.user, subject, limit=3, saved_trial=True) if saved_trial else review_plan(request.user, subject)
     if not plan["mission_ids"]:
         messages.info(request, "선택한 과목에 지금 복습할 문제가 없어요. 오늘 학습으로 이어가세요.")
         return redirect("mission_list")
+    if saved_trial:
+        set_current_subject(request, subject)
+        start_study_queue(request, subject, [attempt.mission for attempt in plan["attempts"]],
+                          label=plan["label"], mode="review", limit=3)
+        return redirect("mission_detail", mission_id=plan["mission_ids"][0])
     # One active learning pipeline per browser session; completed records stay intact.
     for key in list(request.session.keys()):
         if key.startswith(("problem_set_", "pattern_training_", "learning_type_training_", "review_")):

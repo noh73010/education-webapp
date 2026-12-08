@@ -18,6 +18,8 @@ def trial_cohorts(start, end):
         if isinstance(run, str) and run and run not in runs:
             runs[run] = {'start': event.created_at, 'topic': event.metadata.get('topic', 'general'), 'source': event.metadata.get('entry_source', 'unknown'), 'experience': event.metadata.get('experience', 'legacy'), 'stages': {'start'}}
             runs[run]['promotion'] = event.metadata.get('promotion') or {}
+            if runs[run]['topic'] == 'tax-installments' and event.metadata.get('campaign_arrival'):
+                runs[run]['source'] = 'naver-tax-split'
     provider_runs = defaultdict(set)
     for event in UserEvent.objects.filter(event_type__in=['trial_' + stage for stage in STAGES + SOCIAL_STAGES],
                                          metadata__run__in=list(runs)).order_by('created_at'):
@@ -51,7 +53,7 @@ def trial_cohorts(start, end):
     rows = []
     for (code, source, experience), members in sorted(topics.items()):
         counts = [sum(stage in run['stages'] for run in members) for stage in STAGES]
-        rows.append({'label': TOPICS.get(code, {}).get('title', '일반 체험·기존 기록'), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
+        rows.append({'label': TOPICS.get(code, {}).get('title', '일반 체험·기존 기록'), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'naver-tax-split': '네이버 세법 분납 전용 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
                      'save_rate': round(counts[-1] / len(members) * 100, 1),
                      'eligible': sum(run.get('eligible', False) for run in members),
                      'reviewed': sum(run.get('reviewed', False) for run in members)})

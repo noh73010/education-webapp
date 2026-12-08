@@ -1,17 +1,17 @@
 {% load question_evidence %}
 <section class="guest-followup" id="trial-followup" aria-labelledby="followup-title">
-  <p class="guest-eyebrow">같은 개념을 다른 사례에 적용하기 · 선택 1문제</p>
+  <p class="guest-eyebrow">{% if bonus.same_concept %}같은 개념을 다른 사례에 적용하기{% else %}같은 단원의 추가 연습{% endif %} · 선택 1문제</p>
   <h2 id="followup-title">{{ bonus.topic }} 다시 확인</h2>
   {% include "core/includes/question_prompt.html" with prompt=bonus.mission.prompt %}
   {% if bonus.graded %}
     <div class="guest-feedback" role="status"><strong>{% if bonus.correct %}{% if bonus.original_correct == False %}앞 문제는 오답, 새 사례는 정답이에요.{% else %}새 사례에서 정답을 골랐어요.{% endif %}{% else %}이 사례의 판단 조건을 다시 확인해요.{% endif %} 정답 {{ bonus.mission.correct_answer }}번</strong></div>
     {% if bonus.feedback %}<p><b>내가 고른 {{ bonus.feedback.number }}번 보기</b><br>{{ bonus.feedback.reason }}</p>{% endif %}
     {% for choice in bonus.choices %}<div class="guest-review-choice{% if choice.key == bonus.mission.correct_answer %} is-answer{% elif choice.key == bonus.answer %} is-selected-wrong{% endif %}"><span>{{ choice.key }}.</span><div>{{ choice.label }}{% if choice.key == bonus.answer %}<strong class="guest-answer-label">내 답</strong>{% endif %}{% if choice.key == bonus.mission.correct_answer %}<strong class="guest-answer-label">정답</strong>{% endif %}</div></div>{% endfor %}
-    <details class="guest-comparison-notes" open><summary>두 문제의 판단 조건 비교</summary>
+    <details class="guest-comparison-notes" open><summary>{% if bonus.same_concept %}두 문제의 판단 조건 비교{% else %}두 문제의 해설 보기{% endif %}</summary>
       <div><h3>앞 문제의 판단 조건</h3>{% if bonus.original_details %}<p>{{ bonus.original_details.condition }}</p>{% endif %}<p>{{ bonus.original.prompt }}</p><p>{{ bonus.original.explanation|linebreaksbr }}</p></div>
       <div><h3>새 문제의 판단 조건</h3>{% if bonus.details %}<p>{{ bonus.details.condition }}</p>{% endif %}<p>{{ bonus.mission.explanation|linebreaksbr }}</p></div>
     </details>
-    <p class="guest-evidence-note">새 사례에서 한 번 확인한 결과예요. 시간이 지난 뒤에도 적용할 수 있는지 다음 복습에서 살펴보세요.</p>
+    <p class="guest-evidence-note">{% if bonus.same_concept %}오늘 다른 사례를 한 번 풀어본 기록이에요. 시간이 지난 뒤의 적용 결과는 내 공부 계획에서 따로 확인해요.{% else %}같은 단원에서 추가로 풀어본 기록이에요.{% endif %}</p>
     {% question_evidence bonus.mission %}
   {% else %}
     <form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}">

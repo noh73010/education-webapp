@@ -741,6 +741,7 @@ def mission_list(request):
         "selected_course": selected_course,
         "selected_area": selected_area,
         "today_review": review_plan(request.user, current_subject),
+        "saved_trial_review": review_plan(request.user, current_subject, limit=3, saved_trial=True),
         "weekly_changes": weekly_changes(request.user, current_subject),
         "selected_course_weakness": selected_course_weakness,
         "focus_roadmap": focus_roadmap,

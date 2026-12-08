@@ -158,6 +158,28 @@ class FirstVisitSequenceTests(TestCase):
         attempt = Attempt.objects.get(user=user)
         self.assertIn(attempt.mission, review.context['study_missions'].object_list)
 
+    def test_saved_question_starts_from_home_on_its_review_day(self):
+        self.start(topic='tax-installments')
+        self.answer(wrong=True)
+        user = get_user_model().objects.create_user('next-day-review')
+        self.client.force_login(user)
+        self.post('save_first')
+        attempt = Attempt.objects.get(user=user)
+        home = reverse('realtor_home')
+        self.assertNotContains(self.client.get(home), '저장한 1문제 복습 시작')
+        Attempt.objects.filter(pk=attempt.pk).update(created_at=timezone.now() - timedelta(days=1))
+        self.assertContains(self.client.get(home), '저장한 1문제 복습 시작')
+        session = self.client.session
+        session['current_subject_code'] = 'logistics'
+        session.save()
+        self.assertContains(self.client.get(reverse('landing')), '저장한 1문제 복습 시작')
+        self.assertRedirects(self.client.post(reverse('daily_review_start'), {'scope': 'saved-trial', 'subject': 'realtor'}),
+                             reverse('mission_detail', args=[attempt.mission_id]), fetch_redirect_response=False)
+        self.assertEqual(self.client.session['current_subject_code'], 'realtor')
+        self.assertEqual(self.client.session['daily_review_state']['mission_ids'], [attempt.mission_id])
+        Mission.objects.filter(pk=attempt.mission_id).update(source_enabled=False)
+        self.assertNotContains(self.client.get(home), '저장한 1문제 복습 시작')
+
     def test_tax_first_save_switches_an_existing_logistics_learner_to_the_saved_subject(self):
         user = get_user_model().objects.create_user('returning-tax-learner')
         self.client.force_login(user)

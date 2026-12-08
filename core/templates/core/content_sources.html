@@ -19,6 +19,19 @@
     <p>물류관리사·공인중개사 학습 콘텐츠의 회차별 참고 자료를 안내합니다. 문제는 단계적으로 추가되므로 이 목록이 각 회차의 모든 문항이 현재 출제 중임을 뜻하지는 않습니다. 재구성한 문항·보기·해설은 원자료와 다를 수 있습니다.</p>
   </header>
 
+  <section class="service-section content-sources-section" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">현재 학습 가능한 문항 범위</h2>
+    <p>자동 채점 학습에 사용 가능한 문항을 단원별로 표시합니다. 모의고사 구성과 무료 체험에 제공되는 범위는 다를 수 있습니다.</p>
+    {% regroup coverage by subject__name as coverage_groups %}
+    {% for group in coverage_groups %}
+      <details><summary>{{ group.grouper }} 단원별 문항 수</summary>
+        <ul>{% for row in group.list %}
+          <li>{{ row.course|default:"과목 미분류" }} · {{ row.chapter_name|default:row.chapter_code|default:"단원 미분류" }} — {{ row.total }}문제</li>
+        {% endfor %}</ul>
+      </details>
+    {% empty %}<p>표시할 학습 문항을 준비 중이에요.</p>{% endfor %}
+  </section>
+
   <section class="service-section content-sources-section" aria-labelledby="source-list-title">
     <h2 id="source-list-title">회차별 물류관리사 기출자료 출처</h2>
     {% if logistics_sources %}

@@ -235,6 +235,7 @@ def guest_practice(request):
     lesson = {"reorder-point": ("logistics", "물류관리론"),
               "realtor-intro": ("realtor", "부동산학개론"),
               "building-ratios": ("realtor", "부동산공법")}.get(request.GET.get("lesson"))
+    campaign_subject = UTM_SUBJECTS.get(request.GET.get("utm_campaign")) if not blog_code and not lesson else None
     if lesson and not preferred:
         preferred = lesson[1]
     if request.method == "GET" and blog_code in BLOG_COURSES and not request.user.is_authenticated:
@@ -328,7 +329,8 @@ def guest_practice(request):
         state = None
         if not error:
             error = "문제가 업데이트됐어요. 같은 주제에서 새 체험을 시작할 수 있어요."
-    if state and action != "start" and not (request.method == "GET" and (request.GET.get("choose") == "1" or preferred)):
+    choosing = request.method == "GET" and (request.GET.get("choose") == "1" or preferred or campaign_subject)
+    if state and action != "start" and not choosing:
         step = state["step"]
         answers = state["answers"]
         assisted = state.get("experience") == "beginner" or state.get("concept_opened", False)
@@ -586,7 +588,6 @@ def guest_practice(request):
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),
         })
     courses = practice_courses()
-    campaign_subject = UTM_SUBJECTS.get(request.GET.get("utm_campaign")) if not blog_code and not lesson else None
     if campaign_subject:
         targeted_courses = [item for item in courses if item["subject__code"] == campaign_subject]
         if targeted_courses:

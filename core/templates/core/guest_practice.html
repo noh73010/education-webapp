@@ -52,6 +52,7 @@
             {% if pilot_first and first_saved %}
               <div class="guest-saved-confirmation" role="status"><strong>{{ practice_label }} 첫 문제를 저장했어요.</strong>{% if first_saved_day %}<span>복습 예정일 {{ first_saved_day|date:"n월 j일" }}</span>{% endif %}
                 <a href="{% url 'study_library' %}?mode=review&amp;course={{ mission.course|urlencode }}&amp;chapter={{ mission.chapter_code|urlencode }}">공인중개사 복습 목록 보기</a>
+                <a href="{% url 'realtor_home' %}">학습 홈에서 이어보기</a>
               </div>
             {% endif %}
             {% if not early_bonus %}<button type="submit" class="main-button" name="action" value="next">{% if number == 5 %}결과 보기{% else %}다음 문제{% endif %}</button>{% endif %}

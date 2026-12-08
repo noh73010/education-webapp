@@ -1,7 +1,7 @@
 from datetime import timedelta
 from django.db.models import OuterRef, Subquery, Q, Exists
 from django.utils import timezone
-from core.models import Attempt, Mission
+from core.models import Attempt, Mission, UserEvent
 from core.services.course_focus import learning_scope
 
 
@@ -13,8 +13,18 @@ def scoped_attempts(user, subject):
     return qs, label
 
 
-def review_plan(user, subject, limit=5):
+def review_plan(user, subject, limit=5, *, saved_trial=False):
     qs, label = scoped_attempts(user, subject)
+    if saved_trial:
+        saved_ids = {
+            pk for ids in UserEvent.objects.filter(
+                user=user, event_type__in=("guest_first_saved", "guest_practice_saved"),
+            ).values_list("metadata__review_missions", flat=True).iterator()
+            for pk in (ids or [])
+        }
+        qs = Attempt.objects.valid_for_learning().filter(user=user, mission__subject=subject,
+            mission_id__in=saved_ids, mission__source_enabled=True)
+        label = subject.name + " · 체험에서 저장한 복습"
     latest = qs.filter(mission_id=OuterRef("mission_id")).order_by("-created_at", "-pk").values("pk")[:1]
     from core.services.review_schedule import get_mission_review_states
     from core.services.efficient_learning import suppressed_ids
@@ -24,6 +34,8 @@ def review_plan(user, subject, limit=5):
     states = get_mission_review_states(user, [a.mission_id for a in candidates])
     excluded = suppressed_ids(user)
     due = [a for a in candidates if states.get(a.mission_id, {}).get('is_due') and a.mission_id not in excluded]
+    if saved_trial:
+        due = [a for a in due if states[a.mission_id]["status"] in ("wrong", "uncertain")]
     due.sort(key=lambda a:(states[a.mission_id].get('priority',2), states[a.mission_id]['due_date'], a.pk))
     count = len(due)
     attempts = due[:limit]

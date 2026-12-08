@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -43,7 +44,18 @@ def landing(request):
         sample = focused or sample_questions(subject.code)
         if sample:
             trials.append({"subject": subject, "label": TITLE if focused else sample[0].course, "mission": sample[0]})
+    saved_review = None
+    if request.user.is_authenticated:
+        from core.services.daily_review import review_plan
+        for subject in subjects:
+            if subject.code not in ("realtor", "logistics"):
+                continue
+            plan = review_plan(request.user, subject, limit=3, saved_trial=True)
+            if plan["size"]:
+                saved_review = {**plan, "subject_code": subject.code}
+                break
     return render(request, "core/landing.html", {
+        "saved_trial_review": saved_review,
         "trials": trials,
         "subjects": subjects,
         "resume": guest_resume(request),
@@ -66,9 +78,15 @@ def privacy_info(request):
 
 
 def content_sources(request):
+    coverage = (Mission.objects.filter(subject__code__in=("realtor", "logistics"),
+                                     subject__is_active=True, source_enabled=True, is_usable_for_set=True)
+                .exclude(review_status=Mission.REVIEW_CONFIRMED_ERROR).exclude(question_type="manual")
+                .values("subject__name", "course", "chapter_code", "chapter_name")
+                .annotate(total=Count("pk")).order_by("subject__name", "course", "chapter_code", "chapter_name"))
     return render(request, "core/content_sources.html", {
         "logistics_sources": logistics_source_notices(),
         "realtor_sources": realtor_source_notices(),
+        "coverage": list(coverage),
         "canonical_url": request.build_absolute_uri(reverse("content_sources")),
     })
 
@@ -137,6 +155,7 @@ def realtor_home(request):
     return render(request, "core/realtor_home.html", {
         "current_subject": subject,
         "today_review": review_plan(request.user, subject),
+        "saved_trial_review": review_plan(request.user, subject, limit=3, saved_trial=True),
         "weekly_changes": weekly_changes(request.user, subject),
         "study_path": path,
         "filter_stage": filter_stage,

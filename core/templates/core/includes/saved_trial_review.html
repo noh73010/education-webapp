@@ -1,0 +1,15 @@
+{% if saved_trial_review.size %}
+<section class="card" aria-labelledby="saved-trial-title">
+  <h2 id="saved-trial-title">오늘 다시 볼 문제</h2>
+  {% with first=saved_trial_review.attempts.0 %}
+  <p>무료 체험에서 남긴 {{ first.mission.chapter_name|default:first.mission.course }} 문제부터 복습해요.</p>
+  {% endwith %}
+  <form method="post" action="{% url 'daily_review_start' %}">
+    {% csrf_token %}
+    <input type="hidden" name="scope" value="saved-trial">
+    {% if saved_trial_review.subject_code %}<input type="hidden" name="subject" value="{{ saved_trial_review.subject_code }}">{% endif %}
+    <button type="submit" class="main-button">저장한 {{ saved_trial_review.size }}문제 복습 시작</button>
+  </form>
+  <p><a href="{% url 'study_plan' %}">내 공부 계획 보기</a></p>
+</section>
+{% endif %}

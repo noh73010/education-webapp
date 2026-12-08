@@ -24,10 +24,12 @@ def bonus_context(extra, mission, source):
     if not mission:
         return None
     group = inspected_group(source)
+    same_concept = bool(group and inspected_group(mission) == group)
     return {
+        'same_concept': same_concept,
         'mission': mission, 'choices': parse_choice_schema(mission.answer_schema),
         'graded': 'answer' in extra, 'correct': extra.get('correct'),
         'answer': extra.get('answer'), 'details': question_details(mission),
-        'source': question_source(mission), 'topic': group['title'] if group else source.chapter_name or source.course,
+        'source': question_source(mission), 'topic': group['title'] if same_concept else source.chapter_name or source.course,
         'original_correct': extra.get('source_correct'), 'original': source, 'original_details': question_details(source), 'feedback': choice_feedback(mission, extra.get('answer', '')),
     }
