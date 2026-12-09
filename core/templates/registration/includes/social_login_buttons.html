@@ -1,4 +1,4 @@
-{% load socialaccount %}
+{% load socialaccount static %}
 
 {% if social_login_providers %}
 {% if compact %}<div class="auth-social" aria-labelledby="social-login-title">{% else %}<section class="card social-login-section" aria-labelledby="social-login-title">{% endif %}
@@ -13,7 +13,7 @@
     {% if 'naver' in social_login_providers %}
       <form method="post" action="{% provider_login_url 'naver' next=next %}">
         {% csrf_token %}
-        <button type="submit" class="social-login-button social-login-naver">{% if compact %}<span class="auth-provider-icon auth-provider-naver" aria-hidden="true">N</span>{% endif %}<span>네이버로 계속하기</span></button>
+        <button type="submit" class="social-login-button social-login-naver">{% if compact %}<img class="auth-provider-image" alt="" width="22" height="22" src="{% static 'core/providers/naver.png' %}">{% endif %}<span>네이버로 계속하기</span></button>
       </form>
     {% endif %}
     {% if 'kakao' in social_login_providers %}
@@ -25,7 +25,7 @@
     {% if 'google' in social_login_providers %}
       <form method="post" action="{% provider_login_url 'google' next=next %}">
         {% csrf_token %}
-        <button type="submit" class="social-login-button social-login-google">{% if compact %}<span class="auth-provider-icon auth-provider-google" aria-hidden="true">G</span>{% endif %}<span>Google로 계속하기</span></button>
+        <button type="submit" class="social-login-button social-login-google">{% if compact %}<img class="auth-provider-image" alt="" width="22" height="22" src="{% static 'core/providers/google.svg' %}">{% endif %}<span>Google로 계속하기</span></button>
       </form>
     {% endif %}
   </div>

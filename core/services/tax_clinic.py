@@ -62,6 +62,14 @@ def outcome(case, choice):
             "question": case_question, "choice": selected}
 
 
+def review_case(answers):
+    for case, answer in enumerate(answers):
+        result = outcome(case, answer)
+        if not (result["amount_ok"] and result["term_ok"]):
+            return case
+    return 0
+
+
 def plan_for(user):
     if not user.is_authenticated:
         return None

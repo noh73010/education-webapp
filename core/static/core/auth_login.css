@@ -53,3 +53,10 @@ body.auth-login-page .auth-policy-links a { display: inline-flex; align-items: c
 .auth-social .auth-continue-note { margin-bottom: 12px; line-height: 1.6; }
 body.auth-login-page .auth-continue-note a { color: #245c4d; text-underline-offset: 3px; }
 .auth-panel :is(input, a, button) { scroll-margin-bottom: 100px; }
+
+body.auth-login-page { background: #f7f5ec; }
+.auth-panel { border-radius: 12px; border-top: 4px solid #245545; }
+.auth-panel .auth-provider-image { position: absolute; left: 16px; object-fit: contain; }
+.auth-panel .site-login { margin: 18px 0 0; border-top: 1px solid #ccd6cb; }
+.auth-panel .site-login summary { padding: 14px 0; color: #264c3d; font-weight: 650; cursor: pointer; }
+.auth-panel-heading .auth-case-slip { margin: 8px 0 12px; padding: 10px; color: #234c39; background: #e9efe3; }

@@ -1,0 +1,6 @@
+naver.png is the NAVER sign-in SDK icon from naver/naveridlogin-sdk-android.
+https://github.com/naver/naveridlogin-sdk-android/tree/master/Nid-OAuth/src/main/res/drawable-xhdpi
+
+google.svg is the Google sign-in icon distributed in firebase/firebaseui-web.
+Copyright (c) 2016 Google Inc. All rights reserved.
+https://github.com/firebase/firebaseui-web/blob/master/image/google.svg

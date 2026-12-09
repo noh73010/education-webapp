@@ -5,12 +5,17 @@
 {% block meta_description %}물류관리사와 공인중개사를 원하는 과목부터 공부하세요. 오답 기록을 바탕으로 약점과 복습 시점을 안내하는 무료 학습 서비스입니다.{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
 {% block seo_links %}
+{% if logistics_workbook %}
+{% static 'core/logistics-workbook-share.png' as share_image %}
+<meta property="og:title" content="같은 수요, 다른 입고일 | 합격한걸음"><meta property="og:description" content="두 창고의 조달기간이 다르면 재주문점은 어떻게 바뀔까요? 로그인 없이 문제를 풀고 해설을 확인하세요.">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ share_image }}">
+{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 <meta name="google-site-verification" content="R2-BkM_ZoXJruDu98mK-6TwuxwhwNd5MKJ3p8EPDF00">
 <meta name="naver-site-verification" content="21125d853f979fadbed3cb83df3e6bbc92581ffd">
 <meta name="msvalidate.01" content="CBD1064B5FCCA4FB50487E0DA5E6B20C">
 {% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1"><link rel="stylesheet" href="{% static 'core/home_workbook.css' %}">{% endblock %}
 {% block body_class %}landing-page{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=public-entry-1">{% endblock %}
 
@@ -19,6 +24,11 @@
 <main class="landing-main">
 {% include 'core/includes/tax_clinic_home.html' %}
   {% include 'core/includes/saved_trial_review.html' %}
+{% if not user.is_authenticated %}
+{% if logistics_workbook or not resume and not clinic_run %}
+  {% include 'core/includes/home_workbook.html' %}
+{% endif %}
+{% endif %}
 <div class="landing-entry-grid">
   <section class="landing-hero" aria-labelledby="landing-title">
     <div class="landing-copy">
@@ -26,13 +36,16 @@
         <h1 id="landing-title">오늘은 무엇을 공부할까요?</h1>
         <a class="landing-hero-action" href="#subject-selection-title">학습할 자격증 고르기 <span aria-hidden="true">↓</span></a>
         <a class="trial-secondary-link" href="{% url 'guest_practice' %}">5문제 체험하기</a>
+      {% elif clinic_run and not resume %}
+        <h1 id="landing-title">세법 분납 조건 비교</h1>
+        <a class="landing-hero-action" href="{% url 'tax_clinic' %}">{% if clinic_run.step >= 3 %}분납 체험 결과 보기{% else %}풀던 사례 이어하기{% endif %}</a>
       {% elif resume %}
         <h1 id="landing-title">{% if resume.finished %}오늘 푼 문제를 돌아보세요{% else %}풀던 문제부터 이어가세요{% endif %}</h1>
         {% include 'core/includes/guest_resume_status.html' %}
         <a class="landing-hero-action" href="{% url 'guest_practice' %}?resume=home">{% if resume.finished %}체험 결과 다시 보기{% else %}풀던 문제 이어하기{% endif %}</a>
         <a class="trial-secondary-link" href="{% url 'guest_practice' %}?choose=1">다른 과목 풀기</a>
       {% else %}
-        <h1 id="landing-title">자격증 문제, 가입 없이 풀어보세요</h1>
+        <h2 id="landing-title">다른 주제로 5문제 풀기</h2>
         {% if trials %}
           <form method="post" action="{% url 'guest_practice' %}" class="landing-trial-form">
             {% csrf_token %}
@@ -41,7 +54,7 @@
             <input type="hidden" name="entry_source" value="home">
             <fieldset class="trial-subjects">
               <legend>준비하는 시험</legend>
-              {% for trial in trials %}<label class="trial-subject"><input type="radio" name="subject" value="{{ trial.subject.code }}" {% if forloop.first %}checked{% endif %} required><span><strong>{{ trial.subject.name }}</strong><small>{{ trial.label }}부터</small></span></label>{% endfor %}
+              {% for trial in trials %}<label class="trial-subject"><input type="radio" name="subject" value="{{ trial.subject.code }}" {% if logistics_workbook and trial.subject.code == "logistics" or not logistics_workbook and forloop.first %}checked{% endif %} required><span><strong>{{ trial.subject.name }}</strong><small>{{ trial.label }}부터</small></span></label>{% endfor %}
             </fieldset>
             <button type="submit" class="landing-hero-action">가입 없이 5문제 풀기 <span aria-hidden="true">→</span></button>
             <p class="trial-reassurance">첫 문제부터 정답과 해설을 확인할 수 있어요.</p>

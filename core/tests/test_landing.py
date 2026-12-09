@@ -16,7 +16,7 @@ class LandingPageTests(TestCase):
         response = self.client.get(reverse("landing"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "자격증 문제, 가입 없이 풀어보세요")
+        self.assertContains(response, "재산세 400만 원의 분납 한도와 기간은?")
         self.assertNotContains(response, "core/illustrations/learning-journey.png")
         self.assertContains(response, f'href="{reverse("guest_practice")}"')
         self.assertContains(response, "자격증 선택")
@@ -30,6 +30,14 @@ class LandingPageTests(TestCase):
         self.assertLess(html.index('class="subject-selection"'), html.index('class="landing-footer"'))
         self.assertContains(response, reverse("signup"))
         self.assertContains(response, reverse("login"))
+
+    def test_logistics_workbook_grades_on_submit_without_starting_a_five_question_run(self):
+        url = reverse("landing")
+        self.assertNotContains(self.client.get(url, {"workbook": "logistics"}), "내 답 ·")
+        result = self.client.post(url, {"action": "logistics_sample", "answer": "A 20개 · B 40개"}, follow=True)
+        self.assertContains(result, "맞혔어요")
+        self.assertNotIn("guest_practice", self.client.session)
+        self.assertNotContains(self.client.get(url, {"workbook": "logistics"}), "내 답 ·")
 
     def test_landing_page_keeps_learning_navigation_out_of_intro(self):
         user = User.objects.create_user(username="learner", password="pass12345")

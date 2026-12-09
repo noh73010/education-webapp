@@ -301,7 +301,7 @@ class SocialLoginTests(TestCase):
         self.assertContains(response, 'autocomplete="current-password"')
         self.assertContains(response, 'name="next" value="' + reverse('guest_practice') + '"')
         self.assertNotContains(response, 'autofocus')
-        self.assertContains(response, '또는 아이디로 로그인')
+        self.assertContains(response, '합격한걸음 아이디로 로그인')
 
     def test_bad_login_retains_username_and_reports_error_in_panel(self):
         response = self.client.post(reverse('login'), {'username': 'not-a-real-user', 'password': 'wrong'})

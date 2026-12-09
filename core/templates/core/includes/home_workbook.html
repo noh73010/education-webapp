@@ -1,0 +1,37 @@
+<section class="workbook-home" aria-labelledby="workbook-title">
+  <nav aria-label="연습할 시험" class="workbook-tabs">
+    <a href="{% url 'landing' %}" {% if not logistics_workbook %}aria-current="page"{% endif %}>공인중개사</a>
+    <a href="?workbook=logistics" {% if logistics_workbook %}aria-current="page"{% endif %}>물류관리사</a>
+  </nav>
+  <div class="workbook-spread">
+    <div>
+      <p class="workbook-subject">{% if logistics_workbook %}물류관리론 · 재주문점{% else %}부동산세법 · 분납{% endif %}</p>
+      <h1 id="workbook-title">{% if logistics_workbook %}같은 수요,<br>다른 입고일{% else %}같은 세액,<br>분납 조건도 같을까?{% endif %}</h1>
+      <div class="workbook-figure">
+        <dl><dt>{% if logistics_workbook %}창고 A{% else %}재산세{% endif %}</dt><dd>{% if logistics_workbook %}조달기간<strong>2일</strong>{% else %}납부세액<strong>400만 원</strong>{% endif %}</dd></dl>
+        <dl><dt>{% if logistics_workbook %}창고 B{% else %}종합부동산세{% endif %}</dt><dd>{% if logistics_workbook %}조달기간<strong>4일</strong>{% else %}납부세액<strong>400만 원</strong>{% endif %}</dd></dl>
+      </div>
+    </div>
+    <section class="workbook-question" id="workbook-question" aria-labelledby="workbook-prompt">
+      <p class="workbook-subject">{% if logistics_workbook %}재주문점 연습{% else %}사례 1 / 3 · 재산세{% endif %}</p>
+      <h2 id="workbook-prompt">{% if logistics_workbook %}두 창고의 재주문점은 각각 몇 개일까요?{% else %}재산세 400만 원의 분납 한도와 기간은?{% endif %}</h2>
+      <p>{% if logistics_workbook %}매일 10개씩 출고하고 조달기간은 일정합니다. 안전재고는 0개입니다.{% else %}다른 세액은 고려하지 않습니다. 적법하게 신청했을 때 최대 분납액과 원래 납부기한이 지난 날부터의 기간을 고르세요.{% endif %}</p>
+      {% if logistics_workbook and logistics_answer %}
+      <div class="workbook-feedback"><strong>{% if logistics_answer == logistics_correct %}맞혔어요{% else %}조달기간을 다시 확인해 보세요{% endif %}</strong>
+      <p>내 답 · {{ logistics_answer }}<br>정답 · {{ logistics_correct }}</p>
+      <p>재주문점은 조달기간 동안의 수요에 안전재고를 더한 값입니다. A는 10 × 2 = 20개, B는 10 × 4 = 40개입니다.</p></div>
+      <div class="first-visit-links"><a href="?workbook=logistics#workbook-question">다시 풀기</a><a href="{% url 'guest_practice' %}?choose=1">5문제 체험 보기</a></div>
+      {% else %}
+      <form method="post" action="{% if logistics_workbook %}{% url 'landing' %}{% else %}{% url 'tax_clinic' %}{% endif %}">
+        {% csrf_token %}<input type="hidden" name="source" value="home">
+        <input type="hidden" name="action" value="{% if logistics_workbook %}logistics_sample{% else %}start_answer{% endif %}">
+        {% if logistics_workbook %}
+        <fieldset class="guest-choices"><legend>재주문점 선택</legend>{% for choice in logistics_choices %}<label class="guest-choice"><input type="radio" required name="answer" value="{{ choice }}"><span>{{ choice }}</span></label>{% endfor %}</fieldset>
+        {% else %}{% include 'core/includes/tax_clinic_options.html' with question=clinic_question %}{% endif %}
+        <button type="submit" class="workbook-submit">채점하고 해설 보기</button>
+      </form>
+      <p class="workbook-note">로그인 없이 해설까지 볼 수 있어요.</p>
+      {% endif %}
+    </section>
+  </div>
+</section>

@@ -28,14 +28,22 @@ def tax_clinic(request):
         request.session.pop(clinic.SESSION_KEY)
         run = None
     action = request.POST.get("action")
-    if request.method == "POST" and action == "start":
-        if run and run["step"] < clinic.EXERCISE_SIZE:
+    if request.method == "POST" and action in ("start", "start_answer"):
+        if run and (action == "start_answer" or run["step"] < clinic.EXERCISE_SIZE):
             return redirect("tax_clinic")
+        answers = []
+        if action == "start_answer":
+            answer = _choice(request)
+            if answer is None:
+                return HttpResponseBadRequest("답을 하나 골라 주세요.")
+            answers.append(answer)
         source = request.POST.get("source")
-        run = {"id": uuid4().hex, "version": clinic.VERSION, "answers": [], "step": 0,
+        run = {"id": uuid4().hex, "version": clinic.VERSION, "answers": answers, "step": 0,
                "source": source if source in ("naver", "topic", "home") else "direct"}
         request.session[clinic.SESSION_KEY] = run
         track_trial(request, clinic.trial_context(run), "start")
+        if answers:
+            track_trial(request, clinic.trial_context(run), "first_answer")
         return redirect("tax_clinic")
     if request.method == "POST":
         if not run or request.POST.get("run") != run["id"]:
@@ -64,12 +72,9 @@ def tax_clinic(request):
             with transaction.atomic():
                 get_user_model().objects.select_for_update().get(pk=request.user.pk)
                 if not clinic.plan_for(request.user):
-                    outcomes = (clinic.outcome(i, answer) for i, answer in enumerate(run["answers"]))
-                    first_missed = next((i for i, row in enumerate(outcomes)
-                                         if not (row["amount_ok"] and row["term_ok"])), 0)
                     UserEvent.objects.create(user=request.user, event_type=clinic.SAVED,
                         page="tax_clinic", metadata={"run": run["id"], "source": run["source"],
-                        "version": clinic.VERSION, "review_case": first_missed})
+                        "version": clinic.VERSION, "review_case": clinic.review_case(run["answers"])})
                     track_trial(request, clinic.trial_context(run), "saved")
             run.pop("pending_save", None)
             request.session[clinic.SESSION_KEY] = run
@@ -81,6 +86,8 @@ def tax_clinic(request):
 
     source = request.GET.get("source")
     context = {"source": source, "run": run, "size": clinic.EXERCISE_SIZE}
+    if not run:
+        context["question"] = clinic.question(0)
     if run:
         step = run["step"]
         if step < clinic.EXERCISE_SIZE:

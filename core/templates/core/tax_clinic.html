@@ -1,20 +1,24 @@
 {% extends 'core/base.html' %}
 {% load static %}
 {% block title %}세법 분납 조건 비교 3문제 | 합격한걸음{% endblock %}
+{% block seo_links %}{% static 'core/tax-installments-share.png' as share_image %}
+<meta property="og:type" content="website"><meta property="og:site_name" content="합격한걸음 Passstep">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ share_image }}"><meta property="og:image:alt" content="재산세와 종합부동산세의 납부세액이 각각 400만 원인 분납 비교 연습"><meta property="og:title" content="같은 세액, 분납 조건도 같을까? | 합격한걸음"><meta property="og:description" content="재산세와 종합부동산세의 납부 조건을 세 사례로 비교하세요. 로그인 없이 채점과 근거까지 확인할 수 있어요.">{% endblock %}
 {% block body_class %}guest-page{% endblock %}
-{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1">{% endblock %}
+{% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1"><link rel="stylesheet" href="{% static 'core/clinic_workbook.css' %}">{% endblock %}
 {% block content %}
 <main class="page-shell compact-page guest-practice tax-clinic">
 <section class="card guest-practice-card">
   <p class="guest-eyebrow">공인중개사 · 부동산세법</p>
   <h1 class="section-title">세법 분납 조건 비교</h1>
   {% if not run %}
-    <p>같은 금액에서 세목이 바뀌면 어떻게 될까요? 세 사례로 분납액과 분납기간을 각각 확인해요.</p>
+    <p class="tax-clinic-note">사례 1 / {{ size }} · 로그인 없이 해설까지</p>
+    {% include 'core/includes/tax_clinic_question.html' %}
     <form method="post">{% csrf_token %}
       <input type="hidden" name="source" value="{{ source|default_if_none:'' }}">
-      <button class="main-button" name="action" value="start">가입 없이 3문제 풀기</button>
+      {% include 'core/includes/tax_clinic_options.html' %}
+      <button class="main-button" name="action" value="start_answer">답안 제출</button>
     </form>
-    <p class="tax-clinic-note">로그인 없이 채점과 해설까지 볼 수 있어요. 채점하면 적용 근거도 확인할 수 있어요.</p>
     <div class="first-visit-links">
       <a href="{% url 'content_sources' %}">출처 및 검수 안내</a>
       <a href="{% url 'study_topic' 'tax-installments' %}">세법 5문제 체험 보기</a>

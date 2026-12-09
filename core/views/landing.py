@@ -19,11 +19,20 @@ from core.services.subjects import (
 from core.services.access import premium_gating_enabled
 from core.services.content_sources import logistics_source_notices, realtor_source_notices
 from core.services.exam_dates import exam_countdown
+from core.services import tax_clinic
 from core.services.tax_clinic import plan_for, plan_status
 
 
 def landing(request):
     subjects = get_active_subjects()
+
+    logistics_choices = ("A 10개 · B 10개", "A 20개 · B 40개", "A 40개 · B 20개")
+    if request.method == "POST" and request.POST.get("action") == "logistics_sample":
+        answer = request.POST.get("answer")
+        if answer in logistics_choices:
+            request.session["workbook_logistics_answer"] = answer
+            return redirect(reverse("landing") + "?workbook=logistics&result=1#workbook-question")
+        return redirect(reverse("landing") + "?workbook=logistics#workbook-question")
 
     if request.method == "POST":
         subject_code = request.POST.get("subject_code", "").strip()
@@ -57,6 +66,12 @@ def landing(request):
                 break
     return render(request, "core/landing.html", {
         "saved_trial_review": saved_review,
+        "clinic_run": request.session.get(tax_clinic.SESSION_KEY),
+        "clinic_question": tax_clinic.question(0),
+        "logistics_workbook": request.GET.get("workbook") == "logistics",
+        "logistics_choices": logistics_choices,
+        "logistics_correct": logistics_choices[1],
+        "logistics_answer": request.session.get("workbook_logistics_answer") if request.GET.get("result") == "1" else None,
         "tax_clinic_status": plan_status(plan_for(request.user)),
         "trials": trials,
         "subjects": subjects,

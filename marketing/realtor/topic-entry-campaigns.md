@@ -16,3 +16,15 @@
 4. “가입 없이 풀고, 오답과 헷갈린 정답은 원할 때 저장하세요”로 마무리한다.
 
 공유용 학습 카드는 `/study-cards/civil-cancellation/`, `/study-cards/public-law-bcr/`, `/study-cards/tax-installments/`에 있다. 카드에서 체험을 시작하면 공유 경로로 집계한다. `source=naver`는 링크에 표시한 유입 경로이며 실제 네이버 방문자임을 인증하는 값은 아니다. 위 세법 링크는 `campaign=tax-split`까지 붙였을 때 운영 통계에 연결된다. 도착을 확인한 비회원 브라우저 세션 중 같은 날 세법 체험을 한 번 이상 시작한 세션을 집계한다.
+
+### 세법 분납 조건 비교 3문제
+
+**같은 세액, 분납 조건도 같을까?** 재산세와 종합부동산세를 비교해 분납할 수 있는 금액과 기간을 골라 보세요. 첫 사례부터 바로 풀고, 채점 뒤 적용 근거를 확인할 수 있습니다.
+
+https://passstep.onrender.com/study-topics/tax-installments/clinic/?source=naver
+
+### 물류관리사 재주문점 비교
+
+**같은 수요, 다른 입고일.** 매일 10개씩 출고하는 두 창고에서 조달기간이 2일과 4일이면 재주문점은 어떻게 달라질까요? 로그인 없이 답을 고르고 계산을 확인할 수 있습니다.
+
+https://passstep.onrender.com/?workbook=logistics

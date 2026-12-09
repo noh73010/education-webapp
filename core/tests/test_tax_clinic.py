@@ -93,3 +93,15 @@ class TaxClinicTests(TestCase):
                          f"[세법 분납 조건 비교 · 사례 2 · 버전 {clinic.VERSION}]\n분납기간 확인 요청")
         stale = f"{url}?clinic_case=2&clinic_version={clinic.VERSION + 1}"
         self.assertNotContains(self.client.get(stale), "제보 대상")
+
+    def test_first_answer_from_entry_is_graded_once_and_can_resume(self):
+        url = reverse("tax_clinic")
+        page = self.client.get(url)
+        self.assertContains(page, 'value="start_answer"')
+        self.assertNotContains(page, "적용 근거")
+        self.assertNotIn(clinic.SESSION_KEY, self.client.session)
+        fields = {"source": "naver", "action": "start_answer", "answer": "0"}
+        self.assertContains(self.client.post(url, fields, follow=True), "적용 근거")
+        self.client.post(url, {**fields, "answer": "2"})
+        self.assertEqual(self.client.session[clinic.SESSION_KEY]["answers"], [0])
+        self.assertEqual(UserEvent.objects.filter(event_type="trial_first_answer").count(), 1)

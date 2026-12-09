@@ -11,7 +11,7 @@
     <meta name="robots" content="{% block meta_robots %}noindex, nofollow{% endblock %}">
     {% block seo_links %}{% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'core/style.css' %}?v=20261111-layout-1">
+    <link rel="stylesheet" href="{% static 'core/style.css' %}?v=workbook-1">
     <link rel="stylesheet" href="{% static 'core/course_focus.css' %}?v=20261004-2">
     <link rel="stylesheet" href="{% static 'core/theory.css' %}?v=20260719-1">
     <link rel="stylesheet" href="{% static 'core/responsive.css' %}?v=20261003-2">
@@ -27,7 +27,7 @@
 
 <nav class="top-nav" aria-label="주요 메뉴">
     <div class="nav-head">
-        <a href="{% url 'landing' %}" class="nav-brand">합격한걸음</a>
+        <a href="{% url 'landing' %}" class="nav-brand" aria-label="합격한걸음 Passstep 홈">합격한걸음 <small lang="en" class="brand-english">Passstep</small></a>
         <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="primary-nav">
             ☰ 메뉴
         </button>

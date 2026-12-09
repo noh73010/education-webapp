@@ -1,0 +1,10 @@
+body.guest-page:has(.tax-clinic) { background: #f7f5ec; }
+.tax-clinic .clinic-case-sheet {
+  margin: 14px 0; padding: 18px 22px; color: #18392f;
+  background: repeating-linear-gradient(0deg, transparent 0 23px, #56766412 23px 24px), #eaf0e3;
+  border-inline-start: 4px solid #29604e;
+}
+.clinic-case-sheet .clinic-sheet-label { margin: 0 0 7px; color: #40574b; font-size: 14px; }
+.clinic-case-sheet h2 { margin: 0; font-family: "Nanum Myeongjo", Batang, serif; }
+.clinic-case-sheet h2 strong { white-space: nowrap; }
+.tax-clinic .section-title { letter-spacing: -.035em; }

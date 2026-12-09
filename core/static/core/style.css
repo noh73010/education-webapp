@@ -2823,3 +2823,5 @@ body.theme-realtor .selected-course-banner > a:hover { background: #ffe6cb; }
   .question-layout .question-part--question .question-part-text { font-size: 19px; }
   .question-layout .question-statements { padding: 14px; }
 }
+
+.nav-brand .brand-english { font-size: 0.63em; font-weight: 500; letter-spacing: .025em; }
