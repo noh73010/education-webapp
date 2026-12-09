@@ -1,5 +1,5 @@
 from datetime import timedelta
-from django.db.models import OuterRef, Subquery, Q, Exists
+from django.db.models import OuterRef, Subquery, Q, Exists, Count
 from django.utils import timezone
 from core.models import Attempt, Mission, UserEvent
 from core.services.course_focus import learning_scope
@@ -60,7 +60,10 @@ def weekly_changes(user, subject):
     prior_wrong = qs.filter(mission_id=OuterRef("mission_id"), is_correct=False,
                             created_at__lte=OuterRef("created_at") - timedelta(days=3))
     delayed = certain.annotate(had_delayed_wrong=Exists(prior_wrong)).filter(had_delayed_wrong=True)
-    return {"label": label, "start": start, "end": today, "recent": totals(recent), "previous": totals(previous),
+    day_counts = dict(recent.order_by().values_list("created_at__date").annotate(count=Count("pk")))
+    daily = [(day, day_counts.get(day, 0)) for day in (start + timedelta(days=i) for i in range(7))]
+    peak = max(day_counts.values(), default=1)
+    return {"daily": daily, "peak": peak, "label": label, "start": start, "end": today, "recent": totals(recent), "previous": totals(previous),
             "delayed_count": delayed.count(), "delayed": list(delayed.select_related("mission").order_by("-created_at", "-pk")[:3]), "remaining": review_plan(user, subject)["count"]}
 
 

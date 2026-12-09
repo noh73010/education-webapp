@@ -2,6 +2,9 @@
   <p class="eyebrow">{{ weekly_changes.label }} · {{ weekly_changes.start|date:'n/j' }}–{{ weekly_changes.end|date:'n/j' }}</p>
   <h2 class="section-title">최근 7일, 이렇게 공부했어요</h2>
   {% if weekly_changes.recent.total %}
+  <ol class="weekly-bars" aria-label="날짜별 풀이 횟수">
+    {% for day, count in weekly_changes.daily %}<li><strong>{{ count }}회</strong><span class="bar-space" aria-hidden="true"><i style="height:{% widthratio count weekly_changes.peak 100 %}%"></i></span><time datetime="{{ day|date:'Y-m-d' }}">{{ day|date:'n/j' }}</time></li>{% endfor %}
+  </ol>
   <p><b>{{ weekly_changes.recent.days }}일 학습 · {{ weekly_changes.recent.total }}번 풀이 · 정답률 {{ weekly_changes.recent.rate }}%</b></p>
   <p class="meta-text">직전 7일: {% if weekly_changes.previous.total %}{{ weekly_changes.previous.total }}번 풀이 · 정답률 {{ weekly_changes.previous.rate }}%{% else %}비교할 기록이 없어요{% endif %}. 문제 난이도와 범위가 달라 정답률 변화만으로 실력 향상을 판단하지 않습니다.</p>
   <p>{% if weekly_changes.delayed_count %}<b>예전에 틀린 {{ weekly_changes.delayed_count }}문제를 3일 이상 지나 다시 맞혔어요.</b> 같은 문제의 재확인이며 다른 문제에 적용하는 실력은 더 확인해야 합니다.{% else %}시간을 두고 다시 맞힌 기록은 아직 없어요. 다음 복습에서 기억이 유지되는지 확인해요.{% endif %}</p>

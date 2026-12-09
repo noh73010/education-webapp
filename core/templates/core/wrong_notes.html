@@ -118,23 +118,18 @@
 
     {% for item in wrong_items %}
 
-        <div class="info-box mb-medium">
+        <article class="notebook-entry" id="note-{{ item.attempt.mission.id }}">
 
             <p>
                 <b>{{ item.attempt.mission.course|default:current_subject.name }} · {{ item.skill_label }}</b>
             </p>
 
-            <p class="result-card-actions">
-                <a href="{% url 'mission_detail' item.attempt.mission.id %}?attempt={{ item.attempt.id }}" class="main-button">해설 확인</a>
-                <a href="{% url 'mission_detail' item.attempt.mission.id %}" class="sub-button">다시 풀기</a>
-            </p>
-
-            <p class="meta-text">
+            <p class="note-prompt">
                 {{ item.attempt.mission.prompt|truncatechars:70 }}
             </p>
 
             <p>
-                최근 오답 시각:
+                {% if item.attempt.is_correct %}최근 재풀이 정답{% else %}최근 오답 시각{% endif %}:
                 {{ item.attempt.created_at|date:"m-d H:i" }}
             </p>
 
@@ -147,7 +142,12 @@
                 {% endif %}
             </p>
 
-        </div>
+            <p class="result-card-actions">
+                <a href="{% url 'mission_detail' item.attempt.mission.id %}?attempt={{ item.attempt.id }}" class="sub-link">해설 확인</a>
+                <a href="{% url 'mission_detail' item.attempt.mission.id %}" class="main-button">다시 풀기</a>
+            </p>
+
+        </article>
 
     {% empty %}
 

@@ -129,8 +129,8 @@
 {% endif %}
 
 {% if recent_attempts %}
-{% if is_logistics_subject %}<details class="card home-insight-stack home-muted-details"><summary>복습 일정·약점·최근 학습 변화</summary>{% endif %}
 {% include 'core/includes/review_start.html' %}
+{% if is_logistics_subject %}<details class="card home-insight-stack home-muted-details"><summary>복습 일정·약점·최근 학습 변화</summary>{% endif %}
 {% include 'core/includes/weekly_changes.html' %}
 <section class="card coach-summary-card coach-summary-warning {% if selected_course %}{% if selected_course_weakness.state != 'found' %}is-empty{% endif %}{% elif not personal_coach.priority_weakness %}is-empty{% endif %}">
   <p class="eyebrow">{% if selected_area %}{{ selected_area.title }}의 약점{% elif selected_course %}{{ selected_course }}의 약점{% else %}지금 가장 위험한 약점{% endif %}</p>

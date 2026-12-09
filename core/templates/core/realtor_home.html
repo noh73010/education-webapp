@@ -9,6 +9,7 @@
   {% if selected_area %}
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main">
+    <img class="study-home-art edition-subject-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
     <p class="eyebrow">공인중개사 · {% if selected_area.stage == 'first' %}1차{% else %}2차{% endif %} {{ selected_area_number }}과목</p>
     <h2 id="realtor-next-title">{% if plan_all_courses %}전체 과목으로 이어가는 내 계획{% else %}{{ selected_area.title }}{% endif %}</h2>
     {% if pending_work %}
@@ -22,17 +23,18 @@
       <p class="realtor-unavailable">{{ selected_area.title }} 문제는 준비 중이에요.{% if selected_group_has_content %} 지금은 단원 이론부터 살펴볼 수 있어요.{% else %} 다른 과목을 골라 학습을 시작해 보세요.{% endif %}</p>
       {% if recommended_area %}<form method="post" action="{% url 'realtor_choose_course' %}" class="realtor-ready-suggestion">{% csrf_token %}<input type="hidden" name="area_code" value="{{ recommended_area.code }}"><input type="hidden" name="start" value="1"><button class="main-button" type="submit">{{ recommended_area.title }} 학습 이어가기</button></form>{% endif %}
     {% endif %}
-    <img class="study-home-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
+
     </div>
 <p><a href="{% url 'study_plan' %}">내 공부 계획·학습 변화 보기</a></p>
     <details class="realtor-change" {% if filter_stage != 'all' %}open{% endif %}><summary>다른 과목 선택하기</summary>
   {% else %}
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main">
+    <img class="study-home-art edition-subject-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
     <p class="eyebrow">첫 번째 선택</p>
     <h2 id="realtor-next-title">오늘 공부할 과목을 골라주세요</h2>
     <p>선택은 언제든 바꿀 수 있고, 기존 학습 기록은 그대로 남습니다.</p>
-    <img class="study-home-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
+
     </div>
   {% endif %}
 
@@ -52,6 +54,7 @@
   {% if selected_area %}</details>{% endif %}
   </section>
 
+  {% if selected_area %}{% include 'core/includes/review_start.html' %}{% endif %}
   {% if selected_group %}
   {% if selected_group_has_content %}<section class="card realtor-chapters" aria-labelledby="realtor-chapters-title">
     <p class="eyebrow">선택한 과목만 보기</p>
@@ -75,7 +78,7 @@
 
   <details class="card home-muted-details"><summary>복습 일정·학습 기록·시험 일정</summary>
     {% include 'core/includes/exam_countdown.html' %}
-    {% if selected_area %}{% include 'core/includes/review_start.html' %}{% include 'core/includes/weekly_changes.html' %}{% endif %}
+    {% if selected_area %}{% include 'core/includes/weekly_changes.html' %}{% endif %}
     <p><a href="{% url 'study_library' %}">새 문제·복습을 직접 고르기 · 챕터별 학습 현황</a></p>
     <p><a href="{% url 'landing' %}">다른 자격증 선택</a></p>
   </details>

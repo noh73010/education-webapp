@@ -51,7 +51,7 @@ class CourseFocusTests(TestCase):
         self.assertEqual(CourseFocus.objects.get(user=self.user).course, "화물운송론")
         response = self.client.get(self.url)
         self.assertContains(response, "화물운송론 목차")
-        self.assertNotContains(response, "core/illustrations/home-logistics.webp")
+        self.assertContains(response, "core/illustrations/home-logistics.webp", count=1)
         self.assertContains(response, "logistics-focus")
         self.assertContains(response, "학습 분량·과목 바꾸기")
         self.assertContains(response, 'href="%s"' % reverse("landing"))

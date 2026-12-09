@@ -22,8 +22,9 @@
     <link rel="stylesheet" href="{% static 'core/question_figures.css' %}?v=20261113-readability-1">
     <link rel="stylesheet" href="{% static 'core/focused_home.css' %}?v=20261113-1">
     {% block page_theme_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'core/study_edition.css' %}">
 </head>
-<body class="{% block body_class %}{% if user.is_authenticated and request.session.current_subject_code == 'realtor' %}theme-realtor{% elif user.is_authenticated and request.session.current_subject_code == 'logistics' %}theme-logistics{% endif %}{% endblock %}">
+<body data-stage="{% if user.is_authenticated %}member{% else %}public{% endif %}" data-view="{{ request.resolver_match.url_name }}" class="{% block body_class %}{% if user.is_authenticated and request.session.current_subject_code == 'realtor' %}theme-realtor{% elif user.is_authenticated and request.session.current_subject_code == 'logistics' %}theme-logistics{% endif %}{% endblock %}">
 
 <nav class="top-nav" aria-label="주요 메뉴">
     <div class="nav-head">
@@ -36,11 +37,11 @@
     <div class="nav-links" id="primary-nav">
         {% if user.is_authenticated and request.resolver_match.url_name != 'landing' and request.resolver_match.url_name != 'service_info' %}
         <div class="nav-learning" role="group" aria-label="학습 메뉴">
-            <a href="{% if request.session.current_subject_code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" class="sub-link">학습 홈</a>
-            <a href="{% url 'problem_set_list' %}" class="sub-link">문제 세트</a>
-            <a href="{% url 'wrong_notes' %}" class="sub-link">오답노트</a>
-            <a href="{% url 'exam_start' %}" class="sub-link">모의고사</a>
-            <a href="{% url 'stats' %}" class="sub-link">학습 기록</a>
+            <a href="{% if request.session.current_subject_code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" {% if request.resolver_match.url_name == 'realtor_home' or request.resolver_match.url_name == 'mission_list' %}aria-current="page"{% endif %} class="sub-link">학습 홈</a>
+            <a href="{% url 'problem_set_list' %}" {% if request.resolver_match.url_name == 'problem_set_list' %}aria-current="page"{% endif %} class="sub-link">문제 세트</a>
+            <a href="{% url 'wrong_notes' %}" {% if request.resolver_match.url_name == 'wrong_notes' %}aria-current="page"{% endif %} class="sub-link">오답노트</a>
+            <a href="{% url 'exam_start' %}" {% if request.resolver_match.url_name == 'exam_start' %}aria-current="page"{% endif %} class="sub-link">모의고사</a>
+            <a href="{% url 'stats' %}" {% if request.resolver_match.url_name == 'stats' %}aria-current="page"{% endif %} class="sub-link">학습 기록</a>
         </div>
         {% elif not user.is_authenticated %}
         <a href="{% url 'guest_practice' %}" class="sub-link">무료 문제 풀기</a>
@@ -87,10 +88,10 @@
 
 {% if user.is_authenticated and request.resolver_match.url_name != 'landing' and request.resolver_match.url_name != 'service_info' %}
 <nav class="bottom-mobile-nav" aria-label="모바일 빠른 메뉴">
-    <a href="{% if request.session.current_subject_code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}">홈</a>
-    <a href="{% url 'problem_set_list' %}">학습</a>
-    <a href="{% url 'wrong_notes' %}">오답</a>
-    <a href="{% url 'stats' %}">내 기록</a>
+    <a href="{% if request.session.current_subject_code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" {% if request.resolver_match.url_name == 'realtor_home' or request.resolver_match.url_name == 'mission_list' %}aria-current="page"{% endif %}>홈</a>
+    <a href="{% url 'problem_set_list' %}" {% if request.resolver_match.url_name == 'problem_set_list' %}aria-current="page"{% endif %}>학습</a>
+    <a href="{% url 'wrong_notes' %}" {% if request.resolver_match.url_name == 'wrong_notes' %}aria-current="page"{% endif %}>오답</a>
+    <a href="{% url 'stats' %}" {% if request.resolver_match.url_name == 'stats' %}aria-current="page"{% endif %}>내 기록</a>
 </nav>
 {% endif %}
 

@@ -94,6 +94,8 @@ class DailyReviewTests(TestCase):
         self.attempt(self.mission('unrelated', '물류관리론', 'LM01'), days=1)
         report = weekly_changes(self.user, self.subject)
         self.assertEqual(report['recent']['total'], 2)
+        self.assertEqual([count for _, count in report['daily']], [0, 0, 0, 0, 1, 1, 0])
+        self.assertEqual(report['peak'], 1)
         self.assertEqual(report['previous']['total'], 1)
         self.assertEqual(report['delayed_count'], 1)
 

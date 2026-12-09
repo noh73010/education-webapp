@@ -62,10 +62,6 @@
 </section>
 
 {% if saved %}
-  {% question_evidence mission %}
-  {% if progress_evidence %}
-    <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
-  {% endif %}
   {% if saved_is_correct %}
     <section class="card result-correct">
       <b>정답입니다.</b>
@@ -152,6 +148,10 @@
       {% endif %}
       {% endif %}
     </section>
+  {% endif %}
+  {% question_evidence mission %}
+  {% if progress_evidence %}
+    <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
   {% endif %}
 {% endif %}
 

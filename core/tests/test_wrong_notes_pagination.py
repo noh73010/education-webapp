@@ -67,7 +67,7 @@ class WrongNotesPaginationTests(TestCase):
         self.assertEqual(response.context["page_obj"].paginator.count, 205)
         self.assertEqual(response.context["page_obj"].paginator.num_pages, 11)
         self.assertEqual(
-            response.content.count(b'class="info-box mb-medium"'),
+            response.content.count(b'<article class="notebook-entry"'),
             WRONG_NOTES_PAGE_SIZE,
         )
         self.assertContains(response, '<details class="card wrong-note-filters">')

@@ -32,6 +32,7 @@
     </div>
   </section>
   {% else %}
+  {% include 'core/includes/weekly_changes.html' %}
   <section class="card result-wrong">
     <h2 class="card-title">지금 가장 먼저 복습할 것</h2>
 
@@ -52,7 +53,6 @@
       <p>아직 충분한 오답 패턴 데이터가 없습니다.</p>
     {% endif %}
   </section>
-  {% include 'core/includes/weekly_changes.html' %}
   <section class="card learning-status-section">
     <p class="eyebrow">나의 학습 지도</p>
     <h2 class="card-title">시험 범위별 내 학습 상태</h2>
