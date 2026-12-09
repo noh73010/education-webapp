@@ -1,0 +1,13 @@
+{% load mission_tags %}
+<a class="question-list-row" href="{% url 'mission_detail' mission.pk %}{% if attempt %}?attempt={{ attempt.pk }}{% endif %}">
+  <span class="question-row-meta">
+    {% if attempt %}
+      <strong>{% if attempt.is_correct %}정답{% else %}오답{% endif %}</strong>
+      <time datetime="{{ attempt.created_at|date:'c' }}">{{ attempt.created_at|date:"m/d H:i" }}</time>
+    {% endif %}
+    {% if show_course and course_label %}<span>{{ course_label }}</span>{% endif %}
+    {% if chapter_label %}<span>{{ chapter_label }}</span>{% endif %}
+    {% if mode == 'review' %}<span>{{ mission.review_label }}{% if mission.review_due_date %} · 복습 예정 {{ mission.review_due_date|date:"n/j" }}{% endif %}</span>{% endif %}
+  </span>
+  <span class="question-excerpt">{{ mission.prompt|question_excerpt:85 }}</span>
+</a>

@@ -14,9 +14,7 @@
       <ul class="clean-list stats-reason-list">
         {% for row in page_obj %}
           <li>
-            <b>{{ row.course_label }} · {{ row.chapter_label }}</b>
-            <a class="stats-question-link" href="{% url 'mission_detail' row.attempt.mission_id %}?attempt={{ row.attempt_id }}">{{ row.attempt.mission.prompt|truncatechars:100 }} <span aria-hidden="true">↗</span><span class="sr-only">문제와 풀이 결과 보기</span></a>
-            <small class="meta-text">{{ row.attempt.created_at|date:"Y-m-d H:i" }}</small>
+            {% include 'core/includes/question_list_row.html' with mission=row.attempt.mission attempt=row.attempt chapter_label=row.chapter_label course_label=row.course_label show_course=True only %}
           </li>
         {% endfor %}
       </ul>

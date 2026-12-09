@@ -51,7 +51,7 @@ def study_library(request):
         from core.services.daily_review import start_study_queue
         start_study_queue(request, subject, missions, label=course or subject.name, mode=mode)
         return redirect('mission_detail', mission_id=missions[0].pk)
-    return render(request, 'core/study_library.html', {'subject':subject, 'chapters':chapter_rows(request.user,subject), 'study_missions':Paginator(missions,30).get_page(request.GET.get('page')), 'remaining':len(missions), 'mode':mode, 'course':course, 'chapter':chapter, 'scope':request.GET.get('scope', '')})
+    return render(request, 'core/study_library.html', {'subject':subject, 'chapters':chapter_rows(request.user,subject), 'study_missions':Paginator(missions, 12).get_page(request.GET.get('page')), 'remaining':len(missions), 'mode':mode, 'course':course, 'chapter':chapter, 'scope':request.GET.get('scope', '')})
 
 
 @login_required

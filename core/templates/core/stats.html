@@ -18,7 +18,7 @@
   <section class="card" aria-labelledby="changed-questions-title">
     <h2 id="changed-questions-title">전에 푼 문제, 다시 확인해 주세요</h2>
     <p>이전에 풀었던 문제의 내용이 수정됐어요. 이전 채점은 현재 학습 판단에서 제외하고, 수정된 문제로 재확인할 수 있도록 안내합니다.</p>
-    <ul class="clean-list">{% for mission in changed_questions %}<li><a href="{% url 'mission_detail' mission.pk %}">{{ mission.course }} · {{ mission.prompt|truncatechars:75 }}</a></li>{% endfor %}</ul>
+    <ul class="clean-list">{% for mission in changed_questions %}<li>{% include 'core/includes/question_list_row.html' with mission=mission chapter_label=mission.chapter_name only %}</li>{% endfor %}</ul>
     <a class="sub-button" href="{% url 'study_plan' %}">내 공부 계획에서 이어가기</a>
   </section>
   {% endif %}
@@ -171,7 +171,7 @@
         <b>{{ r.wrong_reason__name }} · {{ r.cnt }}문제</b>
         <ul class="stats-reason-examples">
           {% for example in r.examples %}
-            <li><a class="stats-question-link" href="{% url 'mission_detail' example.attempt.mission_id %}?attempt={{ example.attempt_id }}">{{ example.attempt.mission.prompt|truncatechars:70 }}</a> <small class="meta-text">{{ example.attempt.created_at|date:"m-d H:i" }}</small></li>
+            <li>{% include 'core/includes/question_list_row.html' with mission=example.attempt.mission attempt=example.attempt only %}</li>
           {% endfor %}
         </ul>
         {% if r.cnt > 3 %}<a class="quiet-action-link" href="{% url 'wrong_reason_attempts' r.wrong_reason_id %}?period={{ period }}">이 원인으로 기록한 문제 전체 보기</a>{% endif %}
@@ -240,18 +240,7 @@
   <ul class="clean-list">
     {% for a in recent_attempts %}
       <li>
-        <b>{{ a.course_label }} · {{ a.chapter_label }}</b><br>
-        <a class="stats-question-link" href="{% url 'mission_detail' a.mission_id %}?attempt={{ a.pk }}">{{ a.mission.prompt|truncatechars:70 }} <span aria-hidden="true">↗</span><span class="sr-only">문제와 풀이 결과 보기</span></a><br>
-
-        <span class="meta-text">
-          {{ a.created_at|date:"m-d H:i" }}
-          /
-          {% if a.is_correct %}
-            <span class="text-success-inline">정답</span>
-          {% else %}
-            <span class="text-danger">오답</span>
-          {% endif %}
-        </span>
+        {% include 'core/includes/question_list_row.html' with mission=a.mission attempt=a course_label=a.course_label chapter_label=a.chapter_label show_course=True only %}
       </li>
     {% empty %}
       <li>선택한 기간에 풀이 기록이 없습니다.</li>

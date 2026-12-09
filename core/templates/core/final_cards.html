@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load mission_tags %}
 {% block title %}나의 시험 직전 카드{% endblock %}
 {% block content %}
 <main class="page-shell compact-page">
@@ -10,14 +11,19 @@
   {% if cards %}
     {% for card in cards %}
       <article class="card final-review-card">
-        <small>{{ card.mission.course }} · {{ card.mission.chapter_name }}</small>
-        <h2>{{ card.mission.prompt|truncatechars:120 }}</h2>
+        <small>{{ card.mission.course }}</small>
+        <h2>{{ card.mission.chapter_name|default:"복습 문제" }}</h2>
+        <p class="question-excerpt">{{ card.mission.prompt|question_excerpt:80 }}</p>
         <p class="final-card-wrong">내 선택 · {{ card.selected_display }}</p>
         <p class="final-card-correct">정답 · {{ card.correct_display }}</p>
-        {% if card.mission.explanation %}<p class="pre-line">{{ card.mission.explanation }}</p>{% endif %}
-        {% if card.reviewed_concept %}
-          <p><b>{{ card.reviewed_concept.title }}</b> · {{ card.reviewed_concept.comparison }}</p>
-        {% endif %}
+        <details class="final-explanation">
+          <summary>문제 원문과 해설</summary>
+          {% include "core/includes/question_prompt.html" with prompt=card.mission.prompt %}
+          {% if card.mission.explanation %}<p class="pre-line">{{ card.mission.explanation }}</p>{% endif %}
+          {% if card.reviewed_concept %}
+            <p><b>{{ card.reviewed_concept.title }}</b> · {{ card.reviewed_concept.comparison }}</p>
+          {% endif %}
+        </details>
         <a href="{% url 'mission_detail' card.mission_id %}" class="sub-button">다시 확인</a>
       </article>
     {% endfor %}

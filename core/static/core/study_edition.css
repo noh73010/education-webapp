@@ -67,3 +67,25 @@ body[data-stage=member] :is(.learning-directory-feature,.exam-mode-card.is-recom
   .exam-start-page > :not(.exam-mode-card) { grid-column:1 / -1; }
   body[data-stage=member] .exam-start-page > .card { margin:0; }
 }
+
+/* Compact, keyboard-accessible rows for lists of questions. */
+body[data-stage=member] a.question-list-row {
+  position:relative; display:block; padding:12px 24px 12px 0; min-height:44px;
+  box-sizing:border-box; border-top:1px solid var(--rule); text-decoration:none;
+  color:var(--ink); font-weight:400; line-height:1.45;
+}
+.question-list-row::after {
+  content:""; position:absolute; right:5px; top:50%; width:6px; height:6px;
+  border:solid #66777c; border-width:1px 1px 0 0; transform:rotate(45deg);
+}
+.question-row-meta { display:flex; flex-wrap:wrap; gap:2px 9px; color:#4c606a; font-size:.85rem; }
+.question-excerpt {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  overflow:hidden; overflow-wrap:anywhere; line-height:1.5;
+}
+.question-list-row:is(:hover,:focus-visible) .question-excerpt { text-decoration:underline; }
+.question-index h2.question-group { margin:16px 0 4px; font-size:1rem; }
+.chapter-picker > summary,.other-questions > summary,.final-explanation > summary {
+  cursor:pointer; padding-block:10px; font-weight:600;
+}
+.other-questions,.final-explanation { margin-block:12px; }

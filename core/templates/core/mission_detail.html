@@ -381,7 +381,25 @@
 <section class="card"><a href="{% url 'mission_detail' mission.id %}" class="sub-button">다시 풀기</a></section>
 {% endif %}
 
-{% if saved and daily_review_state.study_mode != "today" %}<section class="card"><h2>같은 개념의 새 문제로 확인</h2>{% for m in concept_alternatives %}<p><a href="{% url 'mission_detail' m.pk %}">{{ m.prompt|truncatechars:100 }}</a></p>{% empty %}<p>명확히 연결된 새 문제가 없습니다. 다음에는 다른 챕터의 새 문제나 시간이 지난 오답을 복습하세요.</p>{% endfor %}</section>{% endif %}
+{% if saved and daily_review_state.study_mode != "today" %}
+<section class="card">
+  <h2>같은 개념의 새 문제로 확인</h2>
+  {% with first=concept_alternatives.0 %}
+    {% if first %}
+      <small>{{ first.chapter_name|default:first.course }}</small>
+      <p class="question-excerpt">{{ first.prompt|question_excerpt:85 }}</p>
+      <a class="sub-button" href="{% url 'mission_detail' first.pk %}">이 문제 풀기</a>
+      {% if concept_alternatives|length > 1 %}
+        <details class="other-questions"><summary>다른 추천 문제</summary>
+          {% for m in concept_alternatives|slice:"1:" %}
+            {% include 'core/includes/question_list_row.html' with mission=m chapter_label=m.chapter_name only %}
+          {% endfor %}
+        </details>
+      {% endif %}
+    {% else %}<p>명확히 연결된 새 문제가 없습니다. 다음에는 다른 챕터의 새 문제나 시간이 지난 오답을 복습하세요.</p>{% endif %}
+  {% endwith %}
+</section>
+{% endif %}
 <section class="card mission-return-card">
   <a href="{% if current_subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" class="quiet-action-link">← 학습 홈으로</a>
 </section>
