@@ -27,12 +27,17 @@ def landing(request):
     subjects = get_active_subjects()
 
     logistics_choices = ("A 10개 · B 10개", "A 20개 · B 40개", "A 40개 · B 20개")
+    followup = (request.POST if request.method == "POST" else request.GET).get("case") == "safety"
+    sample_url = "?workbook=logistics" + ("&case=safety" if followup else "")
+    answer_key = "workbook_logistics_safety_answer" if followup else "workbook_logistics_answer"
+    if followup:
+        logistics_choices = ("A 20개 · B 40개", "A 25개 · B 45개", "A 30개 · B 50개")
     if request.method == "POST" and request.POST.get("action") == "logistics_sample":
         answer = request.POST.get("answer")
         if answer in logistics_choices:
-            request.session["workbook_logistics_answer"] = answer
-            return redirect(reverse("landing") + "?workbook=logistics&result=1#workbook-question")
-        return redirect(reverse("landing") + "?workbook=logistics#workbook-question")
+            request.session[answer_key] = answer
+            return redirect(reverse("landing") + sample_url + "&result=1#workbook-question")
+        return redirect(reverse("landing") + sample_url + "#workbook-question")
 
     if request.method == "POST":
         subject_code = request.POST.get("subject_code", "").strip()
@@ -69,9 +74,10 @@ def landing(request):
         "clinic_run": request.session.get(tax_clinic.SESSION_KEY),
         "clinic_question": tax_clinic.question(0),
         "logistics_workbook": request.GET.get("workbook") == "logistics",
+        "logistics_followup": followup,
         "logistics_choices": logistics_choices,
         "logistics_correct": logistics_choices[1],
-        "logistics_answer": request.session.get("workbook_logistics_answer") if request.GET.get("result") == "1" else None,
+        "logistics_answer": request.session.get(answer_key) if request.GET.get("result") == "1" else None,
         "tax_clinic_status": plan_status(plan_for(request.user)),
         "trials": trials,
         "subjects": subjects,

@@ -90,13 +90,6 @@
           </div>
         </div>
 
-        {% if mission.explanation %}
-          <p class="pre-line">
-            <b>해설:</b> {{ mission.explanation }}
-          </p>
-        {% else %}
-          <p>등록된 해설이 없습니다. 정답 선택지와 관련 개념을 확인해보세요.</p>
-        {% endif %}
       {% endif %}
 
       {% if mission_feedback.correction_explanations %}
@@ -108,8 +101,19 @@
         </div>
       {% endif %}
 
+      {% if mission.question_type != "manual" %}
+        {% if mission_feedback.correction_explanations %}<details><summary>전체 해설</summary>{% endif %}
+        {% if mission.explanation %}
+          <p class="pre-line">
+            <b>해설:</b> {{ mission.explanation }}
+          </p>
+        {% else %}
+          <p>등록된 해설이 없습니다. 정답 선택지와 관련 개념을 확인해보세요.</p>
+        {% endif %}
+        {% if mission_feedback.correction_explanations %}</details>{% endif %}
+      {% endif %}
       {% if related_learning_concept %}
-        <div class="related-theory-callout">
+        <details><summary>관련 개념과 시험에서 구분하는 법</summary><div class="related-theory-callout">
           <div>
             <span class="eyebrow">{% if related_learning_concept.is_specific %}이 문제의 관련 개념{% else %}단원 이론으로 더 확인하기{% endif %}</span>
             {% if related_learning_concept.is_specific %}
@@ -125,7 +129,7 @@
               {% if related_learning_concept.is_specific %}3분 개념 복습{% else %}단원 이론 함께 보기{% endif %}
             </a>
           {% endif %}
-        </div>
+        </div></details>
       {% endif %}
       {% if daily_review_state.study_mode != "today" %}
       {% if repetition_guidance %}
@@ -157,7 +161,7 @@
 
 {% if saved_attempt and not saved_attempt.is_correct and wrong_reasons %}
   <section class="card wrong-reason-after-grading" aria-labelledby="wrong-reason-title">
-    {% if daily_review_state.study_mode == "today" %}<details {% if reason_error %}open{% endif %}><summary id="wrong-reason-title">오답 원인 남기기 · 선택 사항</summary>{% else %}<h2 id="wrong-reason-title">어디서 헷갈렸나요?</h2>{% endif %}
+    {% if daily_review_state.study_mode == "today" %}<details {% if reason_error %}open{% endif %}><summary id="wrong-reason-title">오답 원인 남기기 · 선택 사항</summary>{% else %}<details {% if reason_error or reason_saved %}open{% endif %}><summary id="wrong-reason-title">어디서 헷갈렸나요? · 선택 사항</summary>{% endif %}
     <p>오답으로 자동 기록했어요. 원인은 선택 사항이며, 입력하지 않고 다음 문제로 넘어가도 됩니다.</p>
     <form method="post" action="{% url 'mission_detail' mission.id %}">
       {% csrf_token %}
@@ -175,7 +179,7 @@
       </div>
     </form>
     {% if reason_saved %}<p class="wrong-reason-saved" role="status">오답 원인 기록을 확인했어요.</p>{% endif %}
-    {% if daily_review_state.study_mode == "today" %}</details><p>오답은 자동으로 기록했어요. 해설을 확인했다면 이어가세요.</p><a href="{{ continue_url }}" class="main-button">{{ continue_label }}</a>{% endif %}
+    </details><a href="{{ reason_continue_url }}" class="main-button">{{ reason_continue_label }}</a>
   </section>
 {% elif saved_attempt and not saved_attempt.is_correct and continue_url %}
   <section class="card"><a href="{{ continue_url }}" class="main-button">{{ continue_label }}</a></section>

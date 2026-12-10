@@ -11,6 +11,7 @@
   <p>복습할 시점이 된 문제를 먼저 확인하고 추천 문제로 이어가요.</p>
   <p class="focus-session-size">이번 학습 <strong>{{ today_queue_size }}문제</strong> · 선택한 분량 약 {{ selected_daily_minutes }}분</p>
   <a class="main-button main-button-large" href="{% url 'mission_list' %}?start=1">오늘 학습 시작</a>
+  <form method="post" action="{% url 'study_plan_start' %}">{% csrf_token %}<button class="sub-button" type="submit" name="portion" value="one">오늘은 1문제만</button></form>
   <p class="meta-text">답안을 제출하고 해설을 확인한 뒤 다음 문제로 넘어가세요.</p>
   {% elif subject_mission_count %}
   <h1 id="today-focus-title">오늘 추천 학습을 마쳤어요</h1>

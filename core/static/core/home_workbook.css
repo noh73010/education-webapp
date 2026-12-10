@@ -23,3 +23,14 @@ body.landing-page .workbook-submit { margin-top:8px; width:100%; min-height:48px
 .workbook-note { font-size:13px; color:#506354; margin:8px 0 0; text-align:center; }
 .workbook-feedback { padding:12px; border-left:3px solid #336343; background:#eef4e9; }
 @media(max-width:730px){.workbook-spread{grid-template-columns:1fr;margin-top:15px}.workbook-home{margin-top:16px}.workbook-figure{padding:17px 8px}.workbook-question h2{font-size:19px}}
+@media(max-width:730px) {
+  .workbook-home { margin-block:8px 16px; }
+  .workbook-spread { margin-top:10px; gap:10px; }
+  .workbook-home h1 { font-size:1.65rem; margin-bottom:8px; }
+  .workbook-home h1 br { display:none; }
+  .workbook-figure { padding:6px 8px; }
+  .workbook-figure dl { padding:4px 8px; transform:none; }
+  .workbook-figure dl+dl { transform:none; }
+  .workbook-figure dd,.workbook-question > p { margin-block:4px; }
+  .workbook-figure strong { display:inline; margin-inline-start:4px; font-size:1.1rem; }
+}

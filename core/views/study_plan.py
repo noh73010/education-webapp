@@ -39,9 +39,10 @@ def study_plan_start(request):
     if not plan['missions']:
         messages.info(request,'지금 필요한 추천 학습을 마쳤어요. 다음 복습 때 이어가세요.' if plan['has_content'] else '이 범위의 문제는 준비 중이에요. 다른 과목을 선택해 주세요.')
         return redirect('study_plan')
-    record_event(request.user, "study_plan_start", page="study_plan", metadata={"subject":subject.code,"size":plan["size"],"minutes":plan["minutes"],"all_courses":plan["all_courses"]})
-    start_study_queue(request,subject,plan['missions'],label=plan['label'],mode='today',limit=10)
+    missions = plan['missions'][:1] if request.POST.get('portion') == 'one' else plan['missions']
+    record_event(request.user, "study_plan_start", page="study_plan", metadata={"subject":subject.code,"size":len(missions),"minutes":plan["minutes"],"all_courses":plan["all_courses"]})
+    start_study_queue(request,subject,missions,label=plan['label'],mode='today',limit=10)
     state=request.session['daily_review_state']
-    state['reasons']={str(m.pk):m.plan_reason for m in plan['missions']}
+    state['reasons']={str(m.pk):m.plan_reason for m in missions}
     request.session['daily_review_state']=state
     return redirect('mission_detail',mission_id=plan['missions'][0].pk)
