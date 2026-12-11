@@ -27,6 +27,7 @@
     {% endif %}
   </section>
 
+  {% if wrong_items %}<section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>{% endif %}
   {% if recommend_missions %}
   <section class="card study-result-next-action">
     <p class="eyebrow">다음에 할 공부</p>
@@ -75,6 +76,7 @@
   {% if unanswered_count %}
     <section class="card">
       <h2 class="card-title">미응답 문제</h2>
+      <details><summary>미응답 {{ unanswered_count }}문항 보기</summary>{% for item in unanswered_items %}<p><a href="{% url 'exam_question_review' item.exam_session_id item.order_no %}">{% if item.sitting_number %}{{ item.sitting_number }}교시 · {% endif %}{{ item.order_no }}번 · {{ item.mission.chapter_name }}</a></p>{% endfor %}</details>
       <p>{{ unanswered_count }}문제는 시험 점수에는 0점으로 계산되지만 오답노트와 약점 분석에는 반영하지 않았습니다.</p>
     </section>
   {% endif %}

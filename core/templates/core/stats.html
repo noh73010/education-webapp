@@ -11,6 +11,7 @@
   {% endif %}
   <section class="card">
     <h1 class="section-title">학습 통계</h1>
+    {% if has_learning_history %}<p><a class="sub-link" href="{% url 'wrong_notes' %}?days=7&amp;mode=all">최근 7일 틀린 문제와 재풀이 결과 보기</a></p>{% endif %}
     <a href="{% url 'account_settings' %}" class="quiet-action-link">계정 및 학습 기록 관리</a>
     <p>내 풀이 기록, 반복 오답, 패턴 훈련 기록을 확인합니다.</p>
   </section>
@@ -112,7 +113,7 @@
     </section>
   </div>
 
-      <details class="card">
+      <details class="card" {% if request.GET.period %}open{% endif %}>
         <summary><b>기간별 통계 보기</b></summary>
 
     <div class="filter-links">
@@ -122,6 +123,7 @@
     </div>
 
   <ul class="clean-list">
+    <li><a href="{% url 'wrong_notes' %}?days={{ period }}&amp;mode=all">이 기간에 틀린 문항 보기</a></li>
     <li><b>전체 풀이:</b> {{ summary.total }}</li>
     <li><b>정답:</b> {{ summary.correct }}</li>
     <li><b>오답:</b> {{ summary.wrong }}</li>

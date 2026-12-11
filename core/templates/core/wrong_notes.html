@@ -8,6 +8,13 @@
 
 <section class="card">
     <h1 class="section-title">오답 노트</h1>
+    {% if has_wrong_history %}
+    <p>{{ current_subject.name }} · {% if days == "all" %}전체 기간{% else %}최근 {{ days }}일{% endif %}에 틀린 문항</p>
+    <nav aria-label="오답 상태">
+      <a href="{% querystring mode='all' page=None %}">전체 {{ wrong_total }}문제</a> ·
+      <a href="{% querystring mode='recovered' page=None %}">다시 맞힘 {{ recovered }}문제</a> ·
+      <a href="{% querystring mode='open' page=None %}">남은 {{ still_open }}문제</a>
+    </nav>{% endif %}
 
     <p>
         아직 해결하지 못한 문제와 최근 오답 기록을 확인할 수 있습니다.
@@ -30,7 +37,7 @@
     <summary>
         <strong>오답 필터 조정</strong>
         <span class="wrong-note-filter-current">
-            {% if mode == "all" %}전체 오답{% else %}미해결만{% endif %}
+            {% if mode == "all" %}전체 오답{% elif mode == "recovered" %}다시 맞힘{% else %}미해결만{% endif %}
             · {% if days == "7" %}최근 7일{% elif days == "30" %}최근 30일{% else %}전체 기간{% endif %}
             · {{ selected_skill_label|default:"전체 범위" }}
         </span>
@@ -46,6 +53,7 @@
                     미해결만
                 </option>
 
+                <option value="recovered" {% if mode == "recovered" %}selected{% endif %}>다시 맞힘</option>
                 <option value="all" {% if mode == "all" %}selected{% endif %}>
                     전체 (해결 포함)
                 </option>

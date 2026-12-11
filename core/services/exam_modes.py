@@ -4,6 +4,7 @@ from django.db.models import Count, Exists, OuterRef
 from django.utils import timezone
 
 from core.models import Attempt, ExamSession, ExamSessionMission, Mission, LearningExposure
+from core.services.fixed_papers import load_paper
 from core.services.exams import calculate_exam_score, exact_exam_score
 from core.services.exam_content import exam_question_snapshot
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
@@ -72,18 +73,20 @@ def select_questions(user, subject, count, course=None, *, purpose="practice"):
 
 @transaction.atomic
 def create_mode_exam(user, subject, mode, course="", purpose="practice"):
-    purpose = "assessment" if mode == "full" else purpose
+    purpose = "assessment" if mode in ("full", "paper") else purpose
     if purpose not in ("practice", "assessment"):
         raise ValueError("올바른 시험 목적을 선택해 주세요.")
     plan = blueprint(subject)
-    if mode not in {"short", "course", "full"}:
+    if mode not in {"short", "course", "full", "paper"}:
         raise ValueError("올바른 모드를 선택해 주세요.")
     if mode == "full" and not plan:
         raise ValueError("이 자격증의 실전 시험 구성이 아직 등록되지 않았습니다.")
     if subject.code == REALTOR_SUBJECT_CODE and getattr(user, "realtor_study_path", None) is None:
         raise ValueError("공인중개사 학습 목표를 먼저 선택해 주세요.")
     groups = []
-    if mode == "short":
+    if mode == "paper":
+        groups = [load_paper(user, subject, course)]
+    elif mode == "short":
         groups = [("짧은 실전 연습", 10, select_questions(user, subject, 10, purpose=purpose))]
     elif mode == "course":
         if course not in available_courses(subject, user):
@@ -130,6 +133,15 @@ def mode_result(exam):
     result = {"label": "연습 결과 · 전체 합격 판정 대상 아님", "rows": [],
               "next": None, "average": None, "seen_count": config.get("seen_count")}
     result["sitting_score"] = exact_exam_score(exam)
+    if mode == "paper":
+        items = list(exam.items.all())
+        by_course = config["question_courses"]
+        for name in dict.fromkeys(by_course[str(item.mission_id)] for item in items):
+            group = [item for item in items if by_course[str(item.mission_id)] == name]
+            correct = sum(item.user_answer_correct is True for item in group)
+            result["rows"].append({"course": name, "correct": correct, "score": calculate_exam_score(correct, len(group))})
+        result["label"] = "회차별 변형 · 이번 교시 점수"
+        return result
     if mode not in {"full", "course"}:
         return result
     plan = config.get("plan")

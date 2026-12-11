@@ -59,9 +59,17 @@ def landing(request):
         sample = focused or sample_questions(subject.code)
         if sample:
             trials.append({"subject": subject, "label": TITLE if focused else sample[0].course, "mission": sample[0]})
+    resume_draft = None
+    return_review = None
     saved_review = None
     if request.user.is_authenticated:
         from core.services.daily_review import review_plan
+        active = next((s for s in subjects if s.code == request.session.get(CURRENT_SUBJECT_SESSION_KEY)), None)
+        if active:
+            resume_draft = MissionWork.objects.filter(user=request.user, mission__subject=active,
+                mission__source_enabled=True, mission__is_usable_for_set=True, attempt__isnull=True).select_related("mission").order_by("-updated_at").first()
+            if not resume_draft:
+                return_review = next(iter(review_plan(request.user, active, limit=1)["attempts"]), None)
         for subject in subjects:
             if subject.code not in ("realtor", "logistics"):
                 continue
@@ -70,6 +78,7 @@ def landing(request):
                 saved_review = {**plan, "subject_code": subject.code}
                 break
     return render(request, "core/landing.html", {
+        "resume_draft": resume_draft, "return_review": return_review,
         "saved_trial_review": saved_review,
         "clinic_run": request.session.get(tax_clinic.SESSION_KEY),
         "clinic_question": tax_clinic.question(0),

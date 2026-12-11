@@ -276,6 +276,20 @@ def build_subject_theory_roadmap(user, subject):
         )
     )
 
+    from core.models import LearningExposure, ProblemSetSession
+    from core.services.efficient_learning import suppressed_ids
+    eligible = Mission.objects.filter(subject=subject, is_usable_for_set=True, source_enabled=True).exclude(
+        review_status=Mission.REVIEW_CONFIRMED_ERROR)
+    fresh = eligible.exclude(pk__in=latest_attempt_by_mission).exclude(pk__in=suppressed_ids(user)).exclude(
+        pk__in=LearningExposure.objects.filter(user=user).values("mission_id"))
+    fresh_counts = dict(fresh.order_by().values_list("chapter_code").annotate(total=Count("pk")))
+    active_batches = {}
+    for title, total, answered in ProblemSetSession.objects.filter(
+        user=user, status="in_progress", problem_set__title__startswith=f"{THEORY_SET_PREFIX} {subject.name} · "
+    ).annotate(answered=Count("items", filter=Q(items__is_correct__isnull=False))).order_by(
+        "started_at").values_list("problem_set__title", "total_count", "answered"):
+        active_batches[title] = (total, answered)
+
     courses = []
     course_map = {}
     for row in rows:
@@ -295,7 +309,13 @@ def build_subject_theory_roadmap(user, subject):
             status = "미시작"
 
         theory_source = load_theory_markdown(subject.code, row["chapter_code"])
+        title = f"{THEORY_SET_PREFIX} {subject.name} · {row['chapter_name']}"
+        fresh_count = fresh_counts.get(row["chapter_code"], 0)
+        short_total, short_done = active_batches.get(title + " · 3문제", (min(3, fresh_count), 0))
         chapter = {
+            "short_total": short_total, "short_done": short_done,
+            "can_one": bool(fresh_count or active_batches.get(title + " · 1문제")),
+            "legacy_session": active_batches.get(title),
             **row,
             "slug": slugify(
                 f"{row['course'] or subject.name}-{row['chapter_name']}",
@@ -373,7 +393,8 @@ def build_chapter_practice_plan(user, subject, chapter_code: str, *, mode="batch
     """Select a scalable chapter practice batch without changing the source missions."""
     missions = list(
         Mission.objects
-        .filter(subject=subject, chapter_code=chapter_code, is_usable_for_set=True)
+        .filter(subject=subject, chapter_code=chapter_code, is_usable_for_set=True, source_enabled=True)
+        .exclude(review_status=Mission.REVIEW_CONFIRMED_ERROR)
         .order_by("external_id", "id")
     )
     mission_ids = [mission.id for mission in missions]

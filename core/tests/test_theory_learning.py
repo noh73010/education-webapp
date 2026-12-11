@@ -293,7 +293,7 @@ class TheoryLearningPathTests(TestCase):
         response = self.client.get(reverse("problem_set_result", args=[learning_session.id]))
 
         self.assertEqual(response.context["next_action_url_name"], "chapter_practice_start")
-        self.assertContains(response, "다음 10문제 이어서 풀기")
+        self.assertContains(response, "새 문제 최대 3개 더 풀기")
 
     def test_wrong_problem_set_item_links_back_to_related_theory(self):
         problem_set = ProblemSet.objects.create(

@@ -13,7 +13,7 @@ from core.services.subjects import get_current_subject
 from core.services.logistics_curriculum import LOGISTICS_CHAPTER_NAMES
 from core.services.realtor_curriculum import REALTOR_CHAPTERS, REALTOR_LEARNING_AREAS
 from core.services.learning_experience import progress_evidence
-from core.services.daily_review import weekly_changes
+from core.services.daily_review import weekly_changes, period_start
 
 from core.models import (
     Mission,
@@ -53,14 +53,6 @@ def _scope_labels(skill, chapter_code, chapter_name, course, current_subject):
             chapter_name or _learner_skill_label(skill, current_subject))
 
 
-def _period_since(period):
-    if period == "7":
-        return timezone.now() - timedelta(days=7)
-    if period == "30":
-        return timezone.now() - timedelta(days=30)
-    return None
-
-
 @login_required
 def stats(request):
     current_subject, _ = get_current_subject(request)
@@ -69,7 +61,7 @@ def stats(request):
     now = timezone.now()
     if period not in {"all", "7", "30"}:
         period = "all"
-    since = _period_since(period)
+    since = period_start(period)
 
     # ---------------------------
     # A) 누적 통계(기간 필터 반영)
@@ -353,7 +345,7 @@ def stats(request):
         "period": period,
         "since": since,
         "summary": summary,
-        "weekly_changes": weekly_changes(request.user, current_subject),
+        "weekly_changes": weekly_changes(request.user, current_subject, whole_subject=True),
         "skill_rows": skill_rows,
         "wrong_reason_rows": wrong_reason_rows,
         "wrong_pattern_rows": wrong_pattern_rows,
@@ -383,7 +375,7 @@ def wrong_reason_attempts(request, reason_id):
     if period not in {"all", "7", "30"}:
         period = "all"
     attempts = latest_reason_rows(request.user, current_subject).filter(wrong_reason=reason).select_related("attempt__mission").order_by("-attempt__created_at", "-pk")
-    since = _period_since(period)
+    since = period_start(period)
     if since is not None:
         attempts = attempts.filter(attempt__created_at__gte=since)
     page_obj = Paginator(attempts, 20).get_page(request.GET.get("page"))

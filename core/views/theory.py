@@ -90,25 +90,20 @@ def chapter_practice_start(request, chapter_slug):
     mode = request.GET.get("mode", "batch")
     if mode not in {"batch", "wrong", "all"}:
         mode = "batch"
+    portion = request.GET.get("portion")
+    short = mode == "batch" and portion in {"1", "3"}
     plan = build_chapter_practice_plan(
         request.user,
         current_subject,
         chapter_code,
         mode=mode,
+        **({"batch_size": int(portion)} if short else {}),
     )
     missions = plan["missions"]
-    if not missions:
-        if mode == "wrong":
-            messages.info(request, "현재 다시 풀어야 할 오답이 없습니다.")
-        else:
-            messages.warning(request, "이 챕터에는 아직 연습할 수 있는 문제가 없습니다.")
-        if context["chapter"]["has_theory"]:
-            return redirect("theory_chapter", chapter_slug=chapter_slug)
-        return redirect("mission_list")
-
     chapter = context["chapter"]
+    suffix = f" · {portion}문제" if short else (" · 전체" if mode == "all" else " · 오답" if mode == "wrong" else "")
     problem_set, _created = ProblemSet.objects.update_or_create(
-        title=f"{THEORY_SET_PREFIX} {current_subject.name} · {chapter['chapter_name']}",
+        title=f"{THEORY_SET_PREFIX} {current_subject.name} · {chapter['chapter_name']}{suffix}",
         defaults={
             "skill_group": chapter_code,
             "level": 1,
@@ -138,6 +133,9 @@ def chapter_practice_start(request, chapter_slug):
         first_unanswered = next((item for item in session_items if item.is_correct is None), None)
         current_index = mission_ids.index(first_unanswered.mission_id) if first_unanswered else 0
     else:
+        if not missions:
+            messages.info(request, "현재 다시 풀어야 할 오답이 없습니다." if mode == "wrong" else "이 범위에서 새로 시작할 문제가 없어요.")
+            return redirect("theory_chapter", chapter_slug=chapter_slug) if chapter["has_theory"] else redirect("mission_list")
         session = create_problem_set_session_from_missions(
             user=request.user,
             problem_set=problem_set,

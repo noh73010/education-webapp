@@ -34,3 +34,8 @@ body.landing-page .workbook-submit { margin-top:8px; width:100%; min-height:48px
   .workbook-figure dd,.workbook-question > p { margin-block:4px; }
   .workbook-figure strong { display:inline; margin-inline-start:4px; font-size:1.1rem; }
 }
+.discovery-scene { margin-block:12px; border-block:1px solid #b9c9b9; }
+.discovery-scene summary,.workbook-direct { padding:10px 0; cursor:pointer; }
+.discovery-scene summary { color:#174b3c; font-weight:700; }
+.workbook-question > summary { cursor:pointer; color:#194d39; padding-block:8px; font-weight:700; }
+.workbook-question[open] > summary { margin-bottom:12px; }

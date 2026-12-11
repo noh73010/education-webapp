@@ -1,8 +1,15 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from django.db.models import OuterRef, Subquery, Q, Exists, Count
 from django.utils import timezone
 from core.models import Attempt, Mission, UserEvent
 from core.services.course_focus import learning_scope
+
+
+def period_start(period):
+    if period not in ("7", "30"):
+        return None
+    day = timezone.localdate() - timedelta(days=int(period) - 1)
+    return timezone.make_aware(datetime.combine(day, time.min))
 
 
 def scoped_attempts(user, subject):
@@ -43,8 +50,11 @@ def review_plan(user, subject, limit=5, *, saved_trial=False):
             "mission_ids": [row.mission_id for row in attempts], "minutes": len(attempts), "size": len(attempts)}
 
 
-def weekly_changes(user, subject):
+def weekly_changes(user, subject, *, whole_subject=False):
     qs, label = scoped_attempts(user, subject)
+    if whole_subject:
+        qs = Attempt.objects.valid_for_learning().filter(user=user, mission__subject=subject)
+        label = subject.name
     today = timezone.localdate()
     start = today - timedelta(days=6)
     recent = qs.filter(created_at__date__gte=start, created_at__date__lte=today)

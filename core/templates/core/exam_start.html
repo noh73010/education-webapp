@@ -7,10 +7,17 @@
   <p>{{ current_subject.name }} · {% if supports_full %}10분 연습부터 실전 두 교시까지 선택하세요.{% else %}이용할 수 있는 연습 모드를 확인해 보세요.{% endif %}</p>
   <details class="exam-usage-details"><summary>응시 전 알아둘 내용</summary>
     <p>{% if has_full_access %}현재 모든 회원이 횟수 제한 없이 이용할 수 있습니다.{% else %}무료 회원은 세 모드를 합쳐 하루 1회 새 시험을 시작할 수 있습니다.{% endif %} 진행 중인 시험은 이어서 풀 수 있습니다.</p>
-    {% if current_subject.code == 'realtor' %}<p>1차·2차 실전 모의고사는 아직 열지 않았습니다. 준비된 단계의 짧은 연습과 과목별 연습부터 이용할 수 있습니다.</p>{% endif %}
+    {% if current_subject.code == 'realtor' %}<p>회차별 변형은 선택한 한 교시의 순서와 제한 시간으로 응시합니다. 과목별 무작위 연습은 별도입니다.</p>{% endif %}
     <p>미풀이 문제를 우선 출제하며 문제은행에 따라 이전 문제가 다시 나올 수 있습니다.</p>
   </details>
 </section>
+{% if fixed_papers %}
+<section class="card exam-mode-card"><h2>회차 순서로 풀기</h2>
+<p>기출변형 문제를 원래 번호 순서로 풉니다. 이전에 본 문항도 포함됩니다.</p>
+<form method="post" action="{% url 'exam_create' %}">{% csrf_token %}
+<input type="hidden" name="mode" value="paper"><label>회차와 교시
+<select name="course">{% for key, spec in fixed_papers.items %}<option value="{{ key }}">{{ spec.0 }} · {% widthratio spec.2|length 1 40 %}문제 · {{ spec.1 }}분</option>{% endfor %}</select></label>
+<button>선택한 교시 시작</button></form></section>{% endif %}
 {% for exam in open_exams %}
 <section class="card">
   <h2>{{ exam.title }} · {{ exam.get_status_display }}</h2>
@@ -40,7 +47,7 @@
 </section>
 {% if supports_full %}
 <section class="card exam-mode-card">
-  <h2>실전 모의고사</h2>
+  <h2>실전 모의고사 · 과목별 무작위</h2>
   <p>1교시: 물류관리론 · 화물운송론 · 국제물류론<br>120문제 · 120분</p>
   <p>2교시: 보관하역론 · 물류관련법규<br>80문제 · 80분</p>
   <details class="exam-usage-details"><summary>채점·시간 규칙 보기</summary><p>각 과목 40문제, 1문제당 2.5점. 각 과목 40점 이상이면서 전체 평균 60점 이상이면 합격 기준 충족입니다.</p><p>두 교시 모두 완료해야 판정합니다. 2교시는 직접 시작할 때부터 시간이 흐릅니다. 진행 중 앱을 닫아도 해당 교시 시간은 계속 흐릅니다.</p></details>

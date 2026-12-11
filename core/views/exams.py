@@ -9,6 +9,7 @@ from django.db import transaction
 from django.contrib.auth import get_user_model
 from django.core.paginator import Paginator
 from types import SimpleNamespace
+from core.services.fixed_papers import papers_for
 from core.services.exam_modes import (available_courses, blueprint, create_mode_exam,
     begin_second_sitting, mode_result, missing_full_courses)
 from datetime import timedelta
@@ -89,6 +90,7 @@ def exam_start(request):
         "current_subject": current_subject,
         "courses": courses,
         "can_start_short": can_start_short,
+        "fixed_papers": papers_for(current_subject, request.user),
         "supports_full": bool(blueprint(current_subject)),
         "missing_full_courses": missing_full_courses(current_subject),
         "open_exams": ExamSession.objects.filter(user=request.user,
@@ -175,14 +177,14 @@ def create_selected_mode(request):
             exam = begin_second_sitting(request.user, subject, int(request.POST["second_sitting"]))
         else:
             mode, course = request.POST.get("mode"), request.POST.get("course", "")
-            purpose = "assessment" if mode == "full" else request.POST.get("purpose", "practice")
-            if mode not in {"short", "course", "full"}:
+            purpose = "assessment" if mode in ("full", "paper") else request.POST.get("purpose", "practice")
+            if mode not in {"short", "course", "full", "paper"}:
                 raise ValueError("올바른 모드를 선택해 주세요.")
             if mode == "course" and course not in available_courses(subject, request.user):
                 raise ValueError("올바른 과목을 선택해 주세요.")
             existing = ExamSession.objects.filter(user=request.user, items__mission__subject=subject,
                 mode_config__mode=mode, mode_config__purpose=purpose, status__in=["in_progress", "waiting"])
-            if mode == "course":
+            if mode in ("course", "paper"):
                 existing = existing.filter(mode_config__course=course)
             exam = existing.distinct().order_by("pk").first()
             if exam is None:

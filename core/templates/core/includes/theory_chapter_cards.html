@@ -113,14 +113,15 @@
   </div>
   <div class="theory-lesson-finish-actions">
     {% if practice_plan.total_count %}
-    <a href="{% url 'chapter_practice_start' chapter.slug %}" class="theory-lesson-primary">
+    {% if chapter.short_total %}<a href="{% url 'chapter_practice_start' chapter.slug %}?portion=3" class="theory-lesson-primary">
       {% if practice_plan.attempted_count %}이어서 풀기{% else %}문제 풀기 시작{% endif %}
-      <span aria-hidden="true">→</span>
+      · {{ chapter.short_total }}문제 <span aria-hidden="true">→</span>
     </a>
+    {% endif %}{% if chapter.can_one %}<a href="{% url 'chapter_practice_start' chapter.slug %}?portion=1">1문제만</a>{% endif %} · <a href="{% url 'chapter_practice_start' chapter.slug %}">{% if chapter.legacy_session %}기존 연습 이어가기 · {{ chapter.legacy_session.1 }}/{{ chapter.legacy_session.0 }}{% else %}최대 10문제 연습{% endif %}</a>
     {% if practice_plan.review_count %}
       <a href="{% url 'chapter_practice_start' chapter.slug %}?mode=wrong" class="theory-lesson-secondary">전에 틀린 문제 복습</a>
     {% endif %}
-    <a href="{% url 'chapter_practice_start' chapter.slug %}?mode=all" class="theory-lesson-secondary">이 챕터 전체 연습</a>
+    <a href="{% url 'chapter_practice_start' chapter.slug %}?mode=all" class="theory-lesson-secondary">이 챕터 전체 연습 · {{ chapter.total_count }}문제</a>
     {% else %}
       <a href="{% url 'mission_list' %}#learning-roadmap" class="theory-lesson-secondary">다른 챕터 살펴보기</a>
     {% endif %}

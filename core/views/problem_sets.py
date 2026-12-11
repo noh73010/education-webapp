@@ -342,7 +342,7 @@ def problem_set_result(request, session_id):
         next_action_url_name = "problem_set_wrong_retry"
         next_action_id = session.id
     elif theory_context and theory_context["chapter"]["remaining_count"]:
-        next_action_label = "다음 10문제 이어서 풀기"
+        next_action_label = "새 문제 최대 3개 더 풀기"
         next_action_url_name = "chapter_practice_start"
         next_action_id = theory_context["chapter"]["slug"]
     elif theory_context and theory_context["next_chapter"]:

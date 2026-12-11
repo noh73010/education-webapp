@@ -3,7 +3,7 @@
      href="{% url 'theory_chapter' chapter.slug %}">
 {% elif chapter.total_count %}
   <a class="roadmap-step-card theory-roadmap-card {% if chapter.status == '연습 완료' %}is-complete{% elif chapter.status == '학습 중' or chapter.status == '복습 필요' %}is-progress{% endif %}"
-     href="{% url 'chapter_practice_start' chapter.slug %}">
+     href="{% url 'chapter_practice_start' chapter.slug %}{% if chapter.short_total %}?portion=3{% else %}?mode=all{% endif %}">
 {% else %}
   <div class="roadmap-step-card theory-roadmap-card is-unavailable">
 {% endif %}
@@ -36,7 +36,7 @@
       {% if chapter.has_theory %}
         <span>{% if chapter.total_count %}이론과 문제 보기{% else %}핵심 이론 보기{% endif %}</span><span aria-hidden="true">→</span>
       {% elif chapter.total_count %}
-        <span>이 단원 문제 풀기</span><span aria-hidden="true">→</span>
+        <span>{% if chapter.short_total %}이 단원 {{ chapter.short_total }}문제 풀기{% else %}전체 {{ chapter.total_count }}문제 연습{% endif %}</span><span aria-hidden="true">→</span>
       {% else %}
         <span>이론·문제 준비 중</span>
       {% endif %}

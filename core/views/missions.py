@@ -1370,7 +1370,10 @@ def mission_detail(request, mission_id):
     queue_ids = queue_state.get("mission_ids", []) if queue_state.get("subject_id") == current_subject.pk else []
     in_queue_feedback = bool(saved_attempt and saved_attempt.pk in queue_state.get("attempt_ids", []))
     show_queue = mission.pk in queue_ids and (mission.pk in request.session.get("review_mission_ids", []) or in_queue_feedback)
+    set_ids = request.session.get("problem_set_mission_ids", [])
+    set_position = set_ids.index(mission.pk) + 1 if mission.pk in set_ids else None
     return render(request, "core/mission_detail.html", {
+        "set_position": set_position, "set_size": len(set_ids),
         "content_updated": Attempt.objects.filter(user=request.user, mission=mission, grading_valid=False).exists(),
         "concept_alternatives": concept_alternatives,
         "mission": mission,

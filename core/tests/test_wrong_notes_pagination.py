@@ -165,3 +165,15 @@ class WrongNotesPaginationTests(TestCase):
         self.assertEqual(response.context["page_obj"].number, 1)
         self.assertEqual(response.context["page_obj"].paginator.num_pages, 1)
         self.assertContains(response, "무료 회원은 오답노트를 5개까지만")
+
+    def test_recovered_filter_excludes_questions_never_answered_wrong(self):
+        wrong, recovered = self.create_wrong_attempts(2)
+        always_correct = self.create_mission(99)
+        for mission in (recovered.mission, always_correct):
+            Attempt.objects.create(user=self.user, mission=mission, submitted_answer="1", is_correct=True)
+        for mode, expected in (("all", {wrong.mission_id, recovered.mission_id}),
+                               ("open", {wrong.mission_id}), ("recovered", {recovered.mission_id})):
+            response = self.client.get(reverse("wrong_notes"), {"mode": mode, "days": "7"})
+            self.assertEqual({row["attempt"].mission_id for row in response.context["wrong_items"]}, expected)
+            self.assertEqual(response.context["wrong_total"], 2)
+            self.assertEqual(response.context["recovered"], 1)

@@ -1,6 +1,6 @@
 # core/views/wrong_notes.py
 
-from datetime import timedelta
+from core.services.daily_review import period_start
 from urllib.parse import urlencode
 
 from django.contrib.auth.decorators import login_required
@@ -28,25 +28,21 @@ def wrong_notes(request):
     days = request.GET.get("days", "all").strip()    # all / 7 / 30
     skill = request.GET.get("skill", "").strip()     # '' or skill명
 
-    if mode not in {"open", "all"}:
+    if mode not in {"open", "all", "recovered"}:
         mode = "open"
     if days not in {"all", "7", "30"}:
         days = "all"
 
-    since = None
-    now = timezone.now()
-    if days == "7":
-        since = now - timedelta(days=7)
-    elif days == "30":
-        since = now - timedelta(days=30)
+    since = period_start(days)
 
     # 1) 사용자 Attempt 전체(기간 필터는 여기서 적용)
     base_qs = Attempt.objects.valid_for_learning().filter(
         user=request.user, mission__subject=current_subject
     )
     has_wrong_history = base_qs.filter(is_correct=False).exists()
+    wrong_history = base_qs.filter(is_correct=False)
     if since is not None:
-        base_qs = base_qs.filter(created_at__gte=since)
+        wrong_history = wrong_history.filter(created_at__gte=since)
 
     # 2) 기간 안에서 각 미션의 가장 최근 Attempt만 DB에서 고른다.
     # created_at이 같은 경우에도 pk가 큰 한 건만 선택해 중복 표시하지 않는다.
@@ -58,18 +54,17 @@ def wrong_notes(request):
     )
     latest_attempts = (
         base_qs
-        .filter(pk=Subquery(latest_attempt_id))
+        .filter(pk=Subquery(latest_attempt_id), mission_id__in=wrong_history.values("mission_id"))
         .select_related("mission")
         .order_by("-created_at", "-pk")
     )
 
-    # 3) mode 필터
-    if mode == "open":
-        latest_attempts = latest_attempts.filter(is_correct=False)
-
-    # 4) skill 필터
     if skill:
         latest_attempts = latest_attempts.filter(mission__skill=skill)
+    total = latest_attempts.count()
+    recovered = latest_attempts.filter(is_correct=True).count()
+    if mode != "all":
+        latest_attempts = latest_attempts.filter(is_correct=(mode == "recovered"))
 
     access = get_user_access(request.user)
     has_full_access = has_full_learning_access(request.user)
@@ -133,7 +128,7 @@ def wrong_notes(request):
     })
 
     return render(request, "core/wrong_notes.html", {
-        "wrong_items": wrong_items,
+        "wrong_items": wrong_items, "wrong_total": total, "recovered": recovered, "still_open": total - recovered,
         "today_review": review_plan(request.user, current_subject),
         "page_obj": page_obj,
         "filter_query": filter_query,
