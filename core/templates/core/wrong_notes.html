@@ -150,10 +150,10 @@
                 {% endif %}
             </p>
 
-            <p class="result-card-actions">
+            <div class="result-card-actions">
                 <a href="{% url 'mission_detail' item.attempt.mission.id %}?attempt={{ item.attempt.id }}" class="sub-link">해설 확인</a>
-                <a href="{% url 'mission_detail' item.attempt.mission.id %}" class="main-button">다시 풀기</a>
-            </p>
+                {% if item.attempt.mission.is_usable_for_set %}<form method="post" action="{% url 'wrong_review_start' item.attempt.mission.id %}?{{ filter_query }}">{% csrf_token %}<button type="submit" class="main-button">다시 풀기</button></form>{% endif %}
+            </div>
 
         </article>
 

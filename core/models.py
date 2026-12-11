@@ -983,3 +983,21 @@ class VisitIPExclusion(models.Model):
     """Owner-registered address fingerprints; never stores the raw IP."""
     ip_hash = models.CharField(max_length=64, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class WrongNoteReview(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
+    mission_ids = models.JSONField(default=list)
+    attempts = models.ManyToManyField("Attempt", blank=True)
+    filter_query = models.CharField(max_length=1000)
+
+    def remaining_ids(self):
+        eligible = Mission.objects.filter(
+            subject=self.subject, pk__in=self.mission_ids, is_usable_for_set=True,
+            source_enabled=True,
+        ).exclude(review_status=Mission.REVIEW_CONFIRMED_ERROR)
+        remaining = set(eligible.exclude(
+            pk__in=self.attempts.valid_for_learning().values("mission_id")
+        ).values_list("pk", flat=True))
+        return [pk for pk in self.mission_ids if pk in remaining]

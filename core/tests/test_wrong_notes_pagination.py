@@ -136,7 +136,7 @@ class WrongNotesPaginationTests(TestCase):
             all_response,
             f'{reverse("mission_detail", args=[mission.id])}?attempt={latest_attempt.id}',
         )
-        self.assertContains(all_response, ">다시 풀기</a>", html=False)
+        self.assertContains(all_response, ">다시 풀기</button>", html=False)
 
     @override_settings(PREMIUM_GATING_ENABLED=False)
     def test_attempts_from_another_subject_are_not_counted_or_rendered(self):
@@ -177,3 +177,44 @@ class WrongNotesPaginationTests(TestCase):
             self.assertEqual({row["attempt"].mission_id for row in response.context["wrong_items"]}, expected)
             self.assertEqual(response.context["wrong_total"], 2)
             self.assertEqual(response.context["recovered"], 1)
+
+    def test_retry_stays_in_filtered_wrong_notes_and_counts_results(self):
+        attempts = self.create_wrong_attempts(2)
+        self.create_wrong_attempts(1, start=20, skill="LM02")
+        first, second = [a.mission for a in attempts]
+        for mission in (first, second):
+            mission.answer_schema = "1|보기 1\n2|보기 2"
+            mission.save()
+        response = self.client.post(reverse("wrong_review_start", args=[first.pk]) + "?skill=LM01", follow=True)
+        for mission, answer, label in [(first, "1", "다음 오답 풀기"), (second, "2", "오답 복습 결과 보기")]:
+            self.assertEqual(response.context["mission"], mission)
+            review = response.context["wrong_review"]
+            payload = {"work_token": str(response.context["work"].pk), "wrong_review": review.pk, "submitted_answer": answer}
+            url = reverse("mission_detail", args=[mission.pk])
+            receipt = self.client.post(url, payload, follow=True)
+            self.assertContains(receipt, label)
+            self.assertEqual(self.client.post(url, payload).url, receipt.redirect_chain[0][0])
+            response = self.client.get(receipt.context["continue_url"], follow=True)
+        self.assertTemplateUsed(response, "core/wrong_review_result.html")
+        self.assertEqual((response.context["correct"], response.context["wrong"]), (1, 1))
+        self.assertEqual(review.attempts.count(), 2)
+        regular = self.client.get(reverse("next_learning_mission", args=[first.pk]))
+        self.assertNotIn("wrong-notes", regular.get("Location", ""))
+
+    def test_single_wrong_note_finishes_without_offering_an_unseen_question(self):
+        mission = self.create_wrong_attempts(1)[0].mission
+        self.create_mission(9)
+        mission.answer_schema = "1|보기 1\n2|보기 2"
+        mission.save()
+        page = self.client.post(reverse("wrong_review_start", args=[mission.pk]), follow=True)
+        review = page.context["wrong_review"]
+        receipt = self.client.post(page.request["PATH_INFO"], {
+            "wrong_review": review.pk, "work_token": page.context["work"].pk,
+            "submitted_answer": "1",
+        }, follow=True)
+        self.assertContains(receipt, "오답 복습 결과 보기")
+        self.assertNotContains(receipt, "다음 오답 풀기")
+        result = self.client.get(receipt.context["continue_url"])
+        self.assertEqual((result.context["correct"], result.context["wrong"]), (1, 0))
+        self.client.force_login(get_user_model().objects.create_user("another-reviewer"))
+        self.assertEqual(self.client.get(reverse("wrong_review_next", args=[review.pk])).status_code, 404)

@@ -25,6 +25,7 @@ from core.models import (
     StudyProfile,
     UserStreak,
     WrongReason,
+    WrongNoteReview,
 )
 from core.services.attempts import save_attempt, AttemptSaveError
 from core.services.daily import (
@@ -799,6 +800,17 @@ def mission_list(request):
 def mission_detail(request, mission_id):
     current_subject, _ = get_current_subject(request)
     mission = get_object_or_404(Mission, id=mission_id, subject=current_subject)
+    wrong_review = None
+    review_id = request.POST.get("wrong_review") or request.GET.get("wrong_review")
+    if review_id:
+        if not review_id.isascii() or not review_id.isdigit() or len(review_id) > 18:
+            raise Http404
+        wrong_review = get_object_or_404(WrongNoteReview, pk=review_id, user=request.user, subject=current_subject)
+        remaining = wrong_review.remaining_ids()
+        if not remaining or remaining[0] != mission.pk:
+            return redirect("wrong_review_next", pk=wrong_review.pk)
+        if request.method == "POST" and not request.POST.get("work_token"):
+            return HttpResponseBadRequest("문제를 다시 열고 답안을 제출해 주세요.")
     if request.method == "POST" and not mission.is_usable_for_set:
         messages.warning(request, "출제가 중지된 문제입니다. 답안을 기록하지 않았어요. 다른 문제를 선택해 주세요.")
         return redirect("mission_detail", mission_id=mission.pk)
@@ -806,7 +818,7 @@ def mission_detail(request, mission_id):
     wrong_reasons = WrongReason.objects.all()
     queue_state = request.session.get("daily_review_state", {})
     manual_queue = bool(queue_state.get("study_mode") and queue_state.get("subject_id") == current_subject.pk and mission.pk in queue_state.get("mission_ids", []))
-    diagnostic_before = diagnostic_state(request.user, current_subject) if request.method == "POST" and not manual_queue else None
+    diagnostic_before = diagnostic_state(request.user, current_subject) if request.method == "POST" and not manual_queue and not wrong_review else None
 
     def safe_continue_url(raw):
         return raw if raw.startswith("/") and not raw.startswith("//") and url_has_allowed_host_and_scheme(
@@ -1121,6 +1133,10 @@ def mission_detail(request, mission_id):
         Save progress first. The receipt then shows feedback before the learner
         follows the continuation, except for the three-question diagnostic.
         """
+        if wrong_review:
+            wrong_review.attempts.add(attempt)
+            return redirect("wrong_review_next", pk=wrong_review.pk)
+
         if diagnostic_before and diagnostic_before.get("next") and diagnostic_before["next"].pk == mission.pk:
             diagnostic_after = diagnostic_state(request.user, current_subject)
             next_mission = diagnostic_after.get("next") if diagnostic_after else None
@@ -1351,11 +1367,18 @@ def mission_detail(request, mission_id):
                 today_date,
                 subject=current_subject,
             ))
-    diagnostic_context = None if manual_queue else diagnostic_state(request.user, current_subject)
+    diagnostic_context = None if manual_queue or wrong_review else diagnostic_state(request.user, current_subject)
     continue_parts = urlsplit(continue_url).path.strip("/").split("/") if continue_url else []
     continue_label = ("다음 문제" if len(continue_parts) == 2 and
                       continue_parts[0] == "missions" and continue_parts[1].isdigit()
                       else "학습 결과 보기")
+    if saved_attempt:
+        review_receipt = saved_attempt.wrongnotereview_set.first()
+        if review_receipt:
+            wrong_review = review_receipt
+            continue_url = reverse("wrong_review_next", args=[review_receipt.pk])
+            continue_label = "다음 오답 풀기" if review_receipt.remaining_ids() else "오답 복습 결과 보기"
+            diagnostic_context = None
     reason_continue_url = continue_url
     reason_continue_label = continue_label
     if not reason_continue_url and saved_attempt and not saved_attempt.is_correct:
@@ -1366,13 +1389,14 @@ def mission_detail(request, mission_id):
             reason_continue_url = (reverse("mission_list") if daily_completion else reverse("next_learning_mission", args=[mission.pk]))
             reason_continue_label = "학습 종료" if daily_completion else "다음 문제"
     from core.services.efficient_learning import alternatives
-    concept_alternatives = alternatives(request.user, mission) if saved else []
+    concept_alternatives = alternatives(request.user, mission) if saved and not wrong_review else []
     queue_ids = queue_state.get("mission_ids", []) if queue_state.get("subject_id") == current_subject.pk else []
     in_queue_feedback = bool(saved_attempt and saved_attempt.pk in queue_state.get("attempt_ids", []))
-    show_queue = mission.pk in queue_ids and (mission.pk in request.session.get("review_mission_ids", []) or in_queue_feedback)
+    show_queue = not wrong_review and mission.pk in queue_ids and (mission.pk in request.session.get("review_mission_ids", []) or in_queue_feedback)
     set_ids = request.session.get("problem_set_mission_ids", [])
-    set_position = set_ids.index(mission.pk) + 1 if mission.pk in set_ids else None
+    set_position = set_ids.index(mission.pk) + 1 if not wrong_review and mission.pk in set_ids else None
     return render(request, "core/mission_detail.html", {
+        "wrong_review": wrong_review,
         "set_position": set_position, "set_size": len(set_ids),
         "content_updated": Attempt.objects.filter(user=request.user, mission=mission, grading_valid=False).exists(),
         "concept_alternatives": concept_alternatives,
@@ -1412,5 +1436,5 @@ def mission_detail(request, mission_id):
         "diagnostic_active": (diagnostic_context if not saved and diagnostic_context
                               and diagnostic_context.get("next") and diagnostic_context["next"].pk == mission.pk
                               else None),
-        "pattern_training": pattern_training,
+        "pattern_training": None if wrong_review else pattern_training,
     })

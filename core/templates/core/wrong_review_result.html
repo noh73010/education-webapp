@@ -1,0 +1,9 @@
+{% extends "core/base.html" %}
+{% block content %}
+<section class="card">
+  <h1>오답 복습 결과</h1>
+  <p>다시 맞힌 문제 <strong>{{ correct }}개</strong> · 아직 틀린 문제 <strong>{{ wrong }}개</strong></p>
+  {% if unavailable %}<p>복습 중 출제 상태가 바뀐 {{ unavailable }}문제는 집계에서 제외했어요.</p>{% endif %}
+  <a class="main-button" href="{% url 'wrong_notes' %}?{{ filter_query }}">오답 노트로 돌아가기</a>
+</section>
+{% endblock %}

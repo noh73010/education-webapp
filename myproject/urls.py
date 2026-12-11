@@ -1,3 +1,4 @@
+from core.views.wrong_notes import wrong_review_next, wrong_review_start
 from core.views.tax_clinic import tax_clinic, tax_clinic_review
 from core.views.study_plan import study_plan, study_plan_start
 from django.contrib import admin
@@ -238,6 +239,9 @@ urlpatterns = [
         wrong_notes,
         name="wrong_notes",
     ),
+
+    path("wrong-notes/retry/<int:mission_id>/", wrong_review_start, name="wrong_review_start"),
+    path("wrong-notes/review/<int:pk>/", wrong_review_next, name="wrong_review_next"),
 
     # exams
     path("exam/", exam_start, name="exam_start"),

@@ -6,10 +6,12 @@ from urllib.parse import urlencode
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import OuterRef, Subquery
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_POST
 from django.utils import timezone
 
-from core.models import Mission, Attempt, AttemptWrongReason
+from core.models import Mission, Attempt, AttemptWrongReason, WrongNoteReview
 from core.services.access import get_user_access, has_full_learning_access
 from core.services.subjects import get_current_subject
 from core.services.skill_labels import get_skill_label
@@ -20,9 +22,7 @@ WRONG_NOTES_PAGE_SIZE = 20
 FREE_WRONG_NOTES_LIMIT = 5
 
 
-@login_required
-def wrong_notes(request):
-    current_subject, _ = get_current_subject(request)
+def _filtered_attempts(request, current_subject):
     # --- 필터 파라미터 ---
     mode = request.GET.get("mode", "open").strip()   # open(미해결) / all(전체)
     days = request.GET.get("days", "all").strip()    # all / 7 / 30
@@ -66,6 +66,50 @@ def wrong_notes(request):
     if mode != "all":
         latest_attempts = latest_attempts.filter(is_correct=(mode == "recovered"))
 
+    return latest_attempts, mode, days, skill, since, total, recovered, has_wrong_history
+
+
+@login_required
+@require_POST
+def wrong_review_start(request, mission_id):
+    subject, _ = get_current_subject(request)
+    rows, mode, days, skill, *_ = _filtered_attempts(request, subject)
+    if not has_full_learning_access(request.user):
+        rows = rows[:FREE_WRONG_NOTES_LIMIT]
+    ids = [
+        mission for mission, usable in rows.values_list("mission_id", "mission__is_usable_for_set")
+        if usable
+    ]
+    filters = urlencode({"mode": mode, "days": days, "skill": skill})
+    if mission_id not in ids:
+        return redirect(reverse("wrong_notes") + "?" + filters)
+    start = ids.index(mission_id)
+    review = WrongNoteReview.objects.create(user=request.user, subject=subject,
+        mission_ids=ids[start:] + ids[:start], filter_query=filters)
+    return redirect("wrong_review_next", pk=review.pk)
+
+
+@login_required
+def wrong_review_next(request, pk):
+    subject, _ = get_current_subject(request)
+    review = get_object_or_404(WrongNoteReview, pk=pk, user=request.user, subject=subject)
+    remaining = review.remaining_ids()
+    if remaining:
+        return redirect(reverse("mission_detail", args=[remaining[0]]) + f"?wrong_review={pk}")
+    attempts = review.attempts.valid_for_learning()
+    correct = attempts.filter(is_correct=True).count()
+    wrong = attempts.filter(is_correct=False).count()
+    return render(request, "core/wrong_review_result.html", {
+        "correct": correct, "wrong": wrong,
+        "unavailable": len(review.mission_ids) - correct - wrong,
+        "filter_query": review.filter_query,
+    })
+
+
+@login_required
+def wrong_notes(request):
+    current_subject, _ = get_current_subject(request)
+    latest_attempts, mode, days, skill, since, total, recovered, has_wrong_history = _filtered_attempts(request, current_subject)
     access = get_user_access(request.user)
     has_full_access = has_full_learning_access(request.user)
 
