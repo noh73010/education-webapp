@@ -1001,3 +1001,14 @@ class WrongNoteReview(models.Model):
             pk__in=self.attempts.valid_for_learning().values("mission_id")
         ).values_list("pk", flat=True))
         return [pk for pk in self.mission_ids if pk in remaining]
+
+
+class ConceptReading(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    slug = models.SlugField()
+    last_read = models.DateTimeField(auto_now=True)
+    saved = models.BooleanField(default=False)
+    note = models.CharField(max_length=240, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=("user", "slug"), name="unique_concept_reading")]

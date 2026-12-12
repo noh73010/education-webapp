@@ -22,6 +22,7 @@
 {% block content %}
 
 <main class="landing-main">
+<nav aria-label="학습 시작"><a class="sub-button" href="{% url 'concept_library' %}">개념 배우기</a> <a class="sub-button" href="{% if user.is_authenticated %}{% url 'mission_list' %}{% else %}{% url 'guest_practice' %}{% endif %}">문제 풀기</a></nav>
 {% include 'core/includes/tax_clinic_home.html' %}
   {% include 'core/includes/saved_trial_review.html' %}
 {% if not user.is_authenticated %}

@@ -1,0 +1,54 @@
+from django.contrib.auth.decorators import login_required
+from django.http import Http404, HttpResponseBadRequest
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
+
+from core.models import ConceptReading
+from core.services.concept_lessons import BY_SLUG, DRILLS, LESSONS, find_lessons
+
+
+def library(request):
+    query = request.GET.get("q", "").strip()[:160]
+    readings = []
+    if request.user.is_authenticated:
+        readings = [(BY_SLUG[r.slug], r) for r in ConceptReading.objects.filter(user=request.user)
+                    .order_by("-last_read") if r.slug in BY_SLUG]
+    recent = ([lesson for lesson, _ in readings] if request.user.is_authenticated else
+              [BY_SLUG[key] for key in request.session.get("recent_concept_lessons", []) if key in BY_SLUG])
+    return render(request, "core/concept_library.html", {
+        "lessons": find_lessons(query), "query": query, "recent": recent,
+        "saved_cards": [(lesson, r) for lesson, r in readings if r.saved],
+    })
+
+
+def lesson_page(request, slug):
+    lesson = BY_SLUG.get(slug)
+    if not lesson:
+        raise Http404
+    reading = None
+    if request.user.is_authenticated:
+        reading, _ = ConceptReading.objects.update_or_create(user=request.user, slug=slug)
+    else:
+        previous = request.session.get("recent_concept_lessons", [])
+        request.session["recent_concept_lessons"] = [slug] + [key for key in previous if key != slug][:5]
+    group = [item for item in LESSONS if item.subject == lesson.subject]
+    following = group[group.index(lesson) + 1:]
+    return render(request, "core/concept_lesson.html", {
+        "lesson": lesson, "reading": reading, "following": next(iter(following), None),
+        "drill": DRILLS.get(slug),
+    })
+
+
+@login_required
+@require_POST
+def save_card(request, slug):
+    if slug not in BY_SLUG:
+        raise Http404
+    action = request.POST.get("action")
+    note = request.POST.get("note", "").strip()
+    if action not in {"save", "remove"} or len(note) > 240:
+        return HttpResponseBadRequest("저장 내용을 확인해 주세요.")
+    ConceptReading.objects.update_or_create(user=request.user, slug=slug, defaults={
+        "saved": action == "save", "note": note if action == "save" else "",
+    })
+    return redirect("concept_lesson", slug=slug)

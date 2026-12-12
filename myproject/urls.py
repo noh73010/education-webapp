@@ -1,3 +1,4 @@
+from core.views import concept_lessons
 from core.views.wrong_notes import wrong_review_next, wrong_review_start
 from core.views.tax_clinic import tax_clinic, tax_clinic_review
 from core.views.study_plan import study_plan, study_plan_start
@@ -72,6 +73,9 @@ from core.views.learning_public import study_topic, content_corrections, correct
 from core.views.review_followup import review_calendar
 
 urlpatterns = [
+    path("concepts/", concept_lessons.library, name="concept_library"),
+    path("concepts/<slug:slug>/", concept_lessons.lesson_page, name="concept_lesson"),
+    path("concepts/<slug:slug>/save/", concept_lessons.save_card, name="concept_save"),
     path("review/calendar/", review_calendar, name="review_calendar"),
     path("study-cards/<slug:topic>/", study_card, name="study_card"),
     path("study-topics/<slug:topic>/", study_topic, name="study_topic"),

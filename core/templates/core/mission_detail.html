@@ -14,6 +14,7 @@
 .confidence-saved { padding:12px; border-radius:10px; background:#edf8f1; color:#256044; font-weight:700; }
 .confidence-form[aria-busy="true"] button { pointer-events:none; opacity:.7; }
 </style>{% endblock %}
+{% load concept_help %}
 {% block content %}
 {% if daily_review_state %}<section class="card"><p class="eyebrow">{{ daily_review_state.label }} · {% if daily_review_state.study_mode %}이번 학습{% else %}오늘의 복습{% endif %} {{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</p><p>제출 후 정답과 해설을 확인하고 다음 문제를 누르세요.</p>{% if plan_reason %}<p>{{ plan_reason }}</p>{% endif %}</section>{% endif %}
 <main class="cbt-page">
@@ -57,6 +58,7 @@
   {% include "core/includes/question_prompt.html" with prompt=mission.prompt %}
 
   {% include "core/includes/mission_image.html" with mission=mission %}
+{% if not diagnostic_active or saved %}{% concept_help mission.subject.code %}{% endif %}
   {% if not mission.is_usable_for_set %}
     <p class="meta-text">이 문항은 현재 자동 출제에서 제외되어 있습니다. 정답·해설을 확정된 자료로 사용하지 마세요.</p>
   {% endif %}

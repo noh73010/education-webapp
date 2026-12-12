@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}{% load static %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}">{% endblock %}
+{% block content %}
+<main class="concept-book"><a href="{% url 'concept_library' %}">← 개념 배우기</a>
+<p>{{ lesson.subject }} · {{ lesson.term }}</p><h1>{{ lesson.title }}</h1>
+<p>{{ lesson.scene }}</p><section class="concept-answer"><h2>{{ lesson.term }}</h2><p>{{ lesson.answer }}</p></section>
+<details><summary>{{ lesson.transfer }}</summary><p>{{ lesson.explanation }}</p></details>
+{% if drill %}<section><h2>{{ drill.0 }}</h2><p>{{ drill.1 }}</p>
+<fieldset><legend>{{ drill.2 }}</legend>{% for option in drill.3 %}<label><input type="radio" name="guided" data-correct="{% if forloop.counter0 == drill.4 %}yes{% endif %}"> {{ option }}</label>{% endfor %}</fieldset>
+<p role="status" id="guided-feedback"></p><details><summary>첫 판단의 이유 보기</summary><p>{{ drill.5 }}</p></details>
+<h3>혼자 확인하기</h3><details><summary>{{ drill.6 }}</summary><p>{{ drill.7 }}</p></details></section>
+<script>document.querySelectorAll('[name=guided]').forEach(input => input.addEventListener('change', () => {document.getElementById('guided-feedback').textContent = input.dataset.correct === 'yes' ? '맞아요. {{ drill.5|escapejs }}' : '예시의 두 조건을 비교하고 다시 골라보세요.';}));</script>{% endif %}
+<section><h2>다시 볼 한 장</h2>
+{% if user.is_authenticated %}<form method="post" action="{% url 'concept_save' lesson.slug %}">{% csrf_token %}
+<label>내가 헷갈린 이유 · 선택 사항<input name="note" maxlength="240" value="{{ reading.note }}"></label>
+<button name="action" value="save">{% if reading.saved %}메모 수정{% else %}이 개념 저장{% endif %}</button>
+{% if reading.saved %}<button name="action" value="remove">저장 취소</button>{% endif %}</form>
+{% else %}<a href="{% url 'login' %}?next={{ request.path|urlencode }}">로그인하고 이 개념 보관하기</a>{% endif %}</section>
+{% if following %}<a class="concept-row" href="{% url 'concept_lesson' following.slug %}">이어서 보기 · {{ following.title }}</a>{% endif %}
+<a href="{% url 'concept_library' %}">개념 목록으로</a></main>{% endblock %}

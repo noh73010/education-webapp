@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{% static 'core/theory_cards.css' %}?v=3">
 {% endblock %}
 
+{% load concept_help %}
 {% block content %}<section class="card"><a href="{% url 'study_library' %}">새 문제·오답 복습·풀었던 문제와 챕터 현황 보기 →</a><p>기본 챕터 배치는 새 문제만 제공합니다. 새 문제가 부족하면 숙달 문제를 채워 넣지 않습니다.</p></section>
 <main class="theory-page theory-page--cards{% if realtor_area %} theory-area-{{ realtor_area.code }}{% endif %}">
   <nav class="theory-breadcrumb" aria-label="현재 위치">
@@ -16,6 +17,7 @@
   </nav>
 
   {% include 'core/includes/theory_chapter_cards.html' %}
+{% concept_help current_subject.code %}
 
   {% if not focused_concept %}
   <nav class="theory-chapter-nav" aria-label="챕터 이동">

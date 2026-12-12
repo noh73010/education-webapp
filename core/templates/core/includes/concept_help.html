@@ -1,0 +1,9 @@
+{% if lessons %}<details class="card"><summary>읽던 자리에서 개념 확인</summary>
+{% for lesson in lessons %}<details><summary>{{ lesson.term }}</summary><p>{{ lesson.answer }}</p></details>{% endfor %}
+</details>{% endif %}
+{% if terms %}{% load static %}
+{{ terms|json_script:"lesson-terms" }}
+<dialog id="lesson-definition" aria-labelledby="definition-title"><h2 id="definition-title"></h2><p></p><form method="dialog"><button>읽던 문장으로</button></form></dialog>
+<script src="{% static 'core/concept_glossary.js' %}" defer></script>
+{% endif %}
+<style>.lesson-term{font:inherit;color:inherit;display:inline;background:none;padding:0;border:0;border-bottom:1px dotted currentColor;border-radius:0;cursor:help}#lesson-definition{max-width:min(26rem,85vw);border:1px solid #c2d3d0;border-radius:1rem;color:#203d39;padding:1.5rem}#lesson-definition::backdrop{background:#10272966}</style>

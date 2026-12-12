@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}{% load static %}
+{% block title %}개념 배우기{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}">{% endblock %}
+{% block content %}
+<main class="concept-book">
+<h1>개념 배우기</h1>
+<form method="get" class="concept-search"><label for="concept-q">어디서 막혔나요?</label>
+<input id="concept-q" type="search" name="q" maxlength="160" value="{{ query }}" placeholder="예: 빈 선반, 땅값, 건폐율"><button>개념 찾기</button></form>
+{% if query %}<h2>검색 결과</h2>{% endif %}
+{% regroup lessons by subject as groups %}
+{% for group in groups %}<section><h2>{{ group.grouper }}</h2>
+{% for lesson in group.list %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}"><strong>{{ lesson.title }}</strong><small>{{ lesson.term }}</small></a>{% endfor %}</section>
+{% empty %}<p>등록된 여섯 수업에서 찾지 못했어요. 다른 표현으로 찾아보세요.</p><a href="{% url 'concept_library' %}">전체 개념 보기</a>{% endfor %}
+{% if saved_cards %}<section><h2>시험 전에 다시 볼 한 장</h2>{% for lesson, reading in saved_cards %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}">{{ lesson.term }}</a>{% endfor %}</section>{% endif %}
+{% if recent %}<details><summary>최근 읽은 개념</summary>{% for lesson in recent %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}">{{ lesson.title }}</a>{% endfor %}</details>{% endif %}
+</main>{% endblock %}
