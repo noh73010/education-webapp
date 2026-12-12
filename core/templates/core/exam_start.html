@@ -13,7 +13,7 @@
 </section>
 {% if fixed_papers %}
 <section class="card exam-mode-card"><h2>회차 순서로 풀기</h2>
-<p>기출변형 문제를 원래 번호 순서로 풉니다. 이전에 본 문항도 포함됩니다.</p>
+<p>등록된 최근 3회 중 회차와 교시를 골라 원래 번호 순서로 풉니다. 이전에 본 문항도 포함됩니다.</p>
 <form method="post" action="{% url 'exam_create' %}">{% csrf_token %}
 <input type="hidden" name="mode" value="paper"><label>회차와 교시
 <select name="course">{% for key, spec in fixed_papers.items %}<option value="{{ key }}">{{ spec.0 }} · {% widthratio spec.2|length 1 40 %}문제 · {{ spec.1 }}분</option>{% endfor %}</select></label>
