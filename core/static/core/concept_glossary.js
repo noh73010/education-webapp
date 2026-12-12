@@ -1,6 +1,9 @@
 (() => {
-  const dialog = document.getElementById('lesson-definition');
-  if (!dialog || !dialog.showModal) return;
+  const dialog = document.createElement('dialog');
+  if (!dialog.showModal) return;
+  dialog.id = 'lesson-definition';
+  dialog.setAttribute('aria-labelledby', 'definition-title');
+  dialog.innerHTML = '<h2 id="definition-title"></h2><p></p><form method="dialog"><button>읽던 문장으로</button></form>';
   const terms = JSON.parse(document.getElementById('lesson-terms').textContent);
   const pattern = new RegExp(Object.keys(terms).join('|'), 'g');
   let origin;
@@ -24,6 +27,7 @@
         button.className = 'lesson-term';
         button.setAttribute('aria-label', term + ' 뜻 보기');
         button.onclick = () => {
+          if (!dialog.isConnected) document.body.append(dialog);
           origin = button;
           dialog.querySelector('h2').textContent = term;
           dialog.querySelector('p').textContent = terms[term];
