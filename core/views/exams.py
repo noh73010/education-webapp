@@ -283,6 +283,17 @@ def exam_take(request, exam_id, order_no):
             item.is_marked_for_review = (not item.is_marked_for_review if action == "toggle_review"
                                          else action == "mark_review")
             item.save(update_fields=["is_marked_for_review"])
+            if request.headers.get("X-Inline-Review") == "1":
+                others = [row for row in all_items if row.pk != item.pk]
+                answered = draft_has_answer(item.draft_answers) or item.submitted_at is not None
+                return JsonResponse({
+                    "marked": item.is_marked_for_review,
+                    "marked_count": sum(row.is_marked_for_review for row in others) + item.is_marked_for_review,
+                    "answered": answered,
+                    "answered_count": sum(draft_has_answer(row.draft_answers) or row.submitted_at is not None
+                                          for row in others) + answered,
+                    "revision": item.draft_updated_at.isoformat() if item.draft_updated_at else "",
+                })
             target_order = order_no
         elif action == "previous":
             target_order = max(1, order_no - 1)

@@ -147,3 +147,19 @@ class ExamReliabilityTests(TestCase):
             self.item.refresh_from_db()
             self.assertEqual(self.item.is_marked_for_review, marked)
             self.assertEqual(self.item.draft_answers, {"submitted_answer": ["2"]})
+
+    def test_inline_review_updates_counts_and_keeps_the_answer(self):
+        revision = ""
+        for action, marked in (("mark_review", True), ("unmark_review", False)):
+            response = self.client.post(self.take, {
+                "action": action, "submitted_answer": "2", "draft_revision": revision,
+            }, HTTP_X_EXAM_NAVIGATION="1", HTTP_X_INLINE_REVIEW="1")
+            receipt = response.json()
+            self.assertNotIn("destination", receipt)
+            self.assertEqual(receipt["marked"], marked)
+            self.assertEqual(receipt["marked_count"], int(marked))
+            self.assertEqual(receipt["answered_count"], 1)
+            revision = receipt["revision"]
+            self.item.refresh_from_db()
+            self.assertEqual(self.item.is_marked_for_review, marked)
+            self.assertEqual(self.item.draft_answers, {"submitted_answer": ["2"]})

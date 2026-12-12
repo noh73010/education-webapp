@@ -101,6 +101,32 @@
   });
   window.addEventListener('online', save);
   window.addEventListener('offline', () => { status.textContent = '오프라인입니다. 답안은 이 탭에 유지되지만 제출은 연결 후 가능합니다.'; });
+  function applyReview(button, result) {
+    revision = result.revision;
+    revisionField.value = revision;
+    button.value = result.marked ? 'unmark_review' : 'mark_review';
+    button.setAttribute('aria-pressed', String(result.marked));
+    button.textContent = result.marked ? '★ 다시 보기 해제' : '☆ 나중에 다시 보기';
+    const current = document.querySelector('.exam-question-number[aria-current="step"]');
+    current.classList.toggle('is-marked', result.marked);
+    current.classList.toggle('is-answered', result.answered);
+    current.textContent = current.value;
+    if (result.marked) {
+      const star = document.createElement('span');
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '★';
+      current.append(star);
+    }
+    current.setAttribute('aria-label', current.value + '번, ' + (result.answered ? '응답' : '미응답')
+      + (result.marked ? ', 나중에 다시 볼 문제' : ''));
+    const finalButton = document.getElementById('open-final-submit-dialog');
+    finalButton.dataset.answeredCount = result.answered_count;
+    finalButton.dataset.currentAnswered = result.answered ? '1' : '0';
+    document.getElementById('desk-answered').textContent = result.answered_count;
+    document.getElementById('desk-unanswered').textContent = Number(finalButton.dataset.totalCount) - result.answered_count;
+    document.querySelectorAll('[data-marked-count]').forEach(el => { el.textContent = result.marked_count; });
+  }
+
   const submit = async (submitter) => {
     if (submitting) return;
     lastSubmitter = submitter;
@@ -110,6 +136,7 @@
       showRetry();
       return;
     }
+    const inlineReview = form.dataset.examNavigation && ['mark_review', 'unmark_review'].includes(submitter?.value);
     const data = capture();
     if (submitter?.name) data.append(submitter.name, submitter.value);
     clearTimeout(timer);
@@ -118,12 +145,12 @@
     enabledButtons.forEach(button => { button.disabled = true; });
     showRetry(false);
     if (finalDialog?.open) finalDialog.close();
-    status.textContent = '답안과 이동 상태를 저장하고 있어요…';
+    if (!inlineReview) status.textContent = '답안과 이동 상태를 저장하고 있어요…';
 
     // Keep draft and navigation writes ordered. Otherwise a slow draft POST can
     // contend with the next POST on SQLite and make a successful click look lost.
     await queue.catch(() => {});
-    status.textContent = '답안과 이동 상태를 저장하고 있어요…';
+    if (!inlineReview) status.textContent = '답안과 이동 상태를 저장하고 있어요…';
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
@@ -131,12 +158,19 @@
       if (revisionField) data.set('draft_revision', revision);
       const destination = submitter?.getAttribute('formaction') || form.getAttribute('action') || window.location.href;
       const response = await fetch(destination, {
-        headers: form.dataset.examNavigation ? {'X-Exam-Navigation': '1'} : {},
+        headers: form.dataset.examNavigation ? {'X-Exam-Navigation': '1', 'X-Inline-Review': inlineReview ? '1' : '0'} : {},
         method: 'POST', body: data, credentials: 'same-origin', signal: controller.signal,
       });
       let nextUrl;
       if (response.ok && form.dataset.examNavigation && response.headers.get('content-type')?.includes('application/json')) {
-        nextUrl = (await response.json()).destination;
+        const result = await response.json();
+        if (inlineReview && typeof result.marked === 'boolean') {
+          applyReview(submitter, result);
+          if (status.textContent === '저장 중…') status.textContent = '답안을 저장했어요.';
+          lastSubmitter = null;
+          return;
+        }
+        nextUrl = result.destination;
       } else if (response.ok && response.redirected && !response.url.includes('/login/')) {
         nextUrl = response.url;
       }
@@ -158,6 +192,8 @@
       if (!leaving) {
         submitting = false;
         enabledButtons.forEach(button => { button.disabled = false; });
+        if (inlineReview && document.activeElement === document.body) submitter.focus({preventScroll: true});
+        if (inlineReview && dirty) save();
       }
     }
   };

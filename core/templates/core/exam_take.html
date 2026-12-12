@@ -15,7 +15,7 @@
   <div class="exam-desk-status">
     <p><b>진행 문제:</b> {{ order_no }} / {{ total_count }}</p>
     <p><b>남은 시간:</b> <span id="timer"></span></p>
-    <p><b>응답:</b> {{ answered_count }} · <b>미응답:</b> {{ unanswered_count }} · <b>다시 볼 문제:</b> {{ marked_count }}</p>
+    <p><b>응답:</b> <span id="desk-answered">{{ answered_count }}</span> · <b>미응답:</b> <span id="desk-unanswered">{{ unanswered_count }}</span> · <b>다시 볼 문제:</b> <span data-marked-count>{{ marked_count }}</span></p>
     <p class="meta-text">답이 헷갈리면 <b>★ 나중에 다시 보기</b>로 표시하세요. 점수에는 영향을 주지 않으며, 최종 제출 전에 별표 문제를 다시 찾을 수 있습니다.</p>
   </div>
   <details class="exam-palette" {% if total_count <= 10 %}open{% endif %}>
@@ -131,7 +131,7 @@
 </section>
 {{ draft_answers|json_script:"draft-answers" }}
 <script src="{% static 'core/exam_submit_dialog.js' %}?v=20260910-1" defer></script>
-<script src="{% static 'core/mission_draft.js' %}?v=20261212-navigation-2" defer></script>
+<script src="{% static 'core/mission_draft.js' %}?v=20261212-inline-review" defer></script>
 
 <dialog id="final-submit-dialog" class="exam-submit-dialog" aria-labelledby="final-submit-title" aria-describedby="final-submit-description">
   <div class="exam-submit-dialog__content">
@@ -140,7 +140,7 @@
     <dl class="exam-submit-summary">
       <div><dt>응답한 문항</dt><dd><span id="final-answered-count">{{ answered_count }}</span>개</dd></div>
       <div><dt>미응답 문항</dt><dd><span id="final-unanswered-count">{{ unanswered_count }}</span>개</dd></div>
-      <div><dt>나중에 다시 볼 문항</dt><dd>{{ marked_count }}개</dd></div>
+      <div><dt>나중에 다시 볼 문항</dt><dd><span data-marked-count>{{ marked_count }}</span>개</dd></div>
     </dl>
     <p class="exam-submit-warning" id="final-unanswered-warning" {% if not unanswered_count %}hidden{% endif %}>미응답 문항은 0점으로 계산됩니다.</p>
     <div class="exam-submit-dialog__actions">
