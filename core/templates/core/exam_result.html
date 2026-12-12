@@ -1,13 +1,33 @@
 {% extends 'core/base.html' %}
 {% block title %}시험 결과{% endblock %}
-{% block content %}<section class="card"><p>문제 구성: {% if exam.mode_config.purpose == 'practice' %}새 문제 중심 연습{% else %}실전 점검{% endif %}</p><p>이미 풀어본 문제 {{ exam.mode_config.seen_count|default:0 }} / {{ exam.total_questions }}개 ({{ exam.mode_config.seen_percent|default:0 }}%) · 실전 점검은 숙달 문제도 포함할 수 있습니다.</p></section>
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/exam_result.css' %}">{% endblock %}
+{% block content %}
 <main class="cbt-page exam-result-page">
+  <section class="card score-sheet" aria-labelledby="result-title">
+    <header><p>모의고사 결과</p><h1 id="result-title">{{ result_title }}</h1></header>
+    <div class="score-head"><div><h2>이번 시험 요약</h2>
+      <strong class="score-number">{{ result_score|floatformat:"-1" }}점</strong><span> / 100점</span></div>
+      <p>전체 {{ result_total_questions }}문제 중<br><strong>{{ answered_count }}문제 응답</strong></p>
+    </div>
+    <div class="score-strip" aria-hidden="true">
+      {% if result_correct_count %}<i class="hit" style="flex:{{ result_correct_count }}"></i>{% endif %}
+      {% if total_wrong_count %}<i class="miss" style="flex:{{ total_wrong_count }}"></i>{% endif %}
+      {% if unanswered_count %}<i class="blank" style="flex:{{ unanswered_count }}"></i>{% endif %}
+    </div>
+    <dl class="score-counts">
+      <div class="hit"><dt>정답</dt><dd>{{ result_correct_count }}</dd></div>
+      <div class="miss"><dt>오답</dt><dd>{{ total_wrong_count }}</dd></div>
+      <div class="blank"><dt>미응답</dt><dd>{{ unanswered_count }}</dd></div>
+    </dl>
+    {% if unanswered_count %}<p class="score-note">미응답은 0점으로 계산됩니다.</p>{% endif %}
+  </section>
 {% if exam_content_changed %}<section class="card"><p>응시 후 일부 문항이 개정되었습니다. 점수와 해설은 응시 당시 기준이며, 개정된 문항의 옛 답안은 현재 학습 통계에서 제외합니다.</p></section>{% endif %}
   <section class="card exam-result-hero">
-    <p class="meta-text">최종 판정</p>
-    <h1 class="section-title">{{ mode_result.label }}</h1>
+    <p class="meta-text">채점 결과</p>
+    <h2 class="card-title">{{ mode_result.label }}</h2>
     {% for row in mode_result.rows %}
-      <p><strong>{{ row.course }}</strong> · {{ row.score|floatformat:"-1" }}점 · 정답 {{ row.correct }}개{% if row.below_minimum %} · <span class="text-danger">과락 기준 미달</span>{% endif %}</p>
+      <p class="course-score"><strong>{{ row.course }}</strong><span>{{ row.score|floatformat:"-1" }}점 · 정답 {{ row.correct }}개</span>{% if row.below_minimum %} · <span class="text-danger">과락 기준 미달</span>{% endif %}</p>
     {% endfor %}
     {% if mode_result.average != None %}<p><strong>전체 평균 {{ mode_result.average|floatformat:"-1" }}점</strong></p>{% endif %}
 
@@ -27,28 +47,12 @@
     {% endif %}
   </section>
 
-  {% if wrong_items %}<section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>{% endif %}
-  {% if recommend_missions %}
-  <section class="card study-result-next-action">
-    <p class="eyebrow">다음에 할 공부</p>
-    <h2 class="card-title">약했던 영역을 5문제로 다시 확인해 보세요</h2>
-    <a href="{% url 'exam_recommend_start' exam.id %}" class="main-button">추천 복습 시작</a>
-  </section>
-  {% endif %}
-
-  <section class="card">
-    <h2 class="card-title">이번 시험 요약</h2>
-    <p>{{ result_title }}</p>
-    <p><strong>{{ result_score|floatformat:"-1" }}점</strong> · 정답 {{ result_correct_count }} / {{ result_total_questions }} · 오답 {{ total_wrong_count }} · 미응답 {{ unanswered_count }}</p>
-    <p class="meta-text">이번에 푼 문제의 결과입니다. 실제 시험의 합격 확률이나 전체 범위의 숙련도를 의미하지 않습니다.</p>
-  </section>
-
   <section class="card exam-result-weakness">
     <p class="meta-text">다음 학습 우선순위</p>
-    <h2 class="card-title">가장 위험한 약점 3개</h2>
+    <h2 class="card-title">복습할 영역</h2>
     <ul class="clean-list">
       {% for row in analysis.weak_skills %}
-        <li><strong>{{ row.skill_label }}</strong><br>이번 정답률 {{ row.accuracy }}% · 이 영역부터 짧게 다시 확인해 보세요.</li>
+        <li><strong>{{ row.skill_label }}</strong><br>응답 {{ row.total }}문제 기준 · 정답률 {{ row.accuracy }}%</li>
       {% empty %}
         <li>이번 응답에서는 뚜렷한 집중 복습 영역이 확인되지 않았습니다.</li>
       {% endfor %}
@@ -65,7 +69,7 @@
           </a>
         </li>
       {% empty %}
-        <li>이번 시험에서 틀린 문제는 없습니다. 시간을 두고 다시 확인해 보세요.</li>
+        <li>{% if answered_count %}응답한 문제는 모두 맞혔습니다.{% else %}제출한 답안이 없어 복습할 오답이 없습니다.{% endif %}</li>
       {% endfor %}
     </ul>
     {% if total_wrong_count %}
@@ -81,6 +85,19 @@
     </section>
   {% endif %}
 
+  {% if wrong_items %}<section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>{% endif %}
+  {% if recommend_missions %}
+  <section class="card study-result-next-action">
+    <p class="eyebrow">다음에 할 공부</p>
+    <h2 class="card-title">약했던 영역을 5문제로 다시 확인해 보세요</h2>
+    <a href="{% url 'exam_recommend_start' exam.id %}" class="main-button">추천 복습 시작</a>
+  </section>
+  {% endif %}
+
+  <details class="card"><summary>문제 구성과 점수 기준</summary>
+    <p>{% if exam.mode_config.purpose == 'practice' %}새 문제 중심 연습{% else %}실전 점검{% endif %} · 이 교시에서 이미 풀어본 문제 {{ exam.mode_config.seen_count|default:0 }} / {{ exam.total_questions }}개 ({{ exam.mode_config.seen_percent|default:0 }}%)</p>
+    <p>이번에 푼 문제의 결과입니다. 실제 시험의 합격 확률이나 전체 범위의 숙련도를 의미하지 않습니다.</p>
+  </details>
   <section class="card">
     <a href="{% url 'exam_start' %}" class="sub-link">모의고사</a> ·
     <a href="{% url 'exam_history' %}" class="sub-link">시험 기록</a> ·

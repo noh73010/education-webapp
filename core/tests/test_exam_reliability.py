@@ -134,7 +134,7 @@ class ExamReliabilityTests(TestCase):
         self.assertFalse(Attempt.objects.get(user=self.user).is_correct)
 
         response = self.client.get(reverse("exam_result", args=[self.exam.pk]))
-        self.assertContains(response, "오답 1")
+        self.assertContains(response, "<dt>오답</dt><dd>1</dd>", html=True)
         self.assertContains(response, "미응답 1")
         self.assertContains(response, "약점 분석에는 반영하지 않았습니다")
         self.assertNotContains(response, "internal-code")

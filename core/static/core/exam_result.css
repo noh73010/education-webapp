@@ -1,0 +1,15 @@
+.exam-result-page .score-sheet{padding:clamp(18px,4vw,36px);border-top:4px solid #315c53;background:#fff}
+.score-sheet header p,.score-sheet h2,.score-note{font-size:.9rem;color:#495961;margin:0}
+.score-sheet header h1{line-height:1.35;font-family:inherit;font-weight:700;font-size:clamp(1.25rem,3vw,1.8rem);margin:.25rem 0 1rem}
+.score-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem;color:#23384a;flex-wrap:wrap}
+.score-head h2{font-family:inherit;font-weight:600;margin:0}
+.score-number{font-size:clamp(2.3rem,8vw,3.7rem);line-height:1.15;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.score-head p{text-align:right;margin:0;font-size:.94rem}.score-head span{font-size:.88rem;color:#54616a}
+.score-strip{display:flex;height:.65rem;border-radius:1rem;overflow:hidden;margin:1rem 0}
+.score-strip .hit{background:#287365}.score-strip .miss{background:#a44f37}.score-strip .blank{background:#d0d6d8}
+.score-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin:0}
+.score-counts div{padding:.7rem;text-align:center;border-radius:.5rem}
+.score-counts .hit{background:#edf6f1;color:#245a50}.score-counts .miss{background:#fbefe8;color:#803d2d}.score-counts .blank{background:#f0f2f4;color:#445261}
+.score-counts dt{font-size:.9rem;font-weight:600}.score-counts dd{margin:0;font-size:1.55rem;line-height:1.35;font-weight:700}
+.score-sheet .score-note{margin:.7rem 0 0}
+.exam-result-page .course-score{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;padding:.55rem 0;margin:0;border-bottom:1px solid #dce1df}.course-score span{white-space:nowrap}
