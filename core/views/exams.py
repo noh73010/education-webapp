@@ -221,8 +221,14 @@ def exam_take(request, exam_id, order_no):
         user=request.user,
     )
 
+    def navigate(name, **kwargs):
+        response = redirect(name, **kwargs)
+        if request.method == "POST" and request.headers.get("X-Exam-Navigation") == "1":
+            return JsonResponse({"destination": response.url})
+        return response
+
     if exam.status != "in_progress":
-        return redirect("exam_result", exam_id=exam.id)
+        return navigate("exam_result", exam_id=exam.id)
 
     end_time = exam.started_at + timedelta(minutes=exam.time_limit_min)
 
@@ -239,7 +245,7 @@ def exam_take(request, exam_id, order_no):
                 "reason": "time_limit",
             },
         )
-        return redirect("exam_result", exam_id=exam.id)
+        return navigate("exam_result", exam_id=exam.id)
 
     item = get_object_or_404(
         ExamSessionMission.objects.select_related("mission", "exam_session"),
@@ -248,28 +254,34 @@ def exam_take(request, exam_id, order_no):
     )
 
     mission = frozen_exam_mission(item)
-    all_items = list(exam.items.select_related("mission").order_by("order_no"))
+    all_items = list(exam.items.only("order_no", "draft_answers", "submitted_at", "is_marked_for_review").order_by("order_no"))
     total_count = len(all_items)
     schema_items = parse_answer_schema(mission.answer_schema)
     choice_items = parse_choice_schema(mission.answer_schema)
 
     if request.method == "POST":
-        if revision_conflicts(request, item.draft_updated_at):
-            return HttpResponse(f'<p id="submission-error">{CONFLICT_MESSAGE}</p>', status=409)
         action = request.POST.get("action", "goto" if "target_order" in request.POST else "next")
+        posted_draft = _posted_exam_draft(request)
+        # A lost autosave receipt should not prevent navigation with the very
+        # same answer. Destructive actions and final submission stay strict.
+        same_answer_navigation = (action in {"next", "previous", "goto", "mark_review", "unmark_review"}
+                                  and posted_draft == item.draft_answers)
+        if revision_conflicts(request, item.draft_updated_at) and not same_answer_navigation:
+            return HttpResponse(f'<p id="submission-error">{CONFLICT_MESSAGE}</p>', status=409)
         if action == "skip":
-            item.draft_answers = {}
-            item.draft_updated_at = timezone.now()
-            item.save(update_fields=["draft_answers", "draft_updated_at"])
+            if item.draft_answers:
+                item.draft_answers = {}
+                item.draft_updated_at = timezone.now()
+                item.save(update_fields=["draft_answers", "draft_updated_at"])
         else:
-            posted_draft = _posted_exam_draft(request)
-            if posted_draft:
+            if posted_draft and posted_draft != item.draft_answers:
                 item.draft_answers = posted_draft
                 item.draft_updated_at = timezone.now()
                 item.save(update_fields=["draft_answers", "draft_updated_at"])
 
-        if action == "toggle_review":
-            item.is_marked_for_review = not item.is_marked_for_review
+        if action in {"mark_review", "unmark_review", "toggle_review"}:
+            item.is_marked_for_review = (not item.is_marked_for_review if action == "toggle_review"
+                                         else action == "mark_review")
             item.save(update_fields=["is_marked_for_review"])
             target_order = order_no
         elif action == "previous":
@@ -289,10 +301,10 @@ def exam_take(request, exam_id, order_no):
                 "total_questions": exam.total_questions,
                 "reason": "manual_submit",
             })
-            return redirect("exam_result", exam_id=exam.id)
+            return navigate("exam_result", exam_id=exam.id)
         else:
             target_order = min(total_count, order_no + 1)
-        return redirect("exam_take", exam_id=exam.id, order_no=target_order)
+        return navigate("exam_take", exam_id=exam.id, order_no=target_order)
 
     remaining_seconds = int((end_time - timezone.now()).total_seconds())
     navigation = []
@@ -381,9 +393,10 @@ def exam_draft(request, exam_id, order_no):
     answers = _posted_exam_draft(request)
     if sum(len(value) for values in answers.values() for value in values) > 12000:
         return JsonResponse({"error": "답안이 너무 깁니다."}, status=400)
+    if item.draft_answers == answers:
+        return JsonResponse({"saved": True, "submitted": False,
+                             "revision": item.draft_updated_at.isoformat() if item.draft_updated_at else ""})
     if revision_conflicts(request, item.draft_updated_at):
-        if item.draft_answers == answers:
-            return JsonResponse({"saved": True, "submitted": False, "revision": item.draft_updated_at.isoformat()})
         return JsonResponse({"error": CONFLICT_MESSAGE}, status=409)
     item.draft_answers = answers
     item.draft_updated_at = timezone.now()

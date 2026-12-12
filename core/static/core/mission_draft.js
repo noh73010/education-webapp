@@ -17,6 +17,7 @@
   const showRetry = (show = true) => {
     if (retryButton) retryButton.hidden = !show;
   };
+  let dirty = false;
   const restore = (answers) => {
     for (const name of allowed) {
       if (!answers[name]) continue;
@@ -35,6 +36,7 @@
       : (!form.dataset.serverUpdated || local.at > Date.parse(form.dataset.serverUpdated)));
     if (sameBase) {
       restore(local.answers);
+      dirty = true;
       status.textContent = '이 기기에 남아 있던 답안을 복원했어요. 답안을 다시 선택하면 서버에 저장합니다.';
     }
   } catch (_) { /* Private browsing/storage restrictions do not block learning. */ }
@@ -44,8 +46,11 @@
     try { sessionStorage.setItem(key, JSON.stringify({answers, at: Date.now(), baseRevision: revision})); } catch (_) {}
     return data;
   };
+  let leaving = false;
   const save = () => {
+    if (!dirty || submitting || leaving) return;
     const data = capture();
+    dirty = false;
     queue = queue.catch(() => {}).then(async () => {
       if (submitting) return;
       const controller = new AbortController();
@@ -72,6 +77,7 @@
         showRetry(false);
         // Keep local fallback until submission; local storage is scoped to this unique work token.
       } catch (_) {
+        dirty = true;
         status.textContent = '저장하지 못했어요. 답안은 이 기기에 남아 있으며, 다시 선택하거나 인터넷 연결이 돌아오면 다시 저장합니다.';
         showRetry();
       } finally {
@@ -80,6 +86,7 @@
     });
   };
   form.addEventListener('input', () => {
+    dirty = true;
     lastSubmitter = null;
     capture();
     status.textContent = '저장 중…';
@@ -107,7 +114,8 @@
     if (submitter?.name) data.append(submitter.name, submitter.value);
     clearTimeout(timer);
     submitting = true;
-    buttons.forEach((button) => { button.disabled = true; });
+    const enabledButtons = buttons.filter(button => !button.disabled);
+    enabledButtons.forEach(button => { button.disabled = true; });
     showRetry(false);
     if (finalDialog?.open) finalDialog.close();
     status.textContent = '답안과 이동 상태를 저장하고 있어요…';
@@ -121,12 +129,21 @@
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       if (revisionField) data.set('draft_revision', revision);
-      const response = await fetch(submitter?.formAction || form.action || window.location.href, {
+      const destination = submitter?.getAttribute('formaction') || form.getAttribute('action') || window.location.href;
+      const response = await fetch(destination, {
+        headers: form.dataset.examNavigation ? {'X-Exam-Navigation': '1'} : {},
         method: 'POST', body: data, credentials: 'same-origin', signal: controller.signal,
       });
-      if (response.ok && response.redirected && !response.url.includes('/login/')) {
+      let nextUrl;
+      if (response.ok && form.dataset.examNavigation && response.headers.get('content-type')?.includes('application/json')) {
+        nextUrl = (await response.json()).destination;
+      } else if (response.ok && response.redirected && !response.url.includes('/login/')) {
+        nextUrl = response.url;
+      }
+      if (nextUrl) {
+        leaving = true;
         try { sessionStorage.removeItem(key); } catch (_) {}
-        window.location.assign(response.url);
+        window.location.assign(nextUrl);
         return;
       }
       const html = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -138,10 +155,16 @@
       showRetry();
     } finally {
       clearTimeout(timeout);
-      submitting = false;
-      buttons.forEach((button) => { button.disabled = false; });
+      if (!leaving) {
+        submitting = false;
+        enabledButtons.forEach(button => { button.disabled = false; });
+      }
     }
   };
+
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && leaving) window.location.reload();
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

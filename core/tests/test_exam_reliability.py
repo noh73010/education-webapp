@@ -138,3 +138,12 @@ class ExamReliabilityTests(TestCase):
         self.assertContains(response, "미응답 1")
         self.assertContains(response, "약점 분석에는 반영하지 않았습니다")
         self.assertNotContains(response, "internal-code")
+
+    def test_explicit_review_actions_and_navigation_receipt(self):
+        for action, marked in (("mark_review", True), ("mark_review", True), ("unmark_review", False)):
+            response = self.client.post(self.take, {"action": action, "submitted_answer": "2", "draft_revision": ""},
+                                        HTTP_X_EXAM_NAVIGATION="1")
+            self.assertEqual(response.json()["destination"], self.take)
+            self.item.refresh_from_db()
+            self.assertEqual(self.item.is_marked_for_review, marked)
+            self.assertEqual(self.item.draft_answers, {"submitted_answer": ["2"]})

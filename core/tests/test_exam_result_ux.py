@@ -115,4 +115,4 @@ class ExamResultUxTests(TestCase):
         self.assertIn("await queue.catch", script)
         self.assertIn("if (submitting) return", script)
         self.assertIn("retryButton?.addEventListener", script)
-        self.assertLess(script.index("await queue.catch"), script.index("fetch(submitter?.formAction"))
+        self.assertLess(script.index("await queue.catch"), script.index("fetch(destination"))
