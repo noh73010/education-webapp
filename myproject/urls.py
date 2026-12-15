@@ -1,3 +1,4 @@
+from core.views.tax_entry_stats import tax_entry_event
 from core.views import concept_lessons
 from core.views.wrong_notes import wrong_review_next, wrong_review_start
 from core.views.tax_clinic import tax_clinic, tax_clinic_review
@@ -73,6 +74,7 @@ from core.views.learning_public import study_topic, content_corrections, correct
 from core.views.review_followup import review_calendar
 
 urlpatterns = [
+    path("analytics/tax-entry/", tax_entry_event, name="tax_entry_event"),
     path("concepts/", concept_lessons.library, name="concept_library"),
     path("concepts/<slug:slug>/", concept_lessons.lesson_page, name="concept_lesson"),
     path("concepts/<slug:slug>/save/", concept_lessons.save_card, name="concept_save"),

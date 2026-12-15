@@ -20,6 +20,7 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=public-entry-1">{% endblock %}
 
 {% block content %}
+{% include 'core/includes/tax_entry_stats.html' %}
 
 <main class="landing-main">
 <nav aria-label="학습 시작"><a class="sub-button" href="{% url 'concept_library' %}">개념 배우기</a> <a class="sub-button" href="{% if user.is_authenticated %}{% url 'mission_list' %}{% else %}{% url 'guest_practice' %}{% endif %}">문제 풀기</a></nav>
@@ -71,7 +72,7 @@
       {% endif %}
       {% if not user.is_authenticated %}
         <div class="first-visit-links">
-          <a href="{% url 'tax_clinic' %}?source=home">공인중개사 · 분납 조건 3문제</a>
+          <a data-tax-stage="clinic_link" data-tax-source="home" href="{% url 'tax_clinic' %}?source=home">공인중개사 · 분납 조건 3문제</a>
           <a href="{% url 'content_sources' %}">출처 및 검수 안내</a>
         </div>
       {% endif %}
@@ -83,7 +84,7 @@
       <a class="sub-button" href="{% url 'study_topic' 'civil-cancellation' %}">민법 · 무효와 취소</a>
       <a class="sub-button" href="{% url 'study_topic' 'public-law-bcr' %}">공법 · 건폐율과 지역별 조건</a>
       {% if user.is_authenticated %}<a class="sub-button" href="{% url 'tax_clinic' %}?source=home">세법 · 분납 조건 비교 3문제</a>{% endif %}
-      <a class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a>
+      <a data-tax-stage="five_link" data-tax-source="home" class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a>
     </div>
   </section>
   {% if trials %}

@@ -483,6 +483,9 @@ def guest_practice(request):
                 confidence = request.POST.get("confidence", "")
                 if answer in {choice["key"] for choice in choices} and confidence in {"", *dict(Attempt.CONFIDENCE_CHOICES)}:
                     if step == 0:
+                        if state.get("topic") == "tax-installments":
+                            from core.services.tax_entry_stats import record_stage
+                            record_stage(request, "five_answer", state.get("entry_source"))
                         track_trial(request, state, "first_answer")
                     if step == 0 and state.get("blog"):
                         track_blog(request, "first_answer", state["blog"])

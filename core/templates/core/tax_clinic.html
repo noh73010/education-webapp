@@ -7,10 +7,11 @@
 {% block body_class %}guest-page{% endblock %}
 {% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}"><link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=review-trust-1"><link rel="stylesheet" href="{% static 'core/clinic_workbook.css' %}">{% endblock %}
 {% block content %}
+{% include 'core/includes/tax_entry_stats.html' %}
 <main class="page-shell compact-page guest-practice tax-clinic">
 <section class="card guest-practice-card">
   <p class="guest-eyebrow">공인중개사 · 부동산세법</p>
-  <h1 class="section-title">세법 분납 조건 비교</h1>
+  <h1 {% if not run %}data-tax-stage="clinic_entry" data-tax-source="{{ source|default:"direct" }}"{% endif %} class="section-title">세법 분납 조건 비교</h1>
   {% if not run %}
     <p class="tax-clinic-note">사례 1 / {{ size }} · 로그인 없이 해설까지</p>
     {% include 'core/includes/tax_clinic_question.html' %}
@@ -21,7 +22,7 @@
     </form>
     <div class="first-visit-links">
       <a href="{% url 'content_sources' %}">출처 및 검수 안내</a>
-      <a href="{% url 'study_topic' 'tax-installments' %}">세법 5문제 체험 보기</a>
+      <a data-tax-stage="five_link" data-tax-source="clinic" href="{% url 'study_topic' 'tax-installments' %}">세법 5문제 체험 보기</a>
     </div>
   {% elif question %}
     <p class="tax-clinic-note">사례 {{ run.step|add:1 }} / {{ size }}</p>

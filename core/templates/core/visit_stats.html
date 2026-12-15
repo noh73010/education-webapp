@@ -92,6 +92,11 @@
     </tbody></table></div>
   </section>
   <section class="card">
+    <h2>세법 체험 진입 · 비회원</h2>
+    <p>선택 기간의 단계별 브라우저·일 수입니다. 같은 날 반복은 한 번으로 셉니다. 추적 제외 방문과 측정 도입 전 활동은 포함하지 않습니다.</p>
+    <table><thead><tr><th>단계</th><th>건수</th></tr></thead><tbody>{% for label, count in tax_stages %}<tr><td>{{ label }}</td><td>{{ count }}</td></tr>{% endfor %}</tbody></table>
+    {% for source, count in tax_sources %}<p>3문제 도착 · {{ source }} {{ count }}건</p>{% endfor %}
+  </section><section class="card">
     <h2>세법 분납 조건 비교 3문제</h2>
     {% with counts=trial_cohorts.clinic_counts %}
     <p>시작 {{ counts.start|default:0 }} · 첫 제출 {{ counts.first_answer|default:0 }} · 완료 {{ counts.complete|default:0 }} · 복습 저장 {{ counts.saved|default:0 }}</p>

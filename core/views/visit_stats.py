@@ -22,6 +22,7 @@ from core.services.trial_analytics import (
     TAX_CAMPAIGN, TRIAL_SESSION_KEY, UTM_CHANNELS, UTM_CAMPAIGN_LABELS, UTM_CONTENT_LABELS, confirm_tax_campaign_arrival, promotion_entry,
     record_promotion_arrival, track_trial,
 )
+from core.services.tax_entry_stats import stage_counts
 from core.services.trial_cohorts import home_resume_summary, promotion_arrival_summary, tax_campaign_summary, trial_cohorts
 from core.views.guest_practice import BLOG_COURSES, BLOG_REPORT_LABELS, SIZE
 from core.services.visit_stats import (
@@ -156,8 +157,10 @@ def visit_stats(request):
                   created_at__date__range=(funnel_start, funnel_end),
                   event_type__in=[f"blog_guest_{stage}" for stage in stages],
               ).values("metadata__course", "event_type").annotate(total=Count("pk"))}
+    tax_stages, tax_sources = stage_counts(funnel_start, funnel_end)
     reviews = next_day_review_counts(funnel_start, funnel_end)
     return render(request, "core/visit_stats.html", {
+        "tax_stages": tax_stages, "tax_sources": tax_sources,
         "rows": rows,
         "visit_client_ip": address,
         "visit_ip_excluded": ip_excluded,

@@ -11,6 +11,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from core.models import UserEvent
+from core.services.tax_entry_stats import record_stage
 from core.services import tax_clinic as clinic
 from core.services.trial_analytics import track_trial
 
@@ -43,6 +44,7 @@ def tax_clinic(request):
         request.session[clinic.SESSION_KEY] = run
         track_trial(request, clinic.trial_context(run), "start")
         if answers:
+            record_stage(request, "home_answer" if request.POST.get("surface") == "home" else "clinic_answer", source)
             track_trial(request, clinic.trial_context(run), "first_answer")
         return redirect("tax_clinic")
     if request.method == "POST":
@@ -57,6 +59,7 @@ def tax_clinic(request):
                 return HttpResponseBadRequest("답을 하나 골라 주세요.")
             run["answers"].append(answer)
             if step == 0:
+                record_stage(request, "clinic_answer", run["source"])
                 track_trial(request, clinic.trial_context(run), "first_answer")
         elif action == "next" and step < clinic.EXERCISE_SIZE and len(run["answers"]) > step:
             run["step"] += 1
