@@ -5,7 +5,8 @@ from urllib.parse import urlencode
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Count
+from django.db.models import Count, Q
+from django.db.models.functions import TruncDate
 from django.conf import settings
 from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render, redirect
@@ -42,7 +43,7 @@ def promotion_links(request):
     yield "네이버 · 세법 분납 실험", request.build_absolute_uri(
         reverse("study_topic", args=["tax-installments"]) + "?" + urlencode({"source": "naver", "campaign": TAX_CAMPAIGN})
     )
-    practice = ("realtor-naver-fees", "realtor-naver-assistant")
+    practice = ("realtor-naver-fees", "realtor-naver-assistant", "realtor-post-224490657002")
     for code, view, post in examples:
         yield BLOG_REPORT_LABELS[code], request.build_absolute_uri(
             reverse(view) + "?" + urlencode({"post": post})
@@ -144,7 +145,7 @@ def visit_stats(request):
         ).order_by("-date_joined"),
         50,
     ).get_page(request.GET.get("member_page"))
-    funnel_days = 7 if request.GET.get("funnel_days") == "7" else 14
+    funnel_days = {"7": 7, "14": 14, "30": 30}.get(request.GET.get("funnel_days"), 14)
     funnel_end = parse_report_end_day(request.GET.get("funnel_end") or request.GET.get("before"))
     funnel_start = funnel_end - timedelta(days=funnel_days - 1)
     stages = ("quiz_arrival", "arrival", "start", "first_answer", "complete", "login_click", "login", "saved")
@@ -159,6 +160,15 @@ def visit_stats(request):
               ).values("metadata__course", "event_type").annotate(total=Count("pk"))}
     tax_stages, tax_sources = stage_counts(funnel_start, funnel_end)
     reviews = next_day_review_counts(funnel_start, funnel_end)
+    cohorts = trial_cohorts(funnel_start, funnel_end)
+    daily_guests = {row["day"]: (row["total"], row["returns"]) for row in
+                    guest_visits.annotate(day=TruncDate("created_at")).values("day")
+                    .annotate(total=Count("pk"), returns=Count("pk", filter=Q(metadata__returning=True)))}
+    daily_activity = []
+    for offset in range(funnel_days):
+        day = funnel_end - timedelta(days=offset)
+        visits, returns = daily_guests.get(day, (0, 0))
+        daily_activity.append((day, visits, returns, *cohorts["daily_rows"].get(day, [0, 0, 0])))
     return render(request, "core/visit_stats.html", {
         "tax_stages": tax_stages, "tax_sources": tax_sources,
         "rows": rows,
@@ -167,7 +177,10 @@ def visit_stats(request):
         "visit_browser_excluded": browser_excluded,
         "visit_exclusion_count": VisitIPExclusion.objects.count(),
         "trial_funnel": trial_funnel(funnel_start, funnel_end),
-        "trial_cohorts": trial_cohorts(funnel_start, funnel_end),
+        "trial_cohorts": cohorts,
+        "daily_guest_activity": daily_activity,
+        "blog_run_rows": [(BLOG_REPORT_LABELS.get(code, BLOG_COURSES[code]), counts)
+                          for code, counts in cohorts["blog_rows"] if code in BLOG_COURSES],
         "promotion_arrivals": promotion_arrival_summary(funnel_start, funnel_end),
         "tax_campaign": tax_campaign_summary(funnel_start, funnel_end),
         "home_resume": home_resume_summary(funnel_start, funnel_end),

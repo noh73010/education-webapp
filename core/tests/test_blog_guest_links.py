@@ -159,6 +159,38 @@ class BlogGuestLinksTests(TestCase):
         self.client.get(url, {"blog": "unrecognized"})
         self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_arrival").count(), 1)
 
+    def test_post_link_counts_matching_runs_once_and_does_not_inherit_old_link(self):
+        url = reverse("guest_practice")
+        code = "realtor-post-224490657002"
+        subject, _ = Subject.objects.get_or_create(code="realtor", defaults={"name": "공인중개사"})
+        course = "공인중개사법령 및 중개실무"
+        for index in range(5):
+            Mission.objects.create(subject=subject, course=course, external_id=f"brokerage-post-{index}",
+                title="Example", prompt="Example", question_type="choice_one", correct_answer="1",
+                answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+        response = self.client.get(url, {"blog": code})
+        self.assertContains(response, f'value="{code}"')
+        self.assertContains(response, f"{course} 맛보기 5문제 시작")
+        self.client.post(url, {"action": "start", "subject": subject.code, "course": course, "blog": code})
+        tagged = self.client.session["guest_practice"]
+        today = timezone.localdate()
+        self.assertEqual(UserEvent.objects.get(event_type="trial_start").metadata["blog"], code)
+        for step in range(5):
+            for action in ("answer", "next"):
+                self.client.post(url, {"action": action, "run_id": tagged["id"], "step": step, "answer": "1"})
+        # Even if an event was repeated, each stage is counted once per run.
+        first = UserEvent.objects.get(event_type="trial_first_answer")
+        UserEvent.objects.create(event_type=first.event_type, metadata=first.metadata)
+        self.assertEqual(trial_cohorts(today, today)["blog_rows"], [(code, [1, 1, 1, 0])])
+        self.client.get(url, {"choose": "1"})
+        self.client.post(url, {"action": "start", "subject": subject.code, "course": course,
+                               "replace_run": tagged["id"]})
+        self.assertIsNone(self.client.session["guest_practice"]["blog"])
+        self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_start", metadata__course=code).count(), 1)
+        cohorts = trial_cohorts(today, today)
+        self.assertEqual(cohorts["blog_rows"], [(code, [1, 1, 1, 0])])
+        self.assertEqual(cohorts["daily_rows"][today], [2, 1, 1])
+
     def test_realtor_cadastral_link_excludes_tax_and_tracks_completion(self):
         url = reverse("guest_practice")
         subject, _ = Subject.objects.get_or_create(code="realtor", defaults={"name": "공인중개사"})

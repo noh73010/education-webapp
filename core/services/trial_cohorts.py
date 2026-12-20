@@ -19,6 +19,9 @@ def trial_cohorts(start, end):
         if isinstance(run, str) and run and run not in runs:
             runs[run] = {'start': event.created_at, 'topic': event.metadata.get('topic', 'general'), 'source': event.metadata.get('entry_source', 'unknown'), 'experience': event.metadata.get('experience', 'legacy'), 'stages': {'start'}}
             runs[run]['promotion'] = event.metadata.get('promotion') or {}
+            runs[run]['blog'] = event.metadata.get('blog')
+            if isinstance(runs[run]['blog'], str) and runs[run]['blog']:
+                runs[run]['source'] = 'blog-link'
             if runs[run]['topic'] == 'tax-installments' and event.metadata.get('campaign_arrival'):
                 runs[run]['source'] = 'naver-tax-split'
     provider_runs = defaultdict(set)
@@ -61,7 +64,7 @@ def trial_cohorts(start, end):
     rows = []
     for (code, source, experience), members in sorted(topics.items()):
         counts = [sum(stage in run['stages'] for run in members) for stage in STAGES]
-        rows.append({'label': ('세법 분납 조건 비교 3문제' if code == TAX_CLINIC_TOPIC else TOPICS.get(code, {}).get('title', '일반 체험·기존 기록')), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'naver-tax-split': '네이버 세법 분납 전용 링크', 'share': '공유 표시 링크', 'direct': '직접 시작'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
+        rows.append({'label': ('세법 분납 조건 비교 3문제' if code == TAX_CLINIC_TOPIC else TOPICS.get(code, {}).get('title', '일반 체험·기존 기록')), 'source': {'home': '홈', 'topic': '주제 페이지', 'naver': '네이버 표시 링크', 'naver-tax-split': '네이버 세법 분납 전용 링크', 'share': '공유 표시 링크', 'direct': '직접 시작', 'blog-link': '블로그·예제 표시 링크'}.get(source, '이전 기록·미분류'), 'experience': {'beginner': '개념 먼저', 'practiced': '바로 풀이'}.get(experience, '기존 체험'), 'counts': counts,
                      'save_rate': round(counts[-1] / len(members) * 100, 1),
                      'eligible': sum(run.get('eligible', False) for run in members),
                      'reviewed': sum(run.get('reviewed', False) for run in members)})
@@ -79,9 +82,21 @@ def trial_cohorts(start, end):
                        [sum(stage in run['stages'] for run in members)
                         for stage in ('start', 'first_answer', 'complete')])
                       for (channel, campaign, content), members in sorted(promotion_groups.items())]
+    blog_groups = defaultdict(list)
+    for run in runs.values():
+        if isinstance(run['blog'], str) and run['blog']:
+            blog_groups[run['blog']].append(run)
+    blog_rows = [(code, [sum(stage in run['stages'] for run in members)
+                         for stage in ('start', 'first_answer', 'complete', 'saved')])
+                 for code, members in sorted(blog_groups.items())]
+    daily_rows = defaultdict(lambda: [0, 0, 0])
+    for run in runs.values():
+        day = timezone.localtime(run['start']).date()
+        for index, stage in enumerate(('start', 'first_answer', 'complete')):
+            daily_rows[day][index] += int(stage in run['stages'])
     clinic_counts = Counter(stage for run in runs.values() if run['topic'] == TAX_CLINIC_TOPIC
                            for stage in run['stages'])
-    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows, 'promotion_rows': promotion_rows,
+    return {'rows': rows, 'total': len(runs), 'social_rows': social_rows, 'promotion_rows': promotion_rows, 'blog_rows': blog_rows, 'daily_rows': dict(daily_rows),
             'clinic_counts': dict(clinic_counts)}
 
 

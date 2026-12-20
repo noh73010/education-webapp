@@ -53,6 +53,7 @@ BLOG_COURSES = {
     "realtor-naver-assistant": "공인중개사법령 및 중개실무",
     "realtor-naver-fees": "공인중개사법령 및 중개실무",
     "realtor-post-224485302550": "부동산공법",
+    "realtor-post-224490657002": "공인중개사법령 및 중개실무",
     "logistics-post-224375966307": "물류관리론",
 }
 BLOG_CHAPTERS = {
@@ -95,11 +96,13 @@ BLOG_REPORT_LABELS = {
     "realtor-naver-assistant": "네이버 글 · 중개보조원 업무 범위 OX",
     "realtor-naver-fees": "네이버 글 · 중개보수 계산",
     "realtor-post-224485302550": "네이버 대표 글 · 수용·사용과 환지",
+    "realtor-post-224490657002": "네이버 대표 글 · 중개사무소 이전·폐업",
     "logistics-post-224375966307": "네이버 대표 글 · 안전재고와 재주문점",
 }
 BLOG_SESSION = "guest_blog_course"
 NAVER_ARTICLE_CODES = {"realtor-naver-results", "realtor-naver-assistant", "realtor-naver-fees",
-                       "realtor-post-224485302550", "logistics-post-224375966307"}
+                       "realtor-post-224485302550", "realtor-post-224490657002",
+                       "logistics-post-224375966307"}
 FEE_CALCULATION_IDS = (
     "REALTOR-RE03-06-REALTOR-33-2-1-0038",
     "REALTOR-RE03-06-REALTOR-34-2-1-0017",
@@ -288,7 +291,9 @@ def guest_practice(request):
         selected = [[mission.pk, mission.content_version] for mission in sample]
         if len(selected) == SIZE:
             blog = None if topic else request.session.get(BLOG_SESSION)
-            if request.user.is_authenticated or sample[0].subject.code != blog_subject(blog) or BLOG_COURSES.get(blog) != sample[0].course or (blog in BLOG_CHAPTERS or blog in NAVER_ARTICLE_CODES) and source != blog:
+            # Only the explicitly selected recommendation may receive credit.
+            # A later ordinary course selection must not inherit a past link.
+            if request.user.is_authenticated or source != blog or sample[0].subject.code != blog_subject(blog) or BLOG_COURSES.get(blog) != sample[0].course:
                 blog = None
             if blog:
                 track_blog(request, "start", blog)

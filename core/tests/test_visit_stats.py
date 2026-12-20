@@ -79,6 +79,24 @@ class VisitStatsTests(TestCase):
             self.assertEqual(response.status_code, 200, label)
         self.assertContains(report, "?post=224485302550")
         self.assertContains(report, "?post=224375966307")
+        self.assertContains(report, "?blog=realtor-post-224490657002")
+
+    def test_guest_daily_activity_uses_selected_window_and_separate_run_counts(self):
+        today = timezone.localdate()
+        UserEvent.objects.create(event_type="confirmed_guest_visit_day", metadata={"returning": False})
+        UserEvent.objects.create(event_type="confirmed_guest_visit_day", metadata={"returning": True})
+        UserEvent.objects.create(event_type="guest_visit_day")
+        code = "realtor-post-224490657002"
+        UserEvent.objects.create(event_type="trial_start", metadata={"run": "tagged", "blog": code})
+        UserEvent.objects.create(event_type="trial_first_answer", metadata={"run": "tagged"})
+        UserEvent.objects.create(event_type="trial_first_answer", metadata={"run": "tagged"})
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse("visit_stats"), {"funnel_end": today.isoformat(), "funnel_days": "30"})
+        self.assertEqual(response.context["funnel_days"], 30)
+        self.assertEqual(len(response.context["daily_guest_activity"]), 30)
+        self.assertEqual(response.context["daily_guest_activity"][0], (today, 2, 1, 1, 1, 0))
+        self.assertEqual(response.context["blog_run_rows"], [("네이버 대표 글 · 중개사무소 이전·폐업", [1, 1, 0, 0])])
+        self.assertContains(response, "날짜별 확인 방문과 실제 풀이")
 
     def test_guest_visit_is_deduplicated_and_next_day_is_returning(self):
         landing = reverse("landing")

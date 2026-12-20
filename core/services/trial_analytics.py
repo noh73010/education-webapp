@@ -107,6 +107,10 @@ def track_trial(request, state, stage, *, user=None, provider=None):
     }
     if stage == "start" and state.get("campaign_arrival"):
         metadata["campaign_arrival"] = state["campaign_arrival"]
+    if stage == "start" and state.get("blog"):
+        # guest_practice has already matched the allowlisted recommendation
+        # to the current selection and the recorded entry.
+        metadata["blog"] = state["blog"]
     if state.get("promotion"):
         metadata["promotion"] = state["promotion"]
     if provider in SOCIAL_PROVIDERS:
