@@ -4,3 +4,4 @@
 .concept-answer{padding:.25rem 1rem;background:#edf5f1;border-left:.25rem solid #367369}
 .concept-book summary,.concept-book button{cursor:pointer}.concept-book input:not([type=radio]){display:block;width:100%;box-sizing:border-box;padding:.75rem;margin:.4rem 0}
 .concept-book button{border:0;border-radius:.5rem;padding:.7rem 1rem;background:#28564e;color:white}.concept-book fieldset label{display:block;padding:.4rem}
+.concept-practice{padding:1rem;border:1px solid #d9e5db;border-radius:.8rem;background:#f3f8f3}.concept-practice h2{margin-top:0}.concept-practice-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;max-width:100%;padding:.55rem 1rem;border-radius:.6rem;background:#dcebdc;color:#244d3b;font-weight:700;text-decoration:none}.concept-practice-link:hover{background:#cbe1ce}.concept-practice-link:focus-visible{outline:2px solid #28564e;outline-offset:3px}.concept-practice-note{font-size:.9rem;color:#475d50;margin:.7rem 0 0}

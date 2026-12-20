@@ -44,6 +44,17 @@ LESSONS = (
 
 BY_SLUG = {lesson.slug: lesson for lesson in LESSONS}
 
+# Recommendations are course-wide daily practice, not a guarantee of five
+# questions on the exact concept. Keep the target allowlisted at both ends.
+PRACTICE_TARGETS = {
+    "land-location": ("realtor", "부동산학개론"),
+    "land-use": ("realtor", "부동산공법"),
+    "land-value": ("realtor", "부동산학개론"),
+    "warehouse-place": ("logistics", "보관하역론"),
+    "warehouse-track": ("logistics", "보관하역론"),
+    "warehouse-space": ("logistics", "보관하역론"),
+}
+
 
 def find_lessons(query):
     words = query.casefold().split()

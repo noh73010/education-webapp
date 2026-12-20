@@ -1,6 +1,6 @@
 {% extends 'core/base.html' %}{% load static %}
 {% block title %}{{ lesson.title }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}?v=practice-link-1">{% endblock %}
 {% block content %}
 <main class="concept-book"><a href="{% url 'concept_library' %}">← 개념 배우기</a>
 <p>{{ lesson.subject }} · {{ lesson.term }}</p><h1>{{ lesson.title }}</h1>
@@ -11,6 +11,9 @@
 <p role="status" id="guided-feedback"></p><details><summary>첫 판단의 이유 보기</summary><p>{{ drill.5 }}</p></details>
 <h3>혼자 확인하기</h3><details><summary>{{ drill.6 }}</summary><p>{{ drill.7 }}</p></details></section>
 <script>document.querySelectorAll('[name=guided]').forEach(input => input.addEventListener('change', () => {document.getElementById('guided-feedback').textContent = input.dataset.correct === 'yes' ? '맞아요. {{ drill.5|escapejs }}' : '예시의 두 조건을 비교하고 다시 골라보세요.';}));</script>{% endif %}
+{% if practice_course %}<section class="concept-practice" aria-labelledby="concept-practice-title"><h2 id="concept-practice-title">이제 문제로 확인해 볼까요?</h2>
+<p>{{ practice_course }} 과목의 오늘의 5문제를 풀면서 배운 내용을 점검해 보세요. 이 개념 외의 과목 내용도 함께 나올 수 있어요.</p>
+<a class="concept-practice-link" href="{% url 'guest_practice' %}?concept={{ lesson.slug|urlencode }}">{{ practice_course }} 무료 5문제 풀기</a><p class="concept-practice-note">가입 없이 정답과 해설, 풀이 결과까지 확인할 수 있어요.</p></section>{% endif %}
 <section><h2>다시 볼 한 장</h2>
 {% if user.is_authenticated %}<form method="post" action="{% url 'concept_save' lesson.slug %}">{% csrf_token %}
 <label>내가 헷갈린 이유 · 선택 사항<input name="note" maxlength="240" value="{{ reading.note }}"></label>

@@ -4,7 +4,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from core.models import ConceptReading
-from core.services.concept_lessons import BY_SLUG, DRILLS, LESSONS, find_lessons
+from core.services.concept_lessons import BY_SLUG, DRILLS, LESSONS, PRACTICE_TARGETS, find_lessons
 
 
 def library(request):
@@ -33,9 +33,10 @@ def lesson_page(request, slug):
         request.session["recent_concept_lessons"] = [slug] + [key for key in previous if key != slug][:5]
     group = [item for item in LESSONS if item.subject == lesson.subject]
     following = group[group.index(lesson) + 1:]
+    practice = PRACTICE_TARGETS.get(slug)
     return render(request, "core/concept_lesson.html", {
         "lesson": lesson, "reading": reading, "following": next(iter(following), None),
-        "drill": DRILLS.get(slug),
+        "drill": DRILLS.get(slug), "practice_course": practice[1] if practice else "",
     })
 
 

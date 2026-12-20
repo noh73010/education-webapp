@@ -1,21 +1,76 @@
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
-from core.models import Attempt, ConceptReading
-from core.services.concept_lessons import LESSONS
+from django.utils import timezone
+from core.models import Attempt, ConceptReading, Mission, Subject, UserEvent
+from core.services.concept_lessons import LESSONS, PRACTICE_TARGETS
+from core.services.trial_cohorts import trial_cohorts
 
 
 class ConceptLessonTests(TestCase):
+    def seed_practice(self, subject_code, course, count=5):
+        subject, _ = Subject.objects.get_or_create(code=subject_code, defaults={"name": subject_code})
+        for index in range(count):
+            Mission.objects.create(subject=subject, course=course, external_id=f"concept-{subject_code}-{course}-{index}",
+                title=course, prompt=course, question_type="choice_one", correct_answer="1",
+                answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+
     def test_public_search_and_both_drills(self):
         response = self.client.get(reverse("concept_library"), {"q": "빈 선반"})
         self.assertContains(response, LESSONS[3].title)
         for lesson in LESSONS:
             response = self.client.get(reverse("concept_lesson", args=[lesson.slug]))
             self.assertContains(response, lesson.answer)
+            self.assertContains(response, f"?concept={lesson.slug}")
+            self.assertContains(response, f"{PRACTICE_TARGETS[lesson.slug][1]} 무료 5문제 풀기")
             if lesson.slug in ("land-use", "warehouse-space"):
                 self.assertContains(response, "혼자 확인하기")
         self.assertFalse(ConceptReading.objects.exists())
         self.assertFalse(Attempt.objects.exists())
+
+    def test_concept_recommendation_preserves_scope_and_counts_one_real_run(self):
+        for subject, course in set(PRACTICE_TARGETS.values()):
+            self.seed_practice(subject, course)
+        url = reverse("guest_practice")
+        for slug, (subject, course) in PRACTICE_TARGETS.items():
+            response = self.client.get(url, {"concept": slug})
+            self.assertContains(response, f"{course} 맛보기 5문제 시작")
+            self.assertEqual(response.context["preferred_subject"], subject)
+            self.assertEqual(response.context["preferred_concept"], slug)
+            self.assertContains(response, 'value="practiced" checked')
+        # A previously visited blog URL must not get credited for this route.
+        self.client.get(url, {"blog": "warehouse"})
+        response = self.client.get(url, {"concept": "warehouse-place", "utm_source": "youtube",
+                                         "utm_medium": "social", "utm_campaign": "guest-five"})
+        self.assertFalse(response.context["promotion_entry_token"])
+        self.client.post(url, {"action": "start", "subject": "logistics", "course": "보관하역론",
+                               "concept": "warehouse-place", "experience": "practiced"})
+        run = self.client.session["guest_practice"]
+        self.assertEqual(run["entry_source"], "concept")
+        self.assertIsNone(run["blog"])
+        self.assertNotIn("promotion", run)
+        self.assertEqual(set(Mission.objects.filter(pk__in=[q[0] for q in run["questions"]]).values_list("course", flat=True)), {"보관하역론"})
+        for step in range(5):
+            for action in ("answer", "next"):
+                self.client.post(url, {"action": action, "step": step, "run_id": run["id"], "answer": "1"})
+        today = timezone.localdate()
+        rows = trial_cohorts(today, today)["rows"]
+        self.assertEqual([(r["source"], r["counts"][:3]) for r in rows], [("개념 수업에서 이어 풀기", [1, 1, 1])])
+        self.assertFalse(UserEvent.objects.filter(event_type="blog_guest_start").exists())
+        self.assertContains(self.client.get(url, {"concept": "land-use"}), "기존 결과 보기")
+        self.assertEqual(self.client.session["guest_practice"]["id"], run["id"])
+
+    def test_concept_with_unavailable_or_mismatched_course_does_not_get_credit(self):
+        self.seed_practice("realtor", "부동산공법", 4)
+        self.seed_practice("logistics", "보관하역론")
+        url = reverse("guest_practice")
+        response = self.client.get(url, {"concept": "land-use"})
+        self.assertContains(response, "맞춤 5문제는 아직 준비 중이에요")
+        self.assertNotContains(response, "부동산공법 맛보기 5문제 시작")
+        self.assertFalse(self.client.get(url, {"concept": "unpublished"}).context["preferred_concept"])
+        self.client.post(url, {"action": "start", "subject": "logistics", "course": "보관하역론",
+                               "concept": "land-use", "entry_source": "concept"})
+        self.assertEqual(self.client.session["guest_practice"]["entry_source"], "direct")
 
     def test_read_save_edit_remove_without_changing_grades(self):
         user = get_user_model().objects.create_user("reader")

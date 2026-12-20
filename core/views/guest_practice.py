@@ -20,6 +20,7 @@ from core.services.analytics import record_event
 from core.services.guest_trial import choice_feedback, beginner_intro, bonus_context
 from core.services.grading import parse_choice_schema
 from core.services.guest_focus import TITLE as FOCUS_TITLE, focus_sample, focus_info, result_guidance, question_details, question_source, save_preview
+from core.services.concept_lessons import PRACTICE_TARGETS
 from core.services.logistics_curriculum import LOGISTICS_CURRICULUM
 from core.services.realtor_curriculum import REALTOR_COURSES
 from core.services.subjects import set_current_subject
@@ -238,9 +239,13 @@ def guest_practice(request):
     lesson = {"reorder-point": ("logistics", "물류관리론"),
               "realtor-intro": ("realtor", "부동산학개론"),
               "building-ratios": ("realtor", "부동산공법")}.get(request.GET.get("lesson"))
-    campaign_subject = UTM_SUBJECTS.get(request.GET.get("utm_campaign")) if not blog_code and not lesson else None
+    concept_slug = request.GET.get("concept", "")
+    concept = PRACTICE_TARGETS.get(concept_slug) if not blog_code and not lesson else None
+    campaign_subject = UTM_SUBJECTS.get(request.GET.get("utm_campaign")) if not blog_code and not lesson and not concept else None
     if lesson and not preferred:
         preferred = lesson[1]
+    elif concept:
+        preferred = concept[1]
     if request.method == "GET" and blog_code in BLOG_COURSES and not request.user.is_authenticated:
         if request.session.get(BLOG_SESSION) != blog_code:
             track_blog(request, "arrival", blog_code)
@@ -284,6 +289,9 @@ def guest_practice(request):
         if topic:
             subject, course = "realtor", topic["course"]
             source = None
+        concept_start = (not topic and not source and PRACTICE_TARGETS.get(request.POST.get("concept")) == (subject, course))
+        if concept_start:
+            entry_source = "concept"
         focused = request.POST.get("entry_mode") == "focus" and subject == "realtor" and not source and not course
         sample = focus_sample(eligible().filter(subject__code=subject), playable_guest_question) if focused else []
         focused = bool(sample)
@@ -312,7 +320,7 @@ def guest_practice(request):
             arrival = tax_campaign_arrival(request, topic_code, entry_source, request.POST.get("campaign"))
             if arrival:
                 request.session[KEY]["campaign_arrival"] = arrival
-            promotion = promotion_entry(request) if not topic and not blog and not source else None
+            promotion = promotion_entry(request) if not topic and not blog and not source and not concept_start else None
             if promotion and promotion["campaign"] in ("guest-five", f"{subject}-practice"):
                 record_promotion_arrival(promotion)
                 request.session[KEY]["promotion"] = promotion
@@ -605,11 +613,13 @@ def guest_practice(request):
     article_practice_unavailable = blog_code in NAVER_ARTICLE_CODES and not article_sample(
         blog_subject(blog_code), preferred, BLOG_CHAPTERS.get(blog_code, ""), blog_code,
     )
+    concept_practice_unavailable = bool(concept and not sample_questions(*concept))
     return render(request, "core/guest_practice.html", {"courses": courses, "error": error, "preferred": preferred,
                   "campaign_subject_name": courses[0]["subject__name"] if campaign_subject else "",
-                  "promotion_entry_token": promotion_entry_token(request) if not blog_code else "",
+                  "promotion_entry_token": promotion_entry_token(request) if not blog_code and not concept else "",
                   "resume": guest_resume(request, state=state, missions=missions), "recovery_topic": recovery_topic,
-                  "article_practice_unavailable": article_practice_unavailable,
+                  "article_practice_unavailable": article_practice_unavailable or concept_practice_unavailable,
                   "fee_calculation_intro": blog_code == "realtor-naver-fees" and not article_practice_unavailable,
                   "preferred_label": BLOG_LABELS.get(blog_code, preferred), "preferred_blog": blog_code if blog_code in BLOG_COURSES else "",
-                  "preferred_subject": blog_subject(blog_code) if blog_code in BLOG_COURSES else (lesson[0] if lesson else "logistics")})
+                  "preferred_concept": concept_slug if concept else "",
+                  "preferred_subject": blog_subject(blog_code) if blog_code in BLOG_COURSES else (lesson[0] if lesson else (concept[0] if concept else "logistics"))})

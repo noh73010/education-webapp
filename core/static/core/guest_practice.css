@@ -84,6 +84,11 @@ body:has(.guest-chooser), body:has(.guest-chooser) .page-shell {
 .guest-chooser .guest-intro { margin-bottom: 24px; color: #4b6054; }
 .guest-chooser .guest-recommended { background: #eef3e9; border-color: #dce7d9; }
 .guest-chooser .guest-recommended-label, .guest-chooser .guest-recommended strong { color: #345341; }
+.guest-chooser .guest-recommended-promise { margin: 5px 0 0; color: #475e50; font-size: .86rem; line-height: 1.5; }
+.guest-chooser .guest-recommended-options { flex-basis: 100%; margin: 0; color: #475e50; font-size: .86rem; }
+.guest-chooser .guest-recommended-options summary { cursor: pointer; padding: 8px 0; min-height: 28px; }
+.guest-chooser .guest-recommended-options .guest-experience { margin: 8px 0 0; }
+.guest-chooser .guest-recommended-options summary:focus-visible { outline: 2px solid #42664d; outline-offset: 3px; }
 .guest-practice.guest-chooser form.guest-recommended button.main-button {
   border-radius: 8px;
   border-color: #bdd0bb;

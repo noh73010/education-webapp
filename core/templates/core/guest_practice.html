@@ -1,6 +1,6 @@
 {% extends 'core/base.html' %}
 {% load static %}
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=public-entry-1">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=public-entry-2">{% endblock %}
 {% block body_class %}guest-page{% endblock %}
 {% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1">{% endblock %}
 {% block title %}무료 5문제 맛보기 | 합격한걸음{% endblock %}
@@ -98,14 +98,16 @@
       {% elif preferred %}
         {% if fee_calculation_intro %}<p>첫 문제는 중개보수 상한액 계산입니다. 이후에는 중개보수와 실비 단원의 다른 문제도 풀어봅니다.</p>{% endif %}
         <form class="guest-recommended" method="post" action="{% url 'guest_practice' %}">{% csrf_token %}
-          <div><span class="guest-recommended-label">추천 시작</span><strong>{{ preferred_label }}</strong></div>
+          <div><span class="guest-recommended-label">{% if preferred_concept %}방금 읽은 개념과 관련된 과목{% else %}추천 시작{% endif %}</span><strong>{{ preferred_label }}</strong><p class="guest-recommended-promise">가입 없이 5문제 · 제출할 때마다 정답과 해설</p></div>
           <input type="hidden" name="subject" value="{{ preferred_subject }}">
           <input type="hidden" name="course" value="{{ preferred }}">
           {% if preferred_blog %}<input type="hidden" name="blog" value="{{ preferred_blog }}">{% endif %}
+          {% if preferred_concept %}<input type="hidden" name="concept" value="{{ preferred_concept }}">{% endif %}
           {% if promotion_entry_token %}<input type="hidden" name="promotion_entry" value="{{ promotion_entry_token }}">{% endif %}
           {% include 'core/includes/guest_replace_notice.html' with resume_source='chooser' %}
-          {% include 'core/includes/trial_experience.html' %}
           <button class="main-button" name="action" value="start">{{ preferred_label }} 맛보기 5문제 시작</button>
+          <details class="guest-recommended-options"><summary>학습 방식 바꾸기 · {% if preferred_concept %}바로 문제 풀기{% else %}개념 설명부터{% endif %} 기본</summary>
+          {% include 'core/includes/trial_experience.html' with default_practiced=preferred_concept %}</details>
         </form>
       {% endif %}
       <p class="guest-course-caption">{% if preferred %}다른 과목으로 시작하기{% else %}과목별 무료 5문제{% endif %}</p>
