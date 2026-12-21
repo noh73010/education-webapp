@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from core.models import Mission, Subject, UserEvent
+from core.services.blog_practice_catalog import ARTICLE_POSTS
 from core.services.trial_cohorts import promotion_arrival_summary, trial_cohorts
 
 
@@ -184,6 +185,37 @@ class BlogGuestLinksTests(TestCase):
             self.assertContains(response, "보관하역론 맛보기 5문제 시작")
         self.client.get(url, {"blog": "unrecognized"})
         self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_arrival").count(), 1)
+
+    def test_new_popular_article_routes_are_anchored_and_attributed(self):
+        url = reverse("guest_practice")
+        for code, route in ARTICLE_POSTS.items():
+            with self.subTest(code=code):
+                self.client.cookies.clear()
+                subject_code = code.split("-")[0]
+                subject, _ = Subject.objects.get_or_create(code=subject_code, defaults={"name": subject_code})
+                def create_question(external_id, chapter):
+                    return Mission.objects.create(subject=subject, course=route.course, chapter_code=chapter,
+                        external_id=external_id, title=route.label, prompt=route.label, question_type="choice_one",
+                        correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+                for index in range(5):
+                    create_question(f"{code}-extra-{index}", route.chapter)
+                create_question(f"{code}-wrong-chapter", "OTHER")
+                unavailable = self.client.get(url, {"blog": code})
+                self.assertContains(unavailable, "맞춤 5문제는 아직 준비 중")
+                self.assertNotContains(unavailable, 'name="blog"')
+                anchor = create_question(route.anchors[0], route.chapter)
+                response = self.client.get(url, {"blog": code})
+                self.assertContains(response, route.intro)
+                self.assertContains(response, f'value="{code}"')
+                self.client.post(url, {"action": "start", "subject": subject_code, "course": route.course, "blog": code})
+                run = self.client.session["guest_practice"]
+                self.assertEqual(run["questions"][0][0], anchor.pk)
+                self.assertEqual(run["blog"], code)
+                self.assertEqual(len({pk for pk, _ in run["questions"]}), 5)
+                self.assertEqual(set(Mission.objects.filter(pk__in=[pk for pk, _ in run["questions"]]).values_list("chapter_code", flat=True)), {route.chapter})
+                for _ in range(2):
+                    self.client.post(url, {"action": "answer", "run_id": run["id"], "step": 0, "answer": "1"})
+                self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_first_answer", metadata__course=code).count(), 1)
 
     def test_post_link_counts_matching_runs_once_and_does_not_inherit_old_link(self):
         url = reverse("guest_practice")

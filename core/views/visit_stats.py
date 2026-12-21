@@ -26,6 +26,7 @@ from core.services.trial_analytics import (
 from core.services.tax_entry_stats import stage_counts
 from core.services.trial_cohorts import home_resume_summary, promotion_arrival_summary, tax_campaign_summary, trial_cohorts
 from core.views.guest_practice import BLOG_COURSES, BLOG_REPORT_LABELS, SIZE
+from core.services.blog_practice_catalog import ARTICLE_POSTS
 from core.services.visit_stats import (
     daily_visit_report, is_visit_stats_owner, parse_report_end_day,
     is_visit_excluded, visit_exclusion_status, visit_ip_hash, external_activity,
@@ -44,7 +45,7 @@ def promotion_links(request):
         reverse("study_topic", args=["tax-installments"]) + "?" + urlencode({"source": "naver", "campaign": TAX_CAMPAIGN})
     )
     practice = ("realtor-naver-fees", "realtor-naver-assistant", "realtor-post-224490657002",
-                "realtor-post-224516463032", "realtor-post-224518112460")
+                "realtor-post-224516463032", "realtor-post-224518112460", *ARTICLE_POSTS)
     for code, view, post in examples:
         yield BLOG_REPORT_LABELS[code], request.build_absolute_uri(
             reverse(view) + "?" + urlencode({"post": post})

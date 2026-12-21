@@ -16,6 +16,7 @@ from django.views.decorators.http import require_http_methods
 
 from core.models import Attempt, Mission, UserEvent
 from core.services.attempts import save_attempt
+from core.services.blog_practice_catalog import ARTICLE_POSTS
 from core.services.analytics import record_event
 from core.services.guest_trial import choice_feedback, beginner_intro, bonus_context
 from core.services.grading import parse_choice_schema
@@ -131,6 +132,15 @@ ARTICLE_INTROS = {
     "realtor-post-224516463032": "첫 문제는 무권대리 계약 사례입니다. 이어 민법 총칙의 다른 문제도 풀어봅니다.",
     "realtor-post-224518112460": "첫 문제는 환지예정지 지정 또는 환지처분의 효과입니다. 이어 도시개발법의 다른 문제도 풀어봅니다.",
 }
+# Keep each new article's target and promised first question in one reviewed catalog.
+for _code, _route in ARTICLE_POSTS.items():
+    BLOG_COURSES[_code] = _route.course
+    BLOG_CHAPTERS[_code] = _route.chapter
+    BLOG_LABELS[_code] = _route.label
+    BLOG_REPORT_LABELS[_code] = f"네이버 대표 글 · {_route.report_title}"
+    ARTICLE_ANCHORS[_code] = _route.anchors
+    ARTICLE_INTROS[_code] = _route.intro
+    NAVER_ARTICLE_CODES.add(_code)
 REALTOR_SPLIT = {"부동산공시법": "RE05", "부동산세법": "RE06"}
 PRACTICE_ORDER = {
     "realtor": (*REALTOR_COURSES[:-1], *REALTOR_SPLIT),
@@ -227,7 +237,7 @@ def playable_guest_question(mission):
 def sample_questions(subject, course="", chapter=""):
     candidates = eligible().filter(subject__code=subject)
     if chapter:
-        candidates = candidates.filter(chapter_code__startswith=chapter + "-") if len(chapter) == 4 else candidates.filter(chapter_code=chapter)
+        candidates = candidates.filter(chapter_code__startswith=chapter + "-") if chapter in REALTOR_SPLIT.values() else candidates.filter(chapter_code=chapter)
     if course:
         candidates = candidates.filter(course=course)
     else:
