@@ -7,6 +7,7 @@ from core.models import Attempt, UserEvent
 from core.services.study_topics import TOPICS
 from core.services.tax_clinic import TOPIC as TAX_CLINIC_TOPIC
 from core.services.trial_analytics import SOCIAL_PROVIDERS, SOCIAL_STAGES, TAX_CAMPAIGN, UTM_CHANNELS, UTM_CAMPAIGNS, UTM_CONTENTS
+from core.services.visit_stats import external_activity
 
 STAGES = ('start', 'first_answer', 'complete', 'followup_answer', 'save_click', 'auth_arrival', 'auth_success', 'auth_return', 'saved')
 
@@ -42,7 +43,7 @@ def trial_cohorts(start, end):
                     elif stage == 'clinic_review' and 'clinic_saved_day' in run:
                         if day == run['clinic_saved_day'] + timedelta(days=1):
                             run['stages'].add('clinic_next_day_review')
-    saves = UserEvent.objects.filter(event_type__in=('guest_practice_saved', 'guest_first_saved'), metadata__run__in=list(runs), user__isnull=False).order_by('created_at', 'pk')
+    saves = external_activity(UserEvent.objects.filter(event_type__in=('guest_practice_saved', 'guest_first_saved'), metadata__run__in=list(runs), user__isnull=False)).order_by('created_at', 'pk')
     saved_runs = set()
     for save in saves:
         run_id = save.metadata['run']

@@ -4,7 +4,7 @@ from ipaddress import ip_address
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.models import SocialAccount
 from django.conf import settings
-from django.db.models import Count, Min
+from django.db.models import Count, Min, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
@@ -23,6 +23,14 @@ def is_visit_stats_owner(user):
     )
 
 
+def external_activity(queryset):
+    """Exclude identified internal activity without deleting learning records or guessing anonymous visits."""
+    owner_email = settings.VISITOR_STATS_OWNER_EMAIL
+    if owner_email:
+        queryset = queryset.exclude(user__email__iexact=owner_email)
+    return queryset.filter(Q(metadata__analytics_excluded__isnull=True) | Q(metadata__analytics_excluded=False))
+
+
 def daily_visit_report(end_day=None, days=30):
     """Exact visits since tracking started; older event counts are only lower bounds."""
     end_day = end_day or timezone.localdate()
@@ -37,11 +45,11 @@ def daily_visit_report(end_day=None, days=30):
         .values_list("day", "count")
     )
     observed_counts = dict(
-        UserEvent.objects.filter(
+        external_activity(UserEvent.objects.filter(
             created_at__gte=start_time,
             created_at__lt=end_time,
             user__is_staff=False,
-        )
+        ))
         .annotate(day=TruncDate("created_at", tzinfo=current_timezone))
         .values("day").annotate(total=Count("user_id", distinct=True))
         .values_list("day", "total")
@@ -71,6 +79,7 @@ def parse_report_end_day(raw_value):
 VISIT_EXCLUSION_COOKIE = "visit_stats_exclusion"
 VISIT_EXCLUSION_SALT = "core.visit_stats.exclusion"
 VISIT_EXCLUSION_MAX_AGE = 365 * 24 * 60 * 60
+VISIT_BROWSER_ONLY_TOKEN = "browser-only"
 
 
 def visit_client_ip(request):
@@ -95,15 +104,20 @@ def visit_ip_hash(address):
     return salted_hmac("core.visit_stats.ip", address, algorithm="sha256").hexdigest()
 
 
-def visit_exclusion_status(request):
-    address = visit_client_ip(request)
-    current_ip_excluded = bool(address and VisitIPExclusion.objects.filter(ip_hash=visit_ip_hash(address)).exists())
+def browser_visit_excluded(request):
     token = request.get_signed_cookie(
         VISIT_EXCLUSION_COOKIE, default="", salt=VISIT_EXCLUSION_SALT,
         max_age=VISIT_EXCLUSION_MAX_AGE,
     )
-    browser_excluded = bool(token.isdecimal() and len(token) < 19 and VisitIPExclusion.objects.filter(pk=int(token)).exists())
-    return address, current_ip_excluded, browser_excluded
+    return token == VISIT_BROWSER_ONLY_TOKEN or bool(
+        token.isdecimal() and len(token) < 19 and VisitIPExclusion.objects.filter(pk=int(token)).exists()
+    )
+
+
+def visit_exclusion_status(request):
+    address = visit_client_ip(request)
+    current_ip_excluded = bool(address and VisitIPExclusion.objects.filter(ip_hash=visit_ip_hash(address)).exists())
+    return address, current_ip_excluded, browser_visit_excluded(request)
 
 
 def is_visit_excluded(request):

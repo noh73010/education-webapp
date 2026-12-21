@@ -109,13 +109,14 @@ def result_guidance(review, candidates, playable):
 
 
 def trial_funnel(start, end):
+    from core.services.visit_stats import external_activity
     stages = ("start", "first_answer", "complete", "followup_start", "followup_answer", "save_click", "saved")
     counts = Counter(UserEvent.objects.filter(created_at__date__range=(start, end),
         event_type__in=["trial_" + s for s in stages]).values_list("event_type", flat=True))
     returns = 0
     eligible_saves = 0
-    for save in UserEvent.objects.filter(event_type="guest_practice_saved", user__isnull=False,
-            created_at__date__range=(start, end), metadata__entry_mode__in=("focus", "daily")).iterator():
+    for save in external_activity(UserEvent.objects.filter(event_type="guest_practice_saved", user__isnull=False,
+            created_at__date__range=(start, end), metadata__entry_mode__in=("focus", "daily"))).iterator():
         day = timezone.localtime(save.created_at).date() + timedelta(days=1)
         if day >= timezone.localdate():
             continue  # Do not count an incomplete next day as a failure.

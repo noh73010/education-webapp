@@ -6,6 +6,7 @@ from django.db.models import F
 from django.utils import timezone
 
 from core.models import DailyVisit, DailyVisitTotal
+from core.services.visit_stats import browser_visit_excluded
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +30,7 @@ class DailyVisitMiddleware:
             or user.is_staff
             or (settings.VISITOR_STATS_OWNER_EMAIL and user.email.lower() == settings.VISITOR_STATS_OWNER_EMAIL)
             or request.path.startswith(self.EXCLUDED_PREFIXES)
+            or browser_visit_excluded(request)
         ):
             return response
 

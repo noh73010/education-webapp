@@ -55,6 +55,8 @@ BLOG_COURSES = {
     "realtor-naver-fees": "공인중개사법령 및 중개실무",
     "realtor-post-224485302550": "부동산공법",
     "realtor-post-224490657002": "공인중개사법령 및 중개실무",
+    "realtor-post-224516463032": "민법 및 민사특별법",
+    "realtor-post-224518112460": "부동산공법",
     "logistics-post-224375966307": "물류관리론",
 }
 BLOG_CHAPTERS = {
@@ -70,6 +72,8 @@ BLOG_CHAPTERS = {
     "realtor-naver-assistant": "RE03-03",
     "realtor-naver-fees": "RE03-06",
     "realtor-post-224485302550": "RE04-04",
+    "realtor-post-224516463032": "RE02-01",
+    "realtor-post-224518112460": "RE04-04",
 }
 BLOG_LABELS = {
     "realtor-civil": "민법 총칙", "realtor-public-law": "건축법",
@@ -82,6 +86,8 @@ BLOG_LABELS = {
     "realtor-naver-assistant": "중개업무 및 중개사무소 운영",
     "realtor-naver-fees": "중개보수 계산과 실비",
     "realtor-post-224485302550": "도시개발법(환지방식 관련 단원)",
+    "realtor-post-224516463032": "민법 총칙(대리 관련 단원)",
+    "realtor-post-224518112460": "도시개발법(환지 관련 단원)",
 }
 BLOG_REPORT_LABELS = {
     **BLOG_LABELS,
@@ -98,16 +104,33 @@ BLOG_REPORT_LABELS = {
     "realtor-naver-fees": "네이버 글 · 중개보수 계산",
     "realtor-post-224485302550": "네이버 대표 글 · 수용·사용과 환지",
     "realtor-post-224490657002": "네이버 대표 글 · 중개사무소 이전·폐업",
+    "realtor-post-224516463032": "네이버 대표 글 · 무권대리와 표현대리",
+    "realtor-post-224518112460": "네이버 대표 글 · 환지예정지 지정과 환지처분",
     "logistics-post-224375966307": "네이버 대표 글 · 안전재고와 재주문점",
 }
 BLOG_SESSION = "guest_blog_course"
 NAVER_ARTICLE_CODES = {"realtor-naver-results", "realtor-naver-assistant", "realtor-naver-fees",
                        "realtor-post-224485302550", "realtor-post-224490657002",
+                       "realtor-post-224516463032", "realtor-post-224518112460",
                        "logistics-post-224375966307"}
 FEE_CALCULATION_IDS = (
     "REALTOR-RE03-06-REALTOR-33-2-1-0038",
     "REALTOR-RE03-06-REALTOR-34-2-1-0017",
 )
+ARTICLE_ANCHORS = {
+    "realtor-naver-fees": FEE_CALCULATION_IDS,
+    "realtor-post-224516463032": (
+        "REALTOR-RE02-01-REALTOR-35-1-1-0047", "REALTOR-RE02-01-REALTOR-36-1-1-0043",
+    ),
+    "realtor-post-224518112460": (
+        "REALTOR-RE04-04-REALTOR-34-2-1-0057", "REALTOR-RE04-04-REALTOR-35-2-1-0056",
+    ),
+}
+ARTICLE_INTROS = {
+    "realtor-naver-fees": "첫 문제는 중개보수 상한액 계산입니다. 이후에는 중개보수와 실비 단원의 다른 문제도 풀어봅니다.",
+    "realtor-post-224516463032": "첫 문제는 무권대리 계약 사례입니다. 이어 민법 총칙의 다른 문제도 풀어봅니다.",
+    "realtor-post-224518112460": "첫 문제는 환지예정지 지정 또는 환지처분의 효과입니다. 이어 도시개발법의 다른 문제도 풀어봅니다.",
+}
 REALTOR_SPLIT = {"부동산공시법": "RE05", "부동산세법": "RE06"}
 PRACTICE_ORDER = {
     "realtor": (*REALTOR_COURSES[:-1], *REALTOR_SPLIT),
@@ -185,11 +208,12 @@ def daily_sample(missions):
 
 def article_sample(subject, course, chapter, source):
     sample = sample_questions(subject, course, chapter)
-    if source != "realtor-naver-fees" or not sample:
+    anchor_ids = ARTICLE_ANCHORS.get(source)
+    if not anchor_ids or not sample:
         return sample
     anchor = next((mission for mission in eligible().filter(
         subject__code=subject, course=course, chapter_code=chapter,
-        external_id__in=FEE_CALCULATION_IDS,
+        external_id__in=anchor_ids,
     ).order_by("external_id") if playable_guest_question(mission)), None)
     return [anchor, *(mission for mission in sample if mission.pk != anchor.pk)][:SIZE] if anchor else []
 
@@ -378,7 +402,8 @@ def guest_practice(request):
                         attempt.learning_evidence = False
                         attempt.save(update_fields=["learning_evidence"])
                     saved = UserEvent.objects.create(user=request.user, event_type="guest_first_saved",
-                        metadata={"run": state["id"], "review_missions": [first.pk], "answer": answer, "confidence": confidence})
+                        metadata={"run": state["id"], "review_missions": [first.pk], "answer": answer, "confidence": confidence,
+                                  "analytics_excluded": excludes_trial_analytics(request, request.user)})
                     track_trial(request, state, "saved")
             set_current_subject(request, first.subject)
             state.pop("save_first_pending", None)
@@ -435,6 +460,7 @@ def guest_practice(request):
                             saved_attempt.save(update_fields=['learning_evidence'])
                     metadata = {"run": state["id"], "entry_mode": state.get("entry_mode", "daily"),
                                 "subject": state.get("subject", ""), "topic": state.get("topic", "general"), "experience": state.get("experience", "legacy"), "entry_source": state.get("entry_source", "unknown"),
+                                "analytics_excluded": excludes_trial_analytics(request, request.user),
                                 "review_missions": [m.pk for m, _, confidence, correct in saved_answers
                                                     if not correct or confidence in ("guessed", "unsure")]}
                     if state.get("blog"):
@@ -619,7 +645,7 @@ def guest_practice(request):
                   "promotion_entry_token": promotion_entry_token(request) if not blog_code and not concept else "",
                   "resume": guest_resume(request, state=state, missions=missions), "recovery_topic": recovery_topic,
                   "article_practice_unavailable": article_practice_unavailable or concept_practice_unavailable,
-                  "fee_calculation_intro": blog_code == "realtor-naver-fees" and not article_practice_unavailable,
+                  "article_intro": ARTICLE_INTROS.get(blog_code, "") if not article_practice_unavailable else "",
                   "preferred_label": BLOG_LABELS.get(blog_code, preferred), "preferred_blog": blog_code if blog_code in BLOG_COURSES else "",
                   "preferred_concept": concept_slug if concept else "",
                   "preferred_subject": blog_subject(blog_code) if blog_code in BLOG_COURSES else (lesson[0] if lesson else (concept[0] if concept else "logistics"))})

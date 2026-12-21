@@ -151,6 +151,32 @@ class BlogGuestLinksTests(TestCase):
             self.assertNotContains(response, 'name="blog"')
             self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_arrival", metadata__course=code).count(), 1)
 
+    def test_two_new_post_links_start_with_relevant_case_and_track_separately(self):
+        subject, _ = Subject.objects.get_or_create(code="realtor", defaults={"name": "공인중개사"})
+        cases = (
+            ("realtor-post-224516463032", "민법 및 민사특별법", "RE02-01", "REALTOR-RE02-01-REALTOR-35-1-1-0047", "첫 문제는 무권대리 계약 사례"),
+            ("realtor-post-224518112460", "부동산공법", "RE04-04", "REALTOR-RE04-04-REALTOR-34-2-1-0057", "첫 문제는 환지예정지 지정 또는 환지처분"),
+        )
+        url = reverse("guest_practice")
+        for code, course, chapter, anchor, text in cases:
+            self.client.cookies.clear()
+            for external_id in (anchor, *(f"{code}-{i}" for i in range(7))):
+                Mission.objects.create(subject=subject, course=course, chapter_code=chapter,
+                    external_id=external_id, title=course, prompt=course, question_type="choice_one", correct_answer="1",
+                    answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+            response = self.client.get(url, {"blog": code})
+            self.assertContains(response, text)
+            self.assertContains(response, f'value="{code}"')
+            self.client.post(url, {"action": "start", "subject": "realtor", "course": course, "blog": code})
+            run = self.client.session["guest_practice"]
+            self.assertEqual(Mission.objects.get(pk=run["questions"][0][0]).external_id, anchor)
+            self.assertEqual(run["blog"], code)
+            for _ in range(2):
+                self.client.post(url, {"action": "answer", "run_id": run["id"], "step": 0, "answer": "1"})
+            self.assertEqual(UserEvent.objects.filter(event_type="blog_guest_first_answer", metadata__course=code).count(), 1)
+        today = timezone.localdate()
+        self.assertEqual(dict(trial_cohorts(today, today)["blog_rows"]), {case[0]: [1, 1, 0, 0] for case in cases})
+
     def test_valid_link_preselects_course_and_refresh_does_not_add_arrival(self):
         url = reverse("guest_practice")
         for _ in range(2):

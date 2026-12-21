@@ -8,7 +8,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from core.models import Attempt, DailyVisit, DailyVisitTotal, Mission, UserEvent, VisitIPExclusion
+from core.models import Attempt, DailyVisit, DailyVisitTotal, Mission, Subject, UserEvent, VisitIPExclusion
 from core.services.visit_stats import daily_visit_report, visit_client_ip, visit_ip_hash
 from django.test import RequestFactory
 
@@ -224,6 +224,68 @@ class VisitExclusionTests(TestCase):
         client.get(reverse("landing"))
         return client.post(self.confirm, HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value,
                            REMOTE_ADDR=address, HTTP_USER_AGENT="Mozilla/5.0")
+
+    def test_browser_only_exclusion_preserves_other_visitors_on_same_ip(self):
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.owner)
+        client.get(self.url)
+        response = client.post(self.url, {"action": "exclude_this_browser"},
+                               HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value, REMOTE_ADDR="8.8.8.8")
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(VisitIPExclusion.objects.exists())
+        self.assertTrue(client.get(self.url).context["visit_browser_excluded"])
+        client.post(reverse("account_logout"), HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
+        self.confirm_guest(client, "8.8.8.8")
+        self.confirm_guest(client, "1.1.1.1")
+        self.assertFalse(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").exists())
+        client.get(reverse("guest_practice"), {"blog": "realtor-post-224516463032"})
+        self.assertFalse(UserEvent.objects.filter(event_type="blog_guest_arrival").exists())
+        other = Client(enforce_csrf_checks=True)
+        self.confirm_guest(other, "8.8.8.8")
+        self.assertEqual(UserEvent.objects.filter(event_type="confirmed_guest_visit_day").count(), 1)
+        client.force_login(self.owner)
+        client.get(self.url)
+        self.assertEqual(client.post(self.url, {"action": "clear_browser_exclusion"},
+                         HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value).status_code, 302)
+        self.assertFalse(client.get(self.url).context["visit_browser_excluded"])
+
+    def test_browser_only_requires_owner_and_csrf(self):
+        other = User.objects.create_user(username="other")
+        self.client.force_login(other)
+        self.assertEqual(self.client.post(self.url, {"action": "exclude_this_browser"}).status_code, 404)
+        client = Client(enforce_csrf_checks=True)
+        client.force_login(self.owner)
+        self.assertEqual(client.post(self.url, {"action": "exclude_this_browser"}).status_code, 403)
+
+    def test_browser_only_trial_excludes_answers_and_saves_without_discarding_learning(self):
+        from core.services.visit_stats import external_activity
+        subject, _ = Subject.objects.get_or_create(code="realtor", defaults={"name": "공인중개사"})
+        for index in range(5):
+            Mission.objects.create(subject=subject, course="부동산학개론", external_id=f"excluded-{index}",
+                title="Example", prompt="Example", question_type="choice_one", correct_answer="1",
+                answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+        client = Client()
+        client.force_login(self.owner)
+        client.post(self.url, {"action": "exclude_this_browser"})
+        client.post(reverse("account_logout"))
+        url = reverse("guest_practice")
+        client.get(url, {"blog": "realtor-economics"})
+        client.post(url, {"action": "start", "subject": "realtor", "course": "부동산학개론", "blog": "realtor-economics"})
+        run = client.session["guest_practice"]["id"]
+        for step in range(5):
+            for action in ("answer", "next"):
+                client.post(url, {"action": action, "step": step, "run_id": run, "answer": "2"})
+        learner = User.objects.create_user(username="test-learner")
+        client.force_login(learner)
+        client.get(url)
+        client.post(url, {"action": "save", "run_id": run})
+        self.assertEqual(Attempt.objects.filter(user=learner).count(), 5)
+        self.assertFalse(DailyVisit.objects.filter(user=learner).exists())
+        event = UserEvent.objects.get(event_type="guest_practice_saved", user=learner)
+        self.assertTrue(event.metadata["analytics_excluded"])
+        self.assertFalse(external_activity(UserEvent.objects.filter(pk=event.pk)).exists())
+        self.assertFalse(UserEvent.objects.filter(event_type__startswith="trial_").exists())
+        self.assertFalse(UserEvent.objects.filter(event_type__startswith="blog_guest_").exists())
 
     def test_owner_ip_and_browser_survive_logout_and_network_change(self):
         client = Client(enforce_csrf_checks=True)

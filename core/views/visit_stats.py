@@ -28,8 +28,8 @@ from core.services.trial_cohorts import home_resume_summary, promotion_arrival_s
 from core.views.guest_practice import BLOG_COURSES, BLOG_REPORT_LABELS, SIZE
 from core.services.visit_stats import (
     daily_visit_report, is_visit_stats_owner, parse_report_end_day,
-    is_visit_excluded, visit_exclusion_status, visit_ip_hash,
-    VISIT_EXCLUSION_COOKIE, VISIT_EXCLUSION_SALT, VISIT_EXCLUSION_MAX_AGE,
+    is_visit_excluded, visit_exclusion_status, visit_ip_hash, external_activity,
+    VISIT_EXCLUSION_COOKIE, VISIT_EXCLUSION_SALT, VISIT_EXCLUSION_MAX_AGE, VISIT_BROWSER_ONLY_TOKEN,
 )
 
 
@@ -43,7 +43,8 @@ def promotion_links(request):
     yield "네이버 · 세법 분납 실험", request.build_absolute_uri(
         reverse("study_topic", args=["tax-installments"]) + "?" + urlencode({"source": "naver", "campaign": TAX_CAMPAIGN})
     )
-    practice = ("realtor-naver-fees", "realtor-naver-assistant", "realtor-post-224490657002")
+    practice = ("realtor-naver-fees", "realtor-naver-assistant", "realtor-post-224490657002",
+                "realtor-post-224516463032", "realtor-post-224518112460")
     for code, view, post in examples:
         yield BLOG_REPORT_LABELS[code], request.build_absolute_uri(
             reverse(view) + "?" + urlencode({"post": post})
@@ -87,11 +88,11 @@ def confirm_guest_visit(request):
 
 def next_day_review_counts(start_day, end_day):
     counts = Counter()
-    saves = UserEvent.objects.filter(
+    saves = external_activity(UserEvent.objects.filter(
         event_type="guest_practice_saved", user__isnull=False,
         metadata__course__in=tuple(BLOG_COURSES),
         created_at__date__range=(start_day, min(end_day, timezone.localdate() - timedelta(days=1))),
-    ).values_list("user_id", "created_at", "metadata")
+    )).values_list("user_id", "created_at", "metadata")
     for user_id, saved_at, metadata in saves.iterator():
         missions = metadata.get("review_missions")
         if missions and Attempt.objects.valid_for_learning().filter(
@@ -113,15 +114,20 @@ def visit_stats(request):
     if request.method == "POST":
         action = request.POST.get("action")
         response = redirect("visit_stats")
-        if action == "exclude_current_ip":
-            if not address:
+        if action in ("exclude_current_ip", "exclude_this_browser"):
+            if action == "exclude_current_ip" and not address:
                 return HttpResponseBadRequest("접속 IP를 확인할 수 없습니다. 제외 설정은 변경하지 않았습니다.")
-            exclusion, _ = VisitIPExclusion.objects.get_or_create(ip_hash=visit_ip_hash(address))
+            token = VISIT_BROWSER_ONLY_TOKEN
+            if action == "exclude_current_ip":
+                exclusion, _ = VisitIPExclusion.objects.get_or_create(ip_hash=visit_ip_hash(address))
+                token = str(exclusion.pk)
             response.set_signed_cookie(
-                VISIT_EXCLUSION_COOKIE, str(exclusion.pk), salt=VISIT_EXCLUSION_SALT,
+                VISIT_EXCLUSION_COOKIE, token, salt=VISIT_EXCLUSION_SALT,
                 max_age=VISIT_EXCLUSION_MAX_AGE, httponly=True,
                 secure=request.is_secure() or settings.SESSION_COOKIE_SECURE, samesite="Lax",
             )
+        elif action == "clear_browser_exclusion":
+            response.delete_cookie(VISIT_EXCLUSION_COOKIE, samesite="Lax")
         elif action == "clear_exclusions":
             VisitIPExclusion.objects.all().delete()
             response.delete_cookie(VISIT_EXCLUSION_COOKIE, samesite="Lax")
