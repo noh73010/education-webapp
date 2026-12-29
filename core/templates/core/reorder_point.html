@@ -2,14 +2,24 @@
 {% block title %}물류관리사 재주문점 계산 문제 | 합격한걸음{% endblock %}
 {% block meta_description %}물류관리사 물류관리론의 재주문점 계산식과 안전재고를 더하는 이유를 확인하세요. 입고가 하루 늦어지는 경우까지 직접 계산하고 해설을 볼 수 있습니다.{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
-{% block seo_links %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
+{% block seo_links %}
+{{ block.super }}
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="물류관리사 재주문점 계산식과 안전재고 | 합격한걸음">
+<meta property="og:description" content="입고가 하루 빨라지면 발주 기준은 몇 개 내려갈까요? 하루 수요량과 조달기간을 곱한 뒤 안전재고를 더해 보세요.">
+{% endblock %}
 {% block content %}
 <main class="page-shell compact-page"><article class="card">
 <h1>안전재고와 재주문점 계산 문제</h1>
+<p><strong>재주문점 = 하루 평균 수요량 × 입고까지 걸리는 일수 + 안전재고</strong></p>
+<p>먼저 수요와 기간의 단위를 맞추세요. 입고까지 72시간이 걸리면 하루 판매량에 72가 아니라 3을 곱합니다. 이렇게 구한 값은 안전재고를 더하기 전의 예상 판매량입니다.</p>
 <p>매일 8개가 팔리는 상품이 있습니다. 발주하면 3일 뒤 입고되고, 안전재고는 10개입니다. 미입고 주문과 미처리 수요가 없다면 언제 발주할까요?</p>
 <ol><li>10개</li><li>24개</li><li>34개</li></ol>
 <details><summary>정답과 해설 보기</summary><p><strong>③ 34개.</strong> 입고를 기다리는 동안 팔릴 8 × 3 = 24개에 안전재고 10개를 더합니다. ①은 대기 기간의 수요를, ②는 수요 변동에 대비할 여유분을 빼먹었습니다. 입고까지 하루 더 걸린다면 재주문점은 42개입니다.</p></details>
 <h2>언제 주문할까, 얼마나 주문할까?</h2>
+<p>입고까지 걸리는 시간이 짧아지면 어떨까요? 이틀 만에 도착한다면 8 × 2 + 10 = 26개입니다. 대기 기간이 하루 줄어도 안전재고 10개는 그대로입니다.</p>
+<p><a href="{% url 'study_examples' %}#inventory">안전재고가 18개인 다른 사례와 비교하기</a></p>
 <p>재주문점은 주문을 넣을 때의 재고 수준입니다. 한 번에 주문할 수량은 <a href="{% url 'study_examples' %}#eoq">경제적 주문량(EOQ) 계산 예제</a>에서 비교해 보세요.</p>
 <p><a class="main-button" href="{% url 'guest_practice' %}?{% if campaign %}blog={{ campaign }}{% else %}lesson=reorder-point{% endif %}">물류관리론 5문제 이어 풀기</a></p>
 <a href="{% url 'study_examples' %}">다른 공개 문제와 해설</a>

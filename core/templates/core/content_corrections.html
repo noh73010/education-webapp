@@ -16,12 +16,21 @@
 </style>
 {% endblock %}
 {% block title %}문제 수정 안내 · 정오표 | 합격한걸음{% endblock %}
+{% block meta_description %}합격한걸음 연습문제 정오표에서 회차와 문항 번호, 정답 변경 여부, 해설 수정 이유를 확인하고 다시 풀 문제를 찾으세요.{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
+{% block seo_links %}
+{{ block.super }}
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="합격한걸음 정오표 | 문제·정답·해설 수정 내역">
+<meta property="og:description" content="어떤 문항의 정답이 바뀌었는지, 어떤 보기가 보완됐는지 회차와 과목별로 확인하세요.">
+{% endblock %}
 {% block content %}
 <main class="page-shell compact-page corrections-page">
   <section class="card">
     <h1>문제 수정 안내</h1>
-    <p>공개 정오표에서 바뀐 내용과 다시 확인할 문제를 살펴보세요.</p>
+    <p>공개 정오표에서 회차와 문항 번호를 먼저 찾으세요. 정답이 바뀌었다면 다시 풀고, 정답이 같다면 보완된 조건과 이전 풀이를 비교하세요.</p>
+    <p>각 항목의 ‘수정 이유 자세히 보기’에서 바뀐 부분을 확인할 수 있습니다. <a href="{% url 'content_sources' %}">문항의 출처와 검수 기준 확인하기</a></p>
     <p class="meta-text">2026년 11월에 반영한 수정 기록입니다. 정확한 수정일이 남아 있지 않아 월 단위로 안내하며, 추가 확인일이 있는 항목은 함께 표시합니다. 문제 풀기는 로그인 후 이용할 수 있어요.</p>
   </section>
   {% for row in rows %}

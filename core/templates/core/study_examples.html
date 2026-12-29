@@ -2,11 +2,18 @@
 {% block title %}물류관리사·공인중개사 대표 문제와 해설 | 합격한걸음{% endblock %}
 {% block meta_description %}안전재고와 재주문점, 무효와 취소, 건폐율과 용적률을 사례와 연습문제로 공부하세요.{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
+{% block seo_links %}
+{{ block.super }}
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="공인중개사·물류관리사 대표 문제와 해설 | 합격한걸음">
+<meta property="og:description" content="계약을 취소하면 언제부터 효력이 없어질까요? 재고가 몇 개 남았을 때 발주할까요? 사례별로 풀이와 오답 이유를 비교하세요.">
+{% endblock %}
 {% block content %}
 <main class="page-shell compact-page">
   <header class="card">
-    <h1>대표 문제와 해설</h1>
-    <p>개념을 읽고 사례에 적용해 보세요. 문제 아래에 정답과 오답의 이유를 함께 정리했습니다.</p>
+    <h1>물류관리사·공인중개사 대표 문제와 해설</h1>
+    <p>물류관리사는 재고와 적재량을 계산하고, 공인중개사는 계약의 효력과 토지 이용 조건을 비교합니다. 각 예제에서 먼저 직접 답을 고른 뒤 해설을 읽어 보세요.</p>
     <nav aria-label="공개 학습 자료 목차">
       <h2>물류관리사 학습 안내</h2>
       <p>재고관리는 언제 발주할지, 보관하역은 공간과 중량 안에서 얼마를 실을지 판단하는 단원입니다. 두 예제에서 먼저 제약 조건을 찾아보세요.</p>
@@ -18,12 +25,13 @@
       <h2>공인중개사 학습 안내</h2>
       <p>민법은 사건의 순서와 법적 효과, 공법은 계산에 적용할 면적, 학개론은 현금이 들어오고 나가는 시점을 먼저 표시하면 보기의 함정을 구분하기 쉽습니다.</p>
       <ul>
-        <li><a href="#contract">공인중개사 민법: 무효와 취소</a></li>
+        <li><a href="#contract">공인중개사 민법: 무효와 취소</a> · <a href="{% url 'study_topic' 'civil-cancellation' %}">추인의 효과 비교</a></li>
         <li><a href="#floor-area">공인중개사 공법: 건폐율과 용적률</a></li>
         <li><a href="{% url 'building_ratios' %}">건폐율·용적률 계산 문제 한 개 풀기</a></li>
         <li><a href="{% url 'land_zones' %}">용도지역·용도지구·용도구역 구별 문제</a></li>
         <li><a href="{% url 'land_readjustment' %}">수용·사용과 환지방식 구별 문제</a></li>
         <li><a href="#npv">공인중개사 학개론: 순현재가치</a></li>
+        <li><a href="{% url 'study_topic' 'tax-installments' %}">공인중개사 세법: 재산세와 종합부동산세 분납 기간 비교</a></li>
       </ul>
     </nav>
   </header>
@@ -37,6 +45,7 @@
     <h3>정답: ③ 66개</h3>
     <p>입고를 기다리는 4일 동안 12 × 4 = 48개가 필요합니다. 여기에 안전재고 18개를 더하면 66개입니다. ①은 여유분만 고려했고, ②는 평소 수요만 고려해 변동에 대비할 여유분이 없습니다.</p>
     <p><strong>한 번 더:</strong> 입고까지 5일이 걸린다면 재주문점은 12 × 5 + 18 = 78개입니다. 이 사례에서는 납품 기간이 하루 늘 때마다 발주 기준이 12개씩 높아집니다.</p>
+    <p><a href="{% url 'reorder_point' %}">하루 출고량과 안전재고를 바꾼 재주문점 계산 문제 풀기</a></p>
   </article>
   <article class="card" id="contract">
     <p class="meta-text">공인중개사 · 민법</p>

@@ -34,15 +34,32 @@ def robots_txt(request):
     )
 
 
+# Only date substantive changes to the public text or its navigation. Do not
+# substitute the request time, deployment time or a learner's activity here.
+PUBLIC_REVISIONS = {
+    "landing": "2026-12-30",
+    "building_ratios": "2026-12-30",
+    "study_examples": "2026-12-30",
+    "reorder_point": "2026-12-30",
+    "land_zones": "2026-12-30",
+    "content_corrections": "2026-12-30",
+    "civil-cancellation": "2026-12-30",
+    "tax-installments": "2026-12-30",
+}
+
+
 @require_safe
 def sitemap_xml(request):
-    urls = "".join(
-        f"<url><loc>{escape(request.build_absolute_uri(reverse(name)))}</loc></url>"
-        for name in PUBLIC_PAGES
-    )
     from core.services.study_topics import TOPICS
-    for topic in TOPICS:
-        urls += f"<url><loc>{escape(request.build_absolute_uri(reverse('study_topic', args=[topic])))}</loc></url>"
+
+    def entry(key, path):
+        location = escape(request.build_absolute_uri(path))
+        revised = PUBLIC_REVISIONS.get(key)
+        lastmod = f"<lastmod>{revised}</lastmod>" if revised else ""
+        return f"<url><loc>{location}</loc>{lastmod}</url>"
+
+    urls = "".join(entry(name, reverse(name)) for name in PUBLIC_PAGES)
+    urls += "".join(entry(topic, reverse("study_topic", args=[topic])) for topic in TOPICS)
     return HttpResponse(
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

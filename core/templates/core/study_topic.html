@@ -2,8 +2,8 @@
 {% load static %}
 {% block body_class %}guest-page{% endblock %}
 {% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1">{% endblock %}
-{% block title %}{{ topic.title }} 무료 5문제 | 합격한걸음{% endblock %}
-{% block meta_description %}{{ topic.description }} 가입 없이 5문제를 풀고, 오답과 헷갈린 정답을 저장해 다음날 복습하세요.{% endblock %}
+{% block title %}{% if topic_code == 'civil-cancellation' %}공인중개사 민법 무효와 취소의 차이 · 추인과 취소의 효과{% elif topic_code == 'tax-installments' %}공인중개사 재산세·종합부동산세 분납 조건과 기간 비교{% else %}{{ topic.title }}{% endif %} 무료 5문제 | 합격한걸음{% endblock %}
+{% block meta_description %}{% if topic_code == 'civil-cancellation' %}무효인 계약과 취소할 수 있는 계약을 추인한 경우를 비교합니다. 민법 조문과 사례로 효력 발생 시점을 구분하고 가입 없이 5문제를 풀어 보세요.{% elif topic_code == 'tax-installments' %}납부세액이 같아도 재산세와 종합부동산세의 분납 기간은 다릅니다. 금액 기준과 기한을 확인하고 가입 없이 세법 5문제에 적용해 보세요.{% else %}{{ topic.description }} 가입 없이 5문제를 풀고, 오답과 헷갈린 정답은 로그인 후 저장해 다음날 복습하세요.{% endif %}{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
 {% block seo_links %}
 <link rel="canonical" href="{{ canonical_url }}">
@@ -43,6 +43,29 @@
       <p>이 주제의 문제를 확인 중이에요. 다른 주제로 바로 시작할 수 있어요.</p>
     {% endif %}
   </section>
+  {% if topic_code == 'civil-cancellation' %}
+  <article class="card">
+    <h2>무효와 취소, 추인하면 어떻게 달라질까요?</h2>
+    <p>먼저 계약 당시에 효력이 있었는지 살펴보세요. 무효인 행위는 처음부터 효력이 없지만, 취소할 수 있는 행위는 적법하게 취소하기 전까지는 효력이 있습니다.</p>
+    <h3>나중에 계약을 인정하면 원래 계약이 유효해질까요?</h3>
+    <p>처음부터 무효였던 계약이라면 나중에 추인해도 원래 계약이 유효해지지는 않습니다. 다만 당사자가 무효임을 알고 추인하면 새로운 법률행위를 한 것으로 봅니다.</p>
+    <p>반면 취소할 수 있는 계약을 추인권자가 적법하게 추인했다면 더 이상 취소하지 못합니다. 이미 적법하게 취소했다면 그 행위는 처음부터 무효인 것으로 봅니다.</p>
+    <p>3월에 맺은 계약을 5월에 적법하게 취소했다면 ‘5월부터만 효력이 없다’는 설명은 틀립니다. <a href="{% url 'study_examples' %}#contract">계약 날짜와 취소 날짜를 구별하는 예제 보기</a></p>
+    <p>근거: <a href="https://www.law.go.kr/법령/민법/제139조">민법 제139조</a> · <a href="https://www.law.go.kr/법령/민법/제141조">제141조</a> · <a href="https://www.law.go.kr/법령/민법/제143조">제143조</a>. 제3자 보호나 반환 범위는 별도로 판단합니다.</p>
+  </article>
+  {% elif topic_code == 'tax-installments' %}
+  <article class="card">
+    <h2>재산세와 종합부동산세, 분납 기간은 어떻게 다를까요?</h2>
+    <p>납부세액이 각각 400만 원이라면 금액만으로는 기간을 결정할 수 없습니다. 먼저 세목을 찾고, 그다음 납부기한을 표시하세요.</p>
+    <ul>
+      <li><strong>재산세</strong>는 납부세액이 250만 원을 초과하면 일부를 납부기한이 지난 날부터 3개월 이내에 나누어 낼 수 있습니다.</li>
+      <li><strong>종합부동산세</strong>는 같은 금액 기준을 넘으면 일부를 납부기한이 지난 날부터 6개월 이내에 나누어 낼 수 있습니다.</li>
+    </ul>
+    <p>‘250만 원 초과’에는 정확히 250만 원인 경우가 포함되지 않습니다. 또 분납은 세액 전부의 납부를 미루는 제도가 아닙니다.</p>
+    <p>근거: <a href="https://www.law.go.kr/법령/지방세법/제118조">지방세법 제118조</a> · <a href="https://www.law.go.kr/법령/종합부동산세법/제20조">종합부동산세법 제20조</a>. 연습문제는 제시한 과세 기준일에 적용되는 조문을 확인하세요.</p>
+    <p><a href="{% url 'study_examples' %}">공인중개사 과목별 대표 문제와 해설 보기</a></p>
+  </article>
+  {% endif %}
   <section class="card public-topic-review">
     <h2>다시 볼 문제를 복습에 저장</h2>
     <p>첫 문제부터 해설을 볼 수 있어요. 오답이나 헷갈린 정답은 로그인해서 복습 목록에 남길 수 있습니다.</p>
