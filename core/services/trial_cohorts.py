@@ -102,6 +102,7 @@ def trial_cohorts(start, end):
 
 
 def promotion_arrival_summary(start, end):
+    """Use the first confirmed arrival as the clock, not the calendar day of a run."""
     arrivals = {}
     channels = dict(UTM_CHANNELS.values())
     events = UserEvent.objects.filter(event_type="trial_promotion_arrival", created_at__date__range=(start, end))
@@ -110,17 +111,37 @@ def promotion_arrival_summary(start, end):
         key = attrs.get("arrival")
         group = (attrs.get("channel"), attrs.get("campaign"), attrs.get("content", ""))
         if key and group[0] in channels and group[1] in UTM_CAMPAIGNS and (not group[2] or group[2] in UTM_CONTENTS):
-            arrivals.setdefault(key, group)
-    started = set(UserEvent.objects.filter(
-        event_type="trial_start", metadata__promotion__arrival__in=list(arrivals),
+            arrivals.setdefault(key, (group, event.created_at))
+    if not arrivals:
+        return []
+    window = timedelta(hours=24)
+    observed_at = timezone.now()
+    starts = {}
+    started, answered = set(), set()
+    events = UserEvent.objects.filter(
+        event_type__in=("trial_start", "trial_first_answer"),
+        metadata__promotion__isnull=False,
         created_at__date__range=(start, end + timedelta(days=1)),
-    ).values_list("metadata__promotion__arrival", flat=True)) if arrivals else set()
-    counts = defaultdict(lambda: [0, 0])
-    for key, group in arrivals.items():
+    ).order_by("created_at", "pk").values_list("event_type", "created_at", "metadata")
+    for stage, at, attrs in events.iterator():
+        key = (attrs.get("promotion") or {}).get("arrival")
+        run = attrs.get("run")
+        if not run or key not in arrivals or not arrivals[key][1] <= at < arrivals[key][1] + window:
+            continue
+        if stage == "trial_start":
+            starts[run] = key
+            started.add(key)
+        elif starts.get(run) == key:
+            answered.add(key)
+    counts = defaultdict(lambda: [0, 0, 0, 0])
+    for key, (group, at) in arrivals.items():
         counts[group][0] += 1
         counts[group][1] += key in started
-    return [(channels[channel], campaign, content or "기본", total, count, round(100 * count / total, 1))
-            for (channel, campaign, content), (total, count) in sorted(counts.items())]
+        counts[group][2] += key in answered
+        counts[group][3] += at + window > observed_at
+    return [(channels[channel], campaign, content or "기본", total, count, round(100 * count / total, 1),
+             submitted, round(100 * submitted / total, 1), pending)
+            for (channel, campaign, content), (total, count, submitted, pending) in sorted(counts.items())]
 
 
 def tax_campaign_summary(start, end):

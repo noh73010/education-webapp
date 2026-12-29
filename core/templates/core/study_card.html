@@ -3,6 +3,12 @@
 {% block body_class %}guest-page{% endblock %}
 {% block title %}{{ topic.title }} 핵심 구분 | 합격한걸음{% endblock %}
 {% block meta_description %}{{ topic.description }} 핵심 구분을 읽고 같은 주제의 무료 문제에 적용해 보세요.{% endblock %}
+{% block seo_links %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ topic.title }} | 합격한걸음 공부 카드">
+<meta property="og:description" content="{{ topic.description }}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{% url 'study_card' topic_code %}">
+{% endblock %}
 {% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=20261203-1">{% endblock %}
 {% block content %}
 <main class="page-shell compact-page">

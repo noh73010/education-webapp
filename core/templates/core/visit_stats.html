@@ -24,6 +24,15 @@
       <p><label for="promotion-campaign">공개 자격증</label>
         <select id="promotion-campaign">{% for code, label in campaign_types %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select>
       </p>
+      <p><label for="promotion-lesson">추천 과목</label>
+        <select id="promotion-lesson">
+          <option value="">과목 선택 화면</option>
+          <option value="realtor-intro" data-campaign="realtor-practice">부동산학개론</option>
+          <option value="building-ratios" data-campaign="realtor-practice">부동산공법</option>
+          <option value="reorder-point" data-campaign="logistics-practice">물류관리론</option>
+        </select>
+        <span class="meta-text">자격증을 선택하면 추천 과목을 지정할 수 있습니다. 과목 연습이며 특정 문항을 보장하지 않습니다. 같은 채널·캠페인·문구의 성과는 합산됩니다.</span>
+      </p>
       <p><label for="promotion-variant">홍보 문구 구분</label>
         <select id="promotion-variant"><option value="">기본</option>{% for code, label in campaign_content_types %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select>
       </p>
@@ -40,16 +49,16 @@
       </p>
     {% endfor %}
     <p id="promotion-copy-status" role="status"></p>
-    <script src="{% static 'core/promotion_links.js' %}?v=campaign-builder-1" defer></script>
+    <script src="{% static 'core/promotion_links.js' %}?v=campaign-builder-2" defer></script>
   </details>
   <section class="card">
-    <h2>채널 표시 링크: 도착 대비 시작</h2>
-    <p class="meta-text">{{ funnel_start|date:"Y-m-d" }} ~ {{ funnel_end|date:"Y-m-d" }} · 확인된 도착을 브라우저·날짜·채널·캠페인·문구마다 한 번 셉니다. 같은 도착에서 반복 시작해도 이 표에서는 한 건입니다. 순이용자 수가 아닙니다.</p>
+    <h2>채널 표시 링크: 도착 후 24시간 내 시작과 첫 제출</h2>
+    <p class="meta-text">{{ funnel_start|date:"Y-m-d" }} ~ {{ funnel_end|date:"Y-m-d" }} · 브라우저 세션·날짜·채널·캠페인·문구별 첫 도착부터 24시간을 봅니다. 여러 번 풀어도 한 건이며 순이용자 수가 아닙니다. 두 비율의 분모는 모두 확인된 도착입니다. 관찰 중인 도착도 포함하므로 24시간이 지나야 확정됩니다.</p>
     <div class="table-scroll"><table class="data-table">
-      <thead><tr><th>채널 표시</th><th>캠페인</th><th>문구</th><th>확인된 도착</th><th>시작한 도착</th><th>시작률</th></tr></thead>
-      <tbody>{% for label, campaign, content, total, started, rate in promotion_arrivals %}
-        <tr><th scope="row">{{ label }}</th><td>{{ campaign }}</td><td>{{ content }}</td><td>{{ total }}</td><td>{{ started }}</td><td>{{ rate }}%</td></tr>
-      {% empty %}<tr><td colspan="6">선택 기간에 확인된 채널 표시 도착이 없습니다.</td></tr>{% endfor %}</tbody>
+      <thead><tr><th>채널 표시</th><th>캠페인</th><th>문구</th><th>확인된 도착</th><th>시작한 도착</th><th>시작률</th><th>첫 제출한 도착</th><th>첫 제출률</th><th>관찰 중</th></tr></thead>
+      <tbody>{% for label, campaign, content, total, started, rate, answered, answer_rate, pending in promotion_arrivals %}
+        <tr><th scope="row">{{ label }}</th><td>{{ campaign }}</td><td>{{ content }}</td><td>{{ total }}</td><td>{{ started }}</td><td>{{ rate }}%</td><td>{{ answered }}</td><td>{{ answer_rate }}%</td><td>{{ pending }}</td></tr>
+      {% empty %}<tr><td colspan="9">선택 기간에 확인된 채널 표시 도착이 없습니다.</td></tr>{% endfor %}</tbody>
     </table></div>
   </section>
   <section class="card">

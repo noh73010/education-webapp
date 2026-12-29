@@ -49,6 +49,15 @@ class PublicSearchTests(TestCase):
                 )
                 self.assertContains(response, '<link rel="canonical"', count=1)
 
+    def test_calculation_examples_point_to_distinct_followup_examples(self):
+        examples = reverse("study_examples")
+        for name, anchor, lesson in (("realtor_study_kit", "npv", "realtor-intro"),
+                                     ("reorder_point", "eoq", "reorder-point")):
+            page = self.client.get(reverse(name))
+            self.assertContains(page, f'href="{examples}#{anchor}"')
+            self.assertContains(self.client.get(examples), f'id="{anchor}"')
+            self.assertContains(page, f'?lesson={lesson}')
+
     def test_login_is_not_marked_for_indexing(self):
         response = self.client.get(reverse("login"))
 

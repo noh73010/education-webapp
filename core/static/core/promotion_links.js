@@ -2,11 +2,18 @@ const promotionBuilder = document.getElementById("promotion-builder");
 if (promotionBuilder) {
     const channel = document.getElementById("promotion-channel");
     const campaign = document.getElementById("promotion-campaign");
+    const lesson = document.getElementById("promotion-lesson");
     const variant = document.getElementById("promotion-variant");
     const output = document.getElementById("promotion-generated");
     function refreshPromotionUrl() {
         const url = new URL(channel.value);
         url.searchParams.set("utm_campaign", campaign.value);
+        for (const option of lesson.options) {
+            option.disabled = !!option.value && option.dataset.campaign !== campaign.value;
+        }
+        if (lesson.selectedOptions[0]?.disabled) lesson.value = "";
+        lesson.disabled = !Array.from(lesson.options).some(option => option.value && !option.disabled);
+        if (lesson.value) url.searchParams.set("lesson", lesson.value);
         if (variant.value) url.searchParams.set("utm_content", variant.value);
         output.value = url.href;
     }

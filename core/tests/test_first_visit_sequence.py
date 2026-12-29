@@ -110,6 +110,16 @@ class FirstVisitSequenceTests(TestCase):
         self.assertContains(card, '?source=share')
         self.assertNotContains(card, self.client.session['guest_practice']['id'])
         self.assertNotContains(card, '내 답')
+        for route in ("study_card", "study_topic"):
+            path = reverse(route, args=["tax-installments"])
+            page = self.client.get(path, {"source": "share", "answer": "private-answer"})
+            self.assertContains(page, f'property="og:url" content="http://testserver{path}"', count=1)
+            self.assertContains(page, 'property="og:title"', count=1)
+            self.assertNotContains(page, "private-answer")
+            # The private resume form needs its run ID, the public preview must not.
+            head = page.content.decode().partition("</head>")[0]
+            self.assertNotIn(self.client.session["guest_practice"]["id"], head)
+            self.assertIn('property="og:description"', head)
 
     def test_stale_comparison_does_not_save_old_answer(self):
         self.start()

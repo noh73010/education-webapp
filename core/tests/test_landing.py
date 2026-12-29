@@ -36,6 +36,8 @@ class LandingPageTests(TestCase):
         self.assertNotContains(self.client.get(url, {"workbook": "logistics"}), "내 답 ·")
         result = self.client.post(url, {"action": "logistics_sample", "answer": "A 20개 · B 40개"}, follow=True)
         self.assertContains(result, "맞혔어요")
+        self.assertContains(result, f'href="{reverse("guest_practice")}?lesson=reorder-point"')
+        self.assertContains(result, "다른 과목 고르기")
         self.assertNotIn("guest_practice", self.client.session)
         self.assertNotContains(self.client.get(url, {"workbook": "logistics"}), "내 답 ·")
 

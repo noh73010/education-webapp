@@ -5,7 +5,13 @@
 {% block title %}{{ topic.title }} 무료 5문제 | 합격한걸음{% endblock %}
 {% block meta_description %}{{ topic.description }} 가입 없이 5문제를 풀고, 오답과 헷갈린 정답을 저장해 다음날 복습하세요.{% endblock %}
 {% block meta_robots %}index, follow{% endblock %}
-{% block seo_links %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
+{% block seo_links %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ topic.title }} 무료 5문제 | 합격한걸음">
+<meta property="og:description" content="{{ topic.description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
 {% block content %}
 {% if topic_code == 'tax-installments' %}{% include 'core/includes/tax_entry_stats.html' %}{% endif %}
 <main class="page-shell compact-page public-topic">

@@ -12,7 +12,7 @@
         <dl><dt>{% if logistics_workbook %}창고 B{% else %}종합부동산세{% endif %}</dt><dd>{% if logistics_workbook %}조달기간<strong>4일</strong>{% else %}납부세액<strong>400만 원</strong>{% endif %}</dd></dl>
       </div>
       {% if not logistics_answer and not logistics_followup %}
-      <p class="workbook-note">가입 없이 살펴보고, 원할 때 직접 풀어보세요.</p>
+      <p class="workbook-note">{% if logistics_workbook %}하루 10개씩 출고합니다. 안전재고가 없다면 며칠 치를 준비해야 할까요?{% else %}금액은 같아도 세금 종류에 따라 나눠 낼 수 있는 기간이 다릅니다.{% endif %} 가입 없이 한 문제를 풀고 해설을 확인하세요.</p>
       <details class="discovery-scene"><summary>{% if logistics_workbook %}두 창고의 하루 뒤 보기{% else %}두 고지서의 차이 보기{% endif %}</summary>
         {% if logistics_workbook %}<p>재고가 각각 50개라면 하루 뒤에는 둘 다 40개입니다. B는 새 상품이 오는 동안 나갈 4일치 물량을 먼저 생각해야 합니다.</p>
         <a href="?workbook=logistics&amp;case=safety#workbook-question">안전재고가 있는 새 사례 풀기</a>
@@ -28,7 +28,12 @@
       <div class="workbook-feedback"><strong>{% if logistics_answer == logistics_correct %}맞혔어요{% else %}{% if logistics_followup %}안전재고를 더했는지 확인해 보세요{% else %}조달기간을 다시 확인해 보세요{% endif %}{% endif %}</strong>
       <p>내 답 · {{ logistics_answer }}<br>정답 · {{ logistics_correct }}</p>
       <p>재주문점은 조달기간 동안의 수요에 안전재고를 더한 값입니다. {% if logistics_followup %}A는 10 × 2 + 5 = 25개, B는 10 × 4 + 5 = 45개입니다.{% else %}A는 10 × 2 = 20개, B는 10 × 4 = 40개입니다.{% endif %}</p></div>
-      <div class="first-visit-links">{% if not logistics_followup %}<a href="?workbook=logistics&amp;case=safety#workbook-question">안전재고가 생기면? 한 문제 더</a>{% endif %}<a href="?workbook=logistics{% if logistics_followup %}&amp;case=safety{% endif %}&amp;solve=1#workbook-question">다시 풀기</a><a href="{% url 'guest_practice' %}?choose=1">5문제 체험 보기</a></div>
+      <div class="first-visit-links">
+        {% if not logistics_followup %}<a href="?workbook=logistics&amp;case=safety#workbook-question">안전재고가 생기면? 한 문제 더</a>{% endif %}
+        <a href="?workbook=logistics{% if logistics_followup %}&amp;case=safety{% endif %}&amp;solve=1#workbook-question">다시 풀기</a>
+        <a href="{% url 'guest_practice' %}?lesson=reorder-point">물류관리론 5문제 이어 풀기</a>
+        <a href="{% url 'guest_practice' %}?choose=1">다른 과목 고르기</a>
+      </div>
       {% else %}
       <form method="post" action="{% if logistics_workbook %}{% url 'landing' %}{% else %}{% url 'tax_clinic' %}{% endif %}">
         {% csrf_token %}<input type="hidden" name="source" value="home"><input type="hidden" name="surface" value="home">

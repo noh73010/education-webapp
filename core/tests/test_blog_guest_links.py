@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -68,7 +70,7 @@ class BlogGuestLinksTests(TestCase):
             fresh_token = self.client.get(url, params).context["promotion_entry_token"]
             self.client.post(confirm, {"promotion_entry": fresh_token})
         self.assertEqual(event.count(), 1)
-        self.assertEqual(promotion_arrival_summary(today, today), [("유튜브", "guest-five", "learning", 1, 0, 0.0)])
+        self.assertEqual(promotion_arrival_summary(today, today), [("유튜브", "guest-five", "learning", 1, 0, 0.0, 0, 0.0, 1)])
         other = Client()
         other.get(url, params)
         other.post(confirm, {"promotion_entry": token})
@@ -80,8 +82,55 @@ class BlogGuestLinksTests(TestCase):
             for action in ("answer", "next"):
                 self.client.post(url, {"action": action, "run_id": run["id"], "step": step, "answer": "1"})
         self.assertEqual(trial_cohorts(today, today)["promotion_rows"], [("유튜브", "guest-five", "learning", [1, 1, 1])])
-        self.assertEqual(promotion_arrival_summary(today, today), [("유튜브", "guest-five", "learning", 1, 1, 100.0)])
+        self.assertEqual(promotion_arrival_summary(today, today), [("유튜브", "guest-five", "learning", 1, 1, 100.0, 1, 100.0, 1)])
+
+    def test_arrival_window_matches_runs_across_midnight_and_excludes_late_answers(self):
+        at = timezone.localtime().replace(hour=23, minute=55) - timedelta(days=3)
+        def emit(stage, key, minutes, run):
+            attrs = {"channel": "youtube", "campaign": "realtor-practice", "arrival": key}
+            meta = attrs if stage == "promotion_arrival" else {"promotion": attrs, "run": run}
+            event = UserEvent.objects.create(event_type="trial_" + stage, metadata=meta)
+            UserEvent.objects.filter(pk=event.pk).update(created_at=at + timedelta(minutes=minutes))
+
+        for key in ("a", "b", "c"):
+            emit("promotion_arrival", key, 0, "")
+            emit("start", key, 6, key)
+        emit("promotion_arrival", "a", 3, "")
+        emit("first_answer", "a", 7, "a")
+        emit("start", "a", 8, "again")
+        emit("first_answer", "a", 9, "again")
+        emit("first_answer", "b", 1440, "b")
+        emit("first_answer", "c", 10, "unrelated")
+        self.assertEqual(promotion_arrival_summary(at.date(), at.date()),
+                         [("유튜브", "realtor-practice", "기본", 3, 3, 100.0, 1, 33.3, 0)])
         self.assertFalse(UserEvent.objects.filter(metadata__icontains="private@example.invalid").exists())
+
+    def test_lesson_links_reach_first_submission_with_their_channel(self):
+        url = reverse("guest_practice")
+        cases = (
+            ("youtube", "social", "realtor", "realtor-intro", "부동산학개론"),
+            ("community", "referral", "logistics", "reorder-point", "물류관리론"),
+            ("naver", "cafe", "realtor", "building-ratios", "부동산공법"),
+        )
+        for source, medium, code, lesson, course in cases:
+            with self.subTest(lesson=lesson):
+                guest = Client()
+                subject, _ = Subject.objects.get_or_create(code=code, defaults={"name": code})
+                for index in range(5):
+                    Mission.objects.create(subject=subject, course=course, external_id=f"promo-{lesson}-{index}",
+                        title="Example", prompt="Example", question_type="choice_one", correct_answer="1",
+                        answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five", explanation="Explanation")
+                response = guest.get(url, {"lesson": lesson, "utm_source": source, "utm_medium": medium,
+                                           "utm_campaign": f"{code}-practice", "utm_content": "learning"})
+                self.assertContains(response, f"{course} 맛보기 5문제 시작")
+                token = response.context["promotion_entry_token"]
+                self.assertTrue(token)
+                self.assertContains(response, f'name="promotion_entry" value="{token}"')
+                guest.post(url, {"action": "start", "subject": code, "course": course, "promotion_entry": token})
+                run = guest.session["guest_practice"]
+                guest.post(url, {"action": "answer", "step": 0, "run_id": run["id"], "answer": "1"})
+                self.assertTrue(UserEvent.objects.filter(event_type="trial_first_answer",
+                    metadata__run=run["id"], metadata__promotion__campaign=f"{code}-practice").exists())
 
     def test_campaign_events_honor_browser_privacy_signals_without_breaking_navigation(self):
         for headers in ({"HTTP_DNT": "1"}, {"HTTP_SEC_GPC": "1"}):

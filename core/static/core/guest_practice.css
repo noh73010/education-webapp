@@ -216,8 +216,8 @@ body.guest-page .guest-practice button.guest-concept-link { margin: 0 0 10px; }
 .guest-question-recap summary { cursor: pointer; margin-bottom: 8px; }
 
 @media (max-width: 600px) and (min-height: 520px) {
-  html:has(.guest-mobile-answer) { scroll-padding-bottom: 98px; }
-  .guest-mobile-answer { padding-bottom: 84px; }
+  html:has(.guest-mobile-answer) { scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
+  .guest-mobile-answer { padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
   .guest-mobile-answer .guest-submit {
     position: fixed;
     z-index: 12;
