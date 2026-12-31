@@ -200,6 +200,21 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .study-library-chapter-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .study-library-chapter-actions a { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; }
 .study-library-list .question-group { padding-top:12px; border-top:1px solid var(--passstep-line); color:var(--passstep-heading); }
+.diagnostic-result-page, .training-result-page { width:min(100% - 32px,900px); margin:22px auto calc(100px + env(safe-area-inset-bottom,0px)); }
+.diagnostic-result-page > .card, .training-result-page > .card { margin:0 0 14px; border:1px solid var(--passstep-line); border-radius:16px; box-shadow:none; }
+.diagnostic-result-summary, .training-result-summary { padding:clamp(20px,4vw,28px); background:#f1f6f2; }
+.diagnostic-result-summary h1, .training-result-summary h1 { color:var(--passstep-heading); }
+.diagnostic-result-summary > p:not(.eyebrow), .training-result-summary > p { color:var(--passstep-muted); line-height:1.65; }
+.diagnostic-question-result { padding:18px; }
+.diagnostic-question-result h2, .training-result-details h2 { color:var(--passstep-heading); }
+.diagnostic-question-result .pre-line { line-height:1.7; }
+.training-result-details .result-question-list > details { margin:10px 0; border:1px solid var(--passstep-line); border-radius:14px; box-shadow:none; }
+.training-result-details .result-question-list > details > summary { padding:14px; color:var(--passstep-heading); font-weight:650; }
+.training-result-details .result-question-card { margin:0 0 10px; border-color:var(--passstep-line); border-radius:14px; box-shadow:none; }
+.training-result-details .result-question-card.is-wrong { border-left:3px solid #b9564e; }
+.training-result-details .answer-box, .diagnostic-question-result .answer-box { border-color:var(--passstep-line); border-radius:12px; }
+.training-result-actions .main-button { min-height:52px; }
+.learning-type-training-result-page .clean-list li { padding:12px 0; border-bottom:1px solid var(--passstep-line); }
 body[data-view="wrong_notes"] > .card, body[data-view="stats"] > .card {
   width: min(100% - 32px, 900px);
   margin: 22px auto;
@@ -300,6 +315,9 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .study-library-actions a { min-height:60px; }
   .study-library-chapters { padding:14px 16px; }
   .study-library-chapter-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .diagnostic-result-page, .training-result-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding:16px 16px 0; }
+  .diagnostic-result-summary, .training-result-summary { padding:20px 16px; }
+  .diagnostic-question-result { padding:16px; }
 }
 .learning-hub-choices { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0 22px; }
 .learning-hub-choices a { position:relative; display:flex; flex-direction:column; gap:5px; min-height:100px; padding:16px; border:1px solid var(--passstep-line); border-radius:15px; background:var(--passstep-surface); color:var(--passstep-ink); text-decoration:none; }

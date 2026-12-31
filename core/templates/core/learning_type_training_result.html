@@ -5,8 +5,9 @@
 {% endblock %}
 
 {% block content %}
+<main class="training-result-page learning-type-training-result-page">
 
-<section class="card">
+<section class="card training-result-summary">
   <h1 class="section-title">학습 단계 훈련 결과</h1>
 
   <p>
@@ -22,7 +23,7 @@
   </div>
 </section>
 
-<section class="card">
+<section class="card training-result-details">
   <h2 class="card-title">문제별 결과</h2>
 
   <ul class="clean-list">
@@ -45,7 +46,7 @@
   </ul>
 </section>
 
-<section class="card">
+<section class="card training-result-actions">
   <p>
     <a href="{% url 'learning_type_training_start' skill learning_type %}"
        class="main-button">
@@ -60,4 +61,5 @@
   </p>
 </section>
 
+</main>
 {% endblock %}

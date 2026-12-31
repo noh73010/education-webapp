@@ -5,7 +5,8 @@
 {% endblock %}
 
 {% block content %}
-  <section class="card">
+<main class="training-result-page pattern-training-result-page">
+  <section class="card training-result-summary">
     <h1 class="section-title">패턴 집중 훈련 결과</h1>
 
     <p>
@@ -21,7 +22,7 @@
     <p><b>{{ learning_evidence.label }}</b> · {{ learning_evidence.message }}</p>
   </section>
 
-  <section class="card">
+  <section class="card training-result-details">
     <h2 class="card-title">문제별 결과</h2>
 
     <div class="result-question-list">
@@ -54,7 +55,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card training-result-actions">
       {% if wrong %}
       <form method="post" action="{% url 'pattern_training_retry_wrong' wrong_pattern.code %}">
         {% csrf_token %}
@@ -76,4 +77,5 @@
       </p>
     </section>
 
+    </main>
     {% endblock %}
