@@ -55,22 +55,22 @@
     <input type="hidden" name="draft_revision" value="{{ item.draft_updated_at|date:'c' }}">
 
     {% if mission.question_type == "manual" %}
-      <h2 class="cbt-answer-title">학습 결과를 선택하세요.</h2>
-
-      <label class="form-option cbt-choice-option">
-        <input type="radio" name="is_correct" value="true" required>
-        <span class="cbt-choice-text">정답</span>
-      </label>
-
-      <label class="form-option cbt-choice-option">
-        <input type="radio" name="is_correct" value="false" required>
-        <span class="cbt-choice-text">오답</span>
-      </label>
+      <h2 class="cbt-answer-title" id="exam-answer-options-title">학습 결과를 선택하세요.</h2>
+      <div class="cbt-choice-list" role="radiogroup" aria-labelledby="exam-answer-options-title">
+        <label class="form-option cbt-choice-option">
+          <input type="radio" name="is_correct" value="true" required>
+          <span class="cbt-choice-text">정답</span>
+        </label>
+        <label class="form-option cbt-choice-option">
+          <input type="radio" name="is_correct" value="false" required>
+          <span class="cbt-choice-text">오답</span>
+        </label>
+      </div>
 
     {% else %}
       {% if mission.question_type == "choice_one" or mission.question_type == "true_false" or mission.question_type == "error_detect" %}
-        <h2 class="cbt-answer-title">답안을 선택하세요.</h2>
-        <div class="cbt-choice-list">
+        <h2 class="cbt-answer-title" id="exam-answer-options-title">답안을 선택하세요.</h2>
+        <div class="cbt-choice-list" role="radiogroup" aria-labelledby="exam-answer-options-title">
         {% for choice in choice_items %}
           <label class="form-option cbt-choice-option">
             <input type="radio" name="submitted_answer" value="{{ choice.key }}" required>
@@ -87,14 +87,14 @@
 
         {% for item in schema_items %}
           <div class="form-field">
-            <label><b>{{ item.label }}</b></label><br>
+            <label for="exam-answer-{{ forloop.counter }}"><b>{{ item.label }}</b></label>
 
             {% if item.input_type == "number" %}
-              <input type="number" step="any" name="submitted_answers" placeholder="숫자 입력" required>
+              <input id="exam-answer-{{ forloop.counter }}" type="number" step="any" name="submitted_answers" placeholder="숫자 입력" required>
             {% elif item.input_type == "date" %}
-              <input type="text" name="submitted_answers" placeholder="예: 2024-03-25" required>
+              <input id="exam-answer-{{ forloop.counter }}" type="text" name="submitted_answers" placeholder="예: 2024-03-25" required>
             {% else %}
-              <input type="text" name="submitted_answers" placeholder="답안 입력" required>
+              <input id="exam-answer-{{ forloop.counter }}" type="text" name="submitted_answers" placeholder="답안 입력" required>
             {% endif %}
           </div>
         {% endfor %}
@@ -102,11 +102,14 @@
         <h3 class="card-title">답안을 입력하세요</h3>
 
         {% if mission.answer_input_type == "number" %}
-          <input type="number" step="any" name="submitted_answer" placeholder="숫자 입력" required>
+          <label for="exam-answer-single">답안 입력</label>
+          <input id="exam-answer-single" type="number" step="any" name="submitted_answer" placeholder="숫자 입력" required>
         {% elif mission.answer_input_type == "date" %}
-          <input type="text" name="submitted_answer" placeholder="예: 2024-03-25" required>
+          <label for="exam-answer-single">답안 입력</label>
+          <input id="exam-answer-single" type="text" name="submitted_answer" placeholder="예: 2024-03-25" required>
         {% else %}
-          <input type="text" name="submitted_answer" placeholder="답안 입력" required>
+          <label for="exam-answer-single">답안 입력</label>
+          <input id="exam-answer-single" type="text" name="submitted_answer" placeholder="답안 입력" required>
         {% endif %}
       {% endif %}
     {% endif %}

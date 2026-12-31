@@ -311,12 +311,12 @@
     <input type="hidden" name="work_token" value="{{ work.pk }}">
     <input type="hidden" name="draft_revision" value="{{ work.updated_at|date:'c' }}">
 
-    <h2 class="cbt-answer-title">
+    <h2 class="cbt-answer-title" id="cbt-answer-title">
       {% if mission.question_type == "manual" %}학습 결과를 선택하세요.{% else %}답안을 선택하세요.{% endif %}
     </h2>
 
     {% if mission.question_type == "manual" %}
-        <div class="cbt-choice-list cbt-binary-list">
+        <div class="cbt-choice-list cbt-binary-list" role="radiogroup" aria-labelledby="cbt-answer-title">
         <label class="form-option cbt-choice-option">
             <input type="radio" name="is_correct" value="true">
             <span class="cbt-choice-text">정답</span>
@@ -331,7 +331,7 @@
     {% else %}
 
         {% if mission.question_type == "choice_one" or mission.question_type == "true_false" or mission.question_type == "error_detect" %}
-            <div class="cbt-choice-list">
+            <div class="cbt-choice-list" role="radiogroup" aria-labelledby="cbt-answer-title">
             {% for item in choice_items %}
                 <label class="form-option cbt-choice-option">
                   <input type="radio" name="submitted_answer" value="{{ item.key }}" required>
@@ -348,14 +348,14 @@
 
             {% for item in schema_items %}
                 <div class="form-field">
-                  <label><b>{{ item.label }}</b></label><br>
+                  <label for="mission-answer-{{ forloop.counter }}"><b>{{ item.label }}</b></label>
 
                     {% if item.input_type == "number" %}
-                        <input type="number" step="any" name="submitted_answers" placeholder="숫자 입력">
+                        <input id="mission-answer-{{ forloop.counter }}" type="number" step="any" name="submitted_answers" placeholder="숫자 입력" required>
                     {% elif item.input_type == "date" %}
-                        <input type="text" name="submitted_answers" placeholder="예: 2024-03-25">
+                        <input id="mission-answer-{{ forloop.counter }}" type="text" name="submitted_answers" placeholder="예: 2024-03-25" required>
                     {% else %}
-                        <input type="text" name="submitted_answers" placeholder="답안 입력">
+                        <input id="mission-answer-{{ forloop.counter }}" type="text" name="submitted_answers" placeholder="답안 입력" required>
                     {% endif %}
                 </div>
             {% endfor %}
@@ -364,11 +364,14 @@
             <p><b>답안을 입력하세요.</b></p>
 
             {% if mission.answer_input_type == "number" %}
-                <input type="number" step="any" name="submitted_answer" placeholder="숫자 입력">
+                <label for="mission-answer-single">답안 입력</label>
+                <input id="mission-answer-single" type="number" step="any" name="submitted_answer" placeholder="숫자 입력" required>
             {% elif mission.answer_input_type == "date" %}
-                <input type="text" name="submitted_answer" placeholder="예: 2024-03-25">
+                <label for="mission-answer-single">답안 입력</label>
+                <input id="mission-answer-single" type="text" name="submitted_answer" placeholder="예: 2024-03-25" required>
             {% else %}
-                <input type="text" name="submitted_answer" placeholder="답안 입력">
+                <label for="mission-answer-single">답안 입력</label>
+                <input id="mission-answer-single" type="text" name="submitted_answer" placeholder="답안 입력" required>
             {% endif %}
         {% endif %}
 
