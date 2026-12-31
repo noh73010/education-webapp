@@ -11,7 +11,7 @@
 
 {% include 'core/includes/saved_trial_review.html' %}
 <div class="home-primary-grid">
-{% if is_logistics_subject %}{% include 'core/includes/logistics_focus.html' %}{% include 'core/includes/dashboard_links.html' %}{% else %}
+{% if is_logistics_subject %}{% include 'core/includes/logistics_focus.html' %}{% else %}
 <section class="card daily-focus-card coach-summary-card coach-summary-action study-home-hero{% if is_logistics_subject %} study-home-hero--logistics{% endif %} {% if daily_progress.total and daily_progress.done == daily_progress.total %}is-complete{% endif %}">
   <p class="eyebrow">{{ current_subject.name }} · 오늘 학습{% if selected_course %} · {% if selected_area %}{{ selected_area.title }}{% else %}{{ selected_course }}{% endif %}{% endif %}</p>
   <h1 class="section-title">{% if subject_mission_count == 0 %}준비된 과목부터 시작해요{% elif recent_attempts %}지난 학습을 이어가요{% else %}오늘 {{ selected_daily_minutes }}분만 시작해요{% endif %}</h1>
@@ -130,7 +130,7 @@
 
 {% if recent_attempts %}
 {% include 'core/includes/review_start.html' %}
-{% if is_logistics_subject %}<details class="card home-insight-stack home-muted-details"><summary>복습 일정·약점·최근 학습 변화</summary>{% endif %}
+<details class="card home-insight-stack home-muted-details"><summary>복습 일정·약점·최근 학습 변화</summary>
 {% include 'core/includes/weekly_changes.html' %}
 <section class="card coach-summary-card coach-summary-warning {% if selected_course %}{% if selected_course_weakness.state != 'found' %}is-empty{% endif %}{% elif not personal_coach.priority_weakness %}is-empty{% endif %}">
   <p class="eyebrow">{% if selected_area %}{{ selected_area.title }}의 약점{% elif selected_course %}{{ selected_course }}의 약점{% else %}지금 가장 위험한 약점{% endif %}</p>
@@ -172,7 +172,7 @@
   {% endif %}
   {% if personal_coach.recent_improvement %}<a href="{% url 'stats' %}" class="sub-button">학습 변화 자세히</a>{% endif %}
 </section>
-{% if is_logistics_subject %}</details>{% endif %}
+</details>
 {% endif %}
 </div>
 

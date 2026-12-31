@@ -262,6 +262,12 @@ body[data-view="mission_list"] .daily-focus-card .study-home-art,
 body[data-view="realtor_home"] .study-home-hero .study-home-art { display: none; }
 body[data-view="mission_list"] .coach-summary-card,
 body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
+.home-insight-stack { padding:0 18px 14px; border:1px solid var(--passstep-line); border-radius:16px; background:var(--passstep-surface); }
+.home-insight-stack > summary { display:flex; align-items:center; min-height:56px; color:var(--passstep-heading); font-weight:700; }
+.home-insight-stack[open] > summary { margin-bottom:12px; border-bottom:1px solid var(--passstep-line); }
+.home-insight-stack > .card { margin:12px 0; border-color:var(--passstep-line); border-radius:14px; box-shadow:none; }
+.home-insight-stack .coach-summary-card { background:#fff; }
+.learning-links { display:none; }
 .exam-start-page, body[data-view="exam_result"] > main {
   width: min(100% - 32px, 760px);
   margin-inline: auto;
@@ -518,4 +524,5 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   .service-info-page .service-section { padding: 40px 0; }
   .public-law-example-page { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom,0px)); }
   .public-law-example-page > article { border-radius: 0; border-inline: 0; }
+  .home-insight-stack { padding-inline:14px; }
 }
