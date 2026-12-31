@@ -329,6 +329,9 @@ class TheoryLearningPathTests(TestCase):
         self.assertContains(response, "이 문항의 해설로 확인")
         self.assertNotContains(response, "물류관리 일반 핵심 판단 기준")
         self.assertContains(response, reverse("theory_chapter", args=["물류관리론-물류관리-일반"]))
+        self.assertContains(response, "오답 1문제 다시 풀기", count=1)
+        self.assertNotContains(response, "오답만 다시 풀기")
+        self.assertNotContains(response, "전체 다시 풀기")
 
     def test_result_uses_question_and_choice_text_without_internal_metadata(self):
         mission = Mission.objects.create(

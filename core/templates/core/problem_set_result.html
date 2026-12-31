@@ -20,7 +20,6 @@
       {% if duration_text %}<span><b>{{ duration_text }}</b>소요</span>{% endif %}
     </div>
 
-    {% if theory_context %}<a class="main-button" href="{% url 'mission_list' %}">오늘은 여기서 마치기</a>{% endif %}
     {% if weak_concepts %}
       <div class="result-concept-summary">
         <span>다시 확인할 개념</span>
@@ -154,18 +153,16 @@
       <h2>{% if wrong_items %}오답을 정리하고 이어가세요{% else %}좋습니다. 다음 학습으로 이어가세요{% endif %}</h2>
     </div>
     <div class="result-main-actions">
-      {% if wrong_items %}
-        <a href="{% url 'problem_set_wrong_retry' session.id %}" class="main-button">오답만 다시 풀기</a>
-      {% elif next_action_url_name == 'problem_set_start' and next_action_id %}
+      {% if not wrong_items and next_action_url_name == 'problem_set_start' and next_action_id %}
         <a href="{% url 'problem_set_start' next_action_id %}" class="main-button">다음 추천 학습 시작</a>
-      {% elif next_action_url_name == 'chapter_practice_start' and next_action_id %}
+      {% elif not wrong_items and next_action_url_name == 'chapter_practice_start' and next_action_id %}
         <a href="{% url 'chapter_practice_start' next_action_id %}?portion=3" class="sub-button">새 문제 최대 3개 더 풀기</a>
-      {% elif next_action_url_name == 'theory_chapter' and next_action_id %}
+      {% elif not wrong_items and next_action_url_name == 'theory_chapter' and next_action_id %}
         <a href="{% url 'theory_chapter' next_action_id %}" class="main-button">다음 챕터 학습</a>
       {% endif %}
-      {% if theory_context %}
+      {% if not wrong_items and theory_context %}
         <a href="{% url 'chapter_practice_start' theory_context.chapter.slug %}?mode=all" class="sub-button">챕터 전체 문제 풀기</a>
-      {% else %}
+      {% elif not wrong_items %}
         <a href="{% url 'problem_set_start' session.problem_set.id %}" class="sub-button">전체 다시 풀기</a>
       {% endif %}
       <a href="{% url 'mission_list' %}" class="sub-button">학습 홈으로</a>
