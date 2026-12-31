@@ -72,6 +72,27 @@ class ExamResultUxTests(TestCase):
             self.assertLess(content.index("이번 시험 요약"), content.index("다음에 할 공부"))
             self.assertLess(content.index("다음에 할 공부"), content.index("복습할 영역"))
 
+    def test_unanswered_exam_does_not_suggest_no_weakness_was_found(self):
+        exam = ExamSession.objects.create(
+            user=self.user,
+            title="미응답 시험",
+            total_questions=2,
+            status="submitted",
+            ended_at=timezone.now(),
+            mode_config={"mode": "short"},
+        )
+        ExamSessionMission.objects.bulk_create([
+            ExamSessionMission(exam_session=exam, mission=mission, order_no=order)
+            for order, mission in enumerate(self.missions[:2], 1)
+        ])
+
+        response = self.client.get(reverse("exam_result", args=[exam.pk]))
+
+        self.assertEqual(response.context["answered_count"], 0)
+        self.assertEqual(response.context["analysis"]["weak_skills"], [])
+        self.assertContains(response, "제출한 답안이 없어 약점 분석은 아직 할 수 없습니다.")
+        self.assertNotContains(response, "뚜렷한 집중 복습 영역이 확인되지 않았습니다.")
+
     def test_full_wrong_list_is_paginated_twenty_at_a_time(self):
         url = reverse("exam_wrong_answers", args=[self.exam.pk])
 

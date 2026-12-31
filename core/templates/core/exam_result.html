@@ -62,7 +62,7 @@
       {% for row in analysis.weak_skills %}
         <li><strong>{{ row.skill_label }}</strong><br>응답 {{ row.total }}문제 기준 · 정답률 {{ row.accuracy }}%</li>
       {% empty %}
-        <li>이번 응답에서는 뚜렷한 집중 복습 영역이 확인되지 않았습니다.</li>
+        {% if answered_count %}<li>응답한 문제에서는 뚜렷한 집중 복습 영역이 확인되지 않았습니다.</li>{% else %}<li>제출한 답안이 없어 약점 분석은 아직 할 수 없습니다. 아래 미응답 문제를 확인해 주세요.</li>{% endif %}
       {% endfor %}
     </ul>
   </section>
