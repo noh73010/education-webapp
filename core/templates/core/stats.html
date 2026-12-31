@@ -127,17 +127,17 @@
         <summary><b>기간별 통계 보기</b></summary>
 
     <div class="filter-links">
-      <a href="?period=all">전체</a>
-      <a href="?period=7">최근 7일</a>
-      <a href="?period=30">최근 30일</a>
+      <a href="?period=all" {% if period == "all" %}aria-current="page"{% endif %}>전체</a>
+      <a href="?period=7" {% if period == "7" %}aria-current="page"{% endif %}>최근 7일</a>
+      <a href="?period=30" {% if period == "30" %}aria-current="page"{% endif %}>최근 30일</a>
     </div>
 
   <ul class="clean-list">
     <li><a href="{% url 'wrong_notes' %}?days={{ period }}&amp;mode=all">이 기간에 틀린 문항 보기</a></li>
-    <li><b>전체 풀이:</b> {{ summary.total }}</li>
+    <li><b>총 풀이 횟수:</b> {{ summary.total }}</li>
     <li><b>정답:</b> {{ summary.correct }}</li>
     <li><b>오답:</b> {{ summary.wrong }}</li>
-    <li><b>정답률:</b> {{ summary.accuracy }}%</li>
+    <li><b>정답률:</b> {{ summary.accuracy }}% (정답 {{ summary.correct }} / 총 풀이 {{ summary.total }}회)</li>
   </ul>
 
   {% if since %}

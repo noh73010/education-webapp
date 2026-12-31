@@ -50,6 +50,17 @@ class StatsNavigationTests(TestCase):
         self.assertContains(response, detail_url.replace("&", "&amp;"))
         self.assertContains(self.client.get(detail_url), "지적공부 해설")
 
+    def test_period_summary_shows_selected_range_and_accuracy_denominator(self):
+        self.make_wrong()
+        self.make_wrong()
+
+        response = self.client.get(reverse("stats"), {"period": "7"})
+
+        self.assertContains(response, '<a href="?period=7" aria-current="page">최근 7일</a>', html=True)
+        self.assertContains(response, "총 풀이 횟수:")
+        self.assertContains(response, "정답률:")
+        self.assertContains(response, "정답 0 / 총 풀이 2회")
+
     def test_wrong_reason_problems_are_scoped_and_use_latest_attempt_only(self):
         mine = [self.make_wrong() for _ in range(23)]
         self.make_wrong(user=self.other)
