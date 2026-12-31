@@ -55,7 +55,10 @@ def landing(request):
         subject_code = request.POST.get("subject", "").strip()
         subject = next((item for item in subjects if item.code == subject_code), None)
         course = request.POST.get("course", "").strip()
+        stage = request.POST.get("stage", "").strip()
         choices = {row["course"] for row in practice_courses() if row["subject__code"] == subject_code}
+        if stage in {"first", "second"} and subject_code == REALTOR_SUBJECT_CODE:
+            choices &= {area["title"] for area in REALTOR_LEARNING_AREAS if area["stage"] == stage}
         question_choice = request.POST.get("daily_questions", "5")
         questions = (request.POST.get("custom_daily_questions", "")
                      if question_choice == "custom" else question_choice)
@@ -131,6 +134,12 @@ def landing(request):
 
     from core.views.guest_practice import practice_courses
     onboarding_courses = [row for row in practice_courses() if exam and row["subject__code"] == exam.code]
+    onboarding_stage = request.GET.get("stage", "")
+    if onboarding_stage not in {"first", "second", "both"} or not exam or exam.code != REALTOR_SUBJECT_CODE:
+        onboarding_stage = ""
+    if onboarding_stage in {"first", "second"}:
+        stage_courses = {area["title"] for area in REALTOR_LEARNING_AREAS if area["stage"] == onboarding_stage}
+        onboarding_courses = [row for row in onboarding_courses if row["course"] in stage_courses]
     onboarding_daily_questions = 5
     onboarding_daily_minutes = 10
     if request.user.is_authenticated and exam and setup == "goal":
@@ -146,6 +155,8 @@ def landing(request):
     return render(request, "core/landing.html", {
         "onboarding_setup": setup,
         "onboarding_courses": onboarding_courses,
+        "onboarding_stage": onboarding_stage,
+        "onboarding_choose_stage": bool(setup == "range" and exam and exam.code == REALTOR_SUBJECT_CODE and not onboarding_stage),
         "onboarding_course": selected_course,
         "onboarding_daily_questions": onboarding_daily_questions,
         "onboarding_daily_minutes": onboarding_daily_minutes,

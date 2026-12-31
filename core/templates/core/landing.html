@@ -27,18 +27,25 @@
 {% if exam.code == 'realtor' %}{% include 'core/includes/tax_entry_stats.html' %}{% endif %}
 <main class="calm-entry">
   {% if onboarding_setup and exam %}
-    <a class="calm-back" href="{% if onboarding_setup == 'goal' %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% else %}{% url 'landing' %}{% endif %}">← 이전</a>
+    <a class="calm-back" href="{% if onboarding_setup == 'goal' %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% if onboarding_stage %}&amp;stage={{ onboarding_stage }}{% endif %}{% elif onboarding_stage %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% else %}{% url 'landing' %}{% endif %}">← 이전</a>
     <div class="onboarding-progress" aria-label="{% if user.is_authenticated %}3단계 설정 진행{% else %}2단계 체험 시작 진행{% endif %}">
       <span class="is-done">1 시험</span>
       <span class="{% if onboarding_setup == 'range' %}is-current{% else %}is-done{% endif %}">2 과목</span>
       {% if user.is_authenticated %}<span class="{% if onboarding_setup == 'goal' %}is-current{% endif %}">3 목표</span>{% endif %}
     </div>
-    {% if onboarding_setup == 'range' %}
-      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · 2/{% if user.is_authenticated %}3{% else %}2{% endif %}</p><h1>어떤 과목부터<br>공부할까요?</h1><p>{% if user.is_authenticated %}원하는 과목을 고른 뒤 하루 목표를 정해요.{% else %}과목을 고르면 바로 3문제를 풀 수 있어요.{% endif %}</p></header>
+    {% if onboarding_setup == 'range' and onboarding_choose_stage %}
+      <header class="calm-heading"><p class="calm-context">공인중개사 · 2/3</p><h1>어느 시험 범위를<br>준비할까요?</h1><p>선택한 범위의 과목만 이어서 보여드려요.</p></header>
+      <section class="calm-options" aria-label="공인중개사 시험 범위">
+        <a class="calm-option" href="{% url 'landing' %}?setup=range&amp;exam=realtor&amp;stage=first"><span><strong>1차</strong><small>학개론 · 민법</small></span><span aria-hidden="true">→</span></a>
+        <a class="calm-option" href="{% url 'landing' %}?setup=range&amp;exam=realtor&amp;stage=second"><span><strong>2차</strong><small>중개사법 · 공법 · 공시/세법</small></span><span aria-hidden="true">→</span></a>
+        <a class="calm-option" href="{% url 'landing' %}?setup=range&amp;exam=realtor&amp;stage=both"><span><strong>동차</strong><small>1차와 2차 전체</small></span><span aria-hidden="true">→</span></a>
+      </section>
+    {% elif onboarding_setup == 'range' %}
+      <header class="calm-heading"><p class="calm-context">{{ exam.name }}{% if onboarding_stage == 'first' %} · 1차{% elif onboarding_stage == 'second' %} · 2차{% elif onboarding_stage == 'both' %} · 동차{% endif %} · 2/{% if user.is_authenticated %}3{% else %}2{% endif %}</p><h1>어떤 과목부터<br>공부할까요?</h1><p>{% if user.is_authenticated %}원하는 과목을 고른 뒤 하루 목표를 정해요.{% else %}과목을 고르면 바로 3문제를 풀 수 있어요.{% endif %}</p></header>
       <section class="calm-options" aria-label="공부할 과목">
         {% for item in onboarding_courses %}
           {% if user.is_authenticated %}
-            <a class="calm-option" href="{% url 'landing' %}?setup=goal&amp;exam={{ exam.code|urlencode }}&amp;course={{ item.course|urlencode }}"><span><strong>{{ item.course }}</strong></span><span aria-hidden="true">→</span></a>
+            <a class="calm-option" href="{% url 'landing' %}?setup=goal&amp;exam={{ exam.code|urlencode }}&amp;course={{ item.course|urlencode }}{% if onboarding_stage %}&amp;stage={{ onboarding_stage }}{% endif %}"><span><strong>{{ item.course }}</strong></span><span aria-hidden="true">→</span></a>
           {% else %}
             <form method="post" action="{% url 'guest_practice' %}">{% csrf_token %}
               <input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="home"><input type="hidden" name="selection" value="{{ exam.code }}|{{ item.course }}"><input type="hidden" name="question_count" value="3">
@@ -50,7 +57,7 @@
     {% else %}
       <header class="calm-heading"><p class="calm-context">{{ exam.name }} · {{ onboarding_course }}</p><h1>하루 목표를 정해요</h1><p>공부 시간과 문항 수는 나중에 바꿀 수 있어요.</p></header>
       {% if user.is_authenticated %}
-        <form method="post" action="{% url 'landing' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="onboarding_save"><input type="hidden" name="subject" value="{{ exam.code }}"><input type="hidden" name="course" value="{{ onboarding_course }}">
+        <form method="post" action="{% url 'landing' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="onboarding_save"><input type="hidden" name="subject" value="{{ exam.code }}"><input type="hidden" name="course" value="{{ onboarding_course }}"><input type="hidden" name="stage" value="{{ onboarding_stage }}">
       {% else %}
         <form method="post" action="{% url 'guest_practice' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="home"><input type="hidden" name="selection" value="{{ exam.code }}|{{ onboarding_course }}"><input type="hidden" name="question_count" value="3">
       {% endif %}

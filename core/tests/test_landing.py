@@ -114,6 +114,30 @@ class LandingPageTests(TestCase):
         focus = CourseFocus.objects.get(user=user, subject=subject)
         self.assertEqual((focus.course, focus.area_code), (REALTOR_COURSES[-1], "RE06"))
 
+    def test_realtor_onboarding_filters_courses_by_exam_stage(self):
+        user = User.objects.create_user("onboarding-stage")
+        subject = Subject.objects.get(code="realtor")
+        for course in REALTOR_COURSES:
+            for index in range(5):
+                Mission.objects.create(
+                    subject=subject, external_id=f"onboarding-stage-{course}-{index}", title=course,
+                    course=course, prompt=f"{course} 문제 {index}", question_type="choice_one",
+                    answer_schema="1|정답\n2|오답", correct_answer="1", explanation="해설",
+                )
+        self.client.force_login(user)
+        url = reverse("landing")
+        stages = self.client.get(url, {"setup": "range", "exam": "realtor"})
+        self.assertContains(stages, "어느 시험 범위를")
+        self.assertContains(stages, "1차와 2차 전체")
+        first = self.client.get(url, {"setup": "range", "exam": "realtor", "stage": "first"})
+        self.assertContains(first, "부동산학개론")
+        self.assertContains(first, "민법 및 민사특별법")
+        self.assertNotContains(first, "공인중개사법령 및 중개실무")
+        second = self.client.get(url, {"setup": "range", "exam": "realtor", "stage": "second"})
+        self.assertContains(second, "부동산공시법")
+        self.assertContains(second, "부동산세법")
+        self.assertNotContains(second, "부동산학개론")
+
     def test_logistics_workbook_grades_on_submit_without_starting_a_five_question_run(self):
         url = reverse("landing")
         self.assertNotContains(self.client.get(url, {"workbook": "logistics"}), "내 답 ·")
