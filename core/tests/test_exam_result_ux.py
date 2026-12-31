@@ -70,6 +70,7 @@ class ExamResultUxTests(TestCase):
         if response.context["recommend_missions"]:
             content = response.content.decode()
             self.assertLess(content.index("이번 시험 요약"), content.index("다음에 할 공부"))
+            self.assertLess(content.index("다음에 할 공부"), content.index("복습할 영역"))
 
     def test_full_wrong_list_is_paginated_twenty_at_a_time(self):
         url = reverse("exam_wrong_answers", args=[self.exam.pk])

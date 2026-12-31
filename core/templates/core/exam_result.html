@@ -47,6 +47,14 @@
     {% endif %}
   </section>
 
+  {% if recommend_missions %}
+  <section class="card study-result-next-action">
+    <p class="eyebrow">다음에 할 공부</p>
+    <h2 class="card-title">약했던 영역을 5문제로 다시 확인해 보세요</h2>
+    <a href="{% url 'exam_recommend_start' exam.id %}" class="main-button">추천 복습 시작</a>
+  </section>
+  {% endif %}
+
   <section class="card exam-result-weakness">
     <p class="meta-text">다음 학습 우선순위</p>
     <h2 class="card-title">복습할 영역</h2>
@@ -92,14 +100,6 @@
       <section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>
     {% endif %}
   {% endif %}
-  {% if recommend_missions %}
-  <section class="card study-result-next-action">
-    <p class="eyebrow">다음에 할 공부</p>
-    <h2 class="card-title">약했던 영역을 5문제로 다시 확인해 보세요</h2>
-    <a href="{% url 'exam_recommend_start' exam.id %}" class="main-button">추천 복습 시작</a>
-  </section>
-  {% endif %}
-
   <details class="card"><summary>문제 구성과 점수 기준</summary>
     <p>{% if exam.mode_config.purpose == 'practice' %}새 문제 중심 연습{% else %}실전 점검{% endif %} · 이 교시에서 이미 풀어본 문제 {{ exam.mode_config.seen_count|default:0 }} / {{ exam.total_questions }}개 ({{ exam.mode_config.seen_percent|default:0 }}%)</p>
     <p>이번에 푼 문제의 결과입니다. 실제 시험의 합격 확률이나 전체 범위의 숙련도를 의미하지 않습니다.</p>
