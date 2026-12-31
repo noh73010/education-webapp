@@ -1,11 +1,11 @@
 {% extends 'core/base.html' %}
 {% block title %}새 문제와 복습 · 학습 현황{% endblock %}
 {% block content %}
-<main class="page-shell">
-{% if not mode %}<section class="card"><p>{{ subject.name }} · 내 학습 현황</p><h1>아는 문제는 덜, 필요한 공부는 더</h1><p>새 문제는 풀이·해설 열람 이력이 없는 문제입니다. 숙달은 시간 간격을 둔 정답 기록으로 판단하며, 해설 열람은 정답률에 포함하지 않습니다.</p>
-<a class="sub-button" href="?mode=new&amp;start=1&amp;course={{ course|urlencode }}&amp;scope={{ scope }}&amp;chapter={{ chapter|urlencode }}">새 문제 풀기</a> <a class="sub-button" href="?mode=review&amp;start=1&amp;course={{ course|urlencode }}&amp;scope={{ scope }}&amp;chapter={{ chapter|urlencode }}">필요한 문제 복습</a> <a class="sub-button" href="?mode=history&amp;course={{ course|urlencode }}&amp;scope={{ scope }}&amp;chapter={{ chapter|urlencode }}">풀었던 문제 다시 보기</a></section>{% endif %}
+<main class="page-shell study-library-page">
+{% if not mode %}<section class="card study-library-intro"><p class="eyebrow">{{ subject.name }} · 내 학습 현황</p><h1>필요한 공부부터 고르세요</h1><p>새 문제를 풀거나, 오답과 헷갈린 문제를 복습할 수 있어요. 해설만 읽은 문제는 정답률에 포함하지 않습니다.</p>
+<nav class="study-library-actions" aria-label="학습 방식 선택"><a class="sub-button" href="?mode=new&amp;start=1&amp;course={{ course|urlencode }}&amp;scope={{ scope }}&amp;chapter={{ chapter|urlencode }}"><strong>새 문제 풀기</strong><span>아직 풀지 않은 문제</span></a><a class="sub-button" href="?mode=review&amp;start=1&amp;course={{ course|urlencode }}&amp;scope={{ scope }}&amp;chapter={{ chapter|urlencode }}"><strong>필요한 문제 복습</strong><span>오답과 헷갈린 문제</span></a><a class="sub-button" href="?mode=history&amp;course={{ course|urlencode }}&amp;scope={{ scope }}&amp;chapter={{ chapter|urlencode }}"><strong>풀었던 문제 다시 보기</strong><span>이전 풀이와 해설</span></a></nav></section>{% endif %}
 {% if mode %}
-<section class="card question-index">
+<section class="card question-index study-library-list">
   <h1>{% if mode == 'new' %}새 문제{% elif mode == 'review' %}복습할 문제{% else %}학습한 문제{% endif %}</h1>
   {% if mode == 'review' %}<p>오답과 확신 없이 맞힌 문제를 복습할 순서로 모았어요.</p>{% endif %}
   {% for m in study_missions %}
@@ -24,7 +24,7 @@
   <p><a class="quiet-action-link" href="{% url 'study_plan' %}">오늘의 공부 계획 보기</a></p>
 </section>
 {% endif %}
-<details class="card chapter-picker">
+<details class="card chapter-picker study-library-chapters">
 <summary>단원별로 찾기</summary>
-{% for row in chapters %}<article style="padding:16px 0;border-bottom:1px solid #e5e7eb"><h3>{{ row.course }} · {{ row.name }}</h3><p>{% if row.review %}다시 확인할 개념이 있어요.{% elif row.confirm %}기억이 유지되는지 확인해 보세요.{% elif row.mastered %}익힌 내용을 잘 유지하고 있어요.{% else %}이 챕터의 학습을 시작해 보세요.{% endif %}</p><a class="sub-button" href="?mode=new&amp;start=1&amp;course={{ row.course|urlencode }}&amp;scope=chapter&amp;chapter={{ row.code|urlencode }}">새 문제 · 최대 3개</a> <a class="sub-button" href="?mode=review&amp;start=1&amp;course={{ row.course|urlencode }}&amp;scope=chapter&amp;chapter={{ row.code|urlencode }}">복습 · 최대 3개</a> <a class="sub-button" href="?mode=history&amp;course={{ row.course|urlencode }}&amp;scope=chapter&amp;chapter={{ row.code|urlencode }}">다시 보기</a></article>{% empty %}<p>준비된 문제가 없습니다.</p>{% endfor %}
+{% for row in chapters %}<article class="study-library-chapter-row"><h3>{{ row.course }} · {{ row.name }}</h3><p>{% if row.review %}다시 확인할 개념이 있어요.{% elif row.confirm %}기억이 유지되는지 확인해 보세요.{% elif row.mastered %}익힌 내용을 잘 유지하고 있어요.{% else %}이 단원의 학습을 시작해 보세요.{% endif %}</p><nav class="study-library-chapter-actions" aria-label="{{ row.course }} {{ row.name }} 학습 방식"><a class="sub-button" href="?mode=new&amp;start=1&amp;course={{ row.course|urlencode }}&amp;scope=chapter&amp;chapter={{ row.code|urlencode }}">새 문제 · 최대 3개</a><a class="sub-button" href="?mode=review&amp;start=1&amp;course={{ row.course|urlencode }}&amp;scope=chapter&amp;chapter={{ row.code|urlencode }}">복습 · 최대 3개</a><a class="sub-button" href="?mode=history&amp;course={{ row.course|urlencode }}&amp;scope=chapter&amp;chapter={{ row.code|urlencode }}">다시 보기</a></nav></article>{% empty %}<p>준비된 문제가 없습니다.</p>{% endfor %}
 </details></main>{% endblock %}
