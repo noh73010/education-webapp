@@ -45,6 +45,8 @@ class StatsNavigationTests(TestCase):
         self.assertNotContains(response, "RE05-03")
         self.assertEqual(response.context["current_summary"]["attempted"], 1)
         self.assertEqual(response.context["current_summary"]["open"], 1)
+        self.assertNotContains(response, "최근 좋아진 내용")
+        self.assertNotContains(response, "재평가가 필요한 내용")
         self.assertContains(response, "마지막 풀이에서 틀린 문제 보기")
         detail_url = reverse("mission_detail", args=[self.mission.pk]) + f"?attempt={latest.pk}"
         self.assertContains(response, detail_url.replace("&", "&amp;"))
