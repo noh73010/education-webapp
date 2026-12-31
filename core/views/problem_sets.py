@@ -66,6 +66,16 @@ def problem_set_list(request):
     for ps in recommendation_data["weak_sets"]:
         decorate(ps, "최근 {skill}에서 틀린 기록이 있어 추천합니다.")
 
+    featured_set = next(
+        (sets[0] for sets in (
+            recommendation_data["today_sets"],
+            recommendation_data["weak_sets"],
+            recommendation_data["review_sets"],
+            problem_sets,
+        ) if sets),
+        None,
+    )
+
     return render(request, "core/problem_set_list.html", {
         "problem_sets": problem_sets,
         "scope_label": scope_label,
@@ -73,6 +83,7 @@ def problem_set_list(request):
         "review_sets": recommendation_data["review_sets"],
         "weak_sets": recommendation_data["weak_sets"],
         "weak_skills": recommendation_data["weak_skills"],
+        "featured_set": featured_set,
     })
 
 @login_required
