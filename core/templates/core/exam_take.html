@@ -9,14 +9,15 @@
 {% block content %}
 <main class="cbt-page cbt-exam-page">
 
-<section class="card">
+<section class="card exam-desk-card">
   <h1 class="section-title">{{ exam.title }}</h1>
 
   <div class="exam-desk-status">
-    <p><b>진행 문제:</b> {{ order_no }} / {{ total_count }}</p>
-    <p><b>남은 시간:</b> <span id="timer"></span></p>
-    <p><b>응답:</b> <span id="desk-answered">{{ answered_count }}</span> · <b>미응답:</b> <span id="desk-unanswered">{{ unanswered_count }}</span> · <b>다시 볼 문제:</b> <span data-marked-count>{{ marked_count }}</span></p>
-    <p class="meta-text">답이 헷갈리면 <b>★ 나중에 다시 보기</b>로 표시하세요. 점수에는 영향을 주지 않으며, 최종 제출 전에 별표 문제를 다시 찾을 수 있습니다.</p>
+    <div class="exam-desk-primary" aria-label="시험 진행 현황">
+      <p><span>문항</span><strong>{{ order_no }} <small>/ {{ total_count }}</small></strong></p>
+      <p><span>남은 시간</span><strong id="timer"></strong></p>
+    </div>
+    <p class="exam-desk-counts"><b>응답</b> <span id="desk-answered">{{ answered_count }}</span><span aria-hidden="true"> · </span><b>미응답</b> <span id="desk-unanswered">{{ unanswered_count }}</span><span aria-hidden="true"> · </span><b>다시 보기</b> <span data-marked-count>{{ marked_count }}</span></p>
   </div>
   <details class="exam-palette" {% if total_count <= 10 %}open{% endif %}>
     <summary>문항 번호로 이동</summary>
@@ -31,6 +32,7 @@
       {% endfor %}
     </div>
   </details>
+  <details class="exam-instructions"><summary>응시 방법</summary><p>답안은 임시 저장되며 최종 제출 전까지 바꿀 수 있습니다. 헷갈리는 문제는 ‘나중에 다시 보기’로 표시하세요. 시험 시간은 앱을 전환해도 계속 흐릅니다.</p></details>
 </section>
 
 {% if exam_content_changed %}<section class="card"><p>응시 중 이 문항이 개정되었습니다. 이번 시험은 시작할 때의 문제와 정답으로 진행하며, 해당 답안은 현재 문항의 학습 통계에 반영하지 않습니다.</p></section>{% endif %}
@@ -110,15 +112,15 @@
     {% endif %}
 
     <div class="exam-navigation-actions">
-      <button type="submit" name="action" value="previous" class="sub-button" formnovalidate {% if not previous_order %}disabled{% endif %}>이전</button>
-      <button type="submit" name="action" value="skip" class="sub-button" formnovalidate>미응답으로 건너뛰기</button>
-      <button type="submit" name="action" value="{% if item.is_marked_for_review %}unmark_review{% else %}mark_review{% endif %}" aria-pressed="{{ item.is_marked_for_review|yesno:'true,false' }}" class="sub-button" formnovalidate>
+      <button type="submit" name="action" value="previous" class="sub-button exam-secondary-action" formnovalidate {% if not previous_order %}disabled{% endif %}>이전</button>
+      <button type="submit" name="action" value="skip" class="sub-button exam-secondary-action" formnovalidate>미응답으로 건너뛰기</button>
+      <button type="submit" name="action" value="{% if item.is_marked_for_review %}unmark_review{% else %}mark_review{% endif %}" aria-pressed="{{ item.is_marked_for_review|yesno:'true,false' }}" class="sub-button exam-secondary-action" formnovalidate>
         {% if item.is_marked_for_review %}★ 다시 보기 해제{% else %}☆ 나중에 다시 보기{% endif %}
       </button>
       <button type="submit" name="action" value="next" class="cbt-submit-button">
         {% if next_order %}답안 저장 후 다음{% else %}답안 저장{% endif %}
       </button>
-      <button type="button" class="main-button" id="open-final-submit-dialog"
+      <button type="button" class="main-button exam-final-submit-trigger" id="open-final-submit-dialog"
         data-answered-count="{{ answered_count }}" data-total-count="{{ total_count }}"
         data-current-answered="{% if current_answered %}1{% else %}0{% endif %}">
         시험 최종 제출

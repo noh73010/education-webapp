@@ -218,11 +218,32 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-start-page .exam-mode-card form { display: grid; gap: 12px; }
 .exam-start-page .exam-mode-card select { min-height: 48px; }
 .exam-start-page .exam-mode-card button { min-height: 54px; background: var(--passstep-brand); color: white; border-radius: 14px; }
+.cbt-exam-page .exam-desk-card { padding: 18px 20px; }
+.cbt-exam-page .exam-desk-card > h1 { margin: 0 0 12px; color: var(--passstep-heading); font-size: 1.15rem; }
+.exam-desk-primary { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.exam-desk-primary p { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0; padding:12px 14px; border:1px solid var(--passstep-line); border-radius:12px; background:#f7f9f7; }
+.exam-desk-primary p > span { color:var(--passstep-muted); font-size:.86rem; }
+.exam-desk-primary strong { color:var(--passstep-heading); font-size:1.12rem; }
+.exam-desk-primary small { color:var(--passstep-muted); font-size:.82rem; }
+.exam-desk-counts { margin:10px 2px 0; color:var(--passstep-muted); font-size:.88rem; }
+.exam-desk-counts b { color:var(--passstep-ink); }
+.exam-palette, .exam-instructions { margin-top:12px; border-top:1px solid var(--passstep-line); padding-top:10px; }
+.exam-palette summary, .exam-instructions summary { min-height:40px; color:var(--passstep-heading); font-weight:650; }
+.exam-instructions p { margin:8px 0 2px; color:var(--passstep-muted); font-size:.9rem; line-height:1.6; }
+.exam-navigation-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:18px; }
+.exam-navigation-actions .exam-secondary-action { min-height:46px; border:1px solid var(--passstep-line); background:#fff; color:var(--passstep-ink); }
+.exam-navigation-actions .cbt-submit-button, .exam-navigation-actions .exam-final-submit-trigger { grid-column:1 / -1; min-height:54px; }
+.exam-navigation-actions .exam-final-submit-trigger { border:1px solid #c7d4cd; background:#fff; color:var(--passstep-heading); box-shadow:none; }
+.exam-navigation-actions .exam-final-submit-trigger:hover { background:#f2f6f3; }
 .exam-result-hero { border-top: 3px solid var(--passstep-brand) !important; }
 .exam-result-hero .course-score { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-bottom: 1px solid var(--passstep-line); padding-block: 10px; }
 @media (max-width: 680px) {
   .exam-start-page, body[data-view="exam_result"] > main { width: 100%; padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
   .exam-start-page .exam-mode-intro { padding-block: 8px; }
+  .cbt-exam-page .exam-desk-card { padding:16px; }
+  .exam-desk-primary { gap:8px; }
+  .exam-desk-primary p { align-items:flex-start; flex-direction:column; gap:2px; padding:10px 12px; }
+  .exam-navigation-actions { gap:7px; }
 }
 .learning-hub-choices { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0 22px; }
 .learning-hub-choices a { position:relative; display:flex; flex-direction:column; gap:5px; min-height:100px; padding:16px; border:1px solid var(--passstep-line); border-radius:15px; background:var(--passstep-surface); color:var(--passstep-ink); text-decoration:none; }
