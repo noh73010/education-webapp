@@ -1,17 +1,16 @@
 .course-focus-page { max-width: 1120px; margin: 0 auto; }
-.course-focus-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 24px; margin-bottom: 20px; padding: clamp(24px, 4vw, 42px); border-radius: 28px; }
+.course-focus-intro { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 14px; margin-bottom: 20px; padding: clamp(24px, 4vw, 42px); border-radius: 28px; }
 .course-focus-intro h1 { margin: 8px 0 12px; font-size: clamp(1.55rem, 3vw, 2.2rem); }
 .course-focus-intro p { max-width: 65ch; }
-.course-focus-intro img { width: 120px; height: 120px; object-fit: contain; }
 .course-focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; border: 0; }
 .course-focus-grid legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .course-focus-choice { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px 18px; border-radius: 20px; cursor: pointer; box-shadow: none; }
-.course-focus-choice:has(input:checked) { border-color: #2865cf; background: #edf4ff; box-shadow: 0 0 0 2px rgba(40, 101, 207, .12); }
-.course-focus-choice:focus-within { outline: 2px solid #2865cf; outline-offset: 2px; }
-.course-focus-choice input { width: 19px; height: 19px; margin: 0; accent-color: #2865cf; flex: none; }
+.course-focus-choice:has(input:checked) { border-color: var(--passstep-brand, #195b53); background: var(--passstep-selected, #eaf4ef); box-shadow: inset 0 0 0 1px var(--passstep-brand, #195b53); }
+.course-focus-choice:focus-within { outline: 2px solid var(--passstep-brand, #195b53); outline-offset: 2px; }
+.course-focus-choice input { width: 19px; height: 19px; margin: 0; accent-color: var(--passstep-brand, #195b53); flex: none; }
 .course-focus-choice span { display: grid; gap: 3px; }
-.course-focus-choice b { font-size: 1.08rem; color: #172a44; }
-.course-focus-choice small { color: #5c6d82; }
+.course-focus-choice b { font-size: 1.08rem; color: var(--passstep-heading, #153e3b); }
+.course-focus-choice small { color: var(--passstep-muted, #63716d); }
 .course-focus-start { display: block; width: min(100%, 470px); margin: 20px auto 8px; text-align: center; }
 .course-focus-form > .meta-text { text-align: center; }
 .selected-course-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
@@ -19,7 +18,7 @@
 .selected-course-banner p { margin-bottom: 0; }
 .selected-course-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
 .qualification-switch-link { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 10px 16px; text-decoration: none; white-space: nowrap; }
-.course-focus-intro .qualification-switch-link { grid-column: 1 / -1; justify-self: start; }
+.course-focus-intro .qualification-switch-link { justify-self: start; }
 .course-switcher { min-width: 180px; }
 .course-switcher summary { min-height: 44px; padding: 10px 16px; border: 1px solid #cbd8eb; border-radius: 999px; cursor: pointer; font-weight: 700; text-align: center; }
 .course-switcher-options { display: grid; gap: 8px; margin-top: 10px; }
@@ -42,11 +41,10 @@
 .course-chapter-row small { grid-column: 2; color: #64748b; }
 .course-chapter-number { display: inline-grid; grid-row: span 2; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #e8f0ff; color: #1d4ed8; font-weight: 800; }
 @media (max-width: 768px) {
-  .course-focus-intro { grid-template-columns: minmax(0, 1fr) 76px; gap: 8px; }
-  .course-focus-intro img { width: 76px; height: 76px; }
+  .course-focus-intro { gap: 8px; padding-inline: 20px; }
   .course-focus-grid { grid-template-columns: 1fr; }
   .course-focus-form { padding-bottom: 72px; }
-  .course-focus-start { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 12px 28px rgba(22, 67, 143, .22); }
+  .course-focus-start { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 6px 18px rgba(21, 62, 59, .12); }
   .selected-course-banner, .course-chapter-row { align-items: stretch; flex-direction: column; }
   .selected-course-banner { gap: 10px; padding: 16px 18px; margin-bottom: 12px; }
   .selected-course-banner h1 { margin: 4px 0; font-size: 1.38rem; }
