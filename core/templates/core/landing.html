@@ -26,6 +26,37 @@
 {% block content %}
 {% if exam.code == 'realtor' %}{% include 'core/includes/tax_entry_stats.html' %}{% endif %}
 <main class="calm-entry">
+  {% if onboarding_setup and exam %}
+    <a class="calm-back" href="{% if onboarding_setup == 'goal' %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% else %}{% url 'landing' %}{% endif %}">← 이전</a>
+    <div class="onboarding-progress" aria-label="설정 진행 단계">
+      <span class="{% if onboarding_setup == 'range' %}is-current{% else %}is-done{% endif %}">1 시험</span>
+      <span class="{% if onboarding_setup == 'goal' %}is-current{% endif %}">2 과목</span>
+      <span>3 목표</span>
+    </div>
+    {% if onboarding_setup == 'range' %}
+      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · 2/3</p><h1>어떤 과목부터<br>공부할까요?</h1><p>원하는 과목 하나를 먼저 골라요. 다른 과목은 나중에 바꿀 수 있어요.</p></header>
+      <section class="calm-options" aria-label="공부할 과목">
+        {% for item in onboarding_courses %}
+          <a class="calm-option" href="{% url 'landing' %}?setup=goal&amp;exam={{ exam.code|urlencode }}&amp;course={{ item.course|urlencode }}"><span><strong>{{ item.course }}</strong></span><span aria-hidden="true">→</span></a>
+        {% empty %}<p>아직 선택할 수 있는 체험 과목이 없습니다.</p>{% endfor %}
+      </section>
+    {% else %}
+      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · {{ onboarding_course }} · 3/3</p><h1>하루 목표를<br>정해볼까요?</h1><p>목표는 나중에 바꿀 수 있어요. 첫 체험은 짧게 시작합니다.</p></header>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'landing' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="onboarding_save"><input type="hidden" name="subject" value="{{ exam.code }}"><input type="hidden" name="course" value="{{ onboarding_course }}">
+      {% else %}
+        <form method="post" action="{% url 'guest_practice' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="home"><input type="hidden" name="selection" value="{{ exam.code }}|{{ onboarding_course }}"><input type="hidden" name="question_count" value="3">
+      {% endif %}
+        <fieldset class="onboarding-goals"><legend>하루 목표</legend>
+          <label><input type="radio" name="daily_questions" value="5" checked><span><strong>가볍게</strong><small>하루 5문제</small></span></label>
+          <label><input type="radio" name="daily_questions" value="10"><span><strong>꾸준히</strong><small>하루 10문제</small></span></label>
+          <label><input type="radio" name="daily_questions" value="20"><span><strong>집중해서</strong><small>하루 20문제</small></span></label>
+        </fieldset>
+        <input type="hidden" name="daily_minutes" value="10">
+        <button class="calm-primary" type="submit">{% if user.is_authenticated %}목표 저장하고 시작하기{% else %}첫 3문제 시작하기{% endif %}<span aria-hidden="true">→</span></button>
+      </form>
+    {% endif %}
+  {% else %}
   {% if exam %}
     <a class="calm-back" href="{% if show_workbook %}{% url 'landing' %}?exam={{ exam.code|urlencode }}{% else %}{% url 'landing' %}{% endif %}">← {% if show_workbook %}{{ exam.name }}{% else %}자격증 선택{% endif %}</a>
   {% endif %}
@@ -104,13 +135,14 @@
     </header>
     <section class="calm-options" aria-label="자격증 선택">
       {% for subject in subjects %}
-        <a class="calm-option calm-certificate" href="?exam={{ subject.code|urlencode }}">
+        <a class="calm-option calm-certificate" href="?setup=range&amp;exam={{ subject.code|urlencode }}">
           <span><strong>{{ subject.name }}</strong>
           {% if subject.code == 'realtor' %}<small>1차·2차 대비</small>{% elif subject.code == 'logistics' %}<small>전 과목 대비</small>{% endif %}</span>
           <span aria-hidden="true">→</span>
         </a>
       {% endfor %}
     </section>
+    <p class="onboarding-quick-link">먼저 체험하고 싶다면 <a href="?exam=logistics">물류관리사 3문제 바로 풀기</a> 또는 <a href="?exam=realtor">공인중개사 3문제 바로 풀기</a></p>
   {% endif %}
 
   <footer class="calm-footer">
@@ -120,5 +152,6 @@
     <a href="{% url 'privacy_info' %}">개인정보</a>
     {% if exam %}<a href="{% url 'inquiry' %}?request=exam">새 자격시험 제안</a>{% endif %}
   </footer>
+  {% endif %}
 </main>
 {% endblock %}

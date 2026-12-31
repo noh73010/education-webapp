@@ -47,6 +47,40 @@ def landing(request):
             return redirect(reverse("landing") + sample_url + "&result=1#workbook-question")
         return redirect(reverse("landing") + sample_url + "#workbook-question")
 
+    if request.method == "POST" and request.POST.get("action") == "onboarding_save":
+        from core.views.guest_practice import practice_courses
+        from core.services.course_focus import available_courses
+        from core.models import SubjectStudyPlan
+        subject_code = request.POST.get("subject", "").strip()
+        subject = next((item for item in subjects if item.code == subject_code), None)
+        course = request.POST.get("course", "").strip()
+        choices = {row["course"] for row in practice_courses() if row["subject__code"] == subject_code}
+        questions = request.POST.get("daily_questions", "10")
+        minutes = request.POST.get("daily_minutes", "10")
+        if (not subject or course not in choices or not questions.isdigit() or not minutes.isdigit()
+                or not 1 <= int(questions) <= 30 or not 1 <= int(minutes) <= 120):
+            messages.warning(request, "시험과 과목, 공부 목표를 다시 확인해 주세요.")
+            return redirect("landing")
+        if request.user.is_authenticated:
+            available = {row["name"] for row in available_courses(subject)}
+            if course not in available:
+                messages.warning(request, "선택한 과목을 다시 확인해 주세요.")
+                return redirect("landing")
+            CourseFocus.objects.update_or_create(user=request.user, subject=subject,
+                                                  defaults={"course": course, "area_code": ""})
+            SubjectStudyPlan.objects.update_or_create(
+                user=request.user, subject=subject,
+                defaults={"daily_minutes": int(minutes), "daily_questions": int(questions),
+                          "all_courses": False},
+            )
+            set_current_subject(request, subject)
+            return redirect("realtor_home" if subject.code == REALTOR_SUBJECT_CODE else "mission_list")
+        request.session["passstep_onboarding_goal"] = {
+            "subject": subject_code, "course": course, "daily_questions": int(questions),
+            "daily_minutes": int(minutes),
+        }
+        return redirect("guest_practice")
+
     if request.method == "POST":
         subject_code = request.POST.get("subject_code", "").strip()
         subject = next((item for item in subjects if item.code == subject_code), None)
@@ -61,6 +95,9 @@ def landing(request):
     from core.services.guest_focus import focus_sample
 
     exam_code = request.GET.get("exam", "")
+    setup = request.GET.get("setup", "")
+    if setup not in {"range", "goal"}:
+        setup = ""
     workbook = request.GET.get("workbook")
     if workbook in {"realtor", "logistics"}:
         exam_code = workbook
@@ -82,7 +119,15 @@ def landing(request):
         resume_draft = latest_unfinished_work(request.user, exam)
         saved_review = {**review_plan(request.user, exam, limit=3, saved_trial=True), "subject_code": exam.code}
 
+    from core.views.guest_practice import practice_courses
+    onboarding_courses = [row for row in practice_courses() if exam and row["subject__code"] == exam.code]
+    selected_course = request.GET.get("course", "")
+    if selected_course and selected_course not in {row["course"] for row in onboarding_courses}:
+        selected_course = ""
     return render(request, "core/landing.html", {
+        "onboarding_setup": setup,
+        "onboarding_courses": onboarding_courses,
+        "onboarding_course": selected_course,
         "resume_draft": resume_draft,
         "saved_trial_review": saved_review,
         "tax_clinic_status": plan_status(plan_for(request.user)) if exam_code == "realtor" else None,
