@@ -47,7 +47,7 @@ body.guest-page .guest-choice:has(input:checked) .guest-choice-number { backgrou
 body.guest-page .guest-choice-number { background: #f4f6f3; color: var(--fv-muted); border-color: var(--fv-border); }
 body.guest-page .guest-feedback, body.guest-page .guest-confidence { background: #f5f7f3; color: var(--fv-ink); border-color: var(--fv-border); }
 body.guest-page .guest-confidence-button[aria-pressed="true"], body.guest-page .guest-confidence-button:hover { background: var(--fv-tint); color: var(--fv-green); border-color: var(--fv-green); }
-body.guest-page .guest-results { max-width: 1100px; }
+body.guest-page .guest-results { max-width: 960px; }
 body.guest-page .guest-results .guest-heading { border-bottom: 1px solid var(--fv-border); margin-bottom: 24px; }
 body.guest-page .guest-results .section-title { font-size: 18px; margin-bottom: 20px; }
 body.guest-page .guest-result-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; padding: 4px 0 26px; background: transparent; border: 0; }
@@ -58,7 +58,7 @@ body.guest-page .guest-result-stats { margin: 0; gap: 16px; min-width: 220px; }
 body.guest-page .guest-result-stats > div { background: #f4f6f2; border: 0; border-radius: 10px; padding: 12px; }
 body.guest-page .guest-result-stats strong { color: var(--fv-ink); font-size: 25px; }
 body.guest-page .guest-result-stats span { color: var(--fv-muted); font-size: 11px; }
-.guest-result-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 24px; }
+.guest-result-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; gap: 20px; }
 body.guest-page .guest-insight, body.guest-page .guest-followup { grid-column: 1; margin: 0; background: #fff; border: 1px solid var(--fv-border); border-radius: 14px; padding: 22px; min-width: 0; }
 body.guest-page .guest-insight h2, body.guest-page .guest-followup h2 { color: var(--fv-ink); font-size: 22px; }
 .guest-answer-comparison { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; font-size: 13px; }
@@ -131,7 +131,7 @@ body.guest-page .guest-result-hero h1 { margin: 10px 0; font-size: clamp(24px, 3
 body.guest-page .guest-save-note { font-size: 12px; }
 .guest-save-list strong { font-size: 14px; }.guest-save-list small { font-size: 12px; }
 .guest-save-schedule { color: var(--fv-muted); font-size: 12px; line-height: 1.8; }
-.guest-account-benefits { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0; list-style: none; font-size: 12px; }
+.guest-account-benefits { margin: 14px 0 0; color: var(--fv-muted); font-size: 12px; line-height: 1.7; }
 body.guest-page .guest-insight > p:not(.guest-eyebrow), body.auth-page .card > p:not(.guest-eyebrow) { color: var(--fv-muted); }
 body.guest-page .guest-confidence .guest-confidence-help { margin: -4px 0 12px; color: #586c60; font-size: 12px; line-height: 1.6; }
 /* Pressed state is distinct from hover, including sticky touch hover. */
