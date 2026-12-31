@@ -22,6 +22,8 @@ class LandingPageTests(TestCase):
         self.assertContains(response, "자격증 선택")
         self.assertContains(response, "물류관리사")
         self.assertContains(response, "공인중개사")
+        self.assertContains(response, 'aria-label="설정 진행 단계"')
+        self.assertContains(response, 'class="is-current">1 시험</span>')
         self.assertContains(response, 'href="?exam=logistics"')
         self.assertContains(response, 'href="?exam=realtor"')
         self.assertNotContains(response, "컴활 2급")
