@@ -34,14 +34,6 @@
     </div>
   </section>
   {% else %}
-  <section class="card" aria-labelledby="weekly-summary">
-    <h2 id="weekly-summary">최근 7일 한눈에 보기</h2>
-    <div class="metric-grid">
-      <div><span>풀이</span><strong>{{ weekly_changes.recent.total }}회</strong></div>
-      <div><span>정답률</span><strong>{% if weekly_changes.recent.total %}{{ weekly_changes.recent.rate }}%{% else %}—{% endif %}</strong></div>
-      <div><span>시간을 두고 다시 맞힌 문제</span><strong>{{ weekly_changes.delayed_count }}개</strong></div>
-    </div>
-  </section>
   {% include 'core/includes/weekly_changes.html' %}
   <section class="card result-wrong">
     <h2 class="card-title">지금 가장 먼저 복습할 것</h2>

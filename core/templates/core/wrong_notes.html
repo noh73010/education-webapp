@@ -45,21 +45,7 @@
     </summary>
 
     <form method="get" class="filter-form">
-
-        <div class="mb-medium">
-            <label for="wrong-mode">보기</label><br>
-
-            <select id="wrong-mode" name="mode">
-                <option value="open" {% if mode == "open" %}selected{% endif %}>
-                    미해결만
-                </option>
-
-                <option value="recovered" {% if mode == "recovered" %}selected{% endif %}>다시 맞힘</option>
-                <option value="all" {% if mode == "all" %}selected{% endif %}>
-                    전체 (해결 포함)
-                </option>
-            </select>
-        </div>
+        <input type="hidden" name="mode" value="{{ mode }}">
 
         <div class="mb-medium">
             <label for="wrong-days">기간</label><br>
