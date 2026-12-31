@@ -128,14 +128,18 @@
                 {{ item.attempt.created_at|date:"m-d H:i" }}
             </p>
 
-            <p>
-                오답 원인:
-                {% if item.reasons %}
-                    {{ item.reasons|join:", " }}
-                {% else %}
-                    (원인 미기록)
-                {% endif %}
-            </p>
+            {% if item.attempt.is_correct %}
+                <p class="wrong-note-recovered-status">복습 상태: 다시 맞힘</p>
+            {% else %}
+                <p>
+                    오답 원인:
+                    {% if item.reasons %}
+                        {{ item.reasons|join:", " }}
+                    {% else %}
+                        (원인 미기록)
+                    {% endif %}
+                </p>
+            {% endif %}
 
             <div class="result-card-actions">
                 <a href="{% url 'mission_detail' item.attempt.mission.id %}?attempt={{ item.attempt.id }}" class="sub-link">해설 확인</a>

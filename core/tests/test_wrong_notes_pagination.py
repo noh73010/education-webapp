@@ -177,6 +177,10 @@ class WrongNotesPaginationTests(TestCase):
             self.assertEqual({row["attempt"].mission_id for row in response.context["wrong_items"]}, expected)
             self.assertEqual(response.context["wrong_total"], 2)
             self.assertEqual(response.context["recovered"], 1)
+            if mode == "recovered":
+                self.assertContains(response, "복습 상태: 다시 맞힘")
+                self.assertNotContains(response, "오답 원인:")
+                self.assertNotContains(response, "원인 미기록")
 
     def test_retry_stays_in_filtered_wrong_notes_and_counts_results(self):
         attempts = self.create_wrong_attempts(2)
