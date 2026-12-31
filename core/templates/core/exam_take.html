@@ -116,10 +116,14 @@
 
     <div class="exam-navigation-actions">
       <button type="submit" name="action" value="previous" class="sub-button exam-secondary-action" formnovalidate {% if not previous_order %}disabled{% endif %}>이전</button>
-      <button type="submit" name="action" value="skip" class="sub-button exam-secondary-action" formnovalidate>미응답으로 건너뛰기</button>
-      <button type="submit" name="action" value="{% if item.is_marked_for_review %}unmark_review{% else %}mark_review{% endif %}" aria-pressed="{{ item.is_marked_for_review|yesno:'true,false' }}" class="sub-button exam-secondary-action" formnovalidate>
-        {% if item.is_marked_for_review %}★ 다시 보기 해제{% else %}☆ 나중에 다시 보기{% endif %}
-      </button>
+      <details class="exam-question-options"><summary>문제 옵션{% if item.is_marked_for_review %} · 다시 보기 표시됨{% endif %}</summary>
+        <div>
+          <button type="submit" name="action" value="skip" class="sub-button exam-secondary-action" formnovalidate>미응답으로 건너뛰기</button>
+          <button type="submit" name="action" value="{% if item.is_marked_for_review %}unmark_review{% else %}mark_review{% endif %}" aria-pressed="{{ item.is_marked_for_review|yesno:'true,false' }}" class="sub-button exam-secondary-action" formnovalidate>
+            {% if item.is_marked_for_review %}★ 다시 보기 해제{% else %}☆ 나중에 다시 보기{% endif %}
+          </button>
+        </div>
+      </details>
       <button type="submit" name="action" value="next" class="cbt-submit-button">
         {% if next_order %}답안 저장 후 다음{% else %}답안 저장{% endif %}
       </button>

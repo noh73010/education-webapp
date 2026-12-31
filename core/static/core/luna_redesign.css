@@ -321,6 +321,11 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-instructions p { margin:8px 0 2px; color:var(--passstep-muted); font-size:.9rem; line-height:1.6; }
 .exam-navigation-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:18px; }
 .exam-navigation-actions .exam-secondary-action { min-height:46px; border:1px solid var(--passstep-line); background:#fff; color:var(--passstep-ink); }
+.exam-question-options { grid-column:1 / -1; border:1px solid var(--passstep-line); border-radius:12px; background:#f8faf8; }
+.exam-question-options summary { display:flex; align-items:center; min-height:46px; padding:0 14px; color:var(--passstep-ink); font-size:.9rem; font-weight:650; cursor:pointer; }
+.exam-question-options[open] summary { border-bottom:1px solid var(--passstep-line); }
+.exam-question-options > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:10px; }
+.exam-question-options .exam-secondary-action { min-width:0; white-space:normal; }
 .exam-navigation-actions .cbt-submit-button, .exam-navigation-actions .exam-final-submit-trigger { grid-column:1 / -1; min-height:54px; }
 .exam-navigation-actions .exam-final-submit-trigger { border:1px solid #c7d4cd; background:#fff; color:var(--passstep-heading); box-shadow:none; }
 .exam-navigation-actions .exam-final-submit-trigger:hover { background:#f2f6f3; }
