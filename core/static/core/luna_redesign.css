@@ -215,6 +215,23 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .training-result-details .answer-box, .diagnostic-question-result .answer-box { border-color:var(--passstep-line); border-radius:12px; }
 .training-result-actions .main-button { min-height:52px; }
 .learning-type-training-result-page .clean-list li { padding:12px 0; border-bottom:1px solid var(--passstep-line); }
+.wrong-retry-result-page { width:min(100% - 32px,900px); margin:22px auto calc(100px + env(safe-area-inset-bottom,0px)); }
+.wrong-retry-result-page > .card { margin:0 0 14px; border:1px solid var(--passstep-line); border-radius:16px; box-shadow:none; }
+.wrong-retry-summary { padding:clamp(20px,4vw,28px); background:#f1f6f2; }
+.wrong-retry-summary h1, .wrong-retry-next h2 { color:var(--passstep-heading); }
+.wrong-retry-summary .info-box { margin-top:16px; border:1px solid #d8e5dc; border-radius:14px; background:#fff; color:var(--passstep-ink); line-height:1.8; }
+.wrong-retry-details { padding:18px 22px; }
+.wrong-retry-details .retry-result-item { display:grid; gap:7px; padding:14px 0; border-bottom:1px solid var(--passstep-line); }
+.wrong-retry-details .retry-result-item:last-child { border-bottom:0; }
+.wrong-retry-details .retry-result-item .pre-line { margin:0; color:var(--passstep-ink); line-height:1.65; }
+.wrong-retry-details .retry-result-item .text-success, .wrong-retry-details .retry-result-item .text-danger { font-weight:650; }
+.wrong-retry-next { padding:20px 22px; background:#f7f8f5; }
+.wrong-retry-next .main-button, .wrong-retry-actions > p:first-child .main-button { width:100%; min-height:52px; }
+.wrong-retry-original { padding:16px 20px; }
+.wrong-retry-original summary { min-height:44px; color:var(--passstep-heading); font-weight:650; }
+.wrong-retry-original .info-box { margin-top:14px; border-color:var(--passstep-line); background:#f7f9f7; color:var(--passstep-ink); }
+.wrong-retry-actions > p { margin-block:8px; }
+.wrong-retry-actions .sub-link { color:var(--passstep-brand); }
 body[data-view="wrong_notes"] > .card, body[data-view="stats"] > .card {
   width: min(100% - 32px, 900px);
   margin: 22px auto;
@@ -318,6 +335,10 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .diagnostic-result-page, .training-result-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding:16px 16px 0; }
   .diagnostic-result-summary, .training-result-summary { padding:20px 16px; }
   .diagnostic-question-result { padding:16px; }
+  .wrong-retry-result-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding:16px 16px 0; }
+  .wrong-retry-summary { padding:20px 16px; }
+  .wrong-retry-details, .wrong-retry-next { padding:16px; }
+  .wrong-retry-original { padding:14px 16px; }
 }
 .learning-hub-choices { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0 22px; }
 .learning-hub-choices a { position:relative; display:flex; flex-direction:column; gap:5px; min-height:100px; padding:16px; border:1px solid var(--passstep-line); border-radius:15px; background:var(--passstep-surface); color:var(--passstep-ink); text-decoration:none; }

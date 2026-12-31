@@ -6,7 +6,8 @@
 
 {% block content %}
 
-<section class="card">
+<main class="wrong-retry-result-page">
+<section class="card wrong-retry-summary">
   <h1 class="section-title">오답 복습 완료</h1>
 
   <p>
@@ -20,7 +21,7 @@
   </div>
 </section>
 
-<section class="card">
+<section class="card wrong-retry-details">
   <h2 class="card-title">오답 복습 결과</h2>
 
   <ul class="clean-list">
@@ -42,7 +43,7 @@
   </ul>
 </section>
 
-<section class="card result-wrong">
+<section class="card wrong-retry-next">
   <h2 class="card-title">다음 학습</h2>
 
   {% if theory_context.chapter.remaining_count %}
@@ -72,9 +73,7 @@
   {% endif %}
 </section>
 
-<section class="card">
-  <h2 class="card-title">원래 세트 결과</h2>
-
+<details class="card wrong-retry-original"><summary>원래 세트 결과와 복습 기록</summary>
   <div class="info-box">
     원래 세트 점수: <b>{{ original_session.score }}점</b> /
     정답 {{ original_session.correct_count }} /
@@ -85,14 +84,14 @@
     오답 복습은 일반 풀이 기록에 저장됩니다.<br>
     같은 유형을 다시 틀리면 약점 복습에 계속 반영됩니다.
   </p>
-</section>
+</details>
 
-<section class="card">
+<section class="card wrong-retry-actions">
   <p>
     {% if theory_context %}
-      <a href="{% url 'chapter_practice_start' theory_context.chapter.slug %}?mode=all" class="main-button">챕터 전체 문제 풀기</a>
+      <a href="{% url 'chapter_practice_start' theory_context.chapter.slug %}?mode=all" class="{% if theory_context.chapter.remaining_count or theory_context.next_chapter or next_set %}sub-button{% else %}main-button{% endif %}">챕터 전체 문제 풀기</a>
     {% else %}
-      <a href="{% url 'problem_set_start' original_session.problem_set.id %}" class="main-button">이 세트 전체 다시 풀기</a>
+      <a href="{% url 'problem_set_start' original_session.problem_set.id %}" class="{% if theory_context.chapter.remaining_count or theory_context.next_chapter or next_set %}sub-button{% else %}main-button{% endif %}">이 세트 전체 다시 풀기</a>
     {% endif %}
   </p>
 
@@ -107,4 +106,5 @@
   </p>
 </section>
 
+</main>
 {% endblock %}
