@@ -125,6 +125,28 @@ class RealtorLearningTests(TestCase):
         self.assertNotContains(page, "오늘 추천 1문제 시작")
         self.assertNotContains(page, "오늘의 복습")
 
+    def test_realtor_home_does_not_resume_queue_from_another_selected_area(self):
+        mission = Mission.objects.create(
+            subject=self.realtor, external_id="RE-RESUME-OTHER-AREA", title="다른 영역 문제",
+            course=REALTOR_COURSES[4], chapter_code="RE06-01", chapter_name="조세총론",
+            prompt="질문", question_type="choice_one", answer_schema="1|A\n2|B\n3|C\n4|D\n5|E",
+            correct_answer="1",
+        )
+        self.client.post(reverse("realtor_choose_course"), {"area_code": "RE01"})
+        session = self.client.session
+        session["review_mission_ids"] = [mission.pk]
+        session["review_current_index"] = 0
+        session["daily_review_state"] = {"subject_id": self.realtor.pk, "mission_ids": [mission.pk]}
+        session.save()
+
+        page = self.client.get(reverse("realtor_home"))
+        self.assertIsNone(page.context["daily_resume"])
+        self.assertNotContains(page, "이어서 공부하기 · 1/1")
+
+        self.client.post(reverse("realtor_choose_course"), {"area_code": "RE06"})
+        page = self.client.get(reverse("realtor_home"))
+        self.assertEqual(page.context["daily_resume"]["mission_id"], mission.pk)
+
     def test_public_records_stay_combined_but_learning_is_separate(self):
         public = Mission.objects.create(
             subject=self.realtor, external_id="RE-PUBLIC", title="공시법 문제",

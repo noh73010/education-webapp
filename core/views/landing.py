@@ -272,9 +272,16 @@ def realtor_home(request):
     )
     selected_group = next((group for group in chapter_groups if group["area_code"] == selected_area_code), None)
     first_visit = not selected_area and not recent_any_attempt and not pending_work
+    daily_resume = resumable_daily_question(request, subject)
+    if daily_resume and selected_area and not Mission.objects.filter(
+        pk=daily_resume["mission_id"], chapter_code__startswith=selected_area["code"] + "-",
+    ).exists():
+        # A queue from a different selected area must not look like today's
+        # next action after the learner changes subjects on the home screen.
+        daily_resume = None
     return render(request, "core/realtor_home.html", {
         "current_subject": subject,
-        "daily_resume": resumable_daily_question(request, subject),
+        "daily_resume": daily_resume,
         "today_review": review_plan(request.user, subject),
         "tax_clinic_status": plan_status(plan_for(request.user)),
         "saved_trial_review": review_plan(request.user, subject, limit=3, saved_trial=True),
