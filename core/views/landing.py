@@ -93,6 +93,12 @@ def landing(request):
                     user=request.user, subject=subject,
                     defaults={"daily_minutes": minutes, "daily_questions": questions, "all_courses": False},
                 )
+                if subject.code == REALTOR_SUBJECT_CODE and stage in {
+                    RealtorStudyPath.FIRST, RealtorStudyPath.SECOND, RealtorStudyPath.BOTH,
+                }:
+                    RealtorStudyPath.objects.update_or_create(
+                        user=request.user, defaults={"path": stage},
+                    )
             set_current_subject(request, subject)
             return redirect("realtor_home" if subject.code == REALTOR_SUBJECT_CODE else "mission_list")
         request.session["passstep_onboarding_goal"] = {
@@ -249,7 +255,8 @@ def realtor_home(request):
     set_current_subject(request, subject)
     preference = RealtorStudyPath.objects.filter(user=request.user).first()
     path = preference.path if preference else ""
-    filter_stage = request.GET.get("stage", "all")
+    default_stage = path if path in {RealtorStudyPath.FIRST, RealtorStudyPath.SECOND} else "all"
+    filter_stage = request.GET.get("stage", default_stage)
     if filter_stage not in {"all", "first", "second"}:
         filter_stage = "all"
     eligible = Mission.objects.filter(subject=subject, is_usable_for_set=True).exclude(

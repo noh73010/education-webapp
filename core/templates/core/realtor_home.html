@@ -57,7 +57,7 @@
   {% endif %}
 
     <nav class="realtor-stage-filters" aria-label="과목 보기 범위">
-      <a href="{% url 'realtor_home' %}" {% if filter_stage == 'all' %}aria-current="page"{% endif %}>전체</a>
+      <a href="{% url 'realtor_home' %}?stage=all" {% if filter_stage == 'all' %}aria-current="page"{% endif %}>전체</a>
       <a href="{% url 'realtor_home' %}?stage=first" {% if filter_stage == 'first' %}aria-current="page"{% endif %}>1차 과목만 보기</a>
       <a href="{% url 'realtor_home' %}?stage=second" {% if filter_stage == 'second' %}aria-current="page"{% endif %}>2차 과목만 보기</a>
     </nav>

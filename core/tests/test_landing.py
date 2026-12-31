@@ -3,8 +3,8 @@ from django.contrib.staticfiles import finders
 from django.test import TestCase
 from django.urls import reverse
 
-from core.models import CourseFocus, Mission, Subject, SubjectStudyPlan
-from core.services.realtor_curriculum import REALTOR_COURSES
+from core.models import CourseFocus, Mission, RealtorStudyPath, Subject, SubjectStudyPlan
+from core.services.realtor_curriculum import REALTOR_COURSES, REALTOR_LEARNING_AREAS
 
 from core.services.subjects import (
     CURRENT_SUBJECT_SESSION_KEY,
@@ -163,6 +163,18 @@ class LandingPageTests(TestCase):
         self.assertContains(second, "부동산공시법")
         self.assertContains(second, "부동산세법")
         self.assertNotContains(second, "부동산학개론")
+
+        second_course = next(area["title"] for area in REALTOR_LEARNING_AREAS if area["stage"] == "second")
+        self.client.post(url, {
+            "action": "onboarding_save", "subject": "realtor", "course": second_course,
+            "stage": "second", "daily_minutes": "20", "daily_questions": "10",
+        })
+        self.assertEqual(RealtorStudyPath.objects.get(user=user).path, RealtorStudyPath.SECOND)
+        home = self.client.get(reverse("realtor_home"))
+        self.assertEqual(home.context["filter_stage"], "second")
+        self.assertEqual({area["stage"] for area in home.context["areas"]}, {"second"})
+        all_courses = self.client.get(reverse("realtor_home"), {"stage": "all"})
+        self.assertEqual(all_courses.context["filter_stage"], "all")
 
     def test_logistics_workbook_grades_on_submit_without_starting_a_five_question_run(self):
         url = reverse("landing")
