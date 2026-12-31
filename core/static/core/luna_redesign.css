@@ -511,6 +511,29 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 .public-law-example-page h1, .public-law-example-page h2 { color: var(--passstep-heading); }
 .public-law-example-page details { padding: 14px 16px; border: 1px solid var(--passstep-line); border-radius: 12px; background: #f5f8f5; }
 .public-law-example-page details summary { min-height: 44px; color: var(--passstep-heading); font-weight: 700; }
+.public-study-examples { width: min(100% - 32px, 800px); margin: 24px auto calc(100px + env(safe-area-inset-bottom,0px)); }
+.public-study-examples > :is(header,article) { border: 1px solid var(--passstep-line); border-radius: 18px; box-shadow: none; }
+.public-study-examples h1 { color: var(--passstep-heading); font-size: clamp(27px,4vw,36px); line-height: 1.35; }
+.public-study-examples h2, .public-study-examples h3 { color: var(--passstep-heading); }
+.public-study-examples > article { scroll-margin-top: 20px; }
+.study-examples-intro > p:first-of-type { max-width: 66ch; color: var(--passstep-muted); }
+.study-examples-intro > p:has(.main-button) { margin: 20px 0 12px; }
+.study-examples-index { margin-top: 20px; border-top: 1px solid var(--passstep-line); }
+.study-examples-index summary { min-height: 48px; padding: 12px 0; color: var(--passstep-heading); font-weight: 700; cursor: pointer; }
+.study-examples-index nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 24px; padding: 6px 0 12px; }
+.study-examples-index nav h2 { margin: 8px 0 0; font-size: 16px; }
+.study-examples-index nav ul { margin: 0; padding-left: 20px; }
+.study-examples-index nav li { padding: 4px 0; }
+.study-examples-index a { text-underline-offset: 3px; }
+.corrections-page h1, .corrections-page h2 { word-break: keep-all; overflow-wrap: anywhere; }
+.corrections-page h1 { font-size: clamp(26px,4vw,36px); line-height: 1.4; }
+.corrections-page h2 { margin-bottom: 12px; font-size: 21px; }
+.correction-location { color: var(--passstep-muted); font-size: 14px; }
+.correction-impact { padding: 12px 16px; border-radius: 10px; background: var(--passstep-selected); }
+.correction-impact.is-changed { background: #f8f0df; color: #684f20; }
+.correction-details { margin: 20px 0; }
+.correction-details summary { min-height: 44px; color: var(--passstep-heading); font-weight: 650; cursor: pointer; }
+.correction-details p { font-size: 14px; line-height: 1.8; }
 @media(max-width:680px) {
   body[data-stage="member"] .top-nav .mobile-menu-toggle,
   body[data-stage="member"] .top-nav .nav-links { display: none; }
@@ -524,5 +547,8 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   .service-info-page .service-section { padding: 40px 0; }
   .public-law-example-page { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom,0px)); }
   .public-law-example-page > article { border-radius: 0; border-inline: 0; }
+  .public-study-examples { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom,0px)); }
+  .public-study-examples > :is(header,article) { border-radius: 0; border-inline: 0; }
+  .study-examples-index nav { grid-template-columns: minmax(0,1fr); gap: 4px; }
   .home-insight-stack { padding-inline:14px; }
 }
