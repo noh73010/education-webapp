@@ -361,6 +361,9 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .learning-hub-choices a span { color:var(--passstep-muted); font-size:.88rem; padding-right:12px; }
 .learning-hub-choices a b { position:absolute; right:14px; bottom:13px; color:var(--passstep-brand); }
 .learning-hub-choices a:hover { border-color:var(--passstep-brand); background:var(--passstep-selected); }
+.learning-hub-alternatives { margin: 0 0 18px; padding: 0 16px; border-color: var(--passstep-line); border-radius: 14px; box-shadow: none; }
+.learning-hub-alternatives summary { min-height: 52px; display: flex; align-items: center; color: var(--passstep-heading); font-weight: 700; cursor: pointer; }
+.learning-hub-alternatives .learning-hub-choices { margin: 0 0 16px; }
 @media(max-width:480px){.learning-hub-choices{grid-template-columns:1fr}.learning-hub-choices a{min-height:72px;padding:13px 15px}.learning-hub-choices a span{padding-right:28px}}
 .review-page, .insights-page, .review-result-page {
   width: min(100% - 32px, 900px);
