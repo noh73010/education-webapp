@@ -1,6 +1,6 @@
 <section class="workbook-home" aria-labelledby="workbook-title">
   <nav aria-label="연습할 시험" class="workbook-tabs">
-    <a href="{% url 'landing' %}" {% if not logistics_workbook %}aria-current="page"{% endif %}>공인중개사</a>
+    <a href="{% url 'landing' %}?workbook=realtor" {% if not logistics_workbook %}aria-current="page"{% endif %}>공인중개사</a>
     <a href="?workbook=logistics" {% if logistics_workbook %}aria-current="page"{% endif %}>물류관리사</a>
   </nav>
   <div class="workbook-spread">

@@ -16,18 +16,17 @@ class LandingPageTests(TestCase):
         response = self.client.get(reverse("landing"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "재산세 400만 원의 분납 한도와 기간은?")
+        self.assertNotContains(response, "재산세 400만 원의 분납 한도와 기간은?")
         self.assertNotContains(response, "core/illustrations/learning-journey.png")
         self.assertContains(response, f'href="{reverse("guest_practice")}"')
         self.assertContains(response, "자격증 선택")
         self.assertContains(response, "물류관리사")
         self.assertContains(response, "공인중개사")
-        self.assertContains(response, "subject-card--logistics")
-        self.assertContains(response, "subject-card--realtor")
+        self.assertContains(response, 'href="?exam=logistics"')
+        self.assertContains(response, 'href="?exam=realtor"')
         self.assertNotContains(response, "컴활 2급")
-        self.assertContains(response, "학습 시작")
-        html = response.content.decode()
-        self.assertLess(html.index('class="subject-selection"'), html.index('class="landing-footer"'))
+        self.assertNotContains(response, 'name="question_count"')
+        self.assertNotContains(response, "추천 3문제 풀기")
         self.assertContains(response, reverse("signup"))
         self.assertContains(response, reverse("login"))
 
@@ -112,7 +111,7 @@ class LandingPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "물류관리사")
         self.assertContains(response, LOGISTICS_SUBJECT_CODE)
-        self.assertContains(response, reverse("select_subject", args=[LOGISTICS_SUBJECT_CODE]))
+        self.assertContains(response, 'href="?exam=logistics"')
 
     def test_new_active_certificate_is_listed_without_changing_logistics(self):
         from core.models import Subject

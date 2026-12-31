@@ -86,7 +86,7 @@
         <form method="post">{% csrf_token %}<input type="hidden" name="run_id" value="{{ run_id }}"><input type="hidden" name="step" value="{{ step }}"><button class="main-button" name="action" value="next">{% if early_bonus.graded %}다음 문제{% else %}비교 문제는 나중에 풀고 다음으로{% endif %}</button></form>
       {% endif %}
     {% else %}
-      <h1 class="section-title">{% if campaign_subject_name %}{{ campaign_subject_name }} {% endif %}과목별 무료 5문제</h1>
+      <h1 class="section-title">{% if chosen_exam %}공부할 과목을 골라주세요{% else %}{% if campaign_subject_name %}{{ campaign_subject_name }} {% endif %}과목별 무료 5문제{% endif %}</h1>
       <p class="guest-intro">{% if preferred %}추천 과목으로 바로 시작하거나 아래에서 다른 과목을 고르세요.{% else %}과목을 고르면 가입 없이 풀고 첫 답부터 해설을 볼 수 있어요.{% endif %}</p>
       {% if recovery_topic %}<p><a class="sub-button" href="{% url 'study_topic' recovery_topic %}">같은 주제로 다시 시작</a></p>{% endif %}
       {% if resume %}
@@ -110,12 +110,21 @@
           {% include 'core/includes/trial_experience.html' with default_practiced=preferred_concept %}</details>
         </form>
       {% endif %}
-      <p class="guest-course-caption">{% if preferred %}다른 과목으로 시작하기{% else %}과목별 무료 5문제{% endif %}</p>
+      {% if not chosen_exam %}<p class="guest-course-caption">{% if preferred %}다른 과목으로 시작하기{% else %}과목별 무료 5문제{% endif %}</p>{% endif %}
       <form method="post" action="{% url 'guest_practice' %}" class="guest-course-chooser">{% csrf_token %}
       <input type="hidden" name="action" value="start">
       {% if promotion_entry_token %}<input type="hidden" name="promotion_entry" value="{{ promotion_entry_token }}">{% endif %}
       {% include 'core/includes/guest_replace_notice.html' with resume_source='chooser' %}
-      {% include 'core/includes/trial_experience.html' %}
+      {% if chosen_exam %}
+      <input type="hidden" name="entry_source" value="exam">
+      <input type="hidden" name="experience" value="practiced">
+      <fieldset class="passstep-counts">
+        <legend>몇 문제 풀까요?</legend>
+        <label><input type="radio" name="question_count" value="1"><span>1문제</span></label>
+        <label><input type="radio" name="question_count" value="3" checked><span>3문제</span></label>
+        <label><input type="radio" name="question_count" value="5"><span>5문제</span></label>
+      </fieldset>
+      {% else %}{% include 'core/includes/trial_experience.html' %}{% endif %}
       {% regroup courses by subject__name as subjects %}
       {% for subject in subjects %}
         <section class="guest-course-group guest-course-group--{{ subject.list.0.subject__code }}">
@@ -130,6 +139,7 @@
         <p>아직 준비된 맛보기 문제가 없습니다.</p>
       {% endfor %}
       </form>
+      {% if chosen_exam %}<p><a href="{% url 'landing' %}?exam={{ chosen_exam|urlencode }}">← 자격증 학습 메뉴</a></p>{% endif %}
       {% if campaign_subject_name %}<p><a href="{% url 'guest_practice' %}?choose=1">다른 자격증도 보기</a></p>{% endif %}
       <p class="guest-rotation-note">문제는 한국시간 자정에 바뀌어요. 준비된 문제가 5개뿐인 과목은 같은 문제가 나옵니다.</p>
     {% endif %}

@@ -4,7 +4,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 from core.models import Attempt, Mission, Subject, UserEvent
-from core.services.guest_focus import FOCUS, TITLE, identity, trial_funnel
+from core.services.guest_focus import FOCUS, identity, trial_funnel
 
 
 class GuestFocusTests(TestCase):
@@ -43,8 +43,8 @@ class GuestFocusTests(TestCase):
             self.post("next", step=step)
 
     def test_curated_entry_and_no_preview_answer_leak(self):
-        page = self.client.get(reverse("landing"))
-        self.assertContains(page, TITLE)
+        page = self.client.get(reverse("landing"), {"exam": "realtor"})
+        self.assertContains(page, "추천 3문제 풀기")
         self.assertNotContains(page, "비공개 해설")
         self.post("start", subject="realtor", entry_mode="focus")
         state = self.client.session["guest_practice"]

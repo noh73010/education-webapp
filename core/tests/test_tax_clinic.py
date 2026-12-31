@@ -64,7 +64,7 @@ class TaxClinicTests(TestCase):
         self.assertEqual(saved.metadata["review_case"], 1)
         self.assertEqual(self.client.post(review, {"plan": saved.pk, "answer": 3}).status_code, 400)
         UserEvent.objects.filter(pk=saved.pk).update(created_at=timezone.now() - timedelta(days=1))
-        self.assertContains(self.client.get(reverse("landing")), "저장한 분납 문제 다시 풀기")
+        self.assertContains(self.client.get(reverse("landing"), {"exam": "realtor"}), "저장한 분납 문제 다시 풀기")
         self.assertContains(self.client.get(review), "종합부동산세 400만 원")
         self.client.post(review, {"plan": saved.pk, "answer": 3})
         self.assertNotContains(self.client.get(review + "?check=transfer"), "470만 원")

@@ -182,7 +182,7 @@ class FirstVisitSequenceTests(TestCase):
         session = self.client.session
         session['current_subject_code'] = 'logistics'
         session.save()
-        self.assertContains(self.client.get(reverse('landing')), '저장한 1문제 복습 시작')
+        self.assertContains(self.client.get(reverse('landing'), {'exam': 'realtor'}), '저장한 1문제 복습 시작')
         self.assertRedirects(self.client.post(reverse('daily_review_start'), {'scope': 'saved-trial', 'subject': 'realtor'}),
                              reverse('mission_detail', args=[attempt.mission_id]), fetch_redirect_response=False)
         self.assertEqual(self.client.session['current_subject_code'], 'realtor')
@@ -228,7 +228,7 @@ class FirstVisitSequenceTests(TestCase):
         self.start(topic='tax-installments')
         run = self.client.session['guest_practice']['id']
         practice = reverse('guest_practice')
-        landing = reverse('landing')
+        landing = reverse('landing') + '?exam=realtor'
         topic = reverse('study_topic', args=['tax-installments'])
         self.assertContains(self.client.get(landing), '답안 제출 전')
         for _ in range(2):

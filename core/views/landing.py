@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
@@ -21,6 +22,13 @@ from core.services.content_sources import logistics_source_notices, realtor_sour
 from core.services.exam_dates import exam_countdown
 from core.services import tax_clinic
 from core.services.tax_clinic import plan_for, plan_status
+
+
+def latest_unfinished_work(user, subject):
+    return MissionWork.objects.filter(
+        user=user, mission__subject=subject, mission__source_enabled=True,
+        mission__is_usable_for_set=True, attempt__isnull=True,
+    ).exclude(mission__review_status=Mission.REVIEW_CONFIRMED_ERROR).order_by("-updated_at").first()
 
 
 def landing(request):
@@ -50,48 +58,46 @@ def landing(request):
         messages.warning(request, "선택할 수 있는 과목을 다시 확인해 주세요.")
 
     from core.views.guest_practice import sample_questions, eligible, guest_resume, playable_guest_question
-    from core.services.guest_focus import focus_sample, TITLE
-    trials = []
-    for subject in subjects:
-        if subject.code not in ("realtor", "logistics"):
-            continue
-        focused = focus_sample(eligible().filter(subject=subject), playable_guest_question) if subject.code == "realtor" else []
-        sample = focused or sample_questions(subject.code)
-        if sample:
-            trials.append({"subject": subject, "label": TITLE if focused else sample[0].course, "mission": sample[0]})
+    from core.services.guest_focus import focus_sample
+
+    exam_code = request.GET.get("exam", "")
+    workbook = request.GET.get("workbook")
+    if workbook in {"realtor", "logistics"}:
+        exam_code = workbook
+    exam = next((item for item in subjects if item.code == exam_code), None)
+    if exam_code and exam is None:
+        raise Http404("선택할 수 없는 자격시험입니다.")
+
+    resume = guest_resume(request)
+    sample = []
+    if exam and not workbook and exam.code in {"realtor", "logistics"}:
+        if exam.code == "realtor":
+            sample = focus_sample(eligible().filter(subject=exam), playable_guest_question)
+        sample = sample or sample_questions(exam.code)
+
     resume_draft = None
-    return_review = None
     saved_review = None
-    if request.user.is_authenticated:
+    if request.user.is_authenticated and exam:
         from core.services.daily_review import review_plan
-        active = next((s for s in subjects if s.code == request.session.get(CURRENT_SUBJECT_SESSION_KEY)), None)
-        if active:
-            resume_draft = MissionWork.objects.filter(user=request.user, mission__subject=active,
-                mission__source_enabled=True, mission__is_usable_for_set=True, attempt__isnull=True).select_related("mission").order_by("-updated_at").first()
-            if not resume_draft:
-                return_review = next(iter(review_plan(request.user, active, limit=1)["attempts"]), None)
-        for subject in subjects:
-            if subject.code not in ("realtor", "logistics"):
-                continue
-            plan = review_plan(request.user, subject, limit=3, saved_trial=True)
-            if plan["size"]:
-                saved_review = {**plan, "subject_code": subject.code}
-                break
+        resume_draft = latest_unfinished_work(request.user, exam)
+        saved_review = {**review_plan(request.user, exam, limit=3, saved_trial=True), "subject_code": exam.code}
+
     return render(request, "core/landing.html", {
-        "resume_draft": resume_draft, "return_review": return_review,
+        "resume_draft": resume_draft,
         "saved_trial_review": saved_review,
+        "tax_clinic_status": plan_status(plan_for(request.user)) if exam_code == "realtor" else None,
+        "exam": exam,
+        "can_try": bool(sample),
         "clinic_run": request.session.get(tax_clinic.SESSION_KEY),
         "clinic_question": tax_clinic.question(0),
-        "logistics_workbook": request.GET.get("workbook") == "logistics",
+        "show_workbook": workbook in {"realtor", "logistics"},
+        "logistics_workbook": workbook == "logistics",
         "logistics_followup": followup,
         "logistics_choices": logistics_choices,
         "logistics_correct": logistics_choices[1],
         "logistics_answer": request.session.get(answer_key) if request.GET.get("result") == "1" else None,
-        "tax_clinic_status": plan_status(plan_for(request.user)),
-        "trials": trials,
         "subjects": subjects,
-        "resume": guest_resume(request),
-        "selected_subject_code": request.session.get(CURRENT_SUBJECT_SESSION_KEY, ""),
+        "resume": resume,
         "canonical_url": request.build_absolute_uri(reverse("landing")),
     })
 
@@ -132,6 +138,10 @@ def select_subject(request, subject_code):
         return redirect("landing")
 
     set_current_subject(request, subject)
+    if request.method == "POST" and request.user.is_authenticated and request.POST.get("action") == "resume":
+        work = latest_unfinished_work(request.user, subject)
+        if work:
+            return redirect("mission_detail", mission_id=work.mission_id)
     return redirect("realtor_home" if subject.code == REALTOR_SUBJECT_CODE else "mission_list")
 
 

@@ -63,7 +63,7 @@ class PublicSearchTests(TestCase):
                 descriptions.update(parsed.descriptions)
         self.assertEqual(len(descriptions), len(urls))
         for name, targets in (
-            ("landing", [examples, civil, tax, reverse("reorder_point"), reverse("land_zones")]),
+            ("landing", [examples, "?exam=realtor", "?exam=logistics"]),
             ("study_examples", [civil, tax, reverse("reorder_point"), reverse("land_zones")]),
             ("building_ratios", [reverse("land_zones")]),
             ("content_sources", [reverse("content_corrections")]),
@@ -175,4 +175,4 @@ class PublicSearchTests(TestCase):
         self.assertContains(response, "<summary>정답과 풀이</summary>", count=3)
         self.assertContains(response, '?lesson=realtor-intro')
         self.assertContains(response, '?lesson=building-ratios')
-        self.assertContains(self.client.get(reverse("landing")), reverse("realtor_study_kit"))
+        self.assertContains(self.client.get(reverse("landing"), {"exam": "realtor"}), reverse("realtor_study_kit"))

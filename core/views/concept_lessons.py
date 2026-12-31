@@ -9,6 +9,9 @@ from core.services.concept_lessons import BY_SLUG, DRILLS, LESSONS, PRACTICE_TAR
 
 def library(request):
     query = request.GET.get("q", "").strip()[:160]
+    exam = request.GET.get("exam", "")
+    subject = {"realtor": "공인중개사", "logistics": "물류관리사"}.get(exam)
+    lessons = find_lessons(query)
     readings = []
     if request.user.is_authenticated:
         readings = [(BY_SLUG[r.slug], r) for r in ConceptReading.objects.filter(user=request.user)
@@ -16,8 +19,10 @@ def library(request):
     recent = ([lesson for lesson, _ in readings] if request.user.is_authenticated else
               [BY_SLUG[key] for key in request.session.get("recent_concept_lessons", []) if key in BY_SLUG])
     return render(request, "core/concept_library.html", {
-        "lessons": find_lessons(query), "query": query, "recent": recent,
-        "saved_cards": [(lesson, r) for lesson, r in readings if r.saved],
+        "lessons": [lesson for lesson in lessons if not subject or lesson.subject == subject],
+        "query": query, "exam": exam if subject else "", "subject_name": subject,
+        "recent": [lesson for lesson in recent if not subject or lesson.subject == subject],
+        "saved_cards": [(lesson, r) for lesson, r in readings if r.saved and (not subject or lesson.subject == subject)],
     })
 
 

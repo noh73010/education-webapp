@@ -68,11 +68,11 @@ class GuestPracticeTests(TestCase):
                     correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five",
                     explanation="Preview explanation",
                 )
-        landing = self.client.get(reverse("landing"))
-        self.assertContains(landing, "Preview 부동산학개론")
+        landing = self.client.get(reverse("landing"), {"exam": "realtor"})
+        self.assertNotContains(landing, "Preview 부동산학개론")
         self.assertContains(landing, 'name="subject" value="realtor"')
-        self.assertContains(landing, "무료로 풀기")
-        self.assertContains(landing, 'name="question_count" value="5" checked')
+        self.assertContains(landing, "추천 3문제 풀기")
+        self.assertContains(landing, 'name="question_count" value="3"')
         self.client.post(reverse("guest_practice"), {"action": "start", "subject": "realtor"})
         state = self.client.session["guest_practice"]
         self.assertEqual(len(state["questions"]), 5)
@@ -94,7 +94,7 @@ class GuestPracticeTests(TestCase):
                 self.client.logout()
                 self.client.post(url, {"action": "start", "subject": subject.code,
                                       "entry_source": "home", "question_count": str(size), "experience": "practiced"})
-                self.assertContains(self.client.get(reverse("landing")), f"{size}문제 중 1번")
+                self.assertContains(self.client.get(reverse("landing"), {"exam": "realtor"}), f"{size}문제 중 1번")
                 for step in range(size):
                     self.assertContains(self.client.get(url), f"{step + 1} / {size}")
                     self.guest_post(url, {"action": "answer", "step": step, "answer": "2"})

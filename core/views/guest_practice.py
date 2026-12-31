@@ -186,7 +186,7 @@ def guest_resume(request, *, state=None, missions=None):
     total = len(state["questions"])
     mission = missions[state["questions"][min(step, total - 1)][0]]
     return {"id": state["id"], "topic": state.get("topic"), "subject": mission.subject.name,
-            "label": state.get("practice_label") or mission.course, "number": min(step + 1, total),
+            "subject_code": mission.subject.code, "label": state.get("practice_label") or mission.course, "number": min(step + 1, total),
             "size": total, "finished": step == total, "graded": len(state["answers"]) > step}
 
 
@@ -303,7 +303,7 @@ def guest_practice(request):
         if experience not in ("beginner", "practiced", "legacy"):
             experience = "legacy"
         entry_source = request.POST.get('entry_source', 'direct')
-        if entry_source not in ('home', 'topic', 'naver', 'share'):
+        if entry_source not in ('home', 'exam', 'topic', 'naver', 'share'):
             entry_source = 'direct'
         subject = request.POST.get("subject")
         course = request.POST.get("course", "")
@@ -334,7 +334,7 @@ def guest_practice(request):
         selected = [[mission.pk, mission.content_version] for mission in sample]
         if len(selected) == SIZE:
             short_count = {"1": 1, "3": 3}.get(request.POST.get("question_count"))
-            short_run = bool(short_count and entry_source == "home" and not (topic or source or concept_start))
+            short_run = bool(short_count and entry_source in {"home", "exam"} and not (topic or source or concept_start))
             if short_run:
                 selected = selected[:short_count]
             blog = None if topic or short_run else request.session.get(BLOG_SESSION)
@@ -646,6 +646,10 @@ def guest_practice(request):
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),
         })
     courses = practice_courses()
+    chosen_exam = request.GET.get("exam", "") if request.GET.get("choose") == "1" else ""
+    exam_courses = [item for item in courses if item["subject__code"] == chosen_exam]
+    if exam_courses:
+        courses = exam_courses
     if campaign_subject:
         targeted_courses = [item for item in courses if item["subject__code"] == campaign_subject]
         if targeted_courses:
@@ -657,6 +661,7 @@ def guest_practice(request):
     )
     concept_practice_unavailable = bool(concept and not sample_questions(*concept))
     return render(request, "core/guest_practice.html", {"courses": courses, "error": error, "preferred": preferred,
+                  "chosen_exam": chosen_exam if exam_courses else "",
                   "campaign_subject_name": courses[0]["subject__name"] if campaign_subject else "",
                   "promotion_entry_token": promotion_entry_token(request) if not blog_code and not concept else "",
                   "resume": guest_resume(request, state=state, missions=missions), "recovery_topic": recovery_topic,
