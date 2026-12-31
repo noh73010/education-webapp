@@ -14,6 +14,9 @@
     {% if pending_work %}
       <p>{{ pending_work.mission.chapter_name|default:selected_area.title }}에서 저장한 답안이 있어요. 풀던 곳부터 이어갈 수 있습니다.</p>
       <a class="main-button" href="{% url 'mission_detail' pending_work.mission_id %}">지난 학습 이어하기</a>
+    {% elif today_review.size %}
+      <p>새 문제를 시작하기 전에 다시 확인할 문제가 {{ today_review.size }}개 있어요.</p>
+      <form method="post" action="{% url 'daily_review_start' %}">{% csrf_token %}<button class="main-button" type="submit">오늘 복습 {{ today_review.size }}문제 시작</button></form>
     {% elif selected_group.total_count or plan_all_courses and guided_plan.has_content %}
       <p>{% if recent_attempt %}지난 학습을 이어서 오늘의 추천 문제를 풀어보세요.{% else %}추천 문제부터 시작하거나 아래에서 원하는 단원을 골라보세요.{% endif %}</p>
       {% if has_focus %}<a class="main-button" href="{% if guided_plan.size %}{% url 'mission_list' %}?start=1{% else %}{% url 'study_plan' %}{% endif %}">{% if guided_plan.size %}오늘 추천 {{ guided_plan.size }}문제 시작{% else %}오늘의 공부 계획 보기{% endif %}</a>
@@ -54,7 +57,6 @@
   {% if selected_area %}</details>{% endif %}
   </section>
 
-  {% include 'core/includes/review_start.html' %}
   {% include 'core/includes/saved_trial_review.html' %}
   {% include 'core/includes/tax_clinic_home.html' %}
   {% if selected_group %}

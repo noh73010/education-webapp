@@ -1,3 +1,4 @@
+from datetime import timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -6,6 +7,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from core.management.commands.import_missions import normalize_korean_row, parse_chapter
 from core.models import Attempt, CourseFocus, Mission, RealtorStudyPath, Subject
@@ -105,6 +107,23 @@ class RealtorLearningTests(TestCase):
         started = self.client.get(reverse("mission_list"), {"minutes": "5", "start": "1"})
         self.assertRedirects(started, reverse("mission_detail", args=[mission.id]))
         self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.realtor).course, REALTOR_COURSES[0])
+
+    def test_due_review_becomes_the_home_primary_action_before_new_questions(self):
+        mission = Mission.objects.create(
+            subject=self.realtor, external_id="RE-REVIEW-FIRST", title="복습 문제",
+            course=REALTOR_COURSES[0], chapter_code="RE01-01", chapter_name="부동산학 총론",
+            prompt="질문", question_type="choice_one", answer_schema="1|A\n2|B\n3|C\n4|D\n5|E",
+            correct_answer="1",
+        )
+        self.client.post(reverse("realtor_choose_course"), {"area_code": "RE01"})
+        attempt = Attempt.objects.create(user=self.user, mission=mission, is_correct=False)
+        Attempt.objects.filter(pk=attempt.pk).update(created_at=timezone.now() - timedelta(days=2))
+
+        page = self.client.get(reverse("realtor_home"))
+
+        self.assertContains(page, "오늘 복습 1문제 시작")
+        self.assertNotContains(page, "오늘 추천 1문제 시작")
+        self.assertNotContains(page, "오늘의 복습")
 
     def test_public_records_stay_combined_but_learning_is_separate(self):
         public = Mission.objects.create(
