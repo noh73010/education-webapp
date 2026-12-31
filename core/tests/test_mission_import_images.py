@@ -381,6 +381,8 @@ class LogisticsDatasetIntegrationTests(TestCase):
         self.assertNotContains(response, "해상운송")
         self.assertNotContains(response, "학습 전")
         self.assertNotContains(response, "결과 예측형")
+        self.assertNotContains(response, "최근 좋아진 내용")
+        self.assertNotContains(response, "재평가가 필요한 내용")
         self.assertNotContains(response, "전체 문제")
         self.assertNotContains(response, "전체 미션")
         self.assertNotContains(response, ">FT04<")

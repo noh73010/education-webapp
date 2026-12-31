@@ -113,6 +113,7 @@
       </div>
     {% endif %}
   </section>
+  {% if has_valid_learning_history or recent_improvement or reassessment_due %}
   <div class="home-primary-grid">
     <section class="card coach-summary-card coach-summary-success">
       <p class="eyebrow">최근 좋아진 내용</p>
@@ -129,6 +130,7 @@
       {% else %}<p>지금 바로 도래한 재평가 일정은 없습니다.</p>{% endif %}
     </section>
   </div>
+  {% endif %}
 
       <details class="card" {% if request.GET.period %}open{% endif %}>
         <summary><b>기간별 통계 보기</b></summary>
