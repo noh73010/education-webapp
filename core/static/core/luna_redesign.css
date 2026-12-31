@@ -477,6 +477,9 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 }
 .study-plan-overview > h1, .study-profile-page h1 { color: var(--passstep-heading); }
 .study-plan-page h2, .study-profile-page h2 { color: var(--passstep-heading); font-size: 1.12rem; }
+.study-plan-evidence { padding: 0 18px; }
+.study-plan-evidence summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--passstep-heading); cursor: pointer; }
+.study-plan-evidence summary span { color: var(--passstep-muted); font-size: .88rem; text-align: end; }
 .study-plan-evidence article { padding-block: 12px; border-top: 1px solid var(--passstep-line); }
 .study-plan-evidence article h3 { margin-bottom: 4px; color: var(--passstep-heading); }
 [data-style="study-plan-settings"] { padding: 18px 20px; }
@@ -587,7 +590,7 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   body[data-stage="member"] .top-nav .nav-links { display: none; }
   body[data-stage="member"] .top-nav { min-height: 56px; margin-bottom: 8px; }
   .study-plan-page, .study-profile-page { width: 100%; padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
-  [data-style="study-plan-settings"] { padding: 16px; }
+  [data-style="study-plan-settings"], .study-plan-evidence { padding: 0 16px; }
   .study-profile-page .exam-date-suggestion { align-items: flex-start; flex-direction: column; }
   .concept-book { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom, 0px)); padding: 20px 16px; border-radius: 0; border-inline: 0; }
   .service-info-page .service-main { width: 100%; padding-inline: 16px; }
