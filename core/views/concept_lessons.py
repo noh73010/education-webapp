@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from core.models import ConceptReading
@@ -39,9 +40,13 @@ def lesson_page(request, slug):
     group = [item for item in LESSONS if item.subject == lesson.subject]
     following = group[group.index(lesson) + 1:]
     practice = PRACTICE_TARGETS.get(slug)
+    exam_code = request.GET.get("exam", "")
+    exam_subject = {"realtor": "공인중개사", "logistics": "물류관리사"}
+    if exam_subject.get(exam_code) != lesson.subject:
+        exam_code = ""
     return render(request, "core/concept_lesson.html", {
         "lesson": lesson, "reading": reading, "following": next(iter(following), None),
-        "drill": DRILLS.get(slug), "practice_course": practice[1] if practice else "",
+        "drill": DRILLS.get(slug), "practice_course": practice[1] if practice else "", "exam": exam_code,
     })
 
 
@@ -57,4 +62,9 @@ def save_card(request, slug):
     ConceptReading.objects.update_or_create(user=request.user, slug=slug, defaults={
         "saved": action == "save", "note": note if action == "save" else "",
     })
+    exam_code = request.POST.get("exam", "")
+    lesson = BY_SLUG[slug]
+    exam_subject = {"realtor": "공인중개사", "logistics": "물류관리사"}
+    if exam_subject.get(exam_code) == lesson.subject:
+        return redirect(f"{reverse('concept_lesson', args=[slug])}?exam={exam_code}")
     return redirect("concept_lesson", slug=slug)

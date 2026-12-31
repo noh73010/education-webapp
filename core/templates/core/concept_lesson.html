@@ -3,7 +3,7 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}?v=practice-link-1">{% endblock %}
 {% block content %}
 <main class="concept-book concept-lesson-page">
-<header class="concept-lesson-intro"><a class="concept-back-link" href="{% url 'concept_library' %}">← 개념 목록</a>
+<header class="concept-lesson-intro"><a class="concept-back-link" href="{% url 'concept_library' %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">← {% if exam %}{{ lesson.subject }} 개념 목록{% else %}개념 목록{% endif %}</a>
 <p class="concept-lesson-meta">{{ lesson.subject }} · {{ lesson.term }}</p><h1>{{ lesson.title }}</h1>
 <p class="concept-lesson-scene">{{ lesson.scene }}</p></header>
 <section class="concept-answer"><h2>{{ lesson.term }}</h2><p>{{ lesson.answer }}</p></section>
@@ -17,10 +17,10 @@
 <p>{{ practice_course }} 과목의 오늘의 5문제를 풀면서 배운 내용을 점검해 보세요. 이 개념 외의 과목 내용도 함께 나올 수 있어요.</p>
 <a class="concept-practice-link" href="{% url 'guest_practice' %}?concept={{ lesson.slug|urlencode }}">{{ practice_course }} 무료 5문제 풀기</a><p class="concept-practice-note">가입 없이 정답과 해설, 풀이 결과까지 확인할 수 있어요.</p></section>{% endif %}
 <section class="concept-save-section"><h2>나중에 다시 보기</h2>
-{% if user.is_authenticated %}<form method="post" action="{% url 'concept_save' lesson.slug %}">{% csrf_token %}
+{% if user.is_authenticated %}<form method="post" action="{% url 'concept_save' lesson.slug %}">{% csrf_token %}<input type="hidden" name="exam" value="{{ exam }}">
 <label>내가 헷갈린 이유 · 선택 사항<input name="note" maxlength="240" value="{{ reading.note }}"></label>
 <button name="action" value="save">{% if reading.saved %}메모 수정{% else %}이 개념 저장{% endif %}</button>
 {% if reading.saved %}<button name="action" value="remove">저장 취소</button>{% endif %}</form>
-{% else %}<a href="{% url 'login' %}?next={{ request.path|urlencode }}">로그인하고 이 개념 보관하기</a>{% endif %}</section>
-{% if following %}<a class="concept-row" href="{% url 'concept_lesson' following.slug %}">이어서 보기 · {{ following.title }}</a>{% endif %}
-<a class="concept-back-link" href="{% url 'concept_library' %}">개념 목록으로</a></main>{% endblock %}
+{% else %}<a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">로그인하고 이 개념 보관하기</a>{% endif %}</section>
+{% if following %}<a class="concept-row" href="{% url 'concept_lesson' following.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">이어서 보기 · {{ following.title }}</a>{% endif %}
+<a class="concept-back-link" href="{% url 'concept_library' %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">개념 목록으로</a></main>{% endblock %}

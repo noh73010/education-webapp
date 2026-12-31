@@ -28,6 +28,22 @@ class ConceptLessonTests(TestCase):
         self.assertFalse(ConceptReading.objects.exists())
         self.assertFalse(Attempt.objects.exists())
 
+    def test_exam_filter_is_preserved_while_opening_and_saving_a_lesson(self):
+        library_url = reverse("concept_library")
+        lesson_url = reverse("concept_lesson", args=["land-use"])
+        filtered = self.client.get(library_url, {"exam": "realtor"})
+        self.assertContains(filtered, f'href="{lesson_url}?exam=realtor"')
+        lesson = self.client.get(lesson_url, {"exam": "realtor"})
+        self.assertContains(lesson, f'href="{library_url}?exam=realtor"')
+        self.assertContains(lesson, "← 공인중개사 개념 목록")
+
+        user = get_user_model().objects.create_user("concept-filter-reader")
+        self.client.force_login(user)
+        saved = self.client.post(reverse("concept_save", args=["land-use"]), {
+            "action": "save", "note": "다시 볼 점", "exam": "realtor",
+        })
+        self.assertRedirects(saved, f"{lesson_url}?exam=realtor", fetch_redirect_response=False)
+
     def test_concept_recommendation_preserves_scope_and_counts_one_real_run(self):
         for subject, course in set(PRACTICE_TARGETS.values()):
             self.seed_practice(subject, course)
