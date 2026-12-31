@@ -42,10 +42,18 @@ class CourseFocusTests(TestCase):
         response = self.client.post(self.url, {"course": "화물운송론", "start": "1"})
         self.assertRedirects(
             response,
-            reverse("study_plan") + "?subject=logistics&settings=1",
+            reverse("study_plan") + "?subject=logistics&setup=1",
             fetch_redirect_response=False,
         )
         self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.subject).course, "화물운송론")
+        goal_step = self.client.get(response["Location"])
+        self.assertTrue(goal_step.context["setup"])
+        self.assertContains(goal_step, "하루 학습 목표를 정해요")
+        self.assertContains(goal_step, 'id="workload"')
+        self.assertContains(goal_step, 'open data-style="study-plan-settings"')
+        self.assertContains(goal_step, "하루 목표 설정")
+        self.assertNotContains(goal_step, "기록으로 확인한 변화")
+        self.assertNotContains(goal_step, "이번에는")
 
     def test_first_visit_five_minute_start_opens_chosen_course_question(self):
         response = self.client.post(self.url, {

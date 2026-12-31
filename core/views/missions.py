@@ -419,7 +419,7 @@ def mission_list(request):
             start_query = "&start=1" if request.POST.get("start") == "1" else ""
             return redirect(f"{reverse('mission_list')}?minutes={requested_minutes}{start_query}")
         if request.POST.get("start") == "1":
-            return redirect(f"{reverse('study_plan')}?subject={current_subject.code}&settings=1")
+            return redirect(f"{reverse('study_plan')}?subject={current_subject.code}&setup=1")
         return redirect("mission_list")
     populated_courses = set(
         Mission.objects.filter(subject=current_subject).exclude(course="")

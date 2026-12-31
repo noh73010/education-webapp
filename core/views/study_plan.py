@@ -40,6 +40,7 @@ def study_plan(request):
             messages.success(request, "학습 계획을 저장했어요.")
             return redirect("study_plan")
     plan = build_guided_plan(request.user, subject)
+    setup = request.GET.get("setup") == "1"
     if request.method != "POST":
         form = WorkloadForm(initial={
             "minutes": plan["minutes"], "questions": plan["limit"], "scope": "all" if plan["all_courses"] else "selected",
@@ -47,7 +48,8 @@ def study_plan(request):
     record_event(request.user, "study_plan_view", page="study_plan", metadata={"subject": subject.code})
     return render(request, "core/study_plan.html", {
         "plan": plan, "current_subject": subject, "form": form,
-        "show_settings": form.is_bound or request.GET.get("settings") == "1",
+        "show_settings": setup or form.is_bound or request.GET.get("settings") == "1",
+        "setup": setup,
     })
 
 
