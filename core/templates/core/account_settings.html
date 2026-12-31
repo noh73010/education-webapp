@@ -19,6 +19,15 @@
       </form>
     {% endif %}
   </section>
+  <section class="card account-help-links" aria-labelledby="account-help-title">
+    <h2 id="account-help-title">도움말과 서비스 안내</h2>
+    <nav aria-label="도움말과 서비스 안내">
+      <a href="{% url 'service_info' %}">서비스 소개</a>
+      <a href="{% url 'content_sources' %}">콘텐츠 출처</a>
+      <a href="{% url 'privacy_info' %}">개인정보 안내</a>
+      <a href="{% url 'inquiry' %}">문의하기</a>
+    </nav>
+  </section>
   {% if social_login_options %}
   <section class="card social-connection-card" aria-labelledby="social-connections-title">
     <h2 id="social-connections-title">로그인 방법</h2>

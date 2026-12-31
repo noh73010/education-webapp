@@ -256,6 +256,8 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .insights-page .metric-grid { gap:10px; }
 .insights-page .metric-grid strong { color:var(--passstep-heading); }
 .account-data-page > .card { margin-bottom:16px; }
+.account-help-links nav { display:flex; flex-wrap:wrap; gap:8px 14px; }
+.account-help-links nav a { color:var(--passstep-brand); }
 .account-data-page details { border-top:1px solid var(--passstep-line); padding-top:12px; }
 .account-data-page details summary { min-height:44px; color:var(--passstep-heading); font-weight:650; }
 @media(max-width:680px){
@@ -379,6 +381,9 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 .public-law-example-page details { padding: 14px 16px; border: 1px solid var(--passstep-line); border-radius: 12px; background: #f5f8f5; }
 .public-law-example-page details summary { min-height: 44px; color: var(--passstep-heading); font-weight: 700; }
 @media(max-width:680px) {
+  body[data-stage="member"] .top-nav .mobile-menu-toggle,
+  body[data-stage="member"] .top-nav .nav-links { display: none; }
+  body[data-stage="member"] .top-nav { min-height: 56px; margin-bottom: 8px; }
   .study-plan-page, .study-profile-page { width: 100%; padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
   [data-style="study-plan-settings"] { padding: 16px; }
   .study-profile-page .exam-date-suggestion { align-items: flex-start; flex-direction: column; }
