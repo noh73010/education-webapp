@@ -6,6 +6,7 @@
 {% endblock %}
 
 {% block content %}
+<main class="insights-page">
   <section class="card">
     <h1 class="section-title">학습 통계</h1>
     {% if has_learning_history %}<p><a class="sub-link" href="{% url 'wrong_notes' %}?days=7&amp;mode=all">최근 7일 틀린 문제와 재풀이 결과 보기</a></p>{% endif %}
@@ -264,4 +265,5 @@
 </details>
 
 {% endif %}
+</main>
 {% endblock %}

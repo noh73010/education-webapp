@@ -231,3 +231,36 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .learning-hub-choices a b { position:absolute; right:14px; bottom:13px; color:var(--passstep-brand); }
 .learning-hub-choices a:hover { border-color:var(--passstep-brand); background:var(--passstep-selected); }
 @media(max-width:480px){.learning-hub-choices{grid-template-columns:1fr}.learning-hub-choices a{min-height:72px;padding:13px 15px}.learning-hub-choices a span{padding-right:28px}}
+.review-page, .insights-page, .review-result-page {
+  width: min(100% - 32px, 900px);
+  margin-inline: auto;
+  padding-block: 24px calc(100px + env(safe-area-inset-bottom, 0px));
+}
+.review-page > .card, .insights-page > .card, .review-result-page > .card {
+  margin: 0 0 16px;
+}
+.review-page .passstep-review-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.review-page .passstep-review-filters a {
+  min-height:68px; display:flex; flex-direction:column; justify-content:center; gap:3px;
+  padding:10px 12px; border:1px solid var(--passstep-line); border-radius:13px;
+  background:#fff; color:var(--passstep-ink); text-decoration:none;
+}
+.review-page .passstep-review-filters a[aria-current="true"] { border-color:var(--passstep-brand); background:var(--passstep-selected); }
+.review-page .passstep-review-filters strong { color:var(--passstep-heading); }
+.review-page .passstep-review-progress { width:100%; height:8px; margin-top:12px; accent-color:var(--passstep-brand); }
+.review-page .wrong-note-filters summary, .insights-page details summary { min-height:48px; cursor:pointer; color:var(--passstep-heading); }
+.review-page .notebook-entry { border-top:1px solid var(--passstep-line); padding:18px 0; }
+.review-page .notebook-entry + .notebook-entry { margin-top:0; }
+.review-result-page > section:first-child { padding:24px; background:#f0f6f2; border-color:#cfe0d5; }
+.review-result-page > section:first-child h1 { color:var(--passstep-heading); }
+.insights-page .metric-grid { gap:10px; }
+.insights-page .metric-grid strong { color:var(--passstep-heading); }
+.account-data-page > .card { margin-bottom:16px; }
+.account-data-page details { border-top:1px solid var(--passstep-line); padding-top:12px; }
+.account-data-page details summary { min-height:44px; color:var(--passstep-heading); font-weight:650; }
+@media(max-width:680px){
+  .review-page,.insights-page,.review-result-page{width:100%;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+  .review-page .passstep-review-filters{grid-template-columns:1fr}
+  .review-page .passstep-review-filters a{min-height:54px;flex-direction:row;justify-content:space-between}
+  .review-result-page > section:first-child{padding:20px 16px}
+}
