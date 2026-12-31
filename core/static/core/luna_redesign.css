@@ -505,6 +505,22 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 .concept-book input:not([type="radio"]) { min-height: 48px; border: 1px solid var(--passstep-line); border-radius: 12px; }
 .concept-book button, .concept-practice-link { min-height: 48px; border-radius: 12px; background: var(--passstep-brand); color: #fff; }
 .concept-book button:hover, .concept-practice-link:hover { background: var(--passstep-heading); }
+.concept-book .concept-lesson-intro { margin-top: 0; padding-bottom: 16px; border-bottom: 1px solid var(--passstep-line); }
+.concept-book .concept-back-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--passstep-brand); text-underline-offset: 3px; }
+.concept-book .concept-lesson-meta { margin: 14px 0 4px; color: var(--passstep-muted); font-size: .9rem; }
+.concept-book .concept-lesson-intro h1 { margin: 0 0 10px; font-size: clamp(26px,5vw,34px); }
+.concept-book .concept-lesson-scene { margin: 0; color: var(--passstep-muted); }
+.concept-book .concept-transfer { padding: 0 14px; border: 1px solid var(--passstep-line); border-radius: 12px; background: #fafbf9; }
+.concept-book .concept-transfer summary, .concept-book .concept-drill-section details summary { min-height: 48px; display: flex; align-items: center; color: var(--passstep-heading); font-weight: 650; cursor: pointer; }
+.concept-book .concept-transfer > p { margin: 0 0 14px; }
+.concept-book .concept-drill-section { padding-top: 4px; }
+.concept-book .concept-drill-section fieldset { padding: 14px; border: 1px solid var(--passstep-line); border-radius: 12px; }
+.concept-book .concept-drill-section fieldset label { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 4px; }
+.concept-book .concept-drill-section fieldset input[type="radio"] { flex: 0 0 auto; margin-top: 5px; accent-color: var(--passstep-brand); }
+.concept-book .concept-drill-section [role="status"] { min-height: 24px; color: var(--passstep-heading); }
+.concept-book .concept-save-section { padding-top: 16px; border-top: 1px solid var(--passstep-line); }
+.concept-book .concept-save-section label { display: block; color: var(--passstep-heading); }
+.concept-book .concept-save-section form button + button { margin-inline-start: 6px; background: #fff; color: var(--passstep-heading); border: 1px solid var(--passstep-line); }
 .service-info-page { background: var(--passstep-bg); color: var(--passstep-ink); }
 .service-info-page .service-main { width: min(100% - 40px, 1040px); }
 .service-info-page .service-hero { min-height: 0; padding: clamp(52px, 9vw, 104px) 20px; }
