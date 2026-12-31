@@ -91,6 +91,38 @@ class LearningQuestionCardTests(TestCase):
         self.assertNotContains(response, "역할:")
         self.assertNotContains(response, "Lv 2")
 
+    def test_problem_set_detail_only_offers_modes_with_available_questions(self):
+        response = self.client.get(
+            reverse("problem_set_detail", args=[self.problem_set.id]),
+        )
+
+        self.assertEqual(response.context["mode_counts"], {"new": 0, "review": 1, "history": 1})
+        self.assertNotContains(response, "새 문제로 시작 ·")
+        self.assertContains(response, "오답·헷갈린 문제 복습 · 1문제")
+        self.assertContains(response, "풀었던 문제 다시 보기 · 1문제")
+
+        fresh = Mission.objects.create(
+            external_id="INTERNAL_CARD_FRESH_MISSION",
+            subject=self.subject,
+            course="물류관련법규",
+            chapter_code="LW06",
+            chapter_name="항만운송사업법",
+            title="미풀이 문제",
+            skill="LW06",
+            level=2,
+            prompt="아직 풀지 않은 문제입니다.",
+            question_type="choice_one",
+            correct_answer="1",
+            answer_schema="1|첫 번째 보기\n2|두 번째 보기",
+        )
+        ProblemSetItem.objects.create(
+            problem_set=self.problem_set, mission=fresh, order_no=2, role="core",
+        )
+        response = self.client.get(
+            reverse("problem_set_detail", args=[self.problem_set.id]),
+        )
+        self.assertContains(response, "새 문제로 시작 · 1문제")
+
     def test_question_excerpt_is_limited_to_sixty_characters(self):
         response = self.client.get(
             reverse("problem_set_detail", args=[self.problem_set.id]),

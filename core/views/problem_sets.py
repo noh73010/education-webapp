@@ -6,7 +6,7 @@ from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
-from core.models import Attempt, Mission, ProblemSet, ProblemSetSession
+from core.models import Attempt, LearningExposure, Mission, ProblemSet, ProblemSetSession
 from core.services.analytics import record_event
 from core.services.problem_sets import create_problem_set_session, create_problem_set_session_from_missions
 from core.services.problem_set_recommendations import (
@@ -20,6 +20,8 @@ from core.services.course_focus import learning_scope
 from core.services.learning_concepts import get_answer_display
 from core.services.learning_feedback import build_mission_feedback
 from core.services.learning_experience import summarize_attempt_evidence
+from core.services.efficient_learning import suppressed_ids
+from core.services.review_schedule import get_mission_review_states
 from core.services.theory import (
     THEORY_SET_PREFIX,
     get_theory_chapter_context,
@@ -92,6 +94,25 @@ def problem_set_detail(request, set_id):
         mission__subject=current_subject,
     ))
 
+    mission_ids = [item.mission_id for item in items]
+    attempted_ids = set(Attempt.objects.valid_for_learning().filter(
+        user=request.user, mission_id__in=mission_ids,
+    ).values_list("mission_id", flat=True))
+    viewed_ids = set(LearningExposure.objects.filter(
+        user=request.user, mission_id__in=mission_ids,
+    ).values_list("mission_id", flat=True))
+    review_states = get_mission_review_states(request.user, mission_ids)
+    suppressed = suppressed_ids(request.user)
+    review_ids = {
+        mission_id for mission_id, state in review_states.items()
+        if state.get("status") in ("wrong", "uncertain") and mission_id not in suppressed
+    }
+    mode_counts = {
+        "new": len(set(mission_ids) - attempted_ids - viewed_ids - suppressed),
+        "review": len(review_ids),
+        "history": len(set(mission_ids) & (attempted_ids | viewed_ids)),
+    }
+
     problem_set.skill_label = get_skill_label(problem_set.skill_group)
 
     card_missions = list(
@@ -137,6 +158,7 @@ def problem_set_detail(request, set_id):
         "course_label": ", ".join(course_labels),
         "chapter_label": ", ".join(chapter_labels),
         "recent_sessions": recent_sessions,
+        "mode_counts": mode_counts,
     })
 
 

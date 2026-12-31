@@ -418,6 +418,7 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .problem-set-other-modes summary { justify-content: flex-start; font-weight: 650; }
 .problem-set-other-modes > div { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px; }
 .problem-set-other-modes .sub-button { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
+.problem-set-other-modes .mode-unavailable { display:block; padding:12px 0; color:var(--passstep-muted); font-size:.92rem; }
 .problem-set-preview summary span, .problem-set-history summary span { color: var(--passstep-muted); font-size: .9rem; }
 .problem-set-preview .learning-question-list { margin-top: 10px; }
 .problem-set-history .table-scroll { margin-top: 8px; }

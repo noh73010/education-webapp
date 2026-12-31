@@ -16,12 +16,16 @@
 
   {% if items %}
     <div class="problem-set-actions">
-      <a href="{% url 'problem_set_start' problem_set.id %}?mode=new" class="main-button">새 문제로 세트 시작</a>
+      {% if mode_counts.new %}
+        <a href="{% url 'problem_set_start' problem_set.id %}?mode=new" class="main-button">새 문제로 시작 · {{ mode_counts.new }}문제</a>
+      {% else %}
+        <p class="info-box" role="status">이 세트에서 아직 풀지 않은 문제는 없어요.</p>
+      {% endif %}
       <details class="problem-set-other-modes">
         <summary>다른 방식으로 풀기</summary>
         <div>
-          <a href="{% url 'problem_set_start' problem_set.id %}?mode=review" class="sub-button">오답·헷갈린 문제 복습</a>
-          <a href="{% url 'problem_set_start' problem_set.id %}?mode=history" class="sub-button">풀었던 문제 다시 보기</a>
+          {% if mode_counts.review %}<a href="{% url 'problem_set_start' problem_set.id %}?mode=review" class="sub-button">오답·헷갈린 문제 복습 · {{ mode_counts.review }}문제</a>{% else %}<span class="mode-unavailable">지금 복습할 오답·헷갈린 문제 없음</span>{% endif %}
+          {% if mode_counts.history %}<a href="{% url 'problem_set_start' problem_set.id %}?mode=history" class="sub-button">풀었던 문제 다시 보기 · {{ mode_counts.history }}문제</a>{% else %}<span class="mode-unavailable">다시 볼 풀이 기록 없음</span>{% endif %}
         </div>
       </details>
   {% else %}
