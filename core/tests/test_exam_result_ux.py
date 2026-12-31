@@ -62,6 +62,8 @@ class ExamResultUxTests(TestCase):
         response = self.client.get(reverse("exam_result", args=[self.exam.pk]))
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'aria-label="주요 메뉴"')
+        self.assertNotContains(response, 'aria-label="모바일 빠른 메뉴"')
         self.assertEqual(response.context["total_wrong_count"], 25)
         self.assertEqual(len(response.context["wrong_items"]), 5)
         self.assertContains(response, "복습할 영역")
@@ -122,6 +124,8 @@ class ExamResultUxTests(TestCase):
         response = self.client.get(reverse("exam_take", args=[active.pk, 1]))
 
         self.assertNotContains(response, "confirm(")
+        self.assertNotContains(response, 'aria-label="주요 메뉴"')
+        self.assertNotContains(response, 'aria-label="모바일 빠른 메뉴"')
         self.assertContains(response, 'id="final-submit-dialog"')
         self.assertContains(response, "응답한 문항")
         self.assertContains(response, "미응답 문항")
