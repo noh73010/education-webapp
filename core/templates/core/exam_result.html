@@ -85,7 +85,13 @@
     </section>
   {% endif %}
 
-  {% if wrong_items %}<section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>{% endif %}
+  {% if wrong_items %}
+    {% if recommend_missions %}
+      <details class="card exam-result-single-retry"><summary>틀린 문제 한 개만 다시 풀기</summary><a class="sub-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></details>
+    {% else %}
+      <section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>
+    {% endif %}
+  {% endif %}
   {% if recommend_missions %}
   <section class="card study-result-next-action">
     <p class="eyebrow">다음에 할 공부</p>

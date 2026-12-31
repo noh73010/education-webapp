@@ -313,6 +313,9 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-navigation-actions .exam-final-submit-trigger:hover { background:#f2f6f3; }
 .exam-result-hero { border-top: 3px solid var(--passstep-brand) !important; }
 .exam-result-hero .course-score { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-bottom: 1px solid var(--passstep-line); padding-block: 10px; }
+.exam-result-single-retry { padding: 0 16px; }
+.exam-result-single-retry summary { min-height: 48px; display: flex; align-items: center; color: var(--passstep-heading); font-weight: 650; cursor: pointer; }
+.exam-result-single-retry .sub-button { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 14px; }
 .exam-history-page, .exam-question-review-page { width:min(100% - 32px,760px); margin:22px auto calc(100px + env(safe-area-inset-bottom,0px)); }
 .exam-history-page > .card, .exam-question-review-card { margin:0 0 14px; border:1px solid var(--passstep-line); border-radius:16px; box-shadow:none; }
 .exam-history-page .compact-page-intro { padding:20px 22px; background:transparent; border:0; }
