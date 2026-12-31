@@ -100,9 +100,19 @@ class LearningGuidanceTests(TestCase):
         self.assertEqual(response.context["today_queue_size"], 5)
         self.assertContains(response, "내 공부 계획·학습 변화 보기")
         self.assertContains(response, "오늘 학습 시작")
+        self.assertContains(response, f'action="{reverse("study_plan_start")}"')
         plan = self.client.get(reverse("study_plan"))
         self.assertContains(plan, "이번에는 5문제")
         self.assertContains(plan, "아직 풀지 않은 문제로")
+
+    def test_learning_home_offers_one_resume_action_for_started_daily_queue(self):
+        self.client.post(reverse("study_plan_start"), {"subject": self.subject.code})
+
+        response = self.client.get(reverse("mission_list"))
+
+        self.assertIsNotNone(response.context["daily_resume"])
+        self.assertContains(response, "이어서 공부하기 · 1/5")
+        self.assertNotContains(response, "오늘 학습 시작 · 5문제")
 
     def test_due_review_precedes_new_queue_on_logistics_home(self):
         attempt = Attempt.objects.create(user=self.user, mission=self.missions[0], is_correct=False)

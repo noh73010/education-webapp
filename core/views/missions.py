@@ -562,6 +562,12 @@ def mission_list(request):
         request.session["daily_review_state"]=state
         return redirect("mission_detail", mission_id=today_queue[0].pk)
 
+    daily_resume = resumable_daily_question(request, current_subject)
+    if daily_resume and selected_area and not Mission.objects.filter(
+        pk=daily_resume["mission_id"], chapter_code__startswith=selected_area["code"] + "-",
+    ).exists():
+        daily_resume = None
+
     skill_choices = (
         Mission.objects
         .filter(subject=current_subject)
@@ -752,7 +758,7 @@ def mission_list(request):
         "course_options": course_options,
         "selected_course": selected_course,
         "selected_area": selected_area,
-        "daily_resume": resumable_daily_question(request, current_subject),
+        "daily_resume": daily_resume,
         "today_review": review_plan(request.user, current_subject),
         "saved_trial_review": review_plan(request.user, current_subject, limit=3, saved_trial=True),
         "weekly_changes": weekly_changes(request.user, current_subject),

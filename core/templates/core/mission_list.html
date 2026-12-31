@@ -16,22 +16,6 @@
   <h1 class="section-title">{% if subject_mission_count == 0 %}준비된 과목부터 시작해요{% elif recent_attempts %}지난 학습을 이어가요{% else %}오늘 {{ selected_daily_minutes }}분만 시작해요{% endif %}</h1>
   <p class="subject-label">{% if selected_course %}집중 과목: <b>{% if selected_area %}{{ selected_area.title }}{% else %}{{ selected_course }}{% endif %}</b>{% else %}현재 과목: <b>{{ current_subject.name }}</b>{% endif %}</p>
   {% if is_realtor_subject %}<p><a href="{% url 'realtor_home' %}">1차·2차 과목 목차와 학습 목표 보기</a></p>{% endif %}
-  {% if ongoing_exam %}
-    <div class="coach-inline-notice">
-      <b>{{ ongoing_exam.exam.title }} · {{ ongoing_exam.answered }}/{{ ongoing_exam.total }}문제 저장</b>
-      {% if ongoing_exam.expired %}
-        <a href="{% url 'exam_result' ongoing_exam.exam.id %}">시간 종료 결과 확인</a>
-      {% else %}
-        <a href="{% url 'exam_take' ongoing_exam.exam.id ongoing_exam.resume_order %}">시험 이어하기</a>
-      {% endif %}
-    </div>
-  {% endif %}
-  {% if learning_experience.draft %}
-    <div class="coach-inline-notice">
-      <b>{{ learning_experience.draft.mission.chapter_name|default:learning_experience.draft.mission.course }} 답안이 저장되어 있어요.</b>
-      <a href="{% url 'mission_detail' learning_experience.draft.mission_id %}">풀던 문제 이어하기</a>
-    </div>
-  {% endif %}
   {% if learning_experience.start_advice %}<p>{{ learning_experience.start_advice }} 이 진단은 합격 예측이 아닙니다. <a href="{% url 'learning_start' %}">출발점 변경</a></p>{% endif %}
   {% if subject_needs_selection %}
     <p class="meta-text">
@@ -54,14 +38,25 @@
       <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="20"><button type="submit" aria-pressed="{% if selected_daily_minutes == 20 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 20 %}is-selected{% endif %}">20분</button></form>
     </div>
     <p class="primary-action-wrap">
-      {% if today_start_mission %}
-        <a href="{% url 'mission_detail' today_start_mission.id %}" class="main-button main-button-large">{% if recent_attempts %}지난 과목 {{ selected_daily_minutes }}분 이어 공부하기{% elif selected_course %}선택한 과목 {{ selected_daily_minutes }}분 학습 시작{% else %}오늘 {{ selected_daily_minutes }}분 학습 시작{% endif %}</a>
+      {% if ongoing_exam %}
+        {% if ongoing_exam.expired %}<a href="{% url 'exam_result' ongoing_exam.exam.id %}" class="main-button main-button-large">시간 종료된 모의고사 결과 보기</a>
+        {% else %}<a href="{% url 'exam_take' ongoing_exam.exam.id ongoing_exam.resume_order %}" class="main-button main-button-large">모의고사 이어하기 · {{ ongoing_exam.answered }}/{{ ongoing_exam.total }}문제</a>{% endif %}
+      {% elif daily_resume %}
+        <a href="{% url 'mission_detail' daily_resume.mission_id %}" class="main-button main-button-large">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>
+      {% elif learning_experience.draft %}
+        <a href="{% url 'mission_detail' learning_experience.draft.mission_id %}" class="main-button main-button-large">저장한 답안 이어하기</a>
+      {% elif today_review.size %}
+        <form method="post" action="{% url 'daily_review_start' %}">{% csrf_token %}<button class="main-button main-button-large" type="submit">오늘 복습 {{ today_review.size }}문제 시작</button></form>
       {% elif today_guide_url_name == "pattern_training_start" %}
         <a href="{% url 'pattern_training_start' today_guide_pattern_code %}" class="main-button main-button-large">3문제 약점 훈련 시작</a>
       {% elif today_guide_url_name == "learning_type_training_start" %}
         <a href="{% url 'learning_type_training_start' today_guide_skill today_guide_learning_type %}" class="main-button main-button-large">오늘 학습 시작</a>
+      {% elif today_queue_size %}
+        <form method="post" action="{% url 'study_plan_start' %}">{% csrf_token %}<input type="hidden" name="subject" value="{{ current_subject.code }}"><button class="main-button main-button-large" type="submit">오늘 학습 시작 · {{ today_queue_size }}문제</button></form>
+      {% elif today_start_mission %}
+        <a href="{% url 'mission_detail' today_start_mission.id %}" class="main-button main-button-large">선택한 단원 첫 문제 풀기</a>
       {% else %}
-        <a href="{% url 'problem_set_list' %}" class="main-button main-button-large">오늘 학습 시작</a>
+        <a href="{% url 'stats' %}" class="main-button main-button-large">오늘 학습 기록 보기</a>
       {% endif %}
     </p>
 
