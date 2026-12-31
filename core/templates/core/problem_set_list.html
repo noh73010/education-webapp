@@ -24,12 +24,11 @@
         <a href="{% url 'concept_library' %}"><strong>핵심 개념</strong><span>짧은 설명과 예제로 익혀요</span><b aria-hidden="true">→</b></a>
         <a href="{% url 'exam_start' %}"><strong>실전 모의고사</strong><span>과목·회차를 고르고 응시해요</span><b aria-hidden="true">→</b></a>
         <a href="{% url 'wrong_notes' %}"><strong>복습·취약점</strong><span>틀리고 헷갈린 문제부터 확인해요</span><b aria-hidden="true">→</b></a>
-        <a href="#recommended-sets"><strong>단원별 문제</strong><span>준비된 문제 세트에서 골라 풀어요</span><b aria-hidden="true">→</b></a>
       </nav>
     </details>
   {% else %}
     <nav class="learning-hub-choices" aria-label="학습 방법 선택">
-      <a href="#recommended-sets"><strong>단원별 문제</strong><span>준비된 문제 세트에서 골라 풀어요</span><b aria-hidden="true">→</b></a>
+      {% if weak_sets or review_sets or problem_sets %}<a href="#available-sets"><strong>단원별 문제</strong><span>준비된 문제 세트에서 골라 풀어요</span><b aria-hidden="true">→</b></a>{% endif %}
       <a href="{% url 'concept_library' %}"><strong>핵심 개념</strong><span>짧은 설명과 예제로 익혀요</span><b aria-hidden="true">→</b></a>
       <a href="{% url 'exam_start' %}"><strong>실전 모의고사</strong><span>과목·회차를 고르고 응시해요</span><b aria-hidden="true">→</b></a>
       <a href="{% url 'wrong_notes' %}"><strong>복습·취약점</strong><span>틀리고 헷갈린 문제부터 확인해요</span><b aria-hidden="true">→</b></a>
@@ -46,7 +45,7 @@
     </div>
   </section>
   {% else %}
-    <details class="card learning-directory-more" {% if not today_sets %}open{% endif %}>
+    <details class="card learning-directory-more" id="available-sets" {% if not today_sets %}open{% endif %}>
       <summary><b>다른 문제 세트 보기</b><span>약점·복습·전체 세트</span></summary>
       {% if weak_sets %}<h2>약점에 맞는 세트</h2><ul class="clean-list">{% for ps in weak_sets %}<li><a href="{% url 'problem_set_detail' ps.id %}">{{ ps.learner_title }}</a><small>{{ ps.question_count }}문제 · {{ ps.recommendation_reason }}</small></li>{% endfor %}</ul>{% endif %}
       {% if review_sets %}<h2>다시 볼 세트</h2><ul class="clean-list">{% for ps in review_sets %}<li><a href="{% url 'problem_set_detail' ps.id %}">{{ ps.learner_title }}</a><small>{{ ps.question_count }}문제 · {{ ps.recommendation_reason }}</small></li>{% endfor %}</ul>{% endif %}
