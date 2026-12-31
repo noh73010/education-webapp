@@ -1,0 +1,70 @@
+:root {
+  --passstep-bg: #f8f8f5;
+  --passstep-surface: #fff;
+  --passstep-ink: #202a29;
+  --passstep-heading: #153e3b;
+  --passstep-muted: #63716d;
+  --passstep-brand: #195b53;
+  --passstep-selected: #eaf4ef;
+  --passstep-line: #dfe5e1;
+  --passstep-danger: #b34b42;
+  --passstep-bronze: #a47d43;
+  --passstep-radius: 16px;
+  --passstep-space: 8px;
+}
+body {
+  background: var(--passstep-bg);
+  color: var(--passstep-ink);
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.6;
+}
+.top-nav {
+  border: 0;
+  border-bottom: 1px solid var(--passstep-line);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--passstep-bg);
+}
+.nav-brand, h1, h2, h3, .section-title { color: var(--passstep-heading); }
+.card, .study-home-hero, .daily-focus-card, .study-panel, .result-card {
+  border-color: var(--passstep-line);
+  border-radius: var(--passstep-radius);
+  box-shadow: none;
+}
+.main-button, .workbook-submit, .cbt-submit-button {
+  min-height: 54px;
+  border-radius: 14px;
+  background: var(--passstep-brand);
+  border-color: var(--passstep-brand);
+  box-shadow: none;
+  font-weight: 700;
+}
+.main-button:hover, .workbook-submit:hover, .cbt-submit-button:hover {
+  background: var(--passstep-heading);
+  transform: none;
+}
+.sub-button, button, input, select, textarea { border-radius: 12px; }
+a, button, input, select, textarea, summary { scroll-margin-block: 90px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #195b53;
+  outline-offset: 3px;
+}
+.bottom-mobile-nav {
+  border: 1px solid var(--passstep-line);
+  box-shadow: 0 -4px 20px rgb(21 62 59 / 6%);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  background: rgb(255 255 255 / 96%);
+}
+.bottom-mobile-nav a[aria-current="page"] {
+  color: var(--passstep-brand);
+  background: var(--passstep-selected);
+  border-radius: 12px;
+}
+.bottom-mobile-nav a { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 380px) {
+  .calm-entry { padding-inline: 16px; }
+}
