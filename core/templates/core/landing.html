@@ -28,16 +28,23 @@
 <main class="calm-entry">
   {% if onboarding_setup and exam %}
     <a class="calm-back" href="{% if onboarding_setup == 'goal' %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% else %}{% url 'landing' %}{% endif %}">← 이전</a>
-    <div class="onboarding-progress" aria-label="설정 진행 단계">
-      <span class="{% if onboarding_setup == 'range' %}is-current{% else %}is-done{% endif %}">1 시험</span>
-      <span class="{% if onboarding_setup == 'goal' %}is-current{% endif %}">2 과목</span>
-      <span>3 목표</span>
+    <div class="onboarding-progress" aria-label="{% if user.is_authenticated %}3단계 설정 진행{% else %}2단계 체험 시작 진행{% endif %}">
+      <span class="is-done">1 시험</span>
+      <span class="{% if onboarding_setup == 'range' %}is-current{% else %}is-done{% endif %}">2 과목</span>
+      {% if user.is_authenticated %}<span class="{% if onboarding_setup == 'goal' %}is-current{% endif %}">3 목표</span>{% endif %}
     </div>
     {% if onboarding_setup == 'range' %}
-      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · 2/3</p><h1>어떤 과목부터<br>공부할까요?</h1><p>원하는 과목 하나를 먼저 골라요. 다른 과목은 나중에 바꿀 수 있어요.</p></header>
+      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · 2/{% if user.is_authenticated %}3{% else %}2{% endif %}</p><h1>어떤 과목부터<br>공부할까요?</h1><p>{% if user.is_authenticated %}원하는 과목을 고른 뒤 하루 목표를 정해요.{% else %}과목을 고르면 바로 3문제를 풀 수 있어요.{% endif %}</p></header>
       <section class="calm-options" aria-label="공부할 과목">
         {% for item in onboarding_courses %}
-          <a class="calm-option" href="{% url 'landing' %}?setup=goal&amp;exam={{ exam.code|urlencode }}&amp;course={{ item.course|urlencode }}"><span><strong>{{ item.course }}</strong></span><span aria-hidden="true">→</span></a>
+          {% if user.is_authenticated %}
+            <a class="calm-option" href="{% url 'landing' %}?setup=goal&amp;exam={{ exam.code|urlencode }}&amp;course={{ item.course|urlencode }}"><span><strong>{{ item.course }}</strong></span><span aria-hidden="true">→</span></a>
+          {% else %}
+            <form method="post" action="{% url 'guest_practice' %}">{% csrf_token %}
+              <input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="home"><input type="hidden" name="selection" value="{{ exam.code }}|{{ item.course }}"><input type="hidden" name="question_count" value="3">
+              <button class="calm-option" type="submit"><span><strong>{{ item.course }}</strong><small>선택하고 첫 3문제 풀기</small></span><span aria-hidden="true">→</span></button>
+            </form>
+          {% endif %}
         {% empty %}<p>아직 선택할 수 있는 체험 과목이 없습니다.</p>{% endfor %}
       </section>
     {% else %}

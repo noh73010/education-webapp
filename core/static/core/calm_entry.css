@@ -46,6 +46,7 @@ body.calm-entry-page[data-stage="public"] .passstep-mobile-login {
 .calm-heading p { color: #4b6264; margin: 0; line-height: 1.55; }
 .calm-heading .calm-context { margin-bottom: 8px; font-size: .9rem; font-weight: 700; color: var(--calm-accent); }
 .calm-options { display: grid; gap: 10px; margin-top: 10px; }
+.calm-options > form { margin: 0; }
 body.calm-entry-page .calm-option,
 body.calm-entry-page .calm-primary {
   width: 100%;

@@ -14,6 +14,30 @@ from core.services.subjects import (
 
 
 class LandingPageTests(TestCase):
+    def test_guest_course_choice_starts_short_trial_without_unsaved_goal_step(self):
+        subject = Subject.objects.get(code="logistics")
+        for index in range(5):
+            Mission.objects.create(
+                subject=subject, external_id=f"guest-range-question-{index}", title="과목 선택 확인",
+                course="물류관리론", prompt=f"과목 선택 확인 {index}", question_type="choice_one",
+                answer_schema="1|정답\n2|오답\n3|오답\n4|오답\n5|오답", correct_answer="1", explanation="조건을 확인합니다.",
+            )
+
+        page = self.client.get(reverse("landing"), {"setup": "range", "exam": "logistics"})
+
+        self.assertContains(page, "물류관리사 · 2/2")
+        self.assertContains(page, "과목을 고르면 바로 3문제를 풀 수 있어요.")
+        self.assertContains(page, 'name="selection" value="logistics|물류관리론"')
+        self.assertContains(page, 'name="question_count" value="3"')
+        self.assertNotContains(page, "3 목표")
+        self.assertNotContains(page, "하루 목표")
+        started = self.client.post(reverse("guest_practice"), {
+            "action": "start", "entry_source": "home",
+            "selection": "logistics|물류관리론", "question_count": "3",
+        })
+        self.assertEqual(started.status_code, 302)
+        self.assertEqual(len(self.client.session["guest_practice"]["questions"]), 3)
+
     def test_existing_custom_plan_is_shown_and_preserved_during_goal_setup(self):
         user = User.objects.create_user(username="goal-learner", password="pass12345")
         subject = Subject.objects.get(code="logistics")
