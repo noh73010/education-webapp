@@ -5,17 +5,18 @@
 {% block title %}
 {% if mission.course %}{{ mission.course }}{% else %}{{ mission.subject.name }}{% endif %} 문제 풀이
 {% endblock %}
+{% block body_class %}study-focus-page{% if mission.subject.code == 'realtor' %} theme-realtor{% elif mission.subject.code == 'logistics' %} theme-logistics{% endif %}{% endblock %}
 
 {% load concept_help %}
 {% block content %}
 <main class="cbt-page">
-{% if daily_review_state %}
-<header class="study-question-progress" aria-label="이번 학습 진행 상황">
-  <a href="{% if mission.subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}">학습 홈으로</a>
-  <span>{{ daily_review_state.label }}</span>
-  <strong>{{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</strong>
-  <progress value="{{ daily_review_number }}" max="{{ daily_review_state.mission_ids|length }}" aria-label="현재 문항 위치"></progress>
+<header class="study-question-progress" aria-label="문제 풀이 화면">
+  <a href="{% if mission.subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}">홈으로</a>
+  <span>{% if mission.course %}{{ mission.course }}{% else %}{{ mission.subject.name }}{% endif %}</span>
+  {% if daily_review_state %}<strong>{{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</strong>{% endif %}
+  {% if daily_review_state %}<progress value="{{ daily_review_number }}" max="{{ daily_review_state.mission_ids|length }}" aria-label="현재 문항 위치"></progress>{% endif %}
 </header>
+{% if daily_review_state %}
 {% if plan_reason and not daily_review_state.quick_until %}<details class="study-question-reason"><summary>이 문제를 추천한 이유</summary><p>{{ plan_reason }}</p></details>{% endif %}
 {% endif %}
 {% if daily_review_state.quick_until %}

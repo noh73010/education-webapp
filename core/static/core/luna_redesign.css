@@ -106,6 +106,7 @@ body.guest-page .top-nav .nav-links,
 body.guest-page .top-nav .mobile-menu-toggle { display: none; }
 body:has(.cbt-page) .top-nav .nav-links,
 body:has(.cbt-page) .bottom-mobile-nav { display: none; }
+.study-focus-page .top-nav { display: none; }
 .study-question-progress {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

@@ -26,6 +26,10 @@ class ExplicitSubmissionTests(TestCase):
                 url = reverse('mission_detail', args=[mission.pk])
                 page = self.client.get(url)
                 self.assertContains(page, 'mission_draft.js')
+                self.assertContains(page, 'class="study-focus-page"')
+                self.assertContains(page, 'aria-label="문제 풀이 화면"')
+                self.assertNotContains(page, 'aria-label="주요 메뉴"')
+                self.assertNotContains(page, 'aria-label="모바일 빠른 메뉴"')
                 self.assertNotContains(page, 'requestSubmit')
                 work = page.context['work']
                 for answer in ('1', '2'):
