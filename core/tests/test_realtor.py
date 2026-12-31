@@ -161,13 +161,16 @@ class RealtorLearningTests(TestCase):
             correct_answer="1")
         for url_name in ("realtor_home", "mission_list", "wrong_notes", "stats", "exam_start"):
             with self.subTest(url_name=url_name):
-                self.assertContains(self.client.get(reverse(url_name)), 'class="theme-realtor"')
-        self.assertContains(self.client.get(reverse("mission_detail", args=[mission.pk])), 'class="theme-realtor"')
-        self.assertNotContains(self.client.get(reverse("landing")), 'class="theme-realtor"')
+                response = self.client.get(reverse(url_name))
+                self.assertRegex(response.content.decode(), r'<body[^>]*class="[^"]*\btheme-realtor\b')
+        question = self.client.get(reverse("mission_detail", args=[mission.pk]))
+        self.assertRegex(question.content.decode(), r'<body[^>]*class="[^"]*\btheme-realtor\b')
+        landing = self.client.get(reverse("landing"))
+        self.assertNotRegex(landing.content.decode(), r'<body[^>]*class="[^"]*\btheme-realtor\b')
         self.client.post(reverse("select_subject", args=["logistics"]))
         logistics_page = self.client.get(reverse("mission_list"))
-        self.assertNotContains(logistics_page, 'class="theme-realtor"')
-        self.assertContains(logistics_page, 'class="theme-logistics"')
+        self.assertNotRegex(logistics_page.content.decode(), r'<body[^>]*class="[^"]*\btheme-realtor\b')
+        self.assertRegex(logistics_page.content.decode(), r'<body[^>]*class="[^"]*\btheme-logistics\b')
 
     def test_empty_realtor_surfaces_offer_one_clear_next_step(self):
         self.client.get(reverse("realtor_home"))
