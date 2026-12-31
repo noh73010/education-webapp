@@ -44,7 +44,7 @@
       {% elif daily_resume %}
         <a href="{% url 'mission_detail' daily_resume.mission_id %}" class="main-button main-button-large">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>
       {% elif learning_experience.draft %}
-        <a href="{% url 'mission_detail' learning_experience.draft.mission_id %}" class="main-button main-button-large">저장한 답안 이어하기</a>
+        <a href="{% url 'mission_detail' learning_experience.draft.mission_id %}" class="main-button main-button-large">풀던 문제 이어하기</a>
       {% elif today_review.size %}
         <form method="post" action="{% url 'daily_review_start' %}">{% csrf_token %}<button class="main-button main-button-large" type="submit">오늘 복습 {{ today_review.size }}문제 시작</button></form>
       {% elif today_guide_url_name == "pattern_training_start" %}
