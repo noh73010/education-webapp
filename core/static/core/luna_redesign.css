@@ -347,9 +347,45 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 .concept-book input:not([type="radio"]) { min-height: 48px; border: 1px solid var(--passstep-line); border-radius: 12px; }
 .concept-book button, .concept-practice-link { min-height: 48px; border-radius: 12px; background: var(--passstep-brand); color: #fff; }
 .concept-book button:hover, .concept-practice-link:hover { background: var(--passstep-heading); }
+.service-info-page { background: var(--passstep-bg); color: var(--passstep-ink); }
+.service-info-page .service-main { width: min(100% - 40px, 1040px); }
+.service-info-page .service-hero { min-height: 0; padding: clamp(52px, 9vw, 104px) 20px; }
+.service-info-page .service-eyebrow, .service-info-page .service-section-label,
+.service-info-page .learning-flow li > span, .service-info-page .service-feature-card > span {
+  color: var(--passstep-brand);
+}
+.service-info-page :is(h1,h2,h3,strong) { color: var(--passstep-heading); }
+.service-info-page .service-hero h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.22; letter-spacing: -.045em; }
+.service-info-page .service-hero-copy, .service-info-page .service-section-heading > p:last-child,
+.service-info-page .learning-flow p, .service-info-page .service-feature-card p,
+.service-info-page .reason-copy p { color: var(--passstep-muted); }
+.service-info-page .service-section { padding: clamp(44px, 7vw, 76px) 0; border-color: var(--passstep-line); }
+.service-info-page .service-section-heading h2, .service-info-page .service-cta h2 {
+  font-size: clamp(26px, 4.5vw, 38px); line-height: 1.32; letter-spacing: -.035em;
+}
+.service-info-page :is(.reason-copy,.learning-flow li,.service-feature-card,.content-source-card,.plan-table-wrap) {
+  border-color: var(--passstep-line); border-radius: 16px; box-shadow: none;
+}
+.service-info-page :is(.reason-copy,.learning-flow li,.service-feature-card,.content-source-card,.plan-table-wrap) { background: var(--passstep-surface); }
+.service-info-page .service-cta { border-radius: 18px; background: #edf4ef; }
+.service-info-page .service-cta-button { border-radius: 14px; background: var(--passstep-brand); }
+.service-info-page .service-cta-button:hover { background: var(--passstep-heading); }
+.service-info-page .service-footer a, .service-info-page a { color: var(--passstep-brand); }
+.service-info-page .learning-flow li:not(:nth-child(3n))::after { border-color: var(--passstep-line); background: var(--passstep-bg); color: var(--passstep-muted); }
+.service-info-page .plan-table th, .service-info-page .plan-table td { border-color: var(--passstep-line); }
+.public-law-example-page { width: min(100% - 32px, 760px); margin: 24px auto calc(100px + env(safe-area-inset-bottom,0px)); }
+.public-law-example-page > article { border: 1px solid var(--passstep-line); border-radius: 18px; box-shadow: none; }
+.public-law-example-page h1, .public-law-example-page h2 { color: var(--passstep-heading); }
+.public-law-example-page details { padding: 14px 16px; border: 1px solid var(--passstep-line); border-radius: 12px; background: #f5f8f5; }
+.public-law-example-page details summary { min-height: 44px; color: var(--passstep-heading); font-weight: 700; }
 @media(max-width:680px) {
   .study-plan-page, .study-profile-page { width: 100%; padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
   [data-style="study-plan-settings"] { padding: 16px; }
   .study-profile-page .exam-date-suggestion { align-items: flex-start; flex-direction: column; }
   .concept-book { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom, 0px)); padding: 20px 16px; border-radius: 0; border-inline: 0; }
+  .service-info-page .service-main { width: 100%; padding-inline: 16px; }
+  .service-info-page .service-hero { padding: 48px 8px; }
+  .service-info-page .service-section { padding: 40px 0; }
+  .public-law-example-page { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom,0px)); }
+  .public-law-example-page > article { border-radius: 0; border-inline: 0; }
 }
