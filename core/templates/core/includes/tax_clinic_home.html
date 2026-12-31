@@ -1,6 +1,6 @@
 {% if tax_clinic_status %}
-<section class="card">
-  <h2>세법 분납 복습</h2>
+<section class="card calm-followup-card" aria-labelledby="tax-clinic-home-title">
+  <h2 id="tax-clinic-home-title">세법 분납 복습</h2>
   {% if tax_clinic_status.transfer_open and not tax_clinic_status.transfer %}
     <a class="main-button" href="{% url 'tax_clinic_review' %}?check=transfer">처음 보는 분납 사례 풀기</a>
   {% elif tax_clinic_status.review_open and not tax_clinic_status.review %}

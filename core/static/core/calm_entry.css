@@ -86,3 +86,26 @@ body.calm-entry-page .calm-primary:hover { background: #204e54; transform: none;
 .calm-resources li { margin-block: 8px; }
 .calm-footer { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; }
 .calm-footer a { color: #4b6264; font-size: .85rem; text-underline-offset: 3px; padding-block: 5px; }
+.calm-entry .calm-followup-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--calm-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.calm-entry .calm-followup-card h2 { margin: 0; color: var(--calm-ink); font-size: 1rem; }
+.calm-entry .calm-followup-card p { margin: 5px 0 0; color: #4b6264; font-size: .9rem; line-height: 1.55; }
+.calm-entry .calm-followup-card form { flex: 0 0 auto; margin: 0; }
+.calm-entry .calm-followup-card :is(a, .sub-button, .main-button) { min-height: 44px; margin: 0; }
+.calm-entry .calm-followup-card :is(.sub-button, .main-button) { padding: 10px 14px; border: 1px solid var(--calm-line); border-radius: 10px; background: #fff; color: var(--calm-ink); box-shadow: none; font-size: .9rem; }
+.calm-entry .calm-followup-card a { display: inline-flex; align-items: center; color: var(--calm-accent); text-underline-offset: 3px; }
+@media (max-width: 520px) {
+  .calm-entry .calm-followup-card { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .calm-entry .calm-followup-card form, .calm-entry .calm-followup-card :is(.sub-button, .main-button) { width: 100%; }
+}
