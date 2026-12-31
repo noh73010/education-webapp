@@ -183,6 +183,10 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .cbt-page .confidence-saved { padding:12px; border-radius:12px; background:#edf4ef; color:var(--passstep-heading); font-weight:650; }
 .cbt-page .confidence-form[aria-busy="true"] button { pointer-events:none; opacity:.7; }
 .cbt-page .wrong-reason-error { color:#a13e37; font-weight:650; }
+.cbt-page .answer-view-details { padding: 0 16px; }
+.cbt-page .answer-view-details summary { min-height: 48px; display: flex; align-items: center; color: var(--passstep-muted); font-weight: 650; cursor: pointer; }
+.cbt-page .answer-view-details form { padding: 0 0 14px; }
+.cbt-page .answer-view-details p { margin: 8px 0 0; color: var(--passstep-muted); font-size: .9rem; }
 .study-library-page { width:min(100% - 32px,900px); margin:22px auto calc(100px + env(safe-area-inset-bottom,0px)); }
 .study-library-page > .card { margin-bottom:14px; border:1px solid var(--passstep-line); border-radius:16px; box-shadow:none; }
 .study-library-intro { padding:clamp(20px,4vw,30px); }

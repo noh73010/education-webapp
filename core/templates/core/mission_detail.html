@@ -328,8 +328,6 @@
         </label>
         </div>
 
-        <br><br>
-
     {% else %}
 
         {% if mission.question_type == "choice_one" or mission.question_type == "true_false" or mission.question_type == "error_detect" %}
@@ -385,7 +383,7 @@
 </section>
 {{ draft_answers|json_script:"draft-answers" }}
 <script src="{% static 'core/mission_draft.js' %}?v=20261212-navigation-2" defer></script>
-<form method="post" action="{% url 'learning_signal' mission.pk %}" class="card">{% csrf_token %}<button class="sub-button" name="action" value="view">정답·해설 바로 보기</button><p>풀이 점수 없이 해설 열람만 기록합니다.</p></form>
+<details class="card answer-view-details"><summary>문제를 풀지 않고 해설만 볼래요</summary><form method="post" action="{% url 'learning_signal' mission.pk %}">{% csrf_token %}<button class="sub-button" name="action" value="view">정답·해설 바로 보기</button><p>정답·해설을 열람만 하고 풀이 점수에는 포함하지 않습니다.</p></form></details>
 {% elif mission.is_usable_for_set and daily_review_state.study_mode != "today" %}
 <section class="card"><a href="{% url 'mission_detail' mission.id %}" class="sub-button">다시 풀기</a></section>
 {% endif %}
