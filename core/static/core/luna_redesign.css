@@ -172,6 +172,17 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
   background: var(--passstep-selected);
   box-shadow: inset 0 0 0 1px var(--passstep-brand);
 }
+.cbt-page .wrong-reason-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.cbt-page .wrong-reason-choices label { display:flex; align-items:center; gap:10px; min-height:48px; padding:10px 12px; border:1px solid var(--passstep-line); border-radius:12px; background:#fff; }
+.cbt-page .wrong-reason-choices label input[type="checkbox"] { flex:0 0 18px; width:18px; height:18px; min-height:0; padding:0; margin:0; accent-color:var(--passstep-brand); }
+.cbt-page .confidence-result { border-color:var(--passstep-line); }
+.cbt-page .confidence-result--unselected { background:#f8f7f2; border-color:#e6dfce; }
+.cbt-page .confidence-result--unselected h2 { color:var(--passstep-heading); }
+.cbt-page .confidence-result button[aria-pressed="true"] { background:var(--passstep-brand); background-image:none; color:#fff; border:2px solid var(--passstep-heading); box-shadow:none; }
+.cbt-page .confidence-result button[aria-pressed="false"] { background:#fff; color:var(--passstep-ink); border:1px solid var(--passstep-line); }
+.cbt-page .confidence-saved { padding:12px; border-radius:12px; background:#edf4ef; color:var(--passstep-heading); font-weight:650; }
+.cbt-page .confidence-form[aria-busy="true"] button { pointer-events:none; opacity:.7; }
+.cbt-page .wrong-reason-error { color:#a13e37; font-weight:650; }
 body[data-view="wrong_notes"] > .card, body[data-view="stats"] > .card {
   width: min(100% - 32px, 900px);
   margin: 22px auto;
@@ -265,6 +276,7 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .exam-desk-primary { gap:8px; }
   .exam-desk-primary p { align-items:flex-start; flex-direction:column; gap:2px; padding:10px 12px; }
   .exam-navigation-actions { gap:7px; }
+  .cbt-page .wrong-reason-choices { grid-template-columns:1fr; }
 }
 .learning-hub-choices { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0 22px; }
 .learning-hub-choices a { position:relative; display:flex; flex-direction:column; gap:5px; min-height:100px; padding:16px; border:1px solid var(--passstep-line); border-radius:15px; background:var(--passstep-surface); color:var(--passstep-ink); text-decoration:none; }

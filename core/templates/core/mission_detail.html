@@ -6,14 +6,6 @@
 {% if mission.course %}{{ mission.course }}{% else %}{{ mission.subject.name }}{% endif %} 문제 풀이
 {% endblock %}
 
-{% block extra_css %}<style>
-.wrong-reason-choices { display:grid; gap:10px; }
-.wrong-reason-choices label { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid #e2e5ed; border-radius:12px; }
-.wrong-reason-choices label input[type="checkbox"] { flex:0 0 18px; width:18px; height:18px; min-height:0; padding:0; margin:0; }
-.cbt-page .confidence-result button[aria-pressed="true"] { background:#735590; background-image:none; color:#fff; border:2px solid #51376c; box-shadow:none; }
-.confidence-saved { padding:12px; border-radius:10px; background:#edf8f1; color:#256044; font-weight:700; }
-.confidence-form[aria-busy="true"] button { pointer-events:none; opacity:.7; }
-</style>{% endblock %}
 {% load concept_help %}
 {% block content %}
 {% if daily_review_state.quick_until %}
