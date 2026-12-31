@@ -31,12 +31,21 @@ class CourseFocusTests(TestCase):
         self.assertTemplateUsed(response, "core/course_focus_select.html")
         self.assertContains(response, 'class="theme-logistics"')
         self.assertEqual(len(response.context["course_options"]), 5)
-        self.assertContains(response, "하루 공부할 분량")
-        self.assertContains(response, 'name="minutes" value="5" checked')
+        self.assertNotContains(response, "하루 공부할 분량")
+        self.assertNotContains(response, 'name="minutes"')
         self.assertContains(response, 'href="%s"' % reverse("landing"))
         self.assertFalse(CourseFocus.objects.filter(user=self.user).exists())
         self.assertContains(response, 'type="radio"')
-        self.assertContains(response, "선택한 과목 학습 시작")
+        self.assertContains(response, "다음 · 하루 학습 분량 정하기")
+
+    def test_course_choice_moves_to_separate_goal_step(self):
+        response = self.client.post(self.url, {"course": "화물운송론", "start": "1"})
+        self.assertRedirects(
+            response,
+            reverse("study_plan") + "?subject=logistics&settings=1",
+            fetch_redirect_response=False,
+        )
+        self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.subject).course, "화물운송론")
 
     def test_first_visit_five_minute_start_opens_chosen_course_question(self):
         response = self.client.post(self.url, {
