@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from core.models import (Attempt, AttemptWrongReason, ConceptUnit, Inquiry, LearningStart,
                          Mission, MissionWork, ProblemSet, ProblemSetSession,
-                         ProblemSetSessionItem, StudyProfile, Subject, SubjectExamGoal, WrongReason)
+                         ProblemSetItem, ProblemSetSessionItem, StudyProfile, Subject, SubjectExamGoal, WrongReason)
 from core.services.account_data import reset_learning_data
 from core.services.learning_experience import progress_evidence, repetition_guidance
 from core.management.commands.import_missions import optional_learning_feedback
@@ -61,6 +61,19 @@ class LearningExperienceTests(TestCase):
         for detail in ("기출 변형", "제공된 출처", "내용 검수 완료", "내용 검수 기준일", "출처·검수 자세히"):
             self.assertNotContains(response, detail)
         self.assertContains(response, "이 문제 오류 신고")
+
+    @patch("core.views.problem_sets.get_problem_set_recommendations")
+    def test_problem_set_hub_promotes_available_fallback_without_expanding_everything(self, recommendations):
+        problem_set = ProblemSet.objects.create(title="첫 단원 확인", skill_group="first")
+        ProblemSetItem.objects.create(problem_set=problem_set, mission=self.mission, order_no=1)
+        recommendations.return_value = {"today_sets": [], "review_sets": [], "weak_sets": [], "weak_skills": []}
+
+        response = self.client.get(reverse("problem_set_list"))
+
+        self.assertEqual(response.context["featured_set"].pk, problem_set.pk)
+        self.assertContains(response, "이어서 풀기")
+        self.assertContains(response, reverse("problem_set_start", args=[problem_set.pk]))
+        self.assertNotContains(response, '<details class="card learning-directory-more" id="available-sets" open>')
 
     def test_optional_import_preserves_absent_provenance(self):
         self.assertNotIn("source_type", optional_learning_feedback({}))
