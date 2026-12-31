@@ -1,12 +1,12 @@
 {% load question_evidence %}
 {% if beginner_practice %}<p class="meta-text">개념 설명을 먼저 읽고 푼 첫 문제와 비교 문제는 연습 기록으로 보관합니다.</p>{% endif %}
 <div class="guest-result-hero">
-  <div><span class="guest-result-kicker">5문제 체험 완료 · {{ course }}</span><h1>5문제 풀이 결과</h1><p class="guest-result-summary">5문제 중 {{ score }}문제 정답</p></div>
-  <div class="guest-result-stats" aria-label="첫 5문제 학습 결과"><div><strong>{{ score }}<small>/5</small></strong><span>정답</span></div><div><strong>{{ wrong }}</strong><span>오답</span></div><div><strong>{{ uncertain }}</strong><span>헷갈린 정답</span></div></div>
+  <div><span class="guest-result-kicker">{{ total }}문제 체험 완료 · {{ course }}</span><h1>{{ total }}문제 풀이 결과</h1><p class="guest-result-summary">{{ total }}문제 중 {{ score }}문제 정답</p></div>
+  <div class="guest-result-stats" aria-label="첫 {{ total }}문제 학습 결과"><div><strong>{{ score }}<small>/{{ total }}</small></strong><span>정답</span></div><div><strong>{{ wrong }}</strong><span>오답</span></div><div><strong>{{ uncertain }}</strong><span>헷갈린 정답</span></div></div>
 </div>
 <div class="guest-result-grid">
   <section class="guest-insight" aria-labelledby="insight-title">
-    <p class="guest-eyebrow">{% if guidance.needs_review %}이번 풀이에서 다시 확인할 부분{% else %}첫 5문제는 모두 정답이에요{% endif %}</p>
+    <p class="guest-eyebrow">{% if guidance.needs_review %}이번 풀이에서 다시 확인할 부분{% else %}첫 {{ total }}문제는 모두 정답이에요{% endif %}</p>
     <h2 id="insight-title">{{ guidance.title }}</h2>
     <div class="guest-answer-comparison"><span>문제 {{ guidance.number }}</span><span>내 답 <b>{{ guidance.answer }}번</b></span><span>정답 <b>{{ guidance.correct_answer }}번</b></span></div>
     {% if guidance.details %}<div class="guest-key-condition"><span>판단을 가르는 핵심 조건</span><p>{{ guidance.details.condition }}</p></div>{% endif %}
@@ -19,7 +19,7 @@
   </section>
   {% include 'core/includes/guest_save_card.html' %}
   {% if bonus %}{% include 'core/includes/guest_comparison.html' %}{% endif %}
-  <details class="guest-review-list" id="review-title"><summary><span>5문제 전체 풀이</span><small>내 답·정답·해설을 다시 확인해요</small></summary>
+  <details class="guest-review-list" id="review-title"><summary><span>{{ total }}문제 전체 풀이</span><small>내 답·정답·해설을 다시 확인해요</small></summary>
     {% for item in review %}<article class="guest-review-item" id="review-{{ item.number }}"><div class="guest-review-meta"><strong>문제 {{ item.number }}</strong><span class="guest-result-badge {% if not item.correct %}is-wrong{% elif item.uncertain %}is-uncertain{% else %}is-correct{% endif %}">{% if not item.correct %}오답 · 복습 추천{% elif item.uncertain %}정답 · 다시 확인{% else %}정답{% endif %}</span></div>
     {% include "core/includes/question_prompt.html" with prompt=item.mission.prompt %}
     <div class="guest-review-choices">{% for choice in item.choices %}<div class="guest-review-choice{% if choice.key == item.mission.correct_answer %} is-answer{% elif choice.key == item.answer %} is-selected-wrong{% endif %}"><span>{{ choice.key }}.</span><div>{{ choice.label }}{% if choice.key == item.answer %}<strong class="guest-answer-label">내 답</strong>{% endif %}{% if choice.key == item.mission.correct_answer %}<strong class="guest-answer-label">정답</strong>{% endif %}</div></div>{% endfor %}</div>

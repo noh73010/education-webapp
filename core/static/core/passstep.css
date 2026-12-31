@@ -1,0 +1,213 @@
+:root {
+  --passstep-ink: #172f3e;
+  --passstep-accent: #165e59;
+  --passstep-wash: #e9f3ef;
+  --passstep-line: #d3dfdc;
+  --passstep-radius: 16px;
+}
+
+.passstep-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+body.landing-page .landing-entry-grid.passstep-entry {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(20px, 4vw, 56px);
+  margin: clamp(12px, 3vw, 36px) 0 18px;
+  padding: clamp(18px, 4vw, 48px);
+  background: #fff;
+  border: 1px solid var(--passstep-line);
+  border-radius: 24px;
+  align-items: center;
+}
+
+.landing-entry-grid:not(.passstep-entry) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+body.landing-page .landing-entry-grid .landing-save-preview,
+body.landing-page .landing-entry-grid .landing-topics {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.passstep-entry-art {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--passstep-radius);
+}
+
+.passstep-entry-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.landing-page .passstep-entry .landing-copy { max-width: none; }
+body.landing-page .passstep-entry #landing-title { color: var(--passstep-ink); margin: 0 0 10px; }
+body.landing-page .passstep-entry .trial-subject {
+  border-radius: var(--passstep-radius);
+  border: 1px solid var(--passstep-line);
+  min-height: 66px;
+}
+body.landing-page .passstep-entry .trial-subject:has(input:checked) {
+  border-color: var(--passstep-accent);
+  background: var(--passstep-wash);
+  box-shadow: inset 0 0 0 1px var(--passstep-accent);
+}
+body.landing-page .passstep-entry .landing-hero-action {
+  width: 100%;
+  justify-content: center;
+  background: var(--passstep-accent);
+  color: white;
+  border: 1px solid var(--passstep-accent);
+  border-radius: 12px;
+}
+
+.passstep-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  margin: 14px 0;
+  padding: 0;
+  min-width: 0;
+}
+.passstep-counts legend { margin-bottom: 7px; font-weight: 700; }
+.passstep-counts label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 6px;
+  color: var(--passstep-ink);
+  background: white;
+  border: 1px solid var(--passstep-line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+body .passstep-counts input[type="radio"] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--passstep-accent);
+}
+.passstep-counts span { white-space: nowrap; }
+.passstep-counts label:has(:checked) {
+  background: var(--passstep-wash);
+  border-color: var(--passstep-accent);
+  font-weight: 700;
+}
+.passstep-counts label:focus-within { outline: 2px solid var(--passstep-accent); outline-offset: 2px; }
+.passstep-sample > summary { cursor: pointer; font-weight: 700; padding-block: 4px; }
+
+.passstep-today {
+  display: grid;
+  gap: 8px;
+  max-width: 32rem;
+  margin-block: 16px;
+  padding: 14px;
+  color: var(--passstep-ink);
+  background: var(--passstep-wash);
+  border-radius: 12px;
+}
+.passstep-today .passstep-today-heading { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.passstep-today a { color: #164b4b; text-decoration: underline; width: fit-content; }
+.passstep-today progress, .passstep-review-progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--passstep-accent);
+}
+.passstep-review-progress { margin-top: 14px; }
+.passstep-review-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.passstep-review-filters a {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 6px;
+  text-align: center;
+  color: var(--passstep-ink);
+  border: 1px solid var(--passstep-line);
+  border-radius: 12px;
+  text-decoration: none;
+}
+.passstep-review-filters a[aria-current="true"] {
+  background: var(--passstep-wash);
+  border-color: var(--passstep-accent);
+}
+.passstep-review-filters span { font-size: .85rem; }
+
+body .bottom-mobile-nav a { display: grid; gap: 1px; place-content: center; text-align: center; }
+.passstep-nav-icon { font-size: 1.25rem; line-height: 1.1; }
+body .bottom-mobile-nav a[aria-current="page"] { color: var(--passstep-accent); background: var(--passstep-wash); border-radius: 10px; }
+
+body[data-view="mission_detail"] .cbt-question-card,
+body[data-view="exam_take"] .cbt-question-card,
+body .guest-question-card {
+  border-color: var(--passstep-line);
+  border-radius: var(--passstep-radius);
+}
+
+body .cbt-choice-option:has(input:checked),
+body .guest-choice:has(input:checked) {
+  outline: 2px solid var(--passstep-accent);
+  outline-offset: -2px;
+}
+body .choice-feedback-list { border-color: var(--passstep-line); }
+body .study-weekly-card .bar-space i { background: var(--passstep-accent); }
+
+@media (max-width: 760px) {
+  body.landing-page .landing-entry-grid.passstep-entry,
+  .landing-entry-grid:not(.passstep-entry) { grid-template-columns: minmax(0, 1fr); }
+  .passstep-entry-art { display: none; }
+}
+
+.passstep-mobile-login { display: none; }
+@media (max-width: 760px) {
+  body.landing-page .nav-head { gap: 8px; }
+  body.landing-page .passstep-mobile-login {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: auto;
+    min-height: 44px;
+    padding-inline: 4px;
+    color: var(--passstep-accent);
+    font-size: .875rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+body[data-stage="member"] :is(.logistics-focus, .realtor-next-step) .passstep-today a {
+  color: #164b4b;
+}
+.course-focus-choice:has(input:checked) {
+  border-color: var(--passstep-accent);
+  background: var(--passstep-wash);
+  box-shadow: inset 0 0 0 1px var(--passstep-accent);
+}
+.course-focus-choice input { accent-color: var(--passstep-accent); }
+
+@media (max-width: 760px) {
+  body[data-stage="member"] :is(.logistics-focus, .study-home-hero-main) .main-button {
+    width: 100%;
+    text-align: center;
+  }
+  body[data-stage="member"] :is(.logistics-focus, .realtor-next-step) .passstep-today { max-width: none; }
+}

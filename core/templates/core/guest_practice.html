@@ -3,7 +3,7 @@
 {% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/guest_practice.css' %}?v=guest-safe-area-1">{% endblock %}
 {% block body_class %}guest-page{% endblock %}
 {% block page_theme_css %}<link rel="stylesheet" href="{% static 'core/first_visit.css' %}?v=public-entry-1">{% endblock %}
-{% block title %}무료 5문제 맛보기 | 합격한걸음{% endblock %}
+{% block title %}무료 문제 맛보기 | 합격한걸음{% endblock %}
 {% block content %}
 <main class="page-shell compact-page guest-practice{% if finished %} guest-results{% endif %}{% if not mission and not finished %} guest-chooser{% endif %}">
   <section class="card guest-practice-card">
@@ -12,9 +12,9 @@
       {% include 'core/includes/guest_result.html' %}
     {% elif mission %}
       <header class="guest-question-heading">
-        <div class="guest-question-meta"><span>{{ mission.subject.name }}</span><strong>{{ number }} / 5</strong></div>
+        <div class="guest-question-meta"><span>{{ mission.subject.name }}</span><strong>{{ number }} / {{ total }}</strong></div>
         <h1 class="section-title">{{ practice_label|default:mission.course }}</h1>
-        <progress class="guest-progress" value="{{ number }}" max="5" aria-label="현재 문제 진행 상황">{{ number }} / 5</progress>
+        <progress class="guest-progress" value="{{ number }}" max="{{ total }}" aria-label="현재 문제 진행 상황">{{ number }} / {{ total }}</progress>
       </header>
       {% if not graded %}
         {% include 'core/includes/question_prompt.html' with prompt=mission.prompt %}
@@ -55,7 +55,7 @@
                 <a href="{% url 'realtor_home' %}">학습 홈에서 이어보기</a>
               </div>
             {% endif %}
-            {% if not early_bonus %}<button type="submit" class="main-button" name="action" value="next">{% if number == 5 %}결과 보기{% else %}다음 문제{% endif %}</button>{% endif %}
+            {% if not early_bonus %}<button type="submit" class="main-button" name="action" value="next">{% if number == total %}결과 보기{% else %}다음 문제{% endif %}</button>{% endif %}
             {% if early_guidance.alternative and not early_bonus %}
               <button class="sub-button" type="submit" name="action" value="followup_start">조건을 바꾼 사례 1문제 풀기</button>
             {% endif %}

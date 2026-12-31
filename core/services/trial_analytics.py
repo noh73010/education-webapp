@@ -115,7 +115,11 @@ def track_trial(request, state, stage, *, user=None, provider=None):
         metadata["promotion"] = state["promotion"]
     if provider in SOCIAL_PROVIDERS:
         metadata["provider"] = provider
-    record_event(user, "trial_" + stage, page="guest_practice", metadata=metadata)
+    if metadata["entry_mode"] == "short":
+        metadata["question_count"] = len(state["questions"])
+        record_event(user, "short_practice_" + stage, page="guest_practice", metadata=metadata)
+    else:
+        record_event(user, "trial_" + stage, page="guest_practice", metadata=metadata)
 
 
 def tax_campaign_arrival(request, topic, source, campaign, *, landing=False):

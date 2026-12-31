@@ -7,27 +7,31 @@
 <main class="course-focus-page">
   <header class="card course-focus-intro">
     <div>
-      <p class="eyebrow">{{ current_subject.name }} · 첫 번째 한 걸음</p>
+      <p class="eyebrow">{{ current_subject.name }}</p>
       <h1>무엇부터 공부할까요?</h1>
-      <p>순서대로 시작하지 않아도 됩니다. 오늘 마음이 가는 과목 하나를 골라주세요. 나중에 언제든 바꿀 수 있어요.</p>
+      <p>오늘 공부할 과목을 골라주세요.</p>
     </div>
     <img src="{% static 'core/illustrations/learning-start.png' %}" alt="" width="132" height="132">
     <a href="{% url 'landing' %}" class="sub-button qualification-switch-link">다른 자격증 선택</a>
   </header>
   <form method="post" class="course-focus-form">
     {% csrf_token %}
-    <input type="hidden" name="minutes" value="5">
     <input type="hidden" name="start" value="1">
     <fieldset class="course-focus-grid" aria-label="공부할 과목"><legend class="sr-only">공부할 과목</legend>
     {% for option in course_options %}
       <label class="card course-focus-choice">
         <input type="radio" name="course" value="{{ option.name }}" required>
-        <span><small>과목 {{ forloop.counter }}</small><b>{{ option.name }}</b><small>{{ option.chapter_codes|length }}개 단원 · 자유롭게 선택</small></span>
+        <span><b>{{ option.name }}</b><small>{{ option.chapter_codes|length }}개 단원</small></span>
       </label>
     {% endfor %}
     </fieldset>
-    <button type="submit" class="main-button course-focus-start">선택한 과목 5분 학습 시작</button>
-    <p class="meta-text">과목 선택은 학습 방향만 바꿉니다. 기존 기록과 모의고사 합격 기준은 그대로 유지됩니다.</p>
+    <fieldset class="passstep-counts">
+      <legend>하루 공부할 분량</legend>
+      <label><input type="radio" name="minutes" value="5" checked><span>3문제<br><small>약 5분</small></span></label>
+      <label><input type="radio" name="minutes" value="10"><span>5문제<br><small>약 10분</small></span></label>
+      <label><input type="radio" name="minutes" value="20"><span>10문제<br><small>약 20분</small></span></label>
+    </fieldset>
+    <button type="submit" class="main-button course-focus-start">선택한 과목 학습 시작</button>
   </form>
 </main>
 {% endblock %}

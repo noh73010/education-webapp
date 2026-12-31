@@ -138,6 +138,7 @@ def select_subject(request, subject_code):
 @login_required
 def realtor_home(request):
     from core.services.daily_review import review_plan, weekly_changes
+    from core.services.guided_study import build_guided_plan
     subject = Subject.objects.filter(code=REALTOR_SUBJECT_CODE, is_active=True).first()
     if subject is None:
         return redirect("landing")
@@ -208,6 +209,7 @@ def realtor_home(request):
         "first_visit": first_visit,
         "exam_guide_url": REALTOR_EXAM_GUIDE,
         "exam_countdown": exam_countdown(request.user, subject),
+        "guided_plan": build_guided_plan(request.user, subject),
     })
 
 

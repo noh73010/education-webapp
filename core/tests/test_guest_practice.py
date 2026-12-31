@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from core.models import Attempt, Mission, Subject
+from core.models import Attempt, Mission, Subject, UserEvent
 
 
 class GuestPracticeTests(TestCase):
@@ -71,12 +71,47 @@ class GuestPracticeTests(TestCase):
         landing = self.client.get(reverse("landing"))
         self.assertContains(landing, "Preview 부동산학개론")
         self.assertContains(landing, 'name="subject" value="realtor"')
-        self.assertContains(landing, "가입 없이 5문제 풀기")
+        self.assertContains(landing, "무료로 풀기")
+        self.assertContains(landing, 'name="question_count" value="5" checked')
         self.client.post(reverse("guest_practice"), {"action": "start", "subject": "realtor"})
         state = self.client.session["guest_practice"]
         self.assertEqual(len(state["questions"]), 5)
         self.assertEqual(set(Mission.objects.filter(pk__in=[q[0] for q in state["questions"]]).values_list("course", flat=True)), {"부동산학개론"})
         self.assertContains(self.client.get(reverse("guest_practice")), "Preview 부동산학개론")
+
+    def test_short_home_runs_grade_resume_and_save_without_entering_five_question_funnel(self):
+        url = reverse("guest_practice")
+        subject, _ = Subject.objects.get_or_create(code="realtor", defaults={"name": "공인중개사"})
+        for index in range(5):
+            Mission.objects.create(
+                subject=subject, course="Sample", external_id=f"short-{index}",
+                title="Sample", prompt=f"Question {index}", question_type="choice_one",
+                correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five",
+                explanation="Sample explanation",
+            )
+        for size in (1, 3):
+            with self.subTest(size=size):
+                self.client.logout()
+                self.client.post(url, {"action": "start", "subject": subject.code,
+                                      "entry_source": "home", "question_count": str(size), "experience": "practiced"})
+                self.assertContains(self.client.get(reverse("landing")), f"{size}문제 중 1번")
+                for step in range(size):
+                    self.assertContains(self.client.get(url), f"{step + 1} / {size}")
+                    self.guest_post(url, {"action": "answer", "step": step, "answer": "2"})
+                    self.guest_post(url, {"action": "next", "step": step})
+                result = self.client.get(url)
+                self.assertContains(result, f"{size}문제 중 0문제 정답")
+                self.assertIsNone(result.context["guidance"]["alternative"])
+                self.assertFalse(Attempt.objects.filter(user__username=f"short-{size}").exists())
+                self.assertEqual(self.guest_post(url, {"action": "login"}).status_code, 302)
+                user = get_user_model().objects.create_user(username=f"short-{size}")
+                self.client.force_login(user)
+                response = self.guest_post(url, {"action": "save"})
+                self.assertRedirects(response, reverse("study_library") + "?mode=review",
+                                     fetch_redirect_response=False)
+                self.assertEqual(Attempt.objects.filter(user=user).count(), size)
+        self.assertEqual(UserEvent.objects.filter(event_type="short_practice_complete").count(), 2)
+        self.assertFalse(UserEvent.objects.filter(event_type="trial_complete").exists())
 
     def test_incomplete_subject_sample_does_not_start(self):
         response = self.client.post(reverse("guest_practice"), {"action": "start", "subject": "unavailable"})

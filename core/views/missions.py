@@ -756,6 +756,7 @@ def mission_list(request):
         "daily_progress": daily_progress,
         "daily_study_plan": daily_study_plan,
         "selected_daily_minutes": guided_plan["minutes"],
+        "guided_plan": guided_plan,
         "streak": streak,
         "today_sets": recommendation_data["today_sets"],
         "recent_sessions": recent_sessions,

@@ -183,10 +183,11 @@ def guest_resume(request, *, state=None, missions=None):
     if not state or not missions:
         return None
     step = state["step"]
-    mission = missions[state["questions"][min(step, SIZE - 1)][0]]
+    total = len(state["questions"])
+    mission = missions[state["questions"][min(step, total - 1)][0]]
     return {"id": state["id"], "topic": state.get("topic"), "subject": mission.subject.name,
-            "label": state.get("practice_label") or mission.course, "number": step + 1,
-            "size": SIZE, "finished": step == SIZE, "graded": len(state["answers"]) > step}
+            "label": state.get("practice_label") or mission.course, "number": min(step + 1, total),
+            "size": total, "finished": step == total, "graded": len(state["answers"]) > step}
 
 
 def practice_courses():
@@ -332,7 +333,11 @@ def guest_practice(request):
         sample = topic_sample(topic_code, eligible(), playable_guest_question) if topic else sample or article_sample(subject, course, chapter or BLOG_CHAPTERS.get(source, ""), source)
         selected = [[mission.pk, mission.content_version] for mission in sample]
         if len(selected) == SIZE:
-            blog = None if topic else request.session.get(BLOG_SESSION)
+            short_count = {"1": 1, "3": 3}.get(request.POST.get("question_count"))
+            short_run = bool(short_count and entry_source == "home" and not (topic or source or concept_start))
+            if short_run:
+                selected = selected[:short_count]
+            blog = None if topic or short_run else request.session.get(BLOG_SESSION)
             # Only the explicitly selected recommendation may receive credit.
             # A later ordinary course selection must not inherit a past link.
             if request.user.is_authenticated or source != blog or sample[0].subject.code != blog_subject(blog) or BLOG_COURSES.get(blog) != sample[0].course:
@@ -349,12 +354,12 @@ def guest_practice(request):
                 'id': uuid4().hex, 'questions': selected, 'answers': [], 'step': 0,
                 'blog': blog, 'practice_label': practice_label, 'subject': subject,
                 'experience': experience, 'topic': topic_code if topic else 'general',
-                'entry_source': entry_source, 'entry_mode': 'focus' if focused else 'daily',
+                'entry_source': entry_source, 'entry_mode': 'short' if short_run else ('focus' if focused else 'daily'),
             }
             arrival = tax_campaign_arrival(request, topic_code, entry_source, request.POST.get("campaign"))
             if arrival:
                 request.session[KEY]["campaign_arrival"] = arrival
-            promotion = promotion_entry(request) if not topic and not blog and not source and not concept_start else None
+            promotion = promotion_entry(request) if not short_run and not topic and not blog and not source and not concept_start else None
             if promotion and promotion["campaign"] in ("guest-five", f"{subject}-practice"):
                 record_promotion_arrival(promotion)
                 request.session[KEY]["promotion"] = promotion
@@ -378,11 +383,12 @@ def guest_practice(request):
             error = "문제가 업데이트됐어요. 같은 주제에서 새 체험을 시작할 수 있어요."
     choosing = request.method == "GET" and (request.GET.get("choose") == "1" or preferred or campaign_subject)
     if state and action != "start" and not choosing:
+        total = len(state["questions"])
         step = state["step"]
         answers = state["answers"]
         assisted = state.get("experience") == "beginner" or state.get("concept_opened", False)
         if request.method == "GET" and not request.user.is_authenticated and request.GET.get("resume") in ("home", "topic", "chooser"):
-            if step < SIZE and request.GET.get("resume") == "home":
+            if step < total and request.GET.get("resume") == "home":
                 track_trial(request, state, "resume_from_home")
             return redirect(request.path + ("#trial-followup" if state.get("followup", {}).get("early") and step == 0 else ""))
         pilot = state.get("topic") == "tax-installments"
@@ -423,7 +429,7 @@ def guest_practice(request):
             state["first_saved_day"] = (timezone.localtime(saved.created_at).date() + timedelta(days=1)).isoformat()
             request.session[KEY] = state
             return redirect("guest_practice")
-        if action == "login" and step == SIZE and request.POST.get("run_id") == state["id"] and not request.user.is_authenticated:
+        if action == "login" and step == total and request.POST.get("run_id") == state["id"] and not request.user.is_authenticated:
             if not state.get("save_click"):
                 track_trial(request, state, "save_click")
                 state["save_click"] = True
@@ -440,7 +446,7 @@ def guest_practice(request):
                 state["pending_review_count"] += 1
             request.session[KEY] = state
             return redirect_to_login(request.path)
-        if action == "save" and step == SIZE:
+        if action == "save" and step == total:
             if not state.get("save_click"):
                 track_trial(request, state, "save_click")
                 state["save_click"] = True
@@ -486,13 +492,13 @@ def guest_practice(request):
             needs_review = needs_review or bool(state.get("followup", {}).get("answer") and not state["followup"].get("correct"))
             mode = "review" if needs_review else "history"
             return redirect("/study-library/?mode=" + mode)
-        if step < SIZE:
+        if step < total:
             mission = missions[state["questions"][step][0]]
             choices = parse_choice_schema(mission.answer_schema)
             graded = len(answers) > step
             early_guidance = None
             early_bonus = None
-            if step == 0 and graded and state.get('experience') in ('beginner', 'practiced'):
+            if total == SIZE and step == 0 and graded and state.get('experience') in ('beginner', 'practiced'):
                 first_review = [{'mission': mission, 'number': 1, 'answer': answers[0][0],
                     'correct': answers[0][2], 'uncertain': answers[0][1] in ('guessed', 'unsure')}]
                 early_guidance = result_guidance(first_review,
@@ -564,14 +570,14 @@ def guest_practice(request):
                     state.pop("save_after_login", None)
                     state.pop("pending_review_count", None)
                 state["step"] += 1
-                if state["step"] == SIZE:
+                if state["step"] == total:
                     track_trial(request, state, "complete")
-                if state["step"] == SIZE and state.get("blog"):
+                if state["step"] == total and state.get("blog"):
                     track_blog(request, "complete", state["blog"])
                 request.session[KEY] = state
                 return redirect("guest_practice")
             return render(request, "core/guest_practice.html", {
-                "run_id": state["id"], "mission": mission, "choices": choices, "step": step, "number": step + 1,
+                "run_id": state["id"], "mission": mission, "choices": choices, "step": step, "number": step + 1, "total": total,
                 "practice_label": state.get("practice_label"), "focus_info": focus_info(mission) if graded else None,
                 "question_details": question_details(mission) if graded else None, "question_source": question_source(mission),
                 "graded": graded, "correct": graded and answers[step][2],
@@ -597,7 +603,7 @@ def guest_practice(request):
                 "choices": parse_choice_schema(mission.answer_schema), "source": question_source(mission),
             })
         guidance = result_guidance(review, eligible(), playable_guest_question)
-        if state.get("comparison_skipped"):
+        if state.get("comparison_skipped") or total < SIZE:
             guidance["alternative"] = None
         extra = state.get("followup", {})
         extra_mission = eligible().filter(pk=extra.get("pk"), content_version=extra.get("version")).first()
@@ -635,7 +641,7 @@ def guest_practice(request):
             "beginner_practice": assisted,
             "review_day": timezone.localdate() + timedelta(days=1),
             "comparison_skipped": state.get("comparison_skipped"),
-            "finished": True, "score": sum(row[2] for row in answers),
+            "finished": True, "total": total, "score": sum(row[2] for row in answers),
             "wrong": sum(not row[2] for row in answers),
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),
         })

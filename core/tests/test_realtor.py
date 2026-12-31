@@ -101,7 +101,7 @@ class RealtorLearningTests(TestCase):
         self.assertFalse(CourseFocus.objects.filter(user=self.user, subject=self.realtor).exists())
         self.client.post(reverse("realtor_choose_course"), {"area_code": "RE01"})
         page = self.client.get(reverse("realtor_home"))
-        self.assertContains(page, "내 계획으로 학습 이어가기")
+        self.assertContains(page, "오늘 추천 1문제 시작")
         started = self.client.get(reverse("mission_list"), {"minutes": "5", "start": "1"})
         self.assertRedirects(started, reverse("mission_detail", args=[mission.id]))
         self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.realtor).course, REALTOR_COURSES[0])
@@ -153,7 +153,7 @@ class RealtorLearningTests(TestCase):
     def test_empty_realtor_surfaces_offer_one_clear_next_step(self):
         self.client.get(reverse("realtor_home"))
         home = self.client.get(reverse("realtor_home"))
-        self.assertContains(home, '<a href="/realtor/" aria-current="page">홈</a>', html=True)
+        self.assertContains(home, '<a href="/realtor/" aria-current="page"><span class="passstep-nav-icon" aria-hidden="true">⌂</span>홈</a>', html=True)
         self.assertContains(home, "오늘 공부할 과목을 골라주세요")
         wrong = self.client.get(reverse("wrong_notes"))
         self.assertContains(wrong, "아직 오답이 없어요")

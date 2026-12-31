@@ -4,20 +4,19 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/realtor.css' %}?v=20261005-1"><link rel="stylesheet" href="{% static 'core/home_ads.css' %}">{% endblock %}
 {% block content %}
 <main class="realtor-page focused-study-home">
-  {% include 'core/includes/tax_clinic_home.html' %}
-  {% include 'core/includes/saved_trial_review.html' %}
   {% if selected_area %}
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main">
     <img class="study-home-art edition-subject-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
     <p class="eyebrow">공인중개사 · {% if selected_area.stage == 'first' %}1차{% else %}2차{% endif %} {{ selected_area_number }}과목</p>
     <h2 id="realtor-next-title">{% if plan_all_courses %}전체 과목으로 이어가는 내 계획{% else %}{{ selected_area.title }}{% endif %}</h2>
+    {% include 'core/includes/today_progress.html' %}
     {% if pending_work %}
       <p>{{ pending_work.mission.chapter_name|default:selected_area.title }}에서 저장한 답안이 있어요. 풀던 곳부터 이어갈 수 있습니다.</p>
       <a class="main-button" href="{% url 'mission_detail' pending_work.mission_id %}">지난 학습 이어하기</a>
-    {% elif selected_group.total_count %}
+    {% elif selected_group.total_count or plan_all_courses and guided_plan.has_content %}
       <p>{% if recent_attempt %}지난 학습을 이어서 오늘의 추천 문제를 풀어보세요.{% else %}추천 문제부터 시작하거나 아래에서 원하는 단원을 골라보세요.{% endif %}</p>
-      {% if has_focus %}<a class="main-button" href="{% url 'mission_list' %}?start=1">내 계획으로 학습 이어가기</a>
+      {% if has_focus %}<a class="main-button" href="{% if guided_plan.size %}{% url 'mission_list' %}?start=1{% else %}{% url 'study_plan' %}{% endif %}">{% if guided_plan.size %}오늘 추천 {{ guided_plan.size }}문제 시작{% else %}오늘의 공부 계획 보기{% endif %}</a>
       {% else %}<form method="post" action="{% url 'realtor_choose_course' %}">{% csrf_token %}<input type="hidden" name="area_code" value="{{ selected_area.code }}"><input type="hidden" name="start" value="1"><button class="main-button" type="submit">{{ selected_area.title }} 학습 이어가기</button></form>{% endif %}
     {% if has_focus %}<form method="post" action="{% url 'study_plan_start' %}">{% csrf_token %}<button class="sub-button" type="submit" name="portion" value="one">오늘은 1문제만</button></form>{% endif %}
     {% else %}
@@ -32,9 +31,9 @@
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main">
     <img class="study-home-art edition-subject-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
-    <p class="eyebrow">첫 번째 선택</p>
+    <p class="eyebrow">공인중개사</p>
     <h2 id="realtor-next-title">오늘 공부할 과목을 골라주세요</h2>
-    <p>선택은 언제든 바꿀 수 있고, 기존 학습 기록은 그대로 남습니다.</p>
+    {% include 'core/includes/today_progress.html' %}
 
     </div>
   {% endif %}
@@ -55,7 +54,9 @@
   {% if selected_area %}</details>{% endif %}
   </section>
 
-  {% if selected_area %}{% include 'core/includes/review_start.html' %}{% endif %}
+  {% include 'core/includes/review_start.html' %}
+  {% include 'core/includes/saved_trial_review.html' %}
+  {% include 'core/includes/tax_clinic_home.html' %}
   {% if selected_group %}
   {% if selected_group_has_content %}<section class="card realtor-chapters" aria-labelledby="realtor-chapters-title">
     <p class="eyebrow">선택한 과목만 보기</p>

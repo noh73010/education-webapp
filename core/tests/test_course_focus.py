@@ -31,11 +31,12 @@ class CourseFocusTests(TestCase):
         self.assertTemplateUsed(response, "core/course_focus_select.html")
         self.assertContains(response, 'class="theme-logistics"')
         self.assertEqual(len(response.context["course_options"]), 5)
-        self.assertContains(response, "순서대로 시작하지 않아도 됩니다")
+        self.assertContains(response, "하루 공부할 분량")
+        self.assertContains(response, 'name="minutes" value="5" checked')
         self.assertContains(response, 'href="%s"' % reverse("landing"))
         self.assertFalse(CourseFocus.objects.filter(user=self.user).exists())
         self.assertContains(response, 'type="radio"')
-        self.assertContains(response, "선택한 과목 5분 학습 시작")
+        self.assertContains(response, "선택한 과목 학습 시작")
 
     def test_first_visit_five_minute_start_opens_chosen_course_question(self):
         response = self.client.post(self.url, {
@@ -53,7 +54,7 @@ class CourseFocusTests(TestCase):
         self.assertContains(response, "화물운송론 목차")
         self.assertContains(response, "core/illustrations/home-logistics.webp", count=1)
         self.assertContains(response, "logistics-focus")
-        self.assertContains(response, "학습 분량·과목 바꾸기")
+        self.assertContains(response, "하루 학습량 변경")
         self.assertContains(response, 'href="%s"' % reverse("landing"))
         self.assertEqual(response.context["selected_course"], "화물운송론")
         self.assertEqual([row.id for row in response.context["recommended"]], [self.transport.id])

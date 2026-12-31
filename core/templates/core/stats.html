@@ -6,15 +6,15 @@
 {% endblock %}
 
 {% block content %}
-  {% if progress_evidence %}
-  <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
-  {% endif %}
   <section class="card">
     <h1 class="section-title">학습 통계</h1>
     {% if has_learning_history %}<p><a class="sub-link" href="{% url 'wrong_notes' %}?days=7&amp;mode=all">최근 7일 틀린 문제와 재풀이 결과 보기</a></p>{% endif %}
     <a href="{% url 'account_settings' %}" class="quiet-action-link">계정 및 학습 기록 관리</a>
     <p>내 풀이 기록, 반복 오답, 패턴 훈련 기록을 확인합니다.</p>
   </section>
+  {% if progress_evidence %}
+  <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
+  {% endif %}
   {% if changed_questions %}
   <section class="card" aria-labelledby="changed-questions-title">
     <h2 id="changed-questions-title">전에 푼 문제, 다시 확인해 주세요</h2>

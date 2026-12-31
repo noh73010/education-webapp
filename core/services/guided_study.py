@@ -111,6 +111,7 @@ def build_guided_plan(user, subject, *, today=None):
     unvisited_chapters = len({(m.course,m.chapter_code) for m in bank if m.chapter_code}
         - {(m.course,m.chapter_code) for m in bank if m.pk in states and m.chapter_code})
     return {'missions':chosen,'label':label,'minutes':minutes,'limit':limit,'size':len(chosen),
+        'done_today':len(done),'progress_value':min(len(done),limit),
         'has_content':bool(bank),'all_courses':bool(settings and settings.all_courses),'days_left':days,'goal':goal,
         'stable_count':stable,'evidence':evidence,'has_unvisited':bool(unvisited_chapters),
         'tight_schedule': days is not None and 0<=days and unvisited_chapters>(days+1)*limit,

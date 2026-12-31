@@ -28,15 +28,9 @@
 {% include 'core/includes/tax_entry_stats.html' %}
 
 <main class="landing-main">
-<nav aria-label="학습 시작"><a class="sub-button" href="{% url 'concept_library' %}">개념 배우기</a> <a class="sub-button" href="{% if user.is_authenticated %}{% url 'mission_list' %}{% else %}{% url 'guest_practice' %}{% endif %}">문제 풀기</a></nav>
-{% include 'core/includes/tax_clinic_home.html' %}
-  {% include 'core/includes/saved_trial_review.html' %}
-{% if not user.is_authenticated %}
-{% if logistics_workbook or not resume and not clinic_run %}
-  {% include 'core/includes/home_workbook.html' %}
-{% endif %}
-{% endif %}
-<div class="landing-entry-grid">
+
+{% if logistics_workbook and not user.is_authenticated %}{% include 'core/includes/home_workbook.html' %}{% endif %}
+<div class="landing-entry-grid passstep-entry">
   <section class="landing-hero" aria-labelledby="landing-title">
     <div class="landing-copy">
       {% if user.is_authenticated %}
@@ -56,7 +50,8 @@
         <a class="landing-hero-action" href="{% url 'guest_practice' %}?resume=home">{% if resume.finished %}체험 결과 다시 보기{% else %}풀던 문제 이어하기{% endif %}</a>
         <a class="trial-secondary-link" href="{% url 'guest_practice' %}?choose=1">다른 과목 풀기</a>
       {% else %}
-        <h2 id="landing-title">다른 주제로 5문제 풀기</h2>
+        <h1 id="landing-title">어떤 시험을 준비하세요?</h1>
+        <p>가입 없이 문제를 풀고, 첫 답안부터 해설을 확인하세요.</p>
         {% if trials %}
           <form method="post" action="{% url 'guest_practice' %}" class="landing-trial-form">
             {% csrf_token %}
@@ -64,11 +59,16 @@
             <input type="hidden" name="entry_mode" value="focus">
             <input type="hidden" name="entry_source" value="home">
             <fieldset class="trial-subjects">
-              <legend>준비하는 시험</legend>
+              <legend class="passstep-visually-hidden">준비하는 시험</legend>
               {% for trial in trials %}<label class="trial-subject"><input type="radio" name="subject" value="{{ trial.subject.code }}" {% if logistics_workbook and trial.subject.code == "logistics" or not logistics_workbook and forloop.first %}checked{% endif %} required><span><strong>{{ trial.subject.name }}</strong><small>{{ trial.label }}부터</small></span></label>{% endfor %}
             </fieldset>
-            <button type="submit" class="landing-hero-action">가입 없이 5문제 풀기 <span aria-hidden="true">→</span></button>
-            <p class="trial-reassurance">첫 문제부터 정답과 해설을 확인할 수 있어요.</p>
+            <fieldset class="passstep-counts">
+              <legend>몇 문제 풀까요?</legend>
+              <label><input type="radio" name="question_count" value="1"><span>1문제</span></label>
+              <label><input type="radio" name="question_count" value="3"><span>3문제</span></label>
+              <label><input type="radio" name="question_count" value="5" checked><span>5문제</span></label>
+            </fieldset>
+            <button type="submit" class="landing-hero-action">무료로 풀기 <span aria-hidden="true">→</span></button>
             {% include 'core/includes/guest_concept_option.html' %}
           </form>
         {% else %}
@@ -78,11 +78,24 @@
       {% if not user.is_authenticated %}
         <div class="first-visit-links">
           <a data-tax-stage="clinic_link" data-tax-source="home" href="{% url 'tax_clinic' %}?source=home">공인중개사 · 분납 조건 3문제</a>
-          <a href="{% url 'content_sources' %}">출처 및 검수 안내</a>
+          <a href="{% url 'guest_practice' %}">과목 직접 고르기</a>
+          <a href="{% url 'concept_library' %}">개념 먼저 배우기</a>
         </div>
       {% endif %}
     </div>
   </section>
+  {% if not user.is_authenticated and not resume and not clinic_run %}
+  <figure class="passstep-entry-art"><img src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="" decoding="async"></figure>
+  {% endif %}
+</div>
+{% include 'core/includes/saved_trial_review.html' %}
+{% include 'core/includes/tax_clinic_home.html' %}
+{% if not user.is_authenticated and not logistics_workbook and not resume and not clinic_run %}
+<details class="card passstep-sample" {% if request.GET.solve %}open{% endif %}><summary>대표 체험 · 재산세와 종합부동산세 분납</summary>
+  {% include 'core/includes/home_workbook.html' %}
+</details>
+{% endif %}
+<div class="landing-entry-grid">
   <section class="landing-example landing-topics" id="study-topics" aria-labelledby="topic-title">
     <h2 id="topic-title">헷갈리는 주제부터 풀기</h2>
     <div class="landing-topic-links">
@@ -90,6 +103,7 @@
       <a class="sub-button" href="{% url 'study_topic' 'public-law-bcr' %}">공법 · 건폐율과 지역별 조건</a>
       {% if user.is_authenticated %}<a class="sub-button" href="{% url 'tax_clinic' %}?source=home">세법 · 분납 조건 비교 3문제</a>{% endif %}
       <a data-tax-stage="five_link" data-tax-source="home" class="sub-button" href="{% url 'study_topic' 'tax-installments' %}">세법 · 분납과 납세의무자</a>
+      <a class="sub-button" href="?workbook=logistics">물류 · 재주문점 계산</a>
     </div>
   </section>
   {% if trials %}
@@ -157,6 +171,7 @@
   <a href="{% url 'privacy_info' %}">개인정보·광고 안내</a>
   <a href="{% url 'premium_info' %}">이용 안내</a>
   <a href="{% url 'inquiry' %}">문의하기</a>
+  <a href="{% url 'inquiry' %}?request=exam">새 자격시험 제안하기</a>
 </footer>
 </main>
 

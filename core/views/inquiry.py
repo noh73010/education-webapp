@@ -43,8 +43,13 @@ def inquiry(request):
             )
             return redirect("inquiry_done")
     else:
+        initial = None
+        if clinic_report:
+            initial = {"inquiry_type": "bug"}
+        elif request.GET.get("request") == "exam":
+            initial = {"inquiry_type": "other", "message": "[새 자격시험 제안]\n준비하는 시험: "}
         form = InquiryForm(
-            initial={"inquiry_type": "bug"} if clinic_report else None,
+            initial=initial,
             premium_gating_enabled=gating_enabled,
             user=request.user,
         )

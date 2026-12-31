@@ -96,7 +96,7 @@ class LearningGuidanceTests(TestCase):
         response = self.client.get(reverse("mission_list"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "오늘은 한 문제씩, 차근차근")
+        self.assertContains(response, "오늘의 물류관리사 학습")
         self.assertEqual(response.context["today_queue_size"], 5)
         self.assertContains(response, "내 공부 계획·학습 변화 보기")
         self.assertContains(response, "오늘 학습 시작")
