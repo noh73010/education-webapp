@@ -94,6 +94,8 @@ class LandingPageTests(TestCase):
             "daily_questions": "custom", "custom_daily_questions": "31", "daily_minutes": "27",
         }, follow=True)
         self.assertContains(invalid, "시험과 과목, 공부 목표를 다시 확인해 주세요.")
+        self.assertTrue(invalid.context["onboarding_setup"] == "goal")
+        self.assertEqual(invalid.context["onboarding_course"], course)
         plan.refresh_from_db()
         self.assertEqual((plan.daily_questions, plan.daily_minutes), (14, 27))
 
@@ -130,7 +132,8 @@ class LandingPageTests(TestCase):
         payload = {"action": "onboarding_save", "subject": "realtor", "course": "부동산세법",
                    "daily_minutes": "27", "daily_questions": "5"}
         bad = self.client.post(url, {**payload, "daily_minutes": "²"})
-        self.assertRedirects(bad, url)
+        self.assertRedirects(bad, url + "?setup=goal&exam=realtor&course=%EB%B6%80%EB%8F%99%EC%82%B0%EC%84%B8%EB%B2%95",
+                             fetch_redirect_response=False)
         self.assertFalse(CourseFocus.objects.filter(user=user).exists())
         saved = self.client.post(url, payload)
         self.assertRedirects(saved, reverse("realtor_home"), fetch_redirect_response=False)

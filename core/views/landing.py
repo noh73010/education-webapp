@@ -6,6 +6,7 @@ from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
+from urllib.parse import urlencode
 
 from core.models import Attempt, CourseFocus, Mission, MissionWork, RealtorStudyPath, Subject
 from core.services.realtor_curriculum import (
@@ -69,6 +70,12 @@ def landing(request):
             questions, minutes = 0, 0
         if not subject or course not in choices or not 1 <= questions <= 30 or not 1 <= minutes <= 120:
             messages.warning(request, "시험과 과목, 공부 목표를 다시 확인해 주세요.")
+            if subject and course in choices:
+                setup_params = {"setup": "goal", "exam": subject.code, "course": course}
+                if stage in {"first", "second", "both"}:
+                    setup_params["stage"] = stage
+                query = urlencode(setup_params)
+                return redirect(f"{reverse('landing')}?{query}")
             return redirect("landing")
         if request.user.is_authenticated:
             available = {row["name"] for row in available_courses(subject)}
