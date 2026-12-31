@@ -264,3 +264,37 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .review-page .passstep-review-filters a{min-height:54px;flex-direction:row;justify-content:space-between}
   .review-result-page > section:first-child{padding:20px 16px}
 }
+body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink); }
+.auth-entry { width:min(100% - 32px, 460px); margin:32px auto 48px; }
+.auth-panel {
+  padding:clamp(22px,5vw,36px);
+  border:1px solid var(--passstep-line);
+  border-top:3px solid var(--passstep-brand);
+  border-radius:18px;
+  background:var(--passstep-surface);
+  box-shadow:0 10px 32px rgb(21 62 59 / 5%);
+}
+.auth-panel-heading h1 { color:var(--passstep-heading); font-size:clamp(24px,5vw,29px); line-height:1.35; }
+.auth-panel-heading p, .auth-continue-note, .auth-data-note { color:var(--passstep-muted); }
+.auth-panel :is(input:not([type="hidden"]),select) {
+  min-height:52px;
+  border:1px solid #cbd8d1;
+  border-radius:12px;
+  background:#fff;
+  color:var(--passstep-ink);
+}
+.auth-panel :is(input,select):focus-visible { border-color:var(--passstep-brand); outline:3px solid #d9eae1; outline-offset:1px; }
+.auth-panel .auth-submit { min-height:56px; border-radius:14px; background:var(--passstep-brand); }
+.auth-panel .auth-divider::before, .auth-panel .auth-divider::after { background:var(--passstep-line); }
+.auth-panel .auth-signup { border-color:var(--passstep-line); color:var(--passstep-muted); }
+.auth-panel .auth-signup a, .auth-panel .auth-policy-links a, .auth-panel-heading .auth-guest-link { color:var(--passstep-brand); }
+.auth-panel .auth-error { border-color:#e7c9c4; background:#fbf1ef; color:#8a3c34; }
+.auth-panel .auth-field-error { color:#a13932; }
+.auth-panel .auth-provider-naver { background:#195b53; }
+.auth-panel .auth-provider-kakao { background:#f4ead0; }
+.auth-panel .auth-social .social-login-button { min-height:52px; border-radius:12px; }
+@media(max-width:600px){
+  body.auth-login-page { padding:8px 0 20px; }
+  .auth-entry { margin:16px auto 32px; }
+  .auth-panel { padding:24px 18px; border-radius:16px; }
+}
