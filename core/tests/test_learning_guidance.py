@@ -116,15 +116,15 @@ class LearningGuidanceTests(TestCase):
         self.assertNotContains(response, "지금 다시 확인할 1문제")
 
     def test_mobile_learner_can_choose_five_ten_or_twenty_minute_plan(self):
-        five_minute = self.client.get(reverse("mission_list") + "?minutes=5")
+        five_minute = self.client.post(reverse("update_study_minutes"), {"minutes": "5"}, follow=True)
         self.assertEqual(len(five_minute.context["recommended"]), 3)
         self.assertEqual(five_minute.context["today_queue_size"], 3)
 
-        ten_minute = self.client.get(reverse("mission_list") + "?minutes=10")
+        ten_minute = self.client.post(reverse("update_study_minutes"), {"minutes": "10"}, follow=True)
         self.assertEqual(len(ten_minute.context["recommended"]), 5)
         self.assertEqual(ten_minute.context["today_queue_size"], 5)
 
-        twenty_minute = self.client.get(reverse("mission_list") + "?minutes=20")
+        twenty_minute = self.client.post(reverse("update_study_minutes"), {"minutes": "20"}, follow=True)
         self.assertEqual(len(twenty_minute.context["recommended"]), 10)
         self.assertEqual(twenty_minute.context["today_queue_size"], 10)
         self.assertContains(twenty_minute, "하루 시간 목표 20분")

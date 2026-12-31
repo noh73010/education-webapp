@@ -81,7 +81,7 @@ body.theme-logistics .coach-summary-success .eyebrow { color: #276f62; }
 body.theme-logistics .coach-summary-card.is-empty { background: #fbfcfc; }
 body.theme-logistics .daily-plan,
 body.theme-logistics .coach-inline-notice { border-color: var(--log-line); background: rgba(255,255,255,.82); }
-body.theme-logistics .study-time-picker a.is-selected { background: var(--log-blue); border-color: var(--log-blue); }
+body.theme-logistics .study-time-picker :is(a, button).is-selected { background: var(--log-blue); border-color: var(--log-blue); }
 body.theme-logistics .quick-action-row .sub-button:nth-child(n) {
   border: 1px solid var(--log-line); background: rgba(255,255,255,.76);
   color: #425e73; box-shadow: none;

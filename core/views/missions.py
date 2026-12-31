@@ -420,8 +420,14 @@ def mission_list(request):
             user=request.user, subject=current_subject, defaults={"course": course_name, "area_code": ""},
         )
         if requested_minutes in {"5", "10", "20"}:
+            profile, _ = StudyProfile.objects.get_or_create(user=request.user)
+            profile.daily_minutes = int(requested_minutes)
+            profile.save(update_fields=["daily_minutes", "updated_at"])
+            from core.models import SubjectStudyPlan
+            SubjectStudyPlan.objects.update_or_create(user=request.user, subject=current_subject,
+                defaults={"daily_minutes": int(requested_minutes)})
             start_query = "&start=1" if request.POST.get("start") == "1" else ""
-            return redirect(f"{reverse('mission_list')}?minutes={requested_minutes}{start_query}")
+            return redirect(f"{reverse('mission_list')}?reset_daily=1{start_query}")
         if request.POST.get("start") == "1":
             return redirect(f"{reverse('study_plan')}?subject={current_subject.code}&setup=1")
         return redirect("mission_list")
@@ -515,25 +521,11 @@ def mission_list(request):
     prepare_mission_cards(page_obj.object_list)
 
     profile, _ = StudyProfile.objects.get_or_create(user=request.user)
-    requested_minutes = request.GET.get("minutes", "").strip()
-    if requested_minutes in {"5", "10", "20"}:
-        profile.daily_minutes = int(requested_minutes)
-        profile.save(update_fields=["daily_minutes", "updated_at"])
-        from core.models import SubjectStudyPlan
-        plan, created = SubjectStudyPlan.objects.get_or_create(
-            user=request.user, subject=current_subject,
-            defaults={"daily_minutes": int(requested_minutes), "daily_questions": None},
-        )
-        if not created and plan.daily_minutes != int(requested_minutes):
-            # The quick time control changes time only; a separately chosen
-            # question target must survive this adjustment.
-            plan.daily_minutes = int(requested_minutes)
-            plan.save(update_fields=["daily_minutes", "updated_at"])
     from core.models import SubjectStudyPlan
     from core.services.guided_study import study_workload
     workload = SubjectStudyPlan.objects.filter(user=request.user, subject=current_subject).first()
     _, daily_question_limit = study_workload(workload, profile.daily_minutes)
-    reset_daily = request.GET.get("reset_daily") == "1" or bool(requested_minutes)
+    reset_daily = request.GET.get("reset_daily") == "1"
 
     recommended, today_str, today_date = get_or_create_daily_recommendations(
         user=request.user,

@@ -5,8 +5,9 @@ from django.http import HttpResponseBadRequest
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render, get_object_or_404
+from django.urls import reverse
 from django.views.decorators.http import require_POST
-from core.models import CourseFocus, SubjectStudyPlan, Subject
+from core.models import CourseFocus, SubjectStudyPlan, Subject, StudyProfile
 from core.services.course_focus import available_courses
 from core.services.subjects import LOGISTICS_SUBJECT_CODE, get_current_subject, set_current_subject
 from core.services.guided_study import (
@@ -22,6 +23,23 @@ class WorkloadForm(forms.Form):
         min_value=1, max_value=MAX_DAILY_QUESTIONS, required=False, label="하루 목표 문항 수",
     )
     scope = forms.ChoiceField(choices=[("selected", "선택한 과목"), ("all", "전체 과목")], label="공부할 범위")
+
+
+@login_required
+@require_POST
+def update_study_minutes(request):
+    minutes = request.POST.get("minutes", "").strip()
+    if minutes not in {"5", "10", "20"}:
+        return HttpResponseBadRequest("선택할 수 없는 학습 시간입니다.")
+    subject, _ = get_current_subject(request)
+    profile, _ = StudyProfile.objects.get_or_create(user=request.user)
+    profile.daily_minutes = int(minutes)
+    profile.save(update_fields=["daily_minutes", "updated_at"])
+    # Preserve question target and course scope; this control only changes time.
+    SubjectStudyPlan.objects.update_or_create(
+        user=request.user, subject=subject, defaults={"daily_minutes": int(minutes)},
+    )
+    return redirect(f"{reverse('mission_list')}?reset_daily=1")
 
 
 @login_required

@@ -2374,8 +2374,9 @@ body.theme-realtor .exam-countdown--review .eyebrow, body.theme-realtor .exam-co
 }
 .study-time-picker { display: flex; align-items: center; gap: 8px; margin: 14px 0; overflow-x: auto; }
 .study-time-picker span { margin-right: auto; font-weight: 800; white-space: nowrap; }
-.study-time-picker a { padding: 8px 12px; border: 1px solid #d4dfef; border-radius: 999px; text-decoration: none; white-space: nowrap; }
-.study-time-picker a.is-selected { color: #fff; background: #1769e0; border-color: #1769e0; }
+.study-time-picker form { margin: 0; }
+.study-time-picker :is(a, button) { padding: 8px 12px; border: 1px solid #d4dfef; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.study-time-picker :is(a, button).is-selected { color: #fff; background: #1769e0; border-color: #1769e0; }
 .final-review-card h2 { margin: 8px 0 14px; font-size: 1.05rem; }
 .final-card-wrong, .final-card-correct { padding: 10px; border-radius: 10px; }
 .final-card-wrong { background: #fff1ef; color: #9b3025; }

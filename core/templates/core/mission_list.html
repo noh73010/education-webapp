@@ -49,9 +49,9 @@
   {% else %}
     <div class="study-time-picker" aria-label="오늘 가능한 학습 시간">
       <span>오늘 가능한 시간</span>
-      <a href="?minutes=5" class="{% if selected_daily_minutes == 5 %}is-selected{% endif %}">5분</a>
-      <a href="?minutes=10" class="{% if selected_daily_minutes == 10 %}is-selected{% endif %}">10분</a>
-      <a href="?minutes=20" class="{% if selected_daily_minutes == 20 %}is-selected{% endif %}">20분</a>
+      <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="5"><button type="submit" aria-pressed="{% if selected_daily_minutes == 5 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 5 %}is-selected{% endif %}">5분</button></form>
+      <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="10"><button type="submit" aria-pressed="{% if selected_daily_minutes == 10 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 10 %}is-selected{% endif %}">10분</button></form>
+      <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="20"><button type="submit" aria-pressed="{% if selected_daily_minutes == 20 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 20 %}is-selected{% endif %}">20분</button></form>
     </div>
     <p class="primary-action-wrap">
       {% if today_start_mission %}

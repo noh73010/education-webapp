@@ -104,7 +104,9 @@ class RealtorLearningTests(TestCase):
         self.client.post(reverse("realtor_choose_course"), {"area_code": "RE01"})
         page = self.client.get(reverse("realtor_home"))
         self.assertContains(page, "오늘 추천 1문제 시작")
-        started = self.client.get(reverse("mission_list"), {"minutes": "5", "start": "1"})
+        started = self.client.post(reverse("mission_list"), {
+            "course": REALTOR_COURSES[0], "minutes": "5", "start": "1",
+        }, follow=True)
         self.assertRedirects(started, reverse("mission_detail", args=[mission.id]))
         self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.realtor).course, REALTOR_COURSES[0])
 

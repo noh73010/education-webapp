@@ -2,7 +2,7 @@ from core.views.tax_entry_stats import tax_entry_event
 from core.views import concept_lessons
 from core.views.wrong_notes import wrong_review_next, wrong_review_start
 from core.views.tax_clinic import tax_clinic, tax_clinic_review
-from core.views.study_plan import study_plan, study_plan_start
+from core.views.study_plan import study_plan, study_plan_start, update_study_minutes
 from django.contrib import admin
 from django.urls import include, path
 from django.contrib.auth import views as auth_views
@@ -88,6 +88,7 @@ urlpatterns = [
     path("analytics/guest-visit/", confirm_guest_visit, name="confirm_guest_visit"),
     path("study-plan/", study_plan, name="study_plan"),
     path("study-plan/start/", study_plan_start, name="study_plan_start"),
+    path("study-plan/time/", update_study_minutes, name="update_study_minutes"),
     path("missions/<int:mission_id>/next-learning/", next_learning_mission, name="next_learning_mission"),
     path("study-library/", study_library, name="study_library"),
     path("missions/<int:mission_id>/learning-signal/", learning_signal, name="learning_signal"),

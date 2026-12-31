@@ -176,6 +176,9 @@ class GuidedStudyTests(TestCase):
         )
         response=self.client.get(reverse('mission_list')+'?minutes=5')
         self.assertEqual(response.status_code,200)
+        self.assertEqual(build_guided_plan(self.user,self.subject)['minutes'],20)
+        response=self.client.post(reverse('update_study_minutes'), {'minutes':'5'}, follow=True)
+        self.assertEqual(response.status_code,200)
         self.assertEqual(
             (build_guided_plan(self.user,self.subject)['minutes'], build_guided_plan(self.user,self.subject)['limit']),
             (5, 12),
