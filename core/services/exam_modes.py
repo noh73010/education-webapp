@@ -136,6 +136,19 @@ def mode_result(exam):
     result = {"label": "연습 결과 · 전체 합격 판정 대상 아님", "rows": [],
               "next": None, "average": None, "seen_count": config.get("seen_count")}
     result["sitting_score"] = exact_exam_score(exam)
+    if mode == "scope":
+        items = list(exam.items.all())
+        by_course = config.get("question_courses", {})
+        for name in dict.fromkeys(by_course.get(str(item.mission_id), item.mission.course) for item in items):
+            group = [item for item in items if by_course.get(str(item.mission_id), item.mission.course) == name]
+            correct = sum(item.user_answer_correct is True for item in group)
+            result["rows"].append({
+                "course": name,
+                "correct": correct,
+                "score": calculate_exam_score(correct, len(group)),
+                "question_count": len(group),
+            })
+        return result
     if mode == "paper":
         items = list(exam.items.all())
         by_course = config["question_courses"]

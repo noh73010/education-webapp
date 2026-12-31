@@ -27,7 +27,7 @@
     <p class="meta-text">채점 결과</p>
     <h2 class="card-title">{{ mode_result.label }}</h2>
     {% for row in mode_result.rows %}
-      <p class="course-score"><strong>{{ row.course }}</strong><span>{{ row.score|floatformat:"-1" }}점 · 정답 {{ row.correct }}개</span>{% if row.below_minimum %} · <span class="text-danger">과락 기준 미달</span>{% endif %}</p>
+      <p class="course-score"><strong>{{ row.course }}</strong><span>{{ row.score|floatformat:"-1" }}점 · 정답 {{ row.correct }}개{% if row.question_count %} / {{ row.question_count }}문제{% endif %}</span>{% if row.below_minimum %} · <span class="text-danger">과락 기준 미달</span>{% endif %}</p>
     {% endfor %}
     {% if mode_result.average != None %}<p><strong>전체 평균 {{ mode_result.average|floatformat:"-1" }}점</strong></p>{% endif %}
 

@@ -47,7 +47,12 @@ class ExamModeTests(TestCase):
         self.assertEqual((exam.total_questions, exam.time_limit_min), (40, 40))
         self.assertGreater(exam.items.values("mission__course").distinct().count(), 1)
         self.assertEqual(exam.title, "전체 준비 범위 연습")
-        self.assertIn("판정 대상 아님", mode_result(exam)["label"])
+        first_ids = list(exam.items.order_by("order_no").values_list("pk", flat=True)[:20])
+        exam.items.filter(pk__in=first_ids).update(user_answer_correct=True)
+        result = mode_result(exam)
+        self.assertIn("판정 대상 아님", result["label"])
+        self.assertGreater(len(result["rows"]), 1)
+        self.assertEqual(sum(row["question_count"] for row in result["rows"]), 40)
 
     def test_finished_sitting_persists_precise_score(self):
         first = create_mode_exam(self.user, self.subject, "full")
