@@ -1,9 +1,15 @@
 {% extends "core/base.html" %}
 {% block content %}
-<section class="card">
-  <h1>오답 복습 결과</h1>
-  <p>다시 맞힌 문제 <strong>{{ correct }}개</strong> · 아직 틀린 문제 <strong>{{ wrong }}개</strong></p>
-  {% if unavailable %}<p>복습 중 출제 상태가 바뀐 {{ unavailable }}문제는 집계에서 제외했어요.</p>{% endif %}
-  <a class="main-button" href="{% url 'wrong_notes' %}?{{ filter_query }}">오답 노트로 돌아가기</a>
-</section>
+<main class="review-result-page wrong-review-result-page">
+  <section class="card" aria-labelledby="wrong-review-result-title">
+    <p class="eyebrow">이번 복습</p>
+    <h1 id="wrong-review-result-title">오답 복습 결과</h1>
+    <p class="wrong-review-result-counts">다시 맞힌 문제 <strong>{{ correct }}개</strong><span aria-hidden="true"> · </span>아직 틀린 문제 <strong>{{ wrong }}개</strong></p>
+    {% if unavailable %}<p class="meta-text">복습 중 출제 상태가 바뀐 {{ unavailable }}문제는 집계에서 제외했어요.</p>{% endif %}
+    <nav class="wrong-review-result-actions" aria-label="복습 후 이동">
+      <a class="main-button" href="{% url 'wrong_notes' %}?{{ filter_query }}">오답 노트에서 이어보기</a>
+      <a class="sub-button" href="{% url 'stats' %}">학습 통계 보기</a>
+    </nav>
+  </section>
+</main>
 {% endblock %}

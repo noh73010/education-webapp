@@ -427,6 +427,11 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .review-page .notebook-entry + .notebook-entry { margin-top:0; }
 .review-result-page > section:first-child { padding:24px; background:#f0f6f2; border-color:#cfe0d5; }
 .review-result-page > section:first-child h1 { color:var(--passstep-heading); }
+.wrong-review-result-counts { margin:16px 0; padding:14px 16px; border-radius:12px; background:#fff; color:var(--passstep-ink); line-height:1.7; }
+.wrong-review-result-counts strong { color:var(--passstep-heading); }
+.wrong-review-result-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.wrong-review-result-actions > * { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin:0; padding:10px 16px; text-align:center; text-decoration:none; }
+@media(max-width:480px){.wrong-review-result-actions{display:grid;grid-template-columns:1fr}.wrong-review-result-actions > *{width:100%;box-sizing:border-box}}
 .insights-page .metric-grid { gap:10px; }
 .insights-page .metric-grid strong { color:var(--passstep-heading); }
 .account-data-page > .card { margin-bottom:16px; }

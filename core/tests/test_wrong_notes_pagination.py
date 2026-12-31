@@ -197,6 +197,8 @@ class WrongNotesPaginationTests(TestCase):
             response = self.client.get(receipt.context["continue_url"], follow=True)
         self.assertTemplateUsed(response, "core/wrong_review_result.html")
         self.assertEqual((response.context["correct"], response.context["wrong"]), (1, 1))
+        self.assertContains(response, "오답 노트에서 이어보기")
+        self.assertContains(response, "학습 통계 보기")
         self.assertEqual(review.attempts.count(), 2)
         regular = self.client.get(reverse("next_learning_mission", args=[first.pk]))
         self.assertNotIn("wrong-notes", regular.get("Location", ""))
