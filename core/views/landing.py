@@ -152,6 +152,16 @@ def landing(request):
     selected_course = request.GET.get("course", "")
     if selected_course and selected_course not in {row["course"] for row in onboarding_courses}:
         selected_course = ""
+    if setup == "goal" and exam and (
+        not request.user.is_authenticated or not selected_course
+    ):
+        # The goal step saves a member's persistent plan. Guests can start a
+        # short trial from course selection; a direct URL must not show them a
+        # goal form whose values are ignored by the guest-practice endpoint.
+        query = f"?setup=range&exam={exam.code}"
+        if onboarding_stage:
+            query += f"&stage={onboarding_stage}"
+        return redirect(f"{reverse('landing')}{query}")
     return render(request, "core/landing.html", {
         "onboarding_setup": setup,
         "onboarding_courses": onboarding_courses,

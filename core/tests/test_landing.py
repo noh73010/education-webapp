@@ -39,6 +39,29 @@ class LandingPageTests(TestCase):
         self.assertEqual(started.status_code, 302)
         self.assertEqual(len(self.client.session["guest_practice"]["questions"]), 3)
 
+    def test_guest_cannot_open_member_goal_step_that_does_not_save_the_goal(self):
+        response = self.client.get(reverse("landing"), {
+            "setup": "goal", "exam": "realtor", "course": "부동산학개론", "stage": "first",
+        })
+
+        self.assertRedirects(
+            response,
+            reverse("landing") + "?setup=range&exam=realtor&stage=first",
+            fetch_redirect_response=False,
+        )
+
+    def test_member_without_selected_course_returns_to_course_selection(self):
+        user = User.objects.create_user(username="goal-without-course")
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("landing"), {"setup": "goal", "exam": "logistics"})
+
+        self.assertRedirects(
+            response,
+            reverse("landing") + "?setup=range&exam=logistics",
+            fetch_redirect_response=False,
+        )
+
     def test_existing_custom_plan_is_shown_and_preserved_during_goal_setup(self):
         user = User.objects.create_user(username="goal-learner", password="pass12345")
         subject = Subject.objects.get(code="logistics")
