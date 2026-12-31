@@ -4,8 +4,8 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
-from core.models import (Attempt, ConceptUnit, CourseFocus, LearningExposure, Mission,
-                         Subject, SubjectExamGoal, SubjectStudyPlan)
+from core.models import (Attempt, ConceptUnit, CourseFocus, ExamSession, ExamSessionMission,
+                         LearningExposure, Mission, Subject, SubjectExamGoal, SubjectStudyPlan)
 from core.services.guided_study import build_guided_plan
 from core.services.learning_experience import progress_evidence, reviewed_concept
 from core.services.review_schedule import get_mission_review_states
@@ -250,3 +250,18 @@ class GuidedStudyTests(TestCase):
         result=self.client.get(reverse('daily_review_result'))
         self.assertContains(result,reverse('study_plan'))
         self.assertEqual(Attempt.objects.filter(user=self.user,mission=m).count(),1)
+
+    def test_active_exam_is_the_primary_action_on_logistics_home(self):
+        mission = self.mission("active-exam-home")
+        exam = ExamSession.objects.create(
+            user=self.user, title="물류관리사 실전 연습", total_questions=1,
+            time_limit_min=40, status="in_progress",
+        )
+        ExamSessionMission.objects.create(exam_session=exam, mission=mission, order_no=1)
+
+        response = self.client.get(reverse("mission_list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "모의고사 이어하기 · 0/1문제")
+        self.assertNotContains(response, "오늘의 물류관리사 학습")
+        self.assertIn(reverse("exam_take", args=[exam.pk, 1]), response.content.decode())

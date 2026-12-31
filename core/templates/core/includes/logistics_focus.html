@@ -2,7 +2,17 @@
 <section class="card logistics-focus focused-study-home learning-dashboard" aria-labelledby="today-focus-title">
   <img class="edition-subject-art" src="{% static 'core/illustrations/home-logistics.webp' %}" width="1536" height="1024" alt="" decoding="async">
   <p class="eyebrow">{{ guided_label }}</p>
-  {% if daily_resume %}
+  {% if ongoing_exam %}
+  {% if ongoing_exam.expired %}
+  <h1 id="today-focus-title">모의고사 결과를 확인할 수 있어요</h1>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
+  <a class="main-button" href="{% url 'exam_result' ongoing_exam.exam.id %}">시간 종료된 모의고사 결과 보기</a>
+  {% else %}
+  <h1 id="today-focus-title">진행 중인 모의고사가 있어요</h1>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
+  <a class="main-button" href="{% url 'exam_take' ongoing_exam.exam.id ongoing_exam.resume_order %}">모의고사 이어하기 · {{ ongoing_exam.answered }}/{{ ongoing_exam.total }}문제</a>
+  {% endif %}
+  {% elif daily_resume %}
   <h1 id="today-focus-title">풀던 학습이 있어요</h1>
   {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   <a class="main-button" href="{% url 'mission_detail' daily_resume.mission_id %}">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>
@@ -41,5 +51,4 @@
     <div class="course-switcher-options">{% for option in course_options %}{% if option.name != selected_course %}<form method="post">{% csrf_token %}<input type="hidden" name="course" value="{{ option.name }}"><button type="submit" class="sub-button">{{ option.name }}</button></form>{% endif %}{% endfor %}</div>
     <p><a href="{% url 'landing' %}">다른 자격증 선택</a></p>
   </details>
-  {% if ongoing_exam %}<p class="focus-resume">진행 중인 모의고사 · <a href="{% if ongoing_exam.expired %}{% url 'exam_result' ongoing_exam.exam.id %}{% else %}{% url 'exam_take' ongoing_exam.exam.id ongoing_exam.resume_order %}{% endif %}">{% if ongoing_exam.expired %}결과 확인{% else %}시험 이어하기{% endif %}</a></p>{% endif %}
 </section>
