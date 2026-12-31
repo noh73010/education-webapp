@@ -6,6 +6,11 @@
   <h1 id="today-focus-title">{{ learning_experience.draft.mission.chapter_name|default:"풀던 문제" }}</h1>
   {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   <a class="main-button" href="{% url 'mission_detail' learning_experience.draft.mission_id %}">풀던 문제 이어하기</a>
+  {% elif today_review.size %}
+  <h1 id="today-focus-title">오늘 복습할 문제가 있어요</h1>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
+  <p>새 문제를 시작하기 전에 다시 확인할 문제가 {{ today_review.size }}개 있어요.</p>
+  <form method="post" action="{% url 'daily_review_start' %}">{% csrf_token %}<button class="main-button main-button-large" type="submit">오늘 복습 {{ today_review.size }}문제 시작</button></form>
   {% elif today_queue_size %}
   <h1 id="today-focus-title">오늘의 물류관리사 학습</h1>
   {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}

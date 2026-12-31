@@ -104,6 +104,17 @@ class LearningGuidanceTests(TestCase):
         self.assertContains(plan, "이번에는 5문제")
         self.assertContains(plan, "아직 풀지 않은 문제로")
 
+    def test_due_review_precedes_new_queue_on_logistics_home(self):
+        attempt = Attempt.objects.create(user=self.user, mission=self.missions[0], is_correct=False)
+        Attempt.objects.filter(pk=attempt.pk).update(created_at=timezone.now() - timedelta(days=2))
+
+        response = self.client.get(reverse("mission_list"))
+
+        self.assertContains(response, "오늘 복습할 문제가 있어요")
+        self.assertContains(response, "오늘 복습 1문제 시작")
+        self.assertNotContains(response, "오늘 학습 시작 ·")
+        self.assertNotContains(response, "지금 다시 확인할 1문제")
+
     def test_mobile_learner_can_choose_five_ten_or_twenty_minute_plan(self):
         five_minute = self.client.get(reverse("mission_list") + "?minutes=5")
         self.assertEqual(len(five_minute.context["recommended"]), 3)
