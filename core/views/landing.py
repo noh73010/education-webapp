@@ -70,7 +70,7 @@ def landing(request):
 
     resume = guest_resume(request)
     sample = []
-    if exam and not workbook and exam.code in {"realtor", "logistics"}:
+    if exam and not workbook and not request.user.is_authenticated:
         if exam.code == "realtor":
             sample = focus_sample(eligible().filter(subject=exam), playable_guest_question)
         sample = sample or sample_questions(exam.code)

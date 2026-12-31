@@ -16,7 +16,15 @@
 </style>{% endblock %}
 {% load concept_help %}
 {% block content %}
-{% if daily_review_state %}<section class="card"><p class="eyebrow">{{ daily_review_state.label }} · {% if daily_review_state.study_mode %}이번 학습{% else %}오늘의 복습{% endif %} {{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</p><p>제출 후 정답과 해설을 확인하고 다음 문제를 누르세요.</p>{% if plan_reason %}<p>{{ plan_reason }}</p>{% endif %}</section>{% endif %}
+{% if daily_review_state.quick_until %}
+<section class="quick-timer" data-quick-until="{{ daily_review_state.quick_until|slugify }}">
+  <strong>1분 학습</strong>
+  <span class="quick-timer-value" data-time-left aria-hidden="true"></span>
+  <span role="status"></span>
+</section>
+<script src="{% static 'core/quick_study.js' %}" defer></script>
+{% endif %}
+{% if daily_review_state and not daily_review_state.quick_until %}<section class="card"><p class="eyebrow">{{ daily_review_state.label }} · {% if daily_review_state.study_mode %}이번 학습{% else %}오늘의 복습{% endif %} {{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</p><p>제출 후 정답과 해설을 확인하고 다음 문제를 누르세요.</p>{% if plan_reason %}<p>{{ plan_reason }}</p>{% endif %}</section>{% endif %}
 <main class="cbt-page">
 {% if wrong_review %}<p class="meta-text">오답 노트 복습 · <a href="{% url 'wrong_notes' %}?{{ wrong_review.filter_query }}">목록으로 돌아가기</a></p>{% endif %}
 {% if set_position and not saved %}<p class="meta-text">이번 묶음 {{ set_position }}/{{ set_size }}문제</p>{% endif %}
@@ -75,7 +83,7 @@
         </div>
       {% endif %}
       {% if mission.explanation %}
-        <p class="pre-line"><b>해설:</b> {{ mission.explanation }}</p>
+        <div class="solution-panel"><p class="pre-line"><b>해설:</b> {{ mission.explanation }}</p></div>
       {% else %}
         <p>등록된 해설이 없습니다.</p>
       {% endif %}
@@ -108,9 +116,9 @@
       {% if mission.question_type != "manual" %}
         {% if mission_feedback.correction_explanations %}<details><summary>전체 해설</summary>{% endif %}
         {% if mission.explanation %}
-          <p class="pre-line">
+          <div class="solution-panel"><p class="pre-line">
             <b>해설:</b> {{ mission.explanation }}
-          </p>
+          </p></div>
         {% else %}
           <p>등록된 해설이 없습니다. 정답 선택지와 관련 개념을 확인해보세요.</p>
         {% endif %}

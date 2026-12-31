@@ -1,0 +1,5 @@
+<nav class="learning-links" aria-label="내 학습 도구">
+  <a href="{% url 'wrong_notes' %}"><strong>오답 노트</strong><small>{% if today_review.count %}오늘 복습 {{ today_review.count }}문제{% else %}틀린 문제 다시 보기{% endif %}</small></a>
+  <a href="{% url 'stats' %}"><strong>내 학습 기록</strong><small>최근 7일과 취약 범위</small></a>
+  <a href="{% url 'exam_start' %}"><strong>모의고사</strong><small>시험 연습과 결과</small></a>
+</nav>

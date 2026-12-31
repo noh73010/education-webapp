@@ -2,6 +2,7 @@
   <div>
     <small>{{ row.course_label }}</small>
     <h3>{{ row.label }}</h3>
+    {% include 'core/includes/chapter_progress.html' %}
     <p>{{ row.next_action }}</p>
   </div>
   <span class="learning-status-badge">{{ row.status_label }}</span>

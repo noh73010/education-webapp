@@ -7,6 +7,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.http import JsonResponse
@@ -158,8 +159,9 @@ def track_blog(request, stage, course):
 
 
 def eligible():
+    pilot_subjects = Q(subject__code__in=("logistics", "realtor"))
     return Mission.objects.select_related("subject").filter(
-        subject__code__in=("logistics", "realtor"), subject__is_active=True,
+        pilot_subjects | Q(review_status=Mission.REVIEW_VERIFIED), subject__is_active=True,
         is_usable_for_set=True, source_enabled=True, question_type="choice_one", question_image__isnull=True,
     ).exclude(review_status=Mission.REVIEW_CONFIRMED_ERROR).exclude(course="").exclude(explanation="")
 
@@ -199,7 +201,7 @@ def practice_courses():
             rows.append(row)
     def key(row):
         subject, course = row["subject__code"], row["course"]
-        order = PRACTICE_ORDER[subject]
+        order = PRACTICE_ORDER.get(subject, ())
         return (subject != "realtor", order.index(course) if course in order else len(order), course)
     return sorted(rows, key=key)
 

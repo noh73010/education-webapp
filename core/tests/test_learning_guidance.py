@@ -116,7 +116,7 @@ class LearningGuidanceTests(TestCase):
         twenty_minute = self.client.get(reverse("mission_list") + "?minutes=20")
         self.assertEqual(len(twenty_minute.context["recommended"]), 10)
         self.assertEqual(twenty_minute.context["today_queue_size"], 10)
-        self.assertContains(twenty_minute, "약 20분")
+        self.assertContains(twenty_minute, "하루 시간 목표 20분")
 
     def test_guessed_correct_answer_is_scheduled_for_confidence_review(self):
         attempt = Attempt.objects.create(

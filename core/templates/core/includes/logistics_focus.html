@@ -1,22 +1,19 @@
 {% load static %}
-<section class="card logistics-focus focused-study-home" aria-labelledby="today-focus-title">
+<section class="card logistics-focus focused-study-home learning-dashboard" aria-labelledby="today-focus-title">
   <img class="edition-subject-art" src="{% static 'core/illustrations/home-logistics.webp' %}" width="1536" height="1024" alt="" decoding="async">
   <p class="eyebrow">{{ guided_label }}</p>
-  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   {% if learning_experience.draft %}
   <h1 id="today-focus-title">{{ learning_experience.draft.mission.chapter_name|default:"풀던 문제" }}</h1>
-  <p>저장한 답안에서 이어서 풀 수 있어요.</p>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   <a class="main-button" href="{% url 'mission_detail' learning_experience.draft.mission_id %}">풀던 문제 이어하기</a>
   {% elif today_queue_size %}
   <h1 id="today-focus-title">오늘의 물류관리사 학습</h1>
-  <p>복습할 시점이 된 문제를 먼저 확인하고 추천 문제로 이어가요.</p>
-  <p class="focus-session-size">이번 학습 <strong>{{ today_queue_size }}문제</strong></p>
-  <a class="main-button main-button-large" href="{% url 'mission_list' %}?start=1">오늘 학습 시작</a>
-  <form method="post" action="{% url 'study_plan_start' %}">{% csrf_token %}<button class="sub-button" type="submit" name="portion" value="one">오늘은 1문제만</button></form>
-  <p class="meta-text">답안을 제출하고 해설을 확인한 뒤 다음 문제로 넘어가세요.</p>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
+  <a class="main-button main-button-large" href="{% url 'mission_list' %}?start=1">오늘 학습 시작 · {{ today_queue_size }}문제</a>
+  {% include 'core/includes/quick_study.html' %}
   {% elif subject_mission_count %}
   <h1 id="today-focus-title">오늘 추천 학습을 마쳤어요</h1>
-  <p>수고했어요. 기록을 확인하거나 원하는 단원을 더 공부할 수 있어요.</p>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   <a class="sub-button" href="{% url 'stats' %}">오늘 학습 기록 보기</a>
   {% else %}
   <h1 id="today-focus-title">이 과목은 준비 중이에요</h1>

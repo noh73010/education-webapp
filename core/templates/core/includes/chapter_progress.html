@@ -1,0 +1,6 @@
+{% if row.total %}
+<div class="chapter-evidence">
+  <progress value="{{ row.attempted }}" max="{{ row.total }}" aria-label="{{ row.label }} 풀이 범위">{{ row.attempted }}/{{ row.total }}</progress>
+  <small>풀어본 범위 {{ row.attempted }}/{{ row.total }}문제 · 미해결 오답 {{ row.open }}문제</small>
+</div>
+{% endif %}

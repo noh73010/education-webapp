@@ -972,6 +972,7 @@ class SubjectStudyPlan(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
     daily_minutes = models.PositiveSmallIntegerField(default=10)
+    daily_questions = models.PositiveSmallIntegerField(null=True, blank=True)
     all_courses = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
 

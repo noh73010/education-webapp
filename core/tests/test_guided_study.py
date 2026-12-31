@@ -142,6 +142,30 @@ class GuidedStudyTests(TestCase):
         self.assertContains(response,'home-muted-details" open')
         setting.refresh_from_db();self.assertEqual(setting.daily_minutes,20)
 
+    def test_custom_workload_reaches_queue_and_quick_sessions_use_their_own_limits(self):
+        for index in range(14):
+            self.mission(f"custom-{index}")
+        plan_url = reverse("study_plan")
+        start = reverse("study_plan_start")
+        response = self.client.post(plan_url, {"minutes": 27, "questions": 12, "scope": "selected"})
+        self.assertRedirects(response, plan_url)
+        plan = build_guided_plan(self.user, self.subject)
+        self.assertEqual((plan["minutes"], plan["limit"]), (27, 12))
+        self.client.post(start)
+        state = self.client.session["daily_review_state"]
+        self.assertEqual(len(state["mission_ids"]), 12)
+        for portion, size in [("minute", 1), ("three", 3)]:
+            response = self.client.post(start, {"portion": portion}, follow=True)
+            self.assertEqual(response.status_code, 200)
+            state = self.client.session["daily_review_state"]
+            self.assertEqual(len(state["mission_ids"]), size)
+            self.assertEqual("quick_until" in state, portion == "minute")
+            if portion == "minute":
+                self.assertContains(response, "data-quick-until")
+        response = self.client.post(plan_url, {"minutes": 27, "questions": 31, "scope": "selected"})
+        self.assertContains(response, 'role="alert"')
+        self.assertEqual(build_guided_plan(self.user, self.subject)["limit"], 12)
+
     def test_home_minutes_updates_per_subject_override(self):
         self.mission('minutes')
         SubjectStudyPlan.objects.create(user=self.user,subject=self.subject,daily_minutes=20)

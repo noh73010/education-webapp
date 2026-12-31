@@ -1,8 +1,8 @@
 <div class="passstep-today">
   <div class="passstep-today-heading">
     <strong>오늘 {{ guided_plan.done_today }} / {{ guided_plan.limit }}문제</strong>
-    <a href="{% url 'study_profile' %}">{% if exam_countdown.exam_target_date %}{{ exam_countdown.dday_label }}{% else %}시험일 설정{% endif %}</a>
+    <a href="{% url 'study_profile' %}">{% if exam_countdown.exam_target_date %}{{ exam_countdown.dday_label }} · {{ exam_countdown.exam_target_date|date:"n/j" }}{% else %}시험일 설정{% endif %}</a>
   </div>
   <progress value="{{ guided_plan.progress_value }}" max="{{ guided_plan.limit }}" aria-label="오늘 풀이 문항 수">{{ guided_plan.done_today }} / {{ guided_plan.limit }}</progress>
-  <div class="passstep-today-heading"><span>목표 분량 약 {{ guided_plan.minutes }}분</span><a href="{% url 'study_plan' %}?settings=1#workload">하루 학습량 변경</a></div>
+  <div class="passstep-today-heading"><span>하루 시간 목표 {{ guided_plan.minutes }}분</span><a href="{% url 'study_plan' %}?settings=1#workload">하루 학습량 변경</a></div>
 </div>

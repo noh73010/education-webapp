@@ -11,7 +11,7 @@
   {% for choice in choices %}<p>{{ choice.key }}. {{ choice.label }}{% if choice.key == mission.correct_answer %} · 정답{% endif %}</p>{% endfor %}
   <p>내 답: {{ selected_answer|default:'미응답' }}</p>
   <p>정답: {{ correct_answer }}</p>
-  <h2>해설</h2><p class="pre-line">{{ mission.explanation }}</p>
+  <section class="solution-panel"><h2>해설</h2><p class="pre-line">{{ mission.explanation }}</p></section>
   <a class="sub-button" href="{% url 'exam_result' exam.pk %}">시험 결과로</a>
   <a class="sub-button" href="{% url 'mission_detail' mission.pk %}">{% if is_current %}이 문제 다시 풀기{% else %}개정된 현재 문항 확인{% endif %}</a>
 </section></main>

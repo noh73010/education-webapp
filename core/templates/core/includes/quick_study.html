@@ -1,0 +1,5 @@
+<form class="quick-study" method="post" action="{% url 'study_plan_start' %}">
+  {% csrf_token %}
+  <button type="submit" class="sub-button" name="portion" value="minute">1분 시작 · 1문제</button>
+  <button type="submit" class="sub-button" name="portion" value="three">최대 3문제</button>
+</form>

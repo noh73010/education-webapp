@@ -11,12 +11,22 @@ from core.services.exam_dates import goal_for
 from core.services.learning_experience import reviewed_concept, progress_evidence
 
 
-def build_guided_plan(user, subject, *, today=None):
+DEFAULT_QUESTIONS = {5: 3, 10: 5, 20: 10}
+MAX_DAILY_QUESTIONS = 30
+MAX_DAILY_MINUTES = 120
+
+
+def study_workload(settings, fallback_minutes=10):
+    minutes = settings.daily_minutes if settings else fallback_minutes
+    count = settings.daily_questions if settings and settings.daily_questions else DEFAULT_QUESTIONS.get(minutes, 5)
+    return minutes, min(count, MAX_DAILY_QUESTIONS)
+
+
+def build_guided_plan(user, subject, *, today=None, workload=None):
     today = today or timezone.localdate()
     settings = SubjectStudyPlan.objects.filter(user=user, subject=subject).first()
     profile = StudyProfile.objects.filter(user=user).first()
-    minutes = settings.daily_minutes if settings else (profile.daily_minutes if profile else 10)
-    limit = {5:3, 10:5, 20:10}.get(minutes, 5)
+    minutes, limit = workload or study_workload(settings, profile.daily_minutes if profile else 10)
     scope, label = learning_scope(user, subject)
     if settings and settings.all_courses:
         scope, label = {}, subject.name + ' 전체 과목'

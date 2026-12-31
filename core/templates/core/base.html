@@ -24,6 +24,7 @@
     {% block page_theme_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'core/study_edition.css' %}">
     <link rel="stylesheet" href="{% static 'core/passstep.css' %}?v=learning-home-1">
+    <link rel="stylesheet" href="{% static 'core/learning_design.css' %}">
 </head>
 <body data-stage="{% if user.is_authenticated %}member{% else %}public{% endif %}" data-view="{{ request.resolver_match.url_name }}" class="{% block body_class %}{% if user.is_authenticated and request.session.current_subject_code == 'realtor' %}theme-realtor{% elif user.is_authenticated and request.session.current_subject_code == 'logistics' %}theme-logistics{% endif %}{% endblock %}">
 
@@ -92,10 +93,10 @@
 
 {% if user.is_authenticated and request.resolver_match.url_name != 'landing' and request.resolver_match.url_name != 'service_info' %}
 <nav class="bottom-mobile-nav" aria-label="모바일 빠른 메뉴">
-    <a href="{% if request.session.current_subject_code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" {% if request.resolver_match.url_name == 'realtor_home' or request.resolver_match.url_name == 'mission_list' %}aria-current="page"{% endif %}><span class="passstep-nav-icon" aria-hidden="true">⌂</span>홈</a>
-    <a href="{% url 'problem_set_list' %}" {% if request.resolver_match.url_name == 'problem_set_list' %}aria-current="page"{% endif %}><span class="passstep-nav-icon" aria-hidden="true">▤</span>학습</a>
-    <a href="{% url 'wrong_notes' %}" {% if request.resolver_match.url_name == 'wrong_notes' %}aria-current="page"{% endif %}><span class="passstep-nav-icon" aria-hidden="true">↻</span>오답</a>
-    <a href="{% url 'stats' %}" {% if request.resolver_match.url_name == 'stats' %}aria-current="page"{% endif %}><span class="passstep-nav-icon" aria-hidden="true">▥</span>내 기록</a>
+    <a href="{% if request.session.current_subject_code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" {% if request.resolver_match.url_name == 'realtor_home' or request.resolver_match.url_name == 'mission_list' %}aria-current="page"{% endif %}><svg class="passstep-nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg>홈</a>
+    <a href="{% url 'problem_set_list' %}" {% if request.resolver_match.url_name == 'problem_set_list' or request.resolver_match.url_name == 'mission_detail' or request.resolver_match.url_name == 'study_plan' or request.resolver_match.url_name == 'exam_start' or request.resolver_match.url_name == 'exam_take' %}aria-current="page"{% endif %}><svg class="passstep-nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg>학습</a>
+    <a href="{% url 'wrong_notes' %}" {% if request.resolver_match.url_name == 'wrong_notes' or request.resolver_match.url_name == 'wrong_review_next' %}aria-current="page"{% endif %}><svg class="passstep-nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></svg>오답</a>
+    <a href="{% url 'stats' %}" {% if request.resolver_match.url_name == 'stats' %}aria-current="page"{% endif %}><svg class="passstep-nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V6m5 10V9"/></svg>내 기록</a>
 </nav>
 {% endif %}
 

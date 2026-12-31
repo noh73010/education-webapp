@@ -153,7 +153,7 @@ class RealtorLearningTests(TestCase):
     def test_empty_realtor_surfaces_offer_one_clear_next_step(self):
         self.client.get(reverse("realtor_home"))
         home = self.client.get(reverse("realtor_home"))
-        self.assertContains(home, '<a href="/realtor/" aria-current="page"><span class="passstep-nav-icon" aria-hidden="true">⌂</span>홈</a>', html=True)
+        self.assertContains(home, '<a href="/realtor/" aria-current="page"><svg class="passstep-nav-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg>홈</a>', html=True)
         self.assertContains(home, "오늘 공부할 과목을 골라주세요")
         wrong = self.client.get(reverse("wrong_notes"))
         self.assertContains(wrong, "아직 오답이 없어요")

@@ -1,0 +1,167 @@
+:root {
+  --study-ink: #20383e;
+  --study-muted: #506568;
+  --study-primary: #275b61;
+  --study-hover: #1e4b50;
+  --study-canvas: #f3f5f3;
+  --study-surface: #fff;
+  --study-soft: #eaf2ef;
+  --study-line: #d7e2df;
+  --study-radius: 14px;
+}
+
+body[data-stage="member"]:not([data-view="admin_dashboard"]) {
+  background: var(--study-canvas);
+  color: var(--study-ink);
+}
+
+body[data-stage="member"] .top-nav {
+  border-color: var(--study-line);
+}
+
+body[data-stage="member"] :is(.mobile-menu-toggle, .card .main-button, .main-button.main-button-large),
+body.guest-page .main-button {
+  background: var(--study-primary);
+  border-color: var(--study-primary);
+  color: #fff;
+  box-shadow: none;
+  border-radius: 11px;
+}
+
+body[data-stage="member"] :is(.mobile-menu-toggle, .card .main-button, .main-button.main-button-large):hover,
+body.guest-page .main-button:hover {
+  background: var(--study-hover);
+  border-color: var(--study-hover);
+}
+
+body:is([data-view="mission_detail"], [data-view="exam_take"], [data-view="exam_question_review"], [data-view="stats"], [data-view="wrong_notes"], [data-view="study_plan"]) .card,
+body.guest-page .guest-practice-card {
+  background: var(--study-surface);
+  border: 1px solid var(--study-line);
+  border-radius: var(--study-radius);
+  box-shadow: none;
+}
+
+body[data-stage="member"] .learning-dashboard.logistics-focus,
+body[data-stage="member"] .realtor-next-step .learning-dashboard {
+  padding: clamp(18px, 4vw, 34px);
+  background: var(--study-surface);
+  color: var(--study-ink);
+  border: 1px solid var(--study-line);
+  border-radius: var(--study-radius);
+  box-shadow: none;
+}
+
+body[data-stage="member"] :is(.logistics-focus, .realtor-next-step .study-home-hero-main).learning-dashboard :is(h1, h2, p, summary, .eyebrow) {
+  color: var(--study-ink);
+}
+body[data-stage="member"] :is(.logistics-focus, .realtor-next-step .study-home-hero-main).learning-dashboard a:not(.main-button) {
+  color: var(--study-primary);
+}
+body[data-stage="member"] .learning-dashboard .main-button {
+  color: white;
+  background: var(--study-primary);
+  border-color: var(--study-primary);
+}
+body[data-stage="member"] .learning-dashboard .main-button:hover {
+  color: white;
+  background: var(--study-hover);
+}
+body .learning-dashboard .passstep-today { margin: 14px 0; border: 1px solid var(--study-line); background: var(--study-soft); }
+body .learning-dashboard .eyebrow { margin-bottom: 6px; }
+body .learning-dashboard :is(h1,h2) { margin: 0 0 12px; line-height: 1.28; font-family: inherit; }
+
+.learning-links, .metric-grid, .workload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.learning-links { margin: 0 0 18px; }
+.learning-links a, .metric-grid > div {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 12px;
+  color: var(--study-ink);
+  background: var(--study-surface);
+  border: 1px solid var(--study-line);
+  border-radius: 11px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.learning-links a:hover { background: var(--study-soft); }
+.learning-links small, .metric-grid span, .chapter-evidence small { color: var(--study-muted); }
+.metric-grid strong { font-size: clamp(1.15rem, 3vw, 1.7rem); }
+.chapter-evidence { display: grid; gap: 5px; max-width: 32rem; margin-block: 8px; }
+.chapter-evidence progress { width: 100%; height: 9px; accent-color: var(--study-primary); }
+
+.workload-grid input, .workload-grid select { width: 100%; }
+.workload-grid label { display: block; font-weight: 700; margin-block: 8px; }
+.quick-study { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+body .quick-study .sub-button {
+  background: var(--study-soft);
+  color: var(--study-primary);
+  border: 1px solid var(--study-line);
+  box-shadow: none;
+}
+.quick-timer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--study-soft);
+  color: var(--study-ink);
+  border: 1px solid var(--study-line);
+  border-radius: var(--study-radius);
+  margin-bottom: 12px;
+}
+.quick-timer-value { display: none; font-variant-numeric: tabular-nums; }
+.quick-timer[data-running] .quick-timer-value { display: inline; }
+
+body .bottom-mobile-nav {
+  background: var(--study-surface);
+  border-color: var(--study-line);
+}
+body .bottom-mobile-nav a { color: var(--study-muted); }
+body .bottom-mobile-nav a[aria-current="page"] { color: var(--study-primary); background: var(--study-soft); }
+body .bottom-mobile-nav .passstep-nav-icon {
+  width: 21px;
+  height: 21px;
+  justify-self: center;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+body :is(.cbt-choice-option, .guest-choice):has(input:checked) {
+  background: var(--study-soft);
+  outline-color: var(--study-primary);
+}
+body .choice-feedback-list { border-color: var(--study-line); }
+body :is(.card, .learning-links, .bottom-mobile-nav) :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--study-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .workload-grid { grid-template-columns: 1fr; }
+  .learning-links a, .metric-grid > div { padding: 10px 8px; }
+  .quick-study > button { flex: 1 1 8rem; }
+  body .learning-dashboard .edition-subject-art { display: none; }
+}
+
+body :is(.cbt-question-card, .guest-practice-card, .solution-panel) .pre-line {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.solution-panel {
+  background: var(--study-soft);
+  padding: 14px 16px;
+  border-radius: 11px;
+  margin-block: 14px;
+}
+.solution-panel :is(h2, p) { margin-top: 0; }
+.solution-panel p:last-child { margin-bottom: 0; }

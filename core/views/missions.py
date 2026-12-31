@@ -512,8 +512,11 @@ def mission_list(request):
         profile.save(update_fields=["daily_minutes", "updated_at"])
         from core.models import SubjectStudyPlan
         SubjectStudyPlan.objects.update_or_create(user=request.user, subject=current_subject,
-            defaults={"daily_minutes": int(requested_minutes)})
-    daily_question_limit = {5: 3, 10: 5, 20: 10}.get(profile.daily_minutes, 5)
+            defaults={"daily_minutes": int(requested_minutes), "daily_questions": None})
+    from core.models import SubjectStudyPlan
+    from core.services.guided_study import study_workload
+    workload = SubjectStudyPlan.objects.filter(user=request.user, subject=current_subject).first()
+    _, daily_question_limit = study_workload(workload, profile.daily_minutes)
     reset_daily = request.GET.get("reset_daily") == "1" or bool(requested_minutes)
 
     recommended, today_str, today_date = get_or_create_daily_recommendations(
@@ -545,7 +548,7 @@ def mission_list(request):
         record_event(request.user, "study_plan_start", page="mission_list", metadata={"subject":current_subject.code,"size":guided_plan["size"],"minutes":guided_plan["minutes"],"all_courses":guided_plan["all_courses"]})
         from core.services.daily_review import start_study_queue
         start_study_queue(request, current_subject, today_queue,
-                          label=guided_plan["label"], mode="today", limit=10)
+                          label=guided_plan["label"], mode="today", limit=guided_plan["limit"])
         state=request.session["daily_review_state"]
         state["reasons"]={str(m.pk):m.plan_reason for m in today_queue}
         request.session["daily_review_state"]=state

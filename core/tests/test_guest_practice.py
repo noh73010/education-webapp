@@ -113,6 +113,26 @@ class GuestPracticeTests(TestCase):
         self.assertEqual(UserEvent.objects.filter(event_type="short_practice_complete").count(), 2)
         self.assertFalse(UserEvent.objects.filter(event_type="trial_complete").exists())
 
+    def test_new_certificate_can_offer_verified_questions_only(self):
+        subject = Subject.objects.create(code="sample-exam", name="검수된 예제 시험", is_active=True)
+        for index in range(6):
+            Mission.objects.create(
+                subject=subject, course="예제 과목", external_id=f"exam-example-{index}",
+                title="예제", prompt=f"예제 문제 {index}", question_type="choice_one",
+                correct_answer="1", answer_schema="1|One\n2|Two\n3|Three\n4|Four\n5|Five",
+                explanation="예제 해설",
+                review_status=Mission.REVIEW_VERIFIED if index < 5 else Mission.REVIEW_UNREVIEWED,
+            )
+        self.assertContains(self.client.get(reverse("landing"), {"exam": subject.code}), "추천 3문제 풀기")
+        url = reverse("guest_practice")
+        self.assertContains(self.client.get(url, {"choose": "1", "exam": subject.code}), "예제 과목")
+        self.client.post(url, {"action": "start", "subject": subject.code})
+        questions = self.client.session["guest_practice"]["questions"]
+        self.assertEqual(len(questions), 5)
+        self.assertEqual(Mission.objects.filter(
+            pk__in=[pk for pk, _ in questions], review_status=Mission.REVIEW_VERIFIED,
+        ).count(), 5)
+
     def test_incomplete_subject_sample_does_not_start(self):
         response = self.client.post(reverse("guest_practice"), {"action": "start", "subject": "unavailable"})
         self.assertNotIn("guest_practice", self.client.session)
