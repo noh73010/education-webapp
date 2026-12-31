@@ -1,15 +1,16 @@
 {% extends 'core/base.html' %}
 {% block title %}시험 기록{% endblock %}
 {% block content %}
-<section class="card compact-page-intro"><h1>시험 기록</h1><p>내가 응시한 모의고사를 여기서 이어 보거나 결과를 확인할 수 있어요.</p><details class="exam-usage-details"><summary>점수 비교 기준 보기</summary><p>서로 다른 모드의 점수는 직접 비교하지 않습니다. 전체 합격 기준 판정은 실전 두 교시 완료 후 결과에서 확인하세요.</p></details></section>
+<main class="exam-history-page">
+<section class="card compact-page-intro"><p class="eyebrow">내 학습 기록</p><h1>시험 기록</h1><p>응시한 모의고사를 이어 풀거나 결과를 다시 확인할 수 있어요.</p><details class="exam-usage-details"><summary>점수 비교 기준 보기</summary><p>서로 다른 모드의 점수는 직접 비교하지 않습니다. 전체 합격 기준 판정은 실전 두 교시 완료 후 결과에서 확인하세요.</p></details></section>
 {% for card in history_cards %}
 <section class="card exam-history-card">
   <h2>{{ card.title }}</h2>
-  <p>{{ card.started_at|date:'Y-m-d H:i' }}</p>
+  <p class="exam-history-date">{{ card.started_at|date:'Y-m-d H:i' }}</p>
   {% if card.is_full %}
-    <h3>1교시</h3>
+    <h3 class="exam-history-section-title">1교시</h3>
     <p>{{ card.first.status_label }}{% if card.first.finished %} · {{ card.first.score|floatformat:"-1" }}점 · 정답 {{ card.first.correct_count }} / {{ card.first.total_questions }}{% endif %}</p>
-    <h3>2교시</h3>
+    <h3 class="exam-history-section-title">2교시</h3>
     {% if card.second %}
       <p>{{ card.second.status_label }}{% if card.second.finished %} · {{ card.second.score|floatformat:"-1" }}점 · 정답 {{ card.second.correct_count }} / {{ card.second.total_questions }}{% endif %}</p>
     {% else %}
@@ -25,7 +26,7 @@
       <p><strong>전체 평균 {{ card.average|floatformat:"-1" }}점 · {{ card.verdict }}</strong></p>
     {% endif %}
   {% else %}
-    <p>{{ card.session.status_label }}</p>
+    <p class="exam-history-status">{{ card.session.status_label }}</p>
     {% if card.session.finished %}<p>정답 {{ card.session.correct_count }} / {{ card.session.total_questions }} · {{ card.session.score|floatformat:"-1" }}점</p>{% endif %}
   {% endif %}
   {% if card.action %}
@@ -42,4 +43,5 @@
 </section>
 {% empty %}<section class="card learning-empty-state" aria-labelledby="exam-history-empty-title"><div class="learning-empty-mark" aria-hidden="true">▦</div><div><h2 id="exam-history-empty-title">아직 응시한 시험이 없어요</h2><p>준비된 모의고사가 있다면 짧은 연습부터 시작해 보세요.</p><a href="{% url 'exam_start' %}" class="main-button">모의고사 살펴보기</a></div></section>{% endfor %}
 {% if history_cards %}<p class="history-back-link"><a href="{% url 'exam_start' %}" class="quiet-action-link">다른 모의고사 보기</a></p>{% endif %}
+</main>
 {% endblock %}

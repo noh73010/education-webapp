@@ -237,8 +237,29 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-navigation-actions .exam-final-submit-trigger:hover { background:#f2f6f3; }
 .exam-result-hero { border-top: 3px solid var(--passstep-brand) !important; }
 .exam-result-hero .course-score { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; border-bottom: 1px solid var(--passstep-line); padding-block: 10px; }
+.exam-history-page, .exam-question-review-page { width:min(100% - 32px,760px); margin:22px auto calc(100px + env(safe-area-inset-bottom,0px)); }
+.exam-history-page > .card, .exam-question-review-card { margin:0 0 14px; border:1px solid var(--passstep-line); border-radius:16px; box-shadow:none; }
+.exam-history-page .compact-page-intro { padding:20px 22px; background:transparent; border:0; }
+.exam-history-page .compact-page-intro h1, .exam-history-card h2, .exam-question-review-card h1 { color:var(--passstep-heading); }
+.exam-history-card { padding:20px 22px; }
+.exam-history-card h2 { margin:0 0 4px; font-size:1.15rem; }
+.exam-history-date { margin:0 0 14px; color:var(--passstep-muted); font-size:.88rem; }
+.exam-history-section-title { margin:14px 0 4px; color:var(--passstep-heading); font-size:.95rem; }
+.exam-history-status { display:inline-flex; padding:6px 10px; border-radius:999px; background:#edf4ef; color:var(--passstep-heading); font-weight:650; }
+.exam-history-card .main-button { min-height:50px; width:100%; }
+.exam-history-card .quiet-action-link { display:inline-flex; min-height:44px; align-items:center; }
+.exam-question-review-card { padding:clamp(18px,4vw,28px); }
+.exam-question-review-card > .eyebrow { color:var(--passstep-brand); font-weight:650; }
+.exam-question-review-card h1 { margin-top:6px; }
+.exam-question-review-card > p { line-height:1.65; }
+.exam-question-review-card .solution-panel { margin-block:20px; }
+.exam-question-review-card > .sub-button { margin:6px 8px 0 0; }
 @media (max-width: 680px) {
   .exam-start-page, body[data-view="exam_result"] > main { width: 100%; padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .exam-history-page, .exam-question-review-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding-inline:16px; }
+  .exam-history-page .compact-page-intro { padding:12px 2px; }
+  .exam-history-card { padding:18px 16px; }
+  .exam-question-review-card { padding:20px 16px; }
   .exam-start-page .exam-mode-intro { padding-block: 8px; }
   .cbt-exam-page .exam-desk-card { padding:16px; }
   .exam-desk-primary { gap:8px; }
