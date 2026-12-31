@@ -3,8 +3,8 @@
 {% block title %}{{ problem_set.learner_title }}{% endblock %}
 
 {% block content %}
-
-<section class="card">
+<main class="problem-set-detail-page">
+<section class="card problem-set-detail-summary">
   <h1 class="section-title">{{ problem_set.learner_title }}</h1>
 
   <div class="problem-set-summary" aria-label="문제 세트 안내">
@@ -15,11 +15,15 @@
   </div>
 
   {% if items %}
-    <p class="mt-medium">
+    <div class="problem-set-actions">
       <a href="{% url 'problem_set_start' problem_set.id %}?mode=new" class="main-button">새 문제로 세트 시작</a>
-      <a href="{% url 'problem_set_start' problem_set.id %}?mode=review" class="sub-button">오답·헷갈린 문제 복습</a>
-      <a href="{% url 'problem_set_start' problem_set.id %}?mode=history" class="sub-button">풀었던 문제 다시 보기</a>
-    </p>
+      <details class="problem-set-other-modes">
+        <summary>다른 방식으로 풀기</summary>
+        <div>
+          <a href="{% url 'problem_set_start' problem_set.id %}?mode=review" class="sub-button">오답·헷갈린 문제 복습</a>
+          <a href="{% url 'problem_set_start' problem_set.id %}?mode=history" class="sub-button">풀었던 문제 다시 보기</a>
+        </div>
+      </details>
   {% else %}
     <div class="info-box">
       현재 이 세트에는 훈련 가능한 문제가 없습니다. 다른 세트를 먼저 풀거나 관리자에게 문제 추가를 요청해 주세요.
@@ -27,9 +31,8 @@
   {% endif %}
 </section>
 
-<section class="card">
-  <h2 class="card-title">세트 구성 문제</h2>
-
+<details class="card problem-set-preview">
+  <summary><strong>세트 구성 문제</strong><span>{{ items|length }}문제 미리 보기</span></summary>
   <ol class="clean-list learning-question-list">
     {% for item in items %}
       <li class="learning-question-item">
@@ -39,10 +42,10 @@
       <li>현재 표시할 문제가 없습니다.</li>
     {% endfor %}
   </ol>
-</section>
+</details>
 
-<section class="card">
-  <h2 class="card-title">최근 풀이 기록</h2>
+<details class="card problem-set-history">
+  <summary><strong>최근 풀이 기록</strong><span>{% if recent_sessions %}{{ recent_sessions|length }}회{% else %}기록 확인{% endif %}</span></summary>
 
   <div class="table-scroll">
     <table class="data-table">
@@ -73,11 +76,11 @@
       {% endfor %}
     </table>
   </div>
-</section>
+</details>
 
 <section class="card">
   <a href="{% url 'problem_set_list' %}" class="sub-link">세트 목록</a> |
   <a href="{% url 'mission_list' %}" class="sub-link">학습 홈</a>
 </section>
-
+</main>
 {% endblock %}
