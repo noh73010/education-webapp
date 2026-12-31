@@ -173,6 +173,33 @@ class GuidedStudyTests(TestCase):
         self.assertEqual(response.status_code,200)
         self.assertEqual(build_guided_plan(self.user,self.subject)['minutes'],5)
 
+    def test_home_uses_remaining_goal_and_resumes_the_current_question(self):
+        answered = self.mission("answered-today")
+        self.attempt(answered, days=0, correct=True)
+        for index in range(5):
+            self.mission(f"remaining-{index}")
+        SubjectStudyPlan.objects.create(
+            user=self.user, subject=self.subject, daily_minutes=27, daily_questions=3,
+        )
+        home = reverse("mission_list")
+        self.assertContains(self.client.get(home), "오늘 학습 시작 · 2문제")
+        self.client.post(reverse("study_plan_start"))
+        session = self.client.session
+        ids = session["review_mission_ids"]
+        self.assertEqual(len(ids), 2)
+        session["review_current_index"] = 1
+        session.save()
+        response = self.client.get(home)
+        self.assertContains(response, "이어서 공부하기 · 2/2")
+        self.assertEqual(response.context["daily_resume"]["mission_id"], ids[1])
+        for mission in Mission.objects.filter(pk__in=ids):
+            self.attempt(mission, days=0, correct=True)
+        session = self.client.session
+        session.pop("review_mission_ids")
+        session.save()
+        self.assertContains(self.client.get(home), "오늘 목표를 달성했어요")
+        self.assertEqual(build_guided_plan(self.user, self.subject)["size"], 0)
+
     def test_plan_never_shows_inventory_total_or_answers(self):
         for i in range(17):self.mission(f'hidden-{i}')
         response=self.client.get(reverse('study_plan'))

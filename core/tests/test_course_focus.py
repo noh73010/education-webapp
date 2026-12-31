@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from core.models import Attempt, CourseFocus, Mission, Subject, UserWeakness, WrongPattern
+from core.models import Attempt, CourseFocus, Mission, Subject, SubjectStudyPlan, UserWeakness, WrongPattern
 
 
 class CourseFocusTests(TestCase):
@@ -40,20 +40,29 @@ class CourseFocusTests(TestCase):
 
     def test_course_choice_moves_to_separate_goal_step(self):
         response = self.client.post(self.url, {"course": "화물운송론", "start": "1"})
-        self.assertRedirects(
-            response,
-            reverse("study_plan") + "?subject=logistics&setup=1",
-            fetch_redirect_response=False,
-        )
-        self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.subject).course, "화물운송론")
-        goal_step = self.client.get(response["Location"])
+        self.assertEqual(response.status_code, 302)
+        goal_url = response["Location"]
+        self.assertTrue(goal_url.startswith(reverse("study_plan") + "?"))
+        self.assertFalse(CourseFocus.objects.filter(user=self.user).exists())
+        goal_step = self.client.get(goal_url)
         self.assertTrue(goal_step.context["setup"])
+        self.assertEqual(goal_step.context["setup_course"], "화물운송론")
         self.assertContains(goal_step, "하루 학습 목표를 정해요")
         self.assertContains(goal_step, 'id="workload"')
-        self.assertContains(goal_step, 'open data-style="study-plan-settings"')
+        self.assertContains(goal_step, '<section id="workload"')
         self.assertContains(goal_step, "하루 목표 설정")
         self.assertNotContains(goal_step, "기록으로 확인한 변화")
         self.assertNotContains(goal_step, "이번에는")
+        previous = self.client.get(self.url, {"choose_course": 1, "course": "화물운송론"})
+        self.assertContains(previous, 'value="화물운송론" checked')
+        invalid = self.client.post(goal_url, {"subject": "logistics", "minutes": 0, "questions": 12, "scope": "selected"})
+        self.assertContains(invalid, 'role="alert"')
+        self.assertFalse(CourseFocus.objects.filter(user=self.user).exists())
+        saved = self.client.post(goal_url, {"subject": "logistics", "minutes": 27, "questions": 12, "scope": "selected"})
+        self.assertRedirects(saved, reverse("study_plan"))
+        self.assertEqual(CourseFocus.objects.get(user=self.user, subject=self.subject).course, "화물운송론")
+        plan = SubjectStudyPlan.objects.get(user=self.user, subject=self.subject)
+        self.assertEqual((plan.daily_minutes, plan.daily_questions, plan.all_courses), (27, 12, False))
 
     def test_first_visit_five_minute_start_opens_chosen_course_question(self):
         response = self.client.post(self.url, {

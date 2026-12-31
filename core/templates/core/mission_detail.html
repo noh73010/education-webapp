@@ -8,6 +8,16 @@
 
 {% load concept_help %}
 {% block content %}
+<main class="cbt-page">
+{% if daily_review_state %}
+<header class="study-question-progress" aria-label="이번 학습 진행 상황">
+  <a href="{% if mission.subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}">학습 홈으로</a>
+  <span>{{ daily_review_state.label }}</span>
+  <strong>{{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</strong>
+  <progress value="{{ daily_review_number }}" max="{{ daily_review_state.mission_ids|length }}" aria-label="현재 문항 위치"></progress>
+</header>
+{% if plan_reason and not daily_review_state.quick_until %}<details class="study-question-reason"><summary>이 문제를 추천한 이유</summary><p>{{ plan_reason }}</p></details>{% endif %}
+{% endif %}
 {% if daily_review_state.quick_until %}
 <section class="quick-timer" data-quick-until="{{ daily_review_state.quick_until|slugify }}">
   <strong>1분 학습</strong>
@@ -16,8 +26,6 @@
 </section>
 <script src="{% static 'core/quick_study.js' %}" defer></script>
 {% endif %}
-{% if daily_review_state and not daily_review_state.quick_until %}<section class="card"><p class="eyebrow">{{ daily_review_state.label }} · {% if daily_review_state.study_mode %}이번 학습{% else %}오늘의 복습{% endif %} {{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</p><p>제출 후 정답과 해설을 확인하고 다음 문제를 누르세요.</p>{% if plan_reason %}<p>{{ plan_reason }}</p>{% endif %}</section>{% endif %}
-<main class="cbt-page">
 {% if wrong_review %}<p class="meta-text">오답 노트 복습 · <a href="{% url 'wrong_notes' %}?{{ wrong_review.filter_query }}">목록으로 돌아가기</a></p>{% endif %}
 {% if set_position and not saved %}<p class="meta-text">이번 묶음 {{ set_position }}/{{ set_size }}문제</p>{% endif %}
 {% if content_updated %}<section class="card" role="status"><p>내용이 수정된 문제예요. 이전 풀이의 채점은 현재 학습 판단에서 제외했으니 다시 확인해 보세요.</p></section>{% endif %}

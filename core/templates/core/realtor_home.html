@@ -11,15 +11,29 @@
     <p class="eyebrow">공인중개사 · {% if selected_area.stage == 'first' %}1차{% else %}2차{% endif %} {{ selected_area_number }}과목</p>
     <h2 id="realtor-next-title">{% if plan_all_courses %}전체 과목으로 이어가는 내 계획{% else %}{{ selected_area.title }}{% endif %}</h2>
     {% include 'core/includes/today_progress.html' %}
-    {% if pending_work %}
+    {% if daily_resume %}
+      <a class="main-button" href="{% url 'mission_detail' daily_resume.mission_id %}">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>
+    {% elif pending_work %}
       <p>{{ pending_work.mission.chapter_name|default:selected_area.title }}에서 저장한 답안이 있어요. 풀던 곳부터 이어갈 수 있습니다.</p>
       <a class="main-button" href="{% url 'mission_detail' pending_work.mission_id %}">지난 학습 이어하기</a>
     {% elif today_review.size %}
       <p>새 문제를 시작하기 전에 다시 확인할 문제가 {{ today_review.size }}개 있어요.</p>
       <form method="post" action="{% url 'daily_review_start' %}">{% csrf_token %}<button class="main-button" type="submit">오늘 복습 {{ today_review.size }}문제 시작</button></form>
+    {% elif guided_plan.done_today >= guided_plan.limit %}
+      <p>오늘 목표를 달성했어요.</p>
+      <a class="main-button" href="{% url 'stats' %}">오늘 학습 기록 보기</a>
     {% elif selected_group.total_count or plan_all_courses and guided_plan.has_content %}
       <p>{% if recent_attempt %}지난 학습을 이어서 오늘의 추천 문제를 풀어보세요.{% else %}추천 문제부터 시작하거나 아래에서 원하는 단원을 골라보세요.{% endif %}</p>
-      {% if has_focus %}<a class="main-button" href="{% if guided_plan.size %}{% url 'mission_list' %}?start=1{% else %}{% url 'study_plan' %}{% endif %}">{% if guided_plan.size %}오늘 추천 {{ guided_plan.size }}문제 시작{% else %}오늘의 공부 계획 보기{% endif %}</a>
+      {% if has_focus %}
+        {% if guided_plan.size %}
+          <form method="post" action="{% url 'study_plan_start' %}">
+            {% csrf_token %}
+            <input type="hidden" name="subject" value="{{ current_subject.code }}">
+            <button class="main-button" type="submit">오늘 추천 {{ guided_plan.size }}문제 시작</button>
+          </form>
+        {% else %}
+          <a class="main-button" href="{% url 'study_plan' %}">오늘의 공부 계획 보기</a>
+        {% endif %}
       {% else %}<form method="post" action="{% url 'realtor_choose_course' %}">{% csrf_token %}<input type="hidden" name="area_code" value="{{ selected_area.code }}"><input type="hidden" name="start" value="1"><button class="main-button" type="submit">{{ selected_area.title }} 학습 이어가기</button></form>{% endif %}
     {% if has_focus and guided_plan.size %}{% include 'core/includes/quick_study.html' %}{% endif %}
     {% else %}
@@ -37,6 +51,7 @@
     <p class="eyebrow">공인중개사</p>
     <h2 id="realtor-next-title">오늘 공부할 과목을 골라주세요</h2>
     {% include 'core/includes/today_progress.html' %}
+    {% if daily_resume %}<a class="main-button" href="{% url 'mission_detail' daily_resume.mission_id %}">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>{% endif %}
 
     </div>
   {% endif %}

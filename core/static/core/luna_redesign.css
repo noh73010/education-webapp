@@ -104,6 +104,20 @@ body.guest-page .top-nav .nav-links,
 body.guest-page .top-nav .mobile-menu-toggle { display: none; }
 body:has(.cbt-page) .top-nav .nav-links,
 body:has(.cbt-page) .bottom-mobile-nav { display: none; }
+.study-question-progress {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--passstep-heading);
+  font-size: .875rem;
+}
+.study-question-progress a { display: inline-flex; min-height: 44px; align-items: center; }
+.study-question-progress span { text-align: center; overflow-wrap: anywhere; }
+.study-question-progress progress { grid-column: 1 / -1; width: 100%; height: 5px; accent-color: var(--passstep-brand); }
+.study-question-reason { margin-bottom: 12px; color: var(--passstep-muted); font-size: .875rem; }
+.study-question-reason summary { cursor: pointer; }
 .guest-practice, .cbt-page, body:has(.wrong-note-filters) main, body:has(.metric-grid) main {
   width: min(100% - 32px, 760px);
   margin-inline: auto;
@@ -505,6 +519,9 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   box-shadow: none;
 }
 .study-plan-overview > h1, .study-profile-page h1 { color: var(--passstep-heading); }
+.goal-setup-page { max-width: 560px; }
+.goal-setup-page .main-button { width: 100%; }
+body:has(.goal-setup-page, .course-focus-page) .bottom-mobile-nav { display: none; }
 .study-plan-page h2, .study-profile-page h2 { color: var(--passstep-heading); font-size: 1.12rem; }
 .study-plan-evidence { padding: 0 18px; }
 .study-plan-evidence summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--passstep-heading); cursor: pointer; }

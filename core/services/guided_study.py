@@ -37,6 +37,7 @@ def build_guided_plan(user, subject, *, today=None, workload=None):
     states = get_mission_review_states(user, ids, today=today)
     attempts = Attempt.objects.valid_for_learning().filter(user=user, mission_id__in=ids)
     done = set(attempts.filter(created_at__date=today).values_list('mission_id', flat=True))
+    slots = limit if workload else max(0, limit - len(done))
     viewed = set(LearningExposure.objects.filter(user=user, mission_id__in=ids).values_list('mission_id',flat=True))
     held = set(LearningExposure.objects.filter(user=user, mission_id__in=ids,
         known_until__gt=timezone.now()).values_list('mission_id',flat=True))
@@ -62,11 +63,11 @@ def build_guided_plan(user, subject, *, today=None, workload=None):
             heapq.heappush(heap, (usage + 1, key))
     goal = goal_for(user,subject)
     days = (goal.target_date-today).days if goal else None
-    review_slots = max(1, round(limit * (.8 if days is not None and 0 <= days <= 7 else .5)))
+    review_slots = min(slots, max(1, round(slots * (.8 if days is not None and 0 <= days <= 7 else .5))))
     chosen = due[:review_slots]
-    remaining = limit-len(chosen)
+    remaining = slots-len(chosen)
     chosen += balanced[:remaining]
-    chosen += due[review_slots:review_slots+limit-len(chosen)]
+    chosen += due[review_slots:review_slots+slots-len(chosen)]
     failed_units = {a.mission.concept_unit_id for a in attempts.filter(
         Q(is_correct=False) | Q(confidence_level__in=('guessed', 'unsure')),
         created_at__date__lte=today-timedelta(days=3),
@@ -92,14 +93,14 @@ def build_guided_plan(user, subject, *, today=None, workload=None):
     changed_ids = set(Attempt.objects.filter(user=user,mission_id__in=ids,grading_valid=False)
         .values_list('mission_id',flat=True)) - set(states)
     changed = [m for m in available if m.pk in changed_ids]
-    if changed:
+    if changed and slots:
         m=changed[0];m.plan_reason='내용이 수정되어 현재 문제로 다시 확인해요.'
         if m not in chosen:
-            if len(chosen)<limit:chosen.append(m)
+            if len(chosen)<slots:chosen.append(m)
             else:chosen[-1]=m
     # Previously read material may fill empty slots, but not today and not held.
     for m in available:
-        if len(chosen)>=limit:break
+        if len(chosen)>=slots:break
         if m.pk not in states and m not in chosen:
             m.plan_reason='해설을 읽은 내용을 직접 풀어 확인해요.';chosen.append(m)
     stable = sum(s['status']=='mastered' and not s['is_due'] for s in states.values())

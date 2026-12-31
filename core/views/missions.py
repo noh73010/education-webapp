@@ -59,7 +59,7 @@ from core.services.realtor_curriculum import (
 from core.services.mission_cards import load_mission_cards, prepare_mission_cards, with_user_learning_state
 from core.services.personal_coach import build_personal_coach_context
 from core.services.course_focus import available_courses, chosen_course, course_weakness
-from core.services.daily_review import review_plan, weekly_changes
+from core.services.daily_review import resumable_daily_question, review_plan, weekly_changes
 from core.services.pattern_training_context import build_pattern_training_context
 from core.services.subjects import LOGISTICS_SUBJECT_CODE, get_current_subject, get_default_subject
 from core.services.theory import build_subject_theory_roadmap, get_theory_chapter_context
@@ -411,10 +411,14 @@ def mission_list(request):
         course_name = request.POST.get("course", "")
         if course_name not in {row["name"] for row in course_options}:
             return HttpResponseBadRequest("선택할 수 없는 과목입니다.")
+        requested_minutes = request.POST.get("minutes", "")
+        if current_subject.code == LOGISTICS_SUBJECT_CODE and request.POST.get("start") == "1" and not requested_minutes:
+            from urllib.parse import urlencode
+            query = urlencode({"subject": current_subject.code, "setup": "1", "course": course_name})
+            return redirect(f"{reverse('study_plan')}?{query}")
         CourseFocus.objects.update_or_create(
             user=request.user, subject=current_subject, defaults={"course": course_name, "area_code": ""},
         )
-        requested_minutes = request.POST.get("minutes", "")
         if requested_minutes in {"5", "10", "20"}:
             start_query = "&start=1" if request.POST.get("start") == "1" else ""
             return redirect(f"{reverse('mission_list')}?minutes={requested_minutes}{start_query}")
@@ -445,10 +449,13 @@ def mission_list(request):
                 return redirect("realtor_home")
         elif selected_course is None or selected_area is None:
             return redirect("realtor_home")
-    if current_subject.code == LOGISTICS_SUBJECT_CODE and course_options and len(populated_courses) > 1 and selected_course is None:
+    if current_subject.code == LOGISTICS_SUBJECT_CODE and course_options and (
+        request.GET.get("choose_course") == "1" or len(populated_courses) > 1 and selected_course is None
+    ):
         return render(request, "core/course_focus_select.html", {
             "current_subject": current_subject,
             "course_options": course_options,
+            "pending_course": request.GET.get("course") or selected_course,
         })
 
     q = request.GET.get("q", "").strip()
@@ -746,6 +753,7 @@ def mission_list(request):
         "course_options": course_options,
         "selected_course": selected_course,
         "selected_area": selected_area,
+        "daily_resume": resumable_daily_question(request, current_subject),
         "today_review": review_plan(request.user, current_subject),
         "saved_trial_review": review_plan(request.user, current_subject, limit=3, saved_trial=True),
         "weekly_changes": weekly_changes(request.user, current_subject),

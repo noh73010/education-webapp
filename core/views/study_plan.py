@@ -1,11 +1,14 @@
 from django import forms
 from django.contrib import messages
+from django.db import transaction
+from django.http import HttpResponseBadRequest
 from django.utils import timezone
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render, get_object_or_404
 from django.views.decorators.http import require_POST
-from core.models import SubjectStudyPlan, Subject
-from core.services.subjects import get_current_subject, set_current_subject
+from core.models import CourseFocus, SubjectStudyPlan, Subject
+from core.services.course_focus import available_courses
+from core.services.subjects import LOGISTICS_SUBJECT_CODE, get_current_subject, set_current_subject
 from core.services.guided_study import (
     DEFAULT_QUESTIONS, MAX_DAILY_MINUTES, MAX_DAILY_QUESTIONS, build_guided_plan,
 )
@@ -28,19 +31,29 @@ def study_plan(request):
         selected = get_object_or_404(Subject, code=subject_code, is_active=True)
         set_current_subject(request, selected)
     subject, _ = get_current_subject(request)
+    setup = request.GET.get("setup") == "1"
+    setup_course = request.GET.get("course", "") if setup else ""
+    if setup_course and (subject.code != LOGISTICS_SUBJECT_CODE or
+                         setup_course not in {row["name"] for row in available_courses(subject)}):
+        return HttpResponseBadRequest("선택할 수 없는 과목입니다.")
     if request.method == "POST":
         form = WorkloadForm(request.POST)
         if form.is_valid():
             data = form.cleaned_data
             count = data["questions"] or DEFAULT_QUESTIONS.get(data["minutes"], 5)
-            SubjectStudyPlan.objects.update_or_create(
-                user=request.user, subject=subject,
-                defaults={"daily_minutes": data["minutes"], "daily_questions": count, "all_courses": data["scope"] == "all"},
-            )
+            with transaction.atomic():
+                if setup_course:
+                    CourseFocus.objects.update_or_create(
+                        user=request.user, subject=subject, defaults={"course": setup_course, "area_code": ""},
+                    )
+                SubjectStudyPlan.objects.update_or_create(
+                    user=request.user, subject=subject,
+                    defaults={"daily_minutes": data["minutes"], "daily_questions": count,
+                              "all_courses": not setup_course and data["scope"] == "all"},
+                )
             messages.success(request, "학습 계획을 저장했어요.")
             return redirect("study_plan")
     plan = build_guided_plan(request.user, subject)
-    setup = request.GET.get("setup") == "1"
     if request.method != "POST":
         form = WorkloadForm(initial={
             "minutes": plan["minutes"], "questions": plan["limit"], "scope": "all" if plan["all_courses"] else "selected",
@@ -50,13 +63,19 @@ def study_plan(request):
         "plan": plan, "current_subject": subject, "form": form,
         "show_settings": setup or form.is_bound or request.GET.get("settings") == "1",
         "setup": setup,
+        "setup_course": setup_course,
     })
 
 
 @login_required
 @require_POST
 def study_plan_start(request):
-    subject, _ = get_current_subject(request)
+    subject_code = request.POST.get("subject")
+    if subject_code:
+        subject = get_object_or_404(Subject, code=subject_code, is_active=True)
+        set_current_subject(request, subject)
+    else:
+        subject, _ = get_current_subject(request)
     portion = request.POST.get("portion")
     quick = {"minute": (1, 1), "one": (1, 1), "three": (5, 3)}.get(portion)
     plan = build_guided_plan(request.user, subject, workload=quick)

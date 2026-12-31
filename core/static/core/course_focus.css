@@ -1,8 +1,8 @@
-.course-focus-page { max-width: 1120px; margin: 0 auto; }
+.course-focus-page { width: min(100% - 32px, 560px); margin: 24px auto; }
 .course-focus-intro { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 14px; margin-bottom: 20px; padding: clamp(24px, 4vw, 42px); border-radius: 28px; }
 .course-focus-intro h1 { margin: 8px 0 12px; font-size: clamp(1.55rem, 3vw, 2.2rem); }
 .course-focus-intro p { max-width: 65ch; }
-.course-focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; border: 0; }
+.course-focus-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 0; margin: 0; border: 0; }
 .course-focus-grid legend { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .course-focus-choice { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 16px 18px; border-radius: 20px; cursor: pointer; box-shadow: none; }
 .course-focus-choice:has(input:checked) { border-color: var(--passstep-brand, #195b53); background: var(--passstep-selected, #eaf4ef); box-shadow: inset 0 0 0 1px var(--passstep-brand, #195b53); }
@@ -42,9 +42,7 @@
 .course-chapter-number { display: inline-grid; grid-row: span 2; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #e8f0ff; color: #1d4ed8; font-weight: 800; }
 @media (max-width: 768px) {
   .course-focus-intro { gap: 8px; padding-inline: 20px; }
-  .course-focus-grid { grid-template-columns: 1fr; }
-  .course-focus-form { padding-bottom: 72px; }
-  .course-focus-start { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 6px 18px rgba(21, 62, 59, .12); }
+  .course-focus-form { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .selected-course-banner, .course-chapter-row { align-items: stretch; flex-direction: column; }
   .selected-course-banner { gap: 10px; padding: 16px 18px; margin-bottom: 12px; }
   .selected-course-banner h1 { margin: 4px 0; font-size: 1.38rem; }

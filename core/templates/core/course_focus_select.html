@@ -17,7 +17,7 @@
     <fieldset class="course-focus-grid" aria-label="공부할 과목"><legend class="sr-only">공부할 과목</legend>
     {% for option in course_options %}
       <label class="card course-focus-choice">
-        <input type="radio" name="course" value="{{ option.name }}" required>
+        <input type="radio" name="course" value="{{ option.name }}" {% if option.name == pending_course %}checked{% endif %} required>
         <span><b>{{ option.name }}</b><small>{{ option.chapter_codes|length }}개 단원</small></span>
       </label>
     {% endfor %}

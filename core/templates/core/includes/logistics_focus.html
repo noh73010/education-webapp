@@ -2,7 +2,11 @@
 <section class="card logistics-focus focused-study-home learning-dashboard" aria-labelledby="today-focus-title">
   <img class="edition-subject-art" src="{% static 'core/illustrations/home-logistics.webp' %}" width="1536" height="1024" alt="" decoding="async">
   <p class="eyebrow">{{ guided_label }}</p>
-  {% if learning_experience.draft %}
+  {% if daily_resume %}
+  <h1 id="today-focus-title">풀던 학습이 있어요</h1>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
+  <a class="main-button" href="{% url 'mission_detail' daily_resume.mission_id %}">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>
+  {% elif learning_experience.draft %}
   <h1 id="today-focus-title">{{ learning_experience.draft.mission.chapter_name|default:"풀던 문제" }}</h1>
   {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   <a class="main-button" href="{% url 'mission_detail' learning_experience.draft.mission_id %}">풀던 문제 이어하기</a>
@@ -11,10 +15,18 @@
   {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
   <p>새 문제를 시작하기 전에 다시 확인할 문제가 {{ today_review.size }}개 있어요.</p>
   <form method="post" action="{% url 'daily_review_start' %}">{% csrf_token %}<button class="main-button main-button-large" type="submit">오늘 복습 {{ today_review.size }}문제 시작</button></form>
+  {% elif guided_plan.done_today >= guided_plan.limit %}
+  <h1 id="today-focus-title">오늘 목표를 달성했어요</h1>
+  {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
+  <a class="main-button" href="{% url 'stats' %}">오늘 학습 기록 보기</a>
   {% elif today_queue_size %}
   <h1 id="today-focus-title">오늘의 물류관리사 학습</h1>
   {% include 'core/includes/today_progress.html' with exam_countdown=personal_coach %}
-  <a class="main-button main-button-large" href="{% url 'mission_list' %}?start=1">오늘 학습 시작 · {{ today_queue_size }}문제</a>
+  <form method="post" action="{% url 'study_plan_start' %}">
+    {% csrf_token %}
+    <input type="hidden" name="subject" value="{{ current_subject.code }}">
+    <button class="main-button main-button-large" type="submit">오늘 학습 시작 · {{ today_queue_size }}문제</button>
+  </form>
   {% include 'core/includes/quick_study.html' %}
   {% elif subject_mission_count %}
   <h1 id="today-focus-title">오늘 추천 학습을 마쳤어요</h1>

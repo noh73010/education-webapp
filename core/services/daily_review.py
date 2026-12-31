@@ -77,6 +77,18 @@ def weekly_changes(user, subject, *, whole_subject=False):
             "delayed_count": delayed.count(), "delayed": list(delayed.select_related("mission").order_by("-created_at", "-pk")[:3]), "remaining": review_plan(user, subject)["count"]}
 
 
+def resumable_daily_question(request, subject):
+    state = request.session.get("daily_review_state", {})
+    ids = request.session.get("review_mission_ids", [])
+    index = request.session.get("review_current_index", 0)
+    if state.get("subject_id") != subject.pk or state.get("mission_ids") != ids or not 0 <= index < len(ids):
+        return None
+    if not Mission.objects.filter(pk=ids[index], subject=subject, source_enabled=True,
+                                  is_usable_for_set=True).exclude(review_status=Mission.REVIEW_CONFIRMED_ERROR).exists():
+        return None
+    return {"mission_id": ids[index], "number": index + 1, "total": len(ids)}
+
+
 def start_study_queue(request, subject, missions, *, label, mode='', limit=5):
     ids = list(dict.fromkeys(m.pk for m in missions))[:limit]
     for key in list(request.session.keys()):
