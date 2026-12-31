@@ -176,6 +176,25 @@ class LandingPageTests(TestCase):
         all_courses = self.client.get(reverse("realtor_home"), {"stage": "all"})
         self.assertEqual(all_courses.context["filter_stage"], "all")
 
+        first_course = next(area["title"] for area in REALTOR_LEARNING_AREAS if area["stage"] == "first")
+        both_course = next(area["title"] for area in REALTOR_LEARNING_AREAS if area["stage"] == "second")
+        for stage, course, expected_home_stage in (
+            ("first", first_course, "first"),
+            ("both", both_course, "all"),
+        ):
+            with self.subTest(saved_stage=stage):
+                self.client.post(url, {
+                    "action": "onboarding_save", "subject": "realtor", "course": course,
+                    "stage": stage, "daily_minutes": "20", "daily_questions": "10",
+                })
+                self.assertEqual(RealtorStudyPath.objects.get(user=user).path, stage)
+                home = self.client.get(reverse("realtor_home"))
+                self.assertEqual(home.context["filter_stage"], expected_home_stage)
+                self.assertEqual(
+                    {area["stage"] for area in home.context["areas"]},
+                    {expected_home_stage} if expected_home_stage != "all" else {"first", "second"},
+                )
+
     def test_logistics_workbook_grades_on_submit_without_starting_a_five_question_run(self):
         url = reverse("landing")
         self.assertNotContains(self.client.get(url, {"workbook": "logistics"}), "내 답 ·")
