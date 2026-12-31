@@ -168,10 +168,18 @@ class GuidedStudyTests(TestCase):
 
     def test_home_minutes_updates_per_subject_override(self):
         self.mission('minutes')
-        SubjectStudyPlan.objects.create(user=self.user,subject=self.subject,daily_minutes=20)
+        for index in range(11):
+            self.mission(f"minutes-{index}")
+        SubjectStudyPlan.objects.create(
+            user=self.user, subject=self.subject, daily_minutes=20,
+            daily_questions=12, all_courses=True,
+        )
         response=self.client.get(reverse('mission_list')+'?minutes=5')
         self.assertEqual(response.status_code,200)
-        self.assertEqual(build_guided_plan(self.user,self.subject)['minutes'],5)
+        self.assertEqual(
+            (build_guided_plan(self.user,self.subject)['minutes'], build_guided_plan(self.user,self.subject)['limit']),
+            (5, 12),
+        )
 
     def test_home_uses_remaining_goal_and_resumes_the_current_question(self):
         answered = self.mission("answered-today")

@@ -520,8 +520,15 @@ def mission_list(request):
         profile.daily_minutes = int(requested_minutes)
         profile.save(update_fields=["daily_minutes", "updated_at"])
         from core.models import SubjectStudyPlan
-        SubjectStudyPlan.objects.update_or_create(user=request.user, subject=current_subject,
-            defaults={"daily_minutes": int(requested_minutes), "daily_questions": None})
+        plan, created = SubjectStudyPlan.objects.get_or_create(
+            user=request.user, subject=current_subject,
+            defaults={"daily_minutes": int(requested_minutes), "daily_questions": None},
+        )
+        if not created and plan.daily_minutes != int(requested_minutes):
+            # The quick time control changes time only; a separately chosen
+            # question target must survive this adjustment.
+            plan.daily_minutes = int(requested_minutes)
+            plan.save(update_fields=["daily_minutes", "updated_at"])
     from core.models import SubjectStudyPlan
     from core.services.guided_study import study_workload
     workload = SubjectStudyPlan.objects.filter(user=request.user, subject=current_subject).first()
