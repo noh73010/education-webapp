@@ -3,7 +3,8 @@ from django.contrib.staticfiles import finders
 from django.test import TestCase
 from django.urls import reverse
 
-from core.models import Mission, Subject, SubjectStudyPlan
+from core.models import CourseFocus, Mission, Subject, SubjectStudyPlan
+from core.services.realtor_curriculum import REALTOR_COURSES
 
 from core.services.subjects import (
     CURRENT_SUBJECT_SESSION_KEY,
@@ -92,6 +93,26 @@ class LandingPageTests(TestCase):
         self.assertNotContains(response, "추천 3문제 풀기")
         self.assertContains(response, reverse("signup"))
         self.assertContains(response, reverse("login"))
+
+    def test_member_onboarding_preserves_separate_realtor_tax_scope(self):
+        subject = Subject.objects.get(code="realtor")
+        Mission.objects.create(
+            subject=subject, external_id="onboarding-tax", title="세법", course=REALTOR_COURSES[-1],
+            chapter_code="RE06-01", prompt="문제", question_type="choice_one",
+            answer_schema="1|정답\n2|오답", correct_answer="1", explanation="해설",
+        )
+        user = User.objects.create_user("onboarding-tax")
+        self.client.force_login(user)
+        url = reverse("landing")
+        payload = {"action": "onboarding_save", "subject": "realtor", "course": "부동산세법",
+                   "daily_minutes": "27", "daily_questions": "5"}
+        bad = self.client.post(url, {**payload, "daily_minutes": "²"})
+        self.assertRedirects(bad, url)
+        self.assertFalse(CourseFocus.objects.filter(user=user).exists())
+        saved = self.client.post(url, payload)
+        self.assertRedirects(saved, reverse("realtor_home"), fetch_redirect_response=False)
+        focus = CourseFocus.objects.get(user=user, subject=subject)
+        self.assertEqual((focus.course, focus.area_code), (REALTOR_COURSES[-1], "RE06"))
 
     def test_logistics_workbook_grades_on_submit_without_starting_a_five_question_run(self):
         url = reverse("landing")

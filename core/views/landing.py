@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.db.models import Count
 from django.http import Http404
 from django.shortcuts import redirect, render
@@ -58,28 +59,35 @@ def landing(request):
         question_choice = request.POST.get("daily_questions", "5")
         questions = (request.POST.get("custom_daily_questions", "")
                      if question_choice == "custom" else question_choice)
-        minutes = request.POST.get("daily_minutes", "10")
-        if (not subject or course not in choices or not questions.isdigit() or not minutes.isdigit()
-                or not 1 <= int(questions) <= 30 or not 1 <= int(minutes) <= 120):
+        try:
+            questions = int(questions)
+            minutes = int(request.POST.get("daily_minutes", "10"))
+        except ValueError:
+            questions, minutes = 0, 0
+        if not subject or course not in choices or not 1 <= questions <= 30 or not 1 <= minutes <= 120:
             messages.warning(request, "시험과 과목, 공부 목표를 다시 확인해 주세요.")
             return redirect("landing")
         if request.user.is_authenticated:
             available = {row["name"] for row in available_courses(subject)}
-            if course not in available:
+            area = next((item for item in REALTOR_LEARNING_AREAS if item["title"] == course), None) if subject.code == REALTOR_SUBJECT_CODE else None
+            stored_course = area["course"] if area else course
+            if stored_course not in available:
                 messages.warning(request, "선택한 과목을 다시 확인해 주세요.")
                 return redirect("landing")
-            CourseFocus.objects.update_or_create(user=request.user, subject=subject,
-                                                  defaults={"course": course, "area_code": ""})
-            SubjectStudyPlan.objects.update_or_create(
-                user=request.user, subject=subject,
-                defaults={"daily_minutes": int(minutes), "daily_questions": int(questions),
-                          "all_courses": False},
-            )
+            with transaction.atomic():
+                CourseFocus.objects.update_or_create(
+                    user=request.user, subject=subject,
+                    defaults={"course": stored_course, "area_code": area["code"] if area else ""},
+                )
+                SubjectStudyPlan.objects.update_or_create(
+                    user=request.user, subject=subject,
+                    defaults={"daily_minutes": minutes, "daily_questions": questions, "all_courses": False},
+                )
             set_current_subject(request, subject)
             return redirect("realtor_home" if subject.code == REALTOR_SUBJECT_CODE else "mission_list")
         request.session["passstep_onboarding_goal"] = {
-            "subject": subject_code, "course": course, "daily_questions": int(questions),
-            "daily_minutes": int(minutes),
+            "subject": subject_code, "course": course, "daily_questions": questions,
+            "daily_minutes": minutes,
         }
         return redirect("guest_practice")
 

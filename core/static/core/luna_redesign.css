@@ -73,6 +73,8 @@ textarea:focus-visible, summary:focus-visible {
 .onboarding-goal-custom:has(input[type="radio"]:checked) { border:2px solid var(--passstep-brand); background:var(--passstep-selected); }
 .onboarding-goal-custom > label { min-height:56px; padding:4px; border:0; background:transparent; }
 .onboarding-goal-custom > input[type="number"] { width:100%; min-height:44px; padding:8px; border:1px solid var(--passstep-line); border-radius:10px; background:#fff; color:var(--passstep-ink); }
+.onboarding-time { display: grid; gap: 6px; margin-block: 12px 20px; font-weight: 700; }
+.onboarding-time input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1px solid var(--passstep-line); background: var(--passstep-surface); }
 .onboarding-goals input{accent-color:var(--passstep-brand);width:20px;height:20px}.onboarding-goals strong,.onboarding-goals small{display:block}.onboarding-goals small{color:var(--passstep-muted)}.onboarding-quick-link{margin-top:22px;text-align:center;color:var(--passstep-muted);font-size:.9rem}.onboarding-quick-link a{color:var(--passstep-brand);font-weight:650}@media(max-width:380px){.onboarding-progress{font-size:.75rem;gap:4px}}
 @media (max-width: 680px) {
   .bottom-mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding-inline: 5px; }

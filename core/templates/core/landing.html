@@ -48,7 +48,7 @@
         {% empty %}<p>아직 선택할 수 있는 체험 과목이 없습니다.</p>{% endfor %}
       </section>
     {% else %}
-      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · {{ onboarding_course }} · 3/3</p><h1>하루 목표를<br>정해볼까요?</h1><p>목표는 나중에 바꿀 수 있어요. 첫 체험은 짧게 시작합니다.</p></header>
+      <header class="calm-heading"><p class="calm-context">{{ exam.name }} · {{ onboarding_course }}</p><h1>하루 목표를 정해요</h1><p>공부 시간과 문항 수는 나중에 바꿀 수 있어요.</p></header>
       {% if user.is_authenticated %}
         <form method="post" action="{% url 'landing' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="onboarding_save"><input type="hidden" name="subject" value="{{ exam.code }}"><input type="hidden" name="course" value="{{ onboarding_course }}">
       {% else %}
@@ -63,7 +63,11 @@
             <input id="custom-daily-questions" type="number" name="custom_daily_questions" min="1" max="30" value="{% if onboarding_daily_questions != 5 and onboarding_daily_questions != 10 and onboarding_daily_questions != 20 %}{{ onboarding_daily_questions }}{% endif %}" aria-label="직접 설정할 하루 문항 수">
           </div>
         </fieldset>
-        <input type="hidden" name="daily_minutes" value="{{ onboarding_daily_minutes }}">
+        {% if user.is_authenticated %}
+        <label class="onboarding-time" for="onboarding-daily-minutes"><span>하루 공부 시간(분)</span>
+          <input id="onboarding-daily-minutes" type="number" name="daily_minutes" value="{{ onboarding_daily_minutes }}" min="1" max="120" required>
+        </label>
+        {% endif %}
         <button class="calm-primary" type="submit">{% if user.is_authenticated %}목표 저장하고 시작하기{% else %}첫 3문제 시작하기{% endif %}<span aria-hidden="true">→</span></button>
       </form>
     {% endif %}
