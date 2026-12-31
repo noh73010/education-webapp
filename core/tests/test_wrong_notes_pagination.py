@@ -182,6 +182,20 @@ class WrongNotesPaginationTests(TestCase):
                 self.assertNotContains(response, "오답 원인:")
                 self.assertNotContains(response, "원인 미기록")
 
+    def test_wrong_note_excerpt_uses_question_instead_of_structured_context(self):
+        mission = self.create_mission(90)
+        mission.prompt = (
+            "[CONTEXT]사례를 읽고 조건을 적용하시오.[/CONTEXT]\n"
+            "[QUESTION]재주문점으로 옳은 것은?[/QUESTION]"
+        )
+        mission.save(update_fields=["prompt"])
+        Attempt.objects.create(user=self.user, mission=mission, submitted_answer="2", is_correct=False)
+
+        response = self.client.get(reverse("wrong_notes"))
+
+        self.assertContains(response, "재주문점으로 옳은 것은?")
+        self.assertNotContains(response, "사례를 읽고 조건을 적용하시오")
+
     def test_retry_stays_in_filtered_wrong_notes_and_counts_results(self):
         attempts = self.create_wrong_attempts(2)
         self.create_wrong_attempts(1, start=20, skill="LM02")

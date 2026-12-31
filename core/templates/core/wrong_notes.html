@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load mission_tags %}
 
 {% block title %}
 오답 노트
@@ -130,7 +131,7 @@
             </p>
 
             <p class="note-prompt">
-                {{ item.attempt.mission.prompt|truncatechars:70 }}
+                {{ item.attempt.mission.prompt|question_excerpt:70 }}
             </p>
 
             <p>
