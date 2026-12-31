@@ -13,7 +13,7 @@
 <header class="study-question-progress" aria-label="문제 풀이 화면">
   <a href="{% if mission.subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}">홈으로</a>
   <span>{% if mission.course %}{{ mission.course }}{% else %}{{ mission.subject.name }}{% endif %}</span>
-  {% if daily_review_state %}<strong>{{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</strong>{% endif %}
+  {% if daily_review_state %}<strong>{% if daily_review_state.study_mode == 'today' %}이번 학습{% else %}오늘의 복습{% endif %} {{ daily_review_number }}/{{ daily_review_state.mission_ids|length }}</strong>{% endif %}
   {% if daily_review_state %}<progress value="{{ daily_review_number }}" max="{{ daily_review_state.mission_ids|length }}" aria-label="현재 문항 위치"></progress>{% endif %}
 </header>
 {% if daily_review_state %}
