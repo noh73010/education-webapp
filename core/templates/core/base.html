@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="{% static 'core/study_edition.css' %}">
     <link rel="stylesheet" href="{% static 'core/passstep.css' %}?v=learning-home-1">
     <link rel="stylesheet" href="{% static 'core/learning_design.css' %}">
-    <link rel="stylesheet" href="{% static 'core/luna_redesign.css' %}?v=27">
+    <link rel="stylesheet" href="{% static 'core/luna_redesign.css' %}?v=28">
 </head>
 <body data-stage="{% if user.is_authenticated %}member{% else %}public{% endif %}" data-view="{{ request.resolver_match.url_name }}" class="{% block body_class %}{% if user.is_authenticated and request.session.current_subject_code == 'realtor' %}theme-realtor{% elif user.is_authenticated and request.session.current_subject_code == 'logistics' %}theme-logistics{% endif %}{% endblock %}">
 
