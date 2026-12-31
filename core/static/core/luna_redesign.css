@@ -92,3 +92,97 @@ textarea:focus-visible, summary:focus-visible {
 @media (min-width: 681px) {
   .focused-study-home, .mission-list-page { padding-block: 28px 60px; }
 }
+/* Study and review screens share one quiet reading surface. */
+body.guest-page .top-nav .nav-links,
+body.guest-page .top-nav .mobile-menu-toggle { display: none; }
+body:has(.cbt-page) .top-nav .nav-links,
+body:has(.cbt-page) .bottom-mobile-nav { display: none; }
+.guest-practice, .cbt-page, body:has(.wrong-note-filters) main, body:has(.metric-grid) main {
+  width: min(100% - 32px, 760px);
+  margin-inline: auto;
+  padding-block: 20px 88px;
+}
+.guest-practice-card, .cbt-question-card, .guest-results .guest-practice-card {
+  padding: clamp(18px, 4vw, 30px);
+  border-radius: 18px;
+  border-color: var(--passstep-line);
+  box-shadow: none;
+}
+.guest-question-heading, .cbt-question-card { color: var(--passstep-ink); }
+.guest-question-heading .section-title, .cbt-question-card .question-prompt {
+  color: var(--passstep-heading);
+  font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+  line-height: 1.7;
+  letter-spacing: -.02em;
+}
+.guest-progress, .roadmap-progress { accent-color: var(--passstep-brand); }
+.guest-answer-choices, .cbt-answer-choices { display: grid; gap: 8px; }
+.guest-answer-choice, .cbt-answer-choice {
+  min-height: 56px;
+  border: 1px solid var(--passstep-line);
+  border-radius: 14px;
+  background: var(--passstep-surface);
+  box-shadow: none;
+}
+.guest-answer-choice:has(input:checked), .cbt-answer-choice:has(input:checked) {
+  border-color: var(--passstep-brand);
+  background: var(--passstep-selected);
+}
+.guest-submit, .guest-grade-actions { display: grid; gap: 10px; }
+.guest-submit .main-button, .guest-grade-actions .main-button { width: 100%; margin-top: 8px; }
+.guest-grade-status { border-radius: 12px; padding: 14px 16px; background: var(--passstep-selected); color: var(--passstep-heading); }
+.guest-choice-feedback, .solution-panel, .choice-feedback-list {
+  border-left: 3px solid var(--passstep-brand);
+  border-radius: 0 12px 12px 0;
+  background: #f4f8f5;
+  padding: 14px 16px;
+}
+.cbt-page > .card, body:has(.wrong-note-filters) main > .card, body:has(.metric-grid) main > .card {
+  border: 1px solid var(--passstep-line);
+  border-radius: 16px;
+  box-shadow: none;
+}
+.cbt-question-card .cbt-divider { background: var(--passstep-line); }
+.cbt-page .result-correct, .cbt-page .result-wrong { padding: 18px; }
+.cbt-page .result-correct { background: #f1f7f3; border-color: #cfe0d5; }
+.cbt-page .result-wrong { background: #fbf4f1; border-color: #ead6d1; }
+.passstep-review-filters a[aria-current], .filter-links a[aria-current] {
+  color: var(--passstep-heading);
+  background: var(--passstep-selected);
+  border-color: var(--passstep-brand);
+}
+.metric-grid > div { border: 1px solid var(--passstep-line); border-radius: 14px; box-shadow: none; }
+@media (max-width: 680px) {
+  .guest-practice, .cbt-page, body:has(.wrong-note-filters) main, body:has(.metric-grid) main {
+    width: 100%; padding: 12px 16px calc(92px + env(safe-area-inset-bottom, 0));
+  }
+  body:has(.cbt-page) .top-nav { padding-inline: 16px; }
+  .guest-practice-card, .cbt-question-card { padding: 18px 16px; }
+  .guest-question-heading .section-title, .cbt-question-card .question-prompt { font-size: 1.2rem; }
+}
+.guest-practice .guest-choice, .cbt-page .cbt-choice-option {
+  min-height: 56px;
+  border: 1px solid var(--passstep-line);
+  border-radius: 14px;
+  background: var(--passstep-surface);
+  box-shadow: none;
+}
+.guest-practice .guest-choice:has(input:checked), .cbt-page .cbt-choice-option:has(input:checked) {
+  border-color: var(--passstep-brand);
+  background: var(--passstep-selected);
+  box-shadow: inset 0 0 0 1px var(--passstep-brand);
+}
+body[data-view="wrong_notes"] > .card, body[data-view="stats"] > .card {
+  width: min(100% - 32px, 900px);
+  margin: 22px auto;
+}
+@media (max-width: 600px) and (min-height: 520px) {
+  .guest-practice .guest-mobile-answer .guest-submit {
+    position: static;
+    margin-top: 16px;
+    padding: 8px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}
