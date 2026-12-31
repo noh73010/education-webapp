@@ -412,11 +412,18 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .insights-page .metric-grid { gap:10px; }
 .insights-page .metric-grid strong { color:var(--passstep-heading); }
 .account-data-page > .card { margin-bottom:16px; }
+.account-quick-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 18px; }
+.account-quick-links a { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; padding: 12px 36px 12px 14px; border: 1px solid var(--passstep-line); border-radius: 12px; background: #fff; color: var(--passstep-ink); text-decoration: none; }
+.account-quick-links a strong { color: var(--passstep-heading); }
+.account-quick-links a span { color: var(--passstep-muted); font-size: .86rem; }
+.account-quick-links a b { position: absolute; right: 14px; top: 50%; color: var(--passstep-brand); transform: translateY(-50%); }
+.account-quick-links a:hover { border-color: var(--passstep-brand); background: var(--passstep-selected); }
 .account-help-links nav { display:flex; flex-wrap:wrap; gap:8px 14px; }
 .account-help-links nav a { color:var(--passstep-brand); }
 .account-data-page details { border-top:1px solid var(--passstep-line); padding-top:12px; }
 .account-data-page details summary { min-height:44px; color:var(--passstep-heading); font-weight:650; }
 @media(max-width:680px){
+  .account-quick-links { grid-template-columns: minmax(0,1fr); }
   .review-page,.insights-page,.review-result-page{width:100%;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px))}
   .review-page .passstep-review-filters{grid-template-columns:1fr}
   .review-page .passstep-review-filters a{min-height:54px;flex-direction:row;justify-content:space-between}
