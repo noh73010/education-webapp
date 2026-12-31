@@ -298,3 +298,58 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   .auth-entry { margin:16px auto 32px; }
   .auth-panel { padding:24px 18px; border-radius:16px; }
 }
+/* Personal settings and concept reading use the same calm, narrow reading column. */
+.study-plan-page, .study-profile-page {
+  width: min(100% - 32px, 760px);
+  margin-inline: auto;
+  padding-block: 24px calc(100px + env(safe-area-inset-bottom, 0px));
+}
+.study-plan-page > .card, .study-profile-page > .card {
+  margin: 0 0 16px;
+  border: 1px solid var(--passstep-line);
+  border-radius: 16px;
+  box-shadow: none;
+}
+.study-plan-overview > h1, .study-profile-page h1 { color: var(--passstep-heading); }
+.study-plan-page h2, .study-profile-page h2 { color: var(--passstep-heading); font-size: 1.12rem; }
+.study-plan-evidence article { padding-block: 12px; border-top: 1px solid var(--passstep-line); }
+.study-plan-evidence article h3 { margin-bottom: 4px; color: var(--passstep-heading); }
+[data-style="study-plan-settings"] { padding: 18px 20px; }
+[data-style="study-plan-settings"] summary { color: var(--passstep-heading); font-weight: 700; }
+[data-style="study-plan-settings"] .workload-grid { display: grid; gap: 12px; margin-block: 16px; }
+[data-style="study-plan-settings"] input:not([type="checkbox"]), [data-style="study-plan-settings"] select,
+.study-profile-page input[type="date"] {
+  width: 100%; min-height: 50px; padding: 10px 12px;
+  border: 1px solid var(--passstep-line); border-radius: 12px; background: #fff;
+}
+.study-profile-page .exam-date-suggestion {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 0; border-top: 1px solid var(--passstep-line);
+}
+.study-profile-page .exam-date-suggestion p { margin: 5px 0 0; color: var(--passstep-muted); font-size: .9rem; }
+.study-profile-page .exam-date-suggestion form { flex: 0 0 auto; }
+.study-profile-page .exam-date-suggestion button, .study-profile-page .sub-button { min-height: 44px; }
+.concept-book {
+  width: min(100% - 32px, 720px); max-width: none; box-sizing: border-box;
+  margin: 24px auto calc(100px + env(safe-area-inset-bottom, 0px));
+  padding: clamp(20px, 4vw, 32px); color: var(--passstep-ink);
+  background: var(--passstep-surface); line-height: 1.7;
+  border: 1px solid var(--passstep-line); border-radius: 18px;
+}
+.concept-book h1, .concept-book h2, .concept-book h3 { color: var(--passstep-heading); }
+.concept-book section, .concept-book details, .concept-book fieldset { margin-block: 20px; }
+.concept-book .concept-answer, .concept-book .concept-practice {
+  border: 1px solid #d5e4da; border-left: 3px solid var(--passstep-brand);
+  border-radius: 12px; background: #f2f7f3; padding: 16px;
+}
+.concept-book .concept-row { padding: 14px 4px; border-color: var(--passstep-line); color: var(--passstep-brand); }
+.concept-book .concept-row small, .concept-book .concept-practice-note { color: var(--passstep-muted); }
+.concept-book input:not([type="radio"]) { min-height: 48px; border: 1px solid var(--passstep-line); border-radius: 12px; }
+.concept-book button, .concept-practice-link { min-height: 48px; border-radius: 12px; background: var(--passstep-brand); color: #fff; }
+.concept-book button:hover, .concept-practice-link:hover { background: var(--passstep-heading); }
+@media(max-width:680px) {
+  .study-plan-page, .study-profile-page { width: 100%; padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
+  [data-style="study-plan-settings"] { padding: 16px; }
+  .study-profile-page .exam-date-suggestion { align-items: flex-start; flex-direction: column; }
+  .concept-book { width: 100%; margin: 0 auto calc(96px + env(safe-area-inset-bottom, 0px)); padding: 20px 16px; border-radius: 0; border-inline: 0; }
+}

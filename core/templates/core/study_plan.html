@@ -1,8 +1,8 @@
 {% extends 'core/base.html' %}
 {% block title %}내 공부 계획{% endblock %}
 {% block content %}
-<main class="compact-page">
-<section class="card">
+<main class="study-plan-page compact-page">
+<section class="card study-plan-overview">
 <p class="eyebrow">{{ plan.label }}</p><h1>내 공부 계획</h1>
 {% if plan.days_left != None %}{% if plan.days_left < 0 %}<p>목표일이 지났어요. 다음 시험일을 설정해 주세요.</p>{% else %}<p>목표일까지 {{ plan.days_left }}일 · 하루 약 {{ plan.minutes }}분을 기준으로 준비해요.</p>{% endif %}{% else %}<p>목표일을 설정하면 시험이 가까울 때 복습 비중을 높여요.</p>{% endif %}
 <p><a href="{% url 'study_profile' %}">시험일 설정·변경</a></p>
@@ -16,10 +16,10 @@
 {% if plan.stable_count %}<p>시간 간격을 두고 확인한 {{ plan.stable_count }}문제는 복습 시점까지 반복을 줄였어요.</p>{% endif %}
 {% if plan.changed_count %}<p>내용이 수정된 학습 자료가 있어 현재 문제로 재확인을 안내합니다. 수정 전 기록은 현재 실력 판단에 섞지 않아요.</p>{% endif %}
 </section>
-<section class="card"><h2>기록으로 확인한 변화</h2>
+<section class="card study-plan-evidence"><h2>기록으로 확인한 변화</h2>
 {% for row in plan.evidence %}<article><h3>{{ row.label }}</h3><p>{{ row.message }}</p><a href="{% url 'mission_detail' row.attempt.mission_id %}?attempt={{ row.attempt.pk }}">해당 풀이 확인</a></article>{% empty %}<p>시간이 지난 뒤의 재확인 기록이 아직 충분하지 않아요. 같은 문제의 정답과 다른 문제에서의 확인을 구분해 쌓아갈게요.</p>{% endfor %}
 <p class="meta-text">확인된 풀이 범위의 기록이며, 합격 확률이나 전체 과목의 숙달을 뜻하지 않습니다.</p></section>
-<details id="workload" class="card home-muted-details" {% if show_settings %}open{% endif %}><summary>학습 분량·범위 조정</summary>
+<details id="workload" class="card home-muted-details" {% if show_settings %}open{% endif %} data-style="study-plan-settings"><summary>학습 분량·범위 조정</summary>
 {% if form.errors %}<p role="alert">입력한 시간, 문항 수와 학습 범위를 확인해 주세요.</p>{% endif %}
 <form method="post" class="workload-form">{% csrf_token %}
 <input type="hidden" name="subject" value="{{ current_subject.code }}">

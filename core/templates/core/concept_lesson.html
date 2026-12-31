@@ -2,7 +2,7 @@
 {% block title %}{{ lesson.title }}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}?v=practice-link-1">{% endblock %}
 {% block content %}
-<main class="concept-book"><a href="{% url 'concept_library' %}">← 개념 배우기</a>
+<main class="concept-book concept-lesson-page"><a href="{% url 'concept_library' %}">← 개념 배우기</a>
 <p>{{ lesson.subject }} · {{ lesson.term }}</p><h1>{{ lesson.title }}</h1>
 <p>{{ lesson.scene }}</p><section class="concept-answer"><h2>{{ lesson.term }}</h2><p>{{ lesson.answer }}</p></section>
 <details><summary>{{ lesson.transfer }}</summary><p>{{ lesson.explanation }}</p></details>

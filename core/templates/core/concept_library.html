@@ -2,7 +2,7 @@
 {% block title %}개념 배우기{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}">{% endblock %}
 {% block content %}
-<main class="concept-book">
+<main class="concept-book concept-library-page">
 {% if exam %}<a href="{% url 'landing' %}?exam={{ exam|urlencode }}">← {{ subject_name }}</a>{% endif %}
 <h1>개념 배우기</h1>
 <form method="get" class="concept-search"><label for="concept-q">어디서 막혔나요?</label>
