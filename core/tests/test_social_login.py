@@ -52,6 +52,7 @@ class SocialLoginTests(TestCase):
         for provider in ("google", "naver", "kakao"):
             self.assertContains(response, reverse(f"{provider}_login"))
         self.assertContains(response, 'method="post"', count=4)
+        self.assertContains(response, "소셜 계정을 처음 연결하면 회원가입이 진행되고")
 
     @override_settings(
         SOCIAL_LOGIN_PROVIDERS=("google", "naver"),
@@ -69,6 +70,7 @@ class SocialLoginTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "간편 회원가입")
+        self.assertContains(response, "소셜 계정을 처음 연결하면 회원가입이 진행되고")
         for provider in ("google", "naver", "kakao"):
             self.assertContains(response, reverse(f"{provider}_login"))
         self.assertContains(response, 'method="post"', count=4)
