@@ -248,6 +248,7 @@ def select_subject(request, subject_code):
 @login_required
 def realtor_home(request):
     from core.services.daily_review import resumable_daily_question, review_plan, weekly_changes
+    from core.services.exams import ongoing_exam_context
     from core.services.guided_study import build_guided_plan
     subject = Subject.objects.filter(code=REALTOR_SUBJECT_CODE, is_active=True).first()
     if subject is None:
@@ -306,6 +307,7 @@ def realtor_home(request):
     return render(request, "core/realtor_home.html", {
         "current_subject": subject,
         "daily_resume": daily_resume,
+        "ongoing_exam": ongoing_exam_context(request.user, subject),
         "today_review": review_plan(request.user, subject),
         "tax_clinic_status": plan_status(plan_for(request.user)),
         "saved_trial_review": review_plan(request.user, subject, limit=3, saved_trial=True),

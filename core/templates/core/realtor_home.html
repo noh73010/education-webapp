@@ -4,14 +4,20 @@
 {% block extra_css %}<link rel="stylesheet" href="{% static 'core/realtor.css' %}?v=20261005-1"><link rel="stylesheet" href="{% static 'core/home_ads.css' %}">{% endblock %}
 {% block content %}
 <main class="realtor-page focused-study-home">
-  {% if selected_area %}
+  {% if ongoing_exam or selected_area %}
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main learning-dashboard">
     <img class="study-home-art edition-subject-art" src="{% static 'core/illustrations/home-realtor.webp' %}" width="1536" height="1024" alt="동네 지도와 집을 살펴보며 공부하는 수험생" decoding="async">
-    <p class="eyebrow">공인중개사 · {% if selected_area.stage == 'first' %}1차{% else %}2차{% endif %} {{ selected_area_number }}과목</p>
-    <h2 id="realtor-next-title">{% if plan_all_courses %}전체 과목으로 이어가는 내 계획{% else %}{{ selected_area.title }}{% endif %}</h2>
+    <p class="eyebrow">공인중개사{% if selected_area %} · {% if selected_area.stage == 'first' %}1차{% else %}2차{% endif %} {{ selected_area_number }}과목{% endif %}</p>
+    <h2 id="realtor-next-title">{% if ongoing_exam %}진행 중인 모의고사가 있어요{% elif plan_all_courses %}전체 과목으로 이어가는 내 계획{% else %}{{ selected_area.title }}{% endif %}</h2>
     {% include 'core/includes/today_progress.html' %}
-    {% if daily_resume %}
+    {% if ongoing_exam %}
+      {% if ongoing_exam.expired %}
+        <a class="main-button" href="{% url 'exam_result' ongoing_exam.exam.id %}">시간 종료된 모의고사 결과 보기</a>
+      {% else %}
+        <a class="main-button" href="{% url 'exam_take' ongoing_exam.exam.id ongoing_exam.resume_order %}">모의고사 이어하기 · {{ ongoing_exam.answered }}/{{ ongoing_exam.total }}문제</a>
+      {% endif %}
+    {% elif daily_resume %}
       <a class="main-button" href="{% url 'mission_detail' daily_resume.mission_id %}">이어서 공부하기 · {{ daily_resume.number }}/{{ daily_resume.total }}</a>
     {% elif pending_work %}
       <p>{{ pending_work.mission.chapter_name|default:selected_area.title }}에서 저장한 답안이 있어요. 풀던 곳부터 이어갈 수 있습니다.</p>
@@ -43,7 +49,7 @@
 
     </div>
 <p><a href="{% url 'study_plan' %}">내 공부 계획·학습 변화 보기</a></p>
-    <details class="realtor-change" {% if filter_stage != 'all' %}open{% endif %}><summary>다른 과목 선택하기</summary>
+    {% if selected_area %}<details class="realtor-change" {% if filter_stage != 'all' %}open{% endif %}><summary>다른 과목 선택하기</summary>{% endif %}
   {% else %}
   <section class="card realtor-next-step study-home-hero study-home-hero--realtor" aria-labelledby="realtor-next-title">
     <div class="study-home-hero-main learning-dashboard">

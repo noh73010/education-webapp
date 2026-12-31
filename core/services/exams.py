@@ -1,4 +1,5 @@
 import random
+from datetime import timedelta
 
 from django.db import transaction
 from django.utils import timezone
@@ -34,6 +35,40 @@ def draft_has_answer(draft_answers):
         for values in (draft_answers or {}).values()
         for value in (values if isinstance(values, list) else [values])
     )
+
+
+def ongoing_exam_context(user, subject):
+    """Return the next resumable active exam for a learner and subject."""
+    exam = (
+        ExamSession.objects.filter(
+            user=user,
+            status="in_progress",
+            items__mission__subject=subject,
+        )
+        .distinct()
+        .order_by("-started_at")
+        .first()
+    )
+    if exam is None:
+        return None
+
+    items = list(exam.items.order_by("order_no"))
+    answered = sum(
+        draft_has_answer(item.draft_answers) or item.submitted_at is not None
+        for item in items
+    )
+    resume_item = next(
+        (item for item in items if not draft_has_answer(item.draft_answers) and item.submitted_at is None),
+        items[0] if items else None,
+    )
+    deadline = exam.started_at + timedelta(minutes=exam.time_limit_min)
+    return {
+        "exam": exam,
+        "answered": answered,
+        "total": len(items),
+        "resume_order": resume_item.order_no if resume_item else 1,
+        "expired": timezone.now() >= deadline,
+    }
 
 
 def grade_exam_draft(mission, draft_answers):

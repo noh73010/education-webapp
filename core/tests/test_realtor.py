@@ -10,7 +10,9 @@ from django.urls import reverse
 from django.utils import timezone
 
 from core.management.commands.import_missions import normalize_korean_row, parse_chapter
-from core.models import Attempt, CourseFocus, Mission, RealtorStudyPath, Subject
+from core.models import (
+    Attempt, CourseFocus, ExamSession, ExamSessionMission, Mission, RealtorStudyPath, Subject,
+)
 from core.services.exam_modes import available_courses, blueprint, create_mode_exam
 from core.services.course_focus import available_courses as focus_courses
 from core.services.realtor_curriculum import (
@@ -91,6 +93,29 @@ class RealtorLearningTests(TestCase):
         self.assertContains(selected, "문제 준비 중")
         self.assertNotContains(selected, "<small>RE01-01</small>")
         self.assertNotContains(selected, "RE06-08")
+
+    def test_active_exam_becomes_primary_action_on_realtor_home(self):
+        mission = Mission.objects.create(
+            subject=self.realtor, external_id="RE-EXAM-RESUME", title="응시 문제",
+            course=REALTOR_COURSES[0], chapter_code="RE01-01", chapter_name="부동산학 총론",
+            prompt="질문", question_type="choice_one", answer_schema="1|정답\n2|오답",
+            correct_answer="1",
+        )
+        CourseFocus.objects.create(
+            user=self.user, subject=self.realtor, course=REALTOR_COURSES[0], area_code="RE01",
+        )
+        exam = ExamSession.objects.create(
+            user=self.user, title="공인중개사 모의고사", total_questions=1,
+            time_limit_min=40, status="in_progress",
+        )
+        ExamSessionMission.objects.create(exam_session=exam, mission=mission, order_no=1)
+
+        response = self.client.get(reverse("realtor_home"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "모의고사 이어하기 · 0/1문제")
+        self.assertIn(reverse("exam_take", args=[exam.pk, 1]), response.content.decode())
+        self.assertEqual(response.context["ongoing_exam"]["exam"], exam)
 
     def test_realtor_quick_start_and_course_change_do_not_require_study_path(self):
         mission = Mission.objects.create(
@@ -211,18 +236,27 @@ class RealtorLearningTests(TestCase):
         self.assertContains(sets, "추천 세트를 준비 중이에요")
         self.assertNotContains(sets, "약점 기반 추천 세트")
 
-    def test_study_path_is_saved_without_limiting_course_picker(self):
+    def test_saved_study_path_sets_default_filter_and_all_courses_remain_available(self):
         self.assertEqual(self.client.get(reverse("realtor_choose_path")).status_code, 405)
         self.client.post(reverse("realtor_choose_path"), {"path": "second"})
         self.assertEqual(RealtorStudyPath.objects.get(user=self.user).path, "second")
         page = self.client.get(reverse("realtor_home"))
-        self.assertContains(page, 'value="RE01"')
+        self.assertEqual(page.context["filter_stage"], "second")
+        self.assertNotContains(page, 'value="RE01"')
         self.assertContains(page, 'value="RE06"')
+        all_courses = self.client.get(reverse("realtor_home"), {"stage": "all"})
+        self.assertEqual(all_courses.context["filter_stage"], "all")
+        self.assertContains(all_courses, 'value="RE01"')
+        self.assertContains(all_courses, 'value="RE06"')
         filtered = self.client.get(reverse("realtor_home"), {"stage": "second"})
         self.assertNotContains(filtered, 'value="RE01"')
         self.assertContains(filtered, 'value="RE06"')
         self.client.post(reverse("realtor_choose_path"), {"path": "both"})
         self.assertEqual(RealtorStudyPath.objects.get(user=self.user).path, "both")
+        both = self.client.get(reverse("realtor_home"))
+        self.assertEqual(both.context["filter_stage"], "all")
+        self.assertContains(both, 'value="RE01"')
+        self.assertContains(both, 'value="RE06"')
         self.client.post(reverse("realtor_choose_path"), {"path": "invalid"})
         self.assertEqual(RealtorStudyPath.objects.get(user=self.user).path, "both")
 

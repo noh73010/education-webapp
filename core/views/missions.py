@@ -18,7 +18,6 @@ from core.models import (
     AttemptWrongReason,
     CourseFocus,
     DailyMission,
-    ExamSession,
     Mission,
     ProblemSet,
     ProblemSetSession,
@@ -66,7 +65,7 @@ from core.services.theory import build_subject_theory_roadmap, get_theory_chapte
 from core.models import MissionWork
 from core.services.learning_experience import experience_home, repetition_guidance, progress_evidence, diagnostic_state
 from core.services.reliable_submission import reliable_submission
-from core.services.exams import draft_has_answer
+from core.services.exams import ongoing_exam_context
 
 
 def get_today_action(user, subject=None):
@@ -630,35 +629,7 @@ def mission_list(request):
     )
     for attempt in recent_attempts:
         attempt.skill_label = attempt.mission.chapter_name or get_skill_label(attempt.mission.skill)
-    ongoing_exam = (
-        ExamSession.objects.filter(
-            user=request.user,
-            status="in_progress",
-            items__mission__subject=current_subject,
-        )
-        .distinct()
-        .order_by("-started_at")
-        .first()
-    )
-    ongoing_exam_context = None
-    if ongoing_exam:
-        exam_items = list(ongoing_exam.items.order_by("order_no"))
-        answered = sum(
-            draft_has_answer(item.draft_answers) or item.submitted_at is not None
-            for item in exam_items
-        )
-        resume_item = next(
-            (item for item in exam_items if not draft_has_answer(item.draft_answers) and item.submitted_at is None),
-            exam_items[0] if exam_items else None,
-        )
-        deadline = ongoing_exam.started_at + timedelta(minutes=ongoing_exam.time_limit_min)
-        ongoing_exam_context = {
-            "exam": ongoing_exam,
-            "answered": answered,
-            "total": len(exam_items),
-            "resume_order": resume_item.order_no if resume_item else 1,
-            "expired": timezone.now() >= deadline,
-        }
+    ongoing_exam = ongoing_exam_context(request.user, current_subject)
     today_action, today_action_obj = get_today_action(request.user, subject=current_subject)
     is_logistics_subject = current_subject.code == LOGISTICS_SUBJECT_CODE
     is_realtor_subject = current_subject.code == REALTOR_SUBJECT_CODE
@@ -810,7 +781,7 @@ def mission_list(request):
         "subject_needs_selection": subject_needs_selection,
         "subject_mission_count": subject_mission_count,
         "learning_experience": experience_home(request.user, current_subject),
-        "ongoing_exam": ongoing_exam_context,
+        "ongoing_exam": ongoing_exam,
     })
 
 
