@@ -152,14 +152,6 @@
   </div>
 </dialog>
 
-<section class="card result-wrong">
-  <h2 class="card-title">시험 종료</h2>
-
-  <p>지금 제출하면 미응답 {{ unanswered_count }}문제는 시험 점수에서 0점으로 계산됩니다. 미응답은 오답노트와 약점 분석에는 반영되지 않습니다.</p>
-
-  <p>현재 답안 카드의 <b>시험 최종 제출</b> 버튼을 누르기 전까지 자유롭게 문항을 이동하고 답을 바꿀 수 있습니다.</p>
-</section>
-
 <script>
 const deadline = Date.now() + {{ remaining_seconds }} * 1000;
 let ending = false;

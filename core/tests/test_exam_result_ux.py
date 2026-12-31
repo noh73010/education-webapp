@@ -106,6 +106,8 @@ class ExamResultUxTests(TestCase):
         self.assertContains(response, "나중에 다시 볼 문항")
         self.assertContains(response, "시험으로 돌아가기")
         self.assertContains(response, "제출하면 채점이 시작되며, 이후에는 답을 변경할 수 없습니다.")
+        self.assertNotContains(response, '<h2 class="card-title">시험 종료</h2>')
+        self.assertContains(response, "응시 방법")
 
     def test_client_orders_autosave_before_navigation_and_offers_retry(self):
         script = (
