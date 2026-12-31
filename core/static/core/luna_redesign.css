@@ -224,3 +224,10 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .exam-start-page, body[data-view="exam_result"] > main { width: 100%; padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
   .exam-start-page .exam-mode-intro { padding-block: 8px; }
 }
+.learning-hub-choices { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin:14px 0 22px; }
+.learning-hub-choices a { position:relative; display:flex; flex-direction:column; gap:5px; min-height:100px; padding:16px; border:1px solid var(--passstep-line); border-radius:15px; background:var(--passstep-surface); color:var(--passstep-ink); text-decoration:none; }
+.learning-hub-choices a strong { color:var(--passstep-heading); font-size:1.05rem; }
+.learning-hub-choices a span { color:var(--passstep-muted); font-size:.88rem; padding-right:12px; }
+.learning-hub-choices a b { position:absolute; right:14px; bottom:13px; color:var(--passstep-brand); }
+.learning-hub-choices a:hover { border-color:var(--passstep-brand); background:var(--passstep-selected); }
+@media(max-width:480px){.learning-hub-choices{grid-template-columns:1fr}.learning-hub-choices a{min-height:72px;padding:13px 15px}.learning-hub-choices a span{padding-right:28px}}
