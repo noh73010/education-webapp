@@ -82,6 +82,8 @@ textarea:focus-visible, summary:focus-visible {
   .focused-study-home .study-home-hero { padding: 22px 18px; }
   .focused-study-home .realtor-next-step { margin: 16px 0; }
   .mission-list-page .study-home-hero { padding: 20px 18px; }
+  .saved-trial-review { align-items:flex-start; flex-direction:column; gap:10px; }
+  .saved-trial-review form, .saved-trial-review .sub-button { width:100%; }
 }
 .focused-study-home, .mission-list-page { width: min(100% - 32px, 760px); margin-inline: auto; }
 .focused-study-home .realtor-next-step, .mission-list-page .daily-focus-card {
@@ -276,6 +278,12 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .home-insight-stack[open] > summary { margin-bottom:12px; border-bottom:1px solid var(--passstep-line); }
 .home-insight-stack > .card { margin:12px 0; border-color:var(--passstep-line); border-radius:14px; box-shadow:none; }
 .home-insight-stack .coach-summary-card { background:#fff; }
+.saved-trial-review { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px; }
+.saved-trial-review h2 { margin:0; color:var(--passstep-heading); font-size:1.1rem; line-height:1.45; }
+.saved-trial-review p { margin:4px 0 0; color:var(--passstep-muted); font-size:.9rem; }
+.saved-trial-review .eyebrow { margin:0 0 3px; font-size:.76rem; font-weight:650; }
+.saved-trial-review form { flex:0 0 auto; margin:0; }
+.saved-trial-review .sub-button { min-height:44px; }
 .learning-links { display:none; }
 .exam-start-page, body[data-view="exam_result"] > main {
   width: min(100% - 32px, 760px);
@@ -581,12 +589,6 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 .study-examples-index nav ul { margin: 0; padding-left: 20px; }
 .study-examples-index nav li { padding: 4px 0; }
 .study-examples-index a { text-underline-offset: 3px; }
-.saved-trial-review { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px; }
-.saved-trial-review h2 { margin:0; color:var(--passstep-heading); font-size:1.1rem; line-height:1.45; }
-.saved-trial-review p { margin:4px 0 0; color:var(--passstep-muted); font-size:.9rem; }
-.saved-trial-review .eyebrow { margin:0 0 3px; font-size:.76rem; font-weight:650; }
-.saved-trial-review form { flex:0 0 auto; margin:0; }
-.saved-trial-review .sub-button { min-height:44px; }
 .corrections-page h1, .corrections-page h2 { word-break: keep-all; overflow-wrap: anywhere; }
 .corrections-page h1 { font-size: clamp(26px,4vw,36px); line-height: 1.4; }
 .corrections-page h2 { margin-bottom: 12px; font-size: 21px; }
@@ -613,6 +615,4 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   .public-study-examples > :is(header,article) { border-radius: 0; border-inline: 0; }
   .study-examples-index nav { grid-template-columns: minmax(0,1fr); gap: 4px; }
   .home-insight-stack { padding-inline:14px; }
-  .saved-trial-review { align-items:flex-start; flex-direction:column; gap:10px; }
-  .saved-trial-review form, .saved-trial-review .sub-button { width:100%; }
 }
