@@ -275,6 +275,12 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 }
 .exam-start-page .exam-mode-intro { background: transparent; border: 0; padding-inline: 0; }
 .exam-start-page .exam-mode-card.is-recommended { border-color: #b9d1c4; background: #f0f6f2; }
+.exam-start-page .exam-mode-disclosure { padding:0 18px; }
+.exam-start-page .exam-mode-disclosure > summary { display:flex; align-items:center; min-height:58px; color:var(--passstep-heading); font-weight:700; }
+.exam-start-page .exam-mode-disclosure[open] > summary { border-bottom:1px solid var(--passstep-line); }
+.exam-start-page .exam-disclosure-content { padding:16px 0 18px; }
+.exam-start-page .exam-disclosure-content h2 { margin-top:0; color:var(--passstep-heading); font-size:1.08rem; }
+.exam-start-page .exam-mode-card.is-recommended { padding:22px; }
 .exam-start-page .exam-mode-card form { display: grid; gap: 12px; }
 .exam-start-page .exam-mode-card select { min-height: 48px; }
 .exam-start-page .exam-mode-card button { min-height: 54px; background: var(--passstep-brand); color: white; border-radius: 14px; }
@@ -321,6 +327,9 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .exam-history-card { padding:18px 16px; }
   .exam-question-review-card { padding:20px 16px; }
   .exam-start-page .exam-mode-intro { padding-block: 8px; }
+  .exam-start-page .exam-mode-disclosure { padding-inline:16px; }
+  .exam-start-page .exam-disclosure-content { padding-block:14px; }
+  .exam-start-page .exam-mode-card.is-recommended { padding:18px 16px; }
   .cbt-exam-page .exam-desk-card { padding:16px; }
   .exam-desk-primary { gap:8px; }
   .exam-desk-primary p { align-items:flex-start; flex-direction:column; gap:2px; padding:10px 12px; }

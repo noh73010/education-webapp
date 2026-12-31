@@ -12,12 +12,12 @@
   </details>
 </section>
 {% if fixed_papers %}
-<section class="card exam-mode-card"><h2>회차 순서로 풀기</h2>
+<details class="card exam-mode-disclosure"><summary>최근 3회 기출변형</summary><div class="exam-disclosure-content"><h2>회차 순서로 풀기</h2>
 <p>등록된 최근 3회 중 회차와 교시를 골라 원래 번호 순서로 풉니다. 이전에 본 문항도 포함됩니다.</p>
 <form method="post" action="{% url 'exam_create' %}">{% csrf_token %}
 <input type="hidden" name="mode" value="paper"><label>회차와 교시
 <select name="course">{% for key, spec in fixed_papers.items %}<option value="{{ key }}">{{ spec.0 }} · {% widthratio spec.2|length 1 40 %}문제 · {{ spec.1 }}분</option>{% endfor %}</select></label>
-<button>선택한 교시 시작</button></form></section>{% endif %}
+<button>선택한 교시 시작</button></form></div></details>{% endif %}
 {% for exam in open_exams %}
 <section class="card">
   <h2>{{ exam.title }} · {{ exam.get_status_display }}</h2>
@@ -37,23 +37,21 @@
   <form method="post" action="{% url 'exam_create' %}">{% csrf_token %}<input type="hidden" name="mode" value="short"><label>문제 구성 <select name="purpose"><option value="practice">새 문제 중심 연습 · 본 문제 제외</option><option value="assessment">실전 점검 · 기존 문제 포함 가능</option></select></label><button type="submit" {% if not can_start_short %}disabled{% endif %}>10분 연습 시작</button></form>
   {% if not can_start_short %}<p role="status">선택한 단계의 출제 가능한 문제가 10개 이상 등록되면 이용할 수 있습니다.</p>{% endif %}
 </section>
-<section class="card exam-mode-card">
-  <h2>과목별 모의고사</h2><p>한 과목 40문제 · 40분</p><p>40분은 앱의 연습 기준입니다. 실제 시험은 교시 안에서 시간을 배분합니다.</p>
+<details class="card exam-mode-disclosure"><summary>과목별 모의고사 · 한 과목 40문제</summary><div class="exam-disclosure-content"><h2>과목별 모의고사</h2><p>한 과목 40문제 · 40분</p><p>40분은 앱의 연습 기준입니다. 실제 시험은 교시 안에서 시간을 배분합니다.</p>
   <form method="post" action="{% url 'exam_create' %}">{% csrf_token %}<input type="hidden" name="mode" value="course"><label>문제 구성 <select name="purpose"><option value="practice">새 문제 중심 연습 · 본 문제 제외</option><option value="assessment">실전 점검 · 기존 문제 포함 가능</option></select></label>
     <label for="exam-course">연습할 과목</label><select id="exam-course" name="course" required>{% for course in courses %}<option value="{{ course }}">{{ course }}</option>{% endfor %}</select>
     <button type="submit" {% if not courses %}disabled{% endif %}>과목별 시험 시작</button>
   </form>
   {% if current_subject.code == 'realtor' and not courses %}<p role="status">한 과목에 출제 가능한 문제가 40개 이상 등록되면 이용할 수 있습니다.</p>{% endif %}
-</section>
+</div></details>
 {% if supports_full %}
-<section class="card exam-mode-card">
-  <h2>실전 모의고사 · 과목별 무작위</h2>
+<details class="card exam-mode-disclosure"><summary>실전 모의고사 · 전체 교시</summary><div class="exam-disclosure-content"><h2>실전 모의고사 · 과목별 무작위</h2>
   <p>1교시: 물류관리론 · 화물운송론 · 국제물류론<br>120문제 · 120분</p>
   <p>2교시: 보관하역론 · 물류관련법규<br>80문제 · 80분</p>
   <details class="exam-usage-details"><summary>채점·시간 규칙 보기</summary><p>각 과목 40문제, 1문제당 2.5점. 각 과목 40점 이상이면서 전체 평균 60점 이상이면 합격 기준 충족입니다.</p><p>두 교시 모두 완료해야 판정합니다. 2교시는 직접 시작할 때부터 시간이 흐릅니다. 진행 중 앱을 닫아도 해당 교시 시간은 계속 흐릅니다.</p></details>
   {% if missing_full_courses %}<p role="status">{{ missing_full_courses|join:', ' }}의 40문제 구성이 준비 중입니다. 짧은 연습이나 준비된 과목별 시험을 먼저 이용해 주세요.</p>{% endif %}
   <form method="post" action="{% url 'exam_create' %}">{% csrf_token %}<input type="hidden" name="mode" value="full"><button type="submit" {% if missing_full_courses %}disabled{% endif %}>실전 1교시 시작</button></form>
-</section>
+</div></details>
 {% endif %}
 {% endif %}
 <a href="{% url 'exam_history' %}" class="quiet-action-link exam-history-link">시험 기록 보기</a>
