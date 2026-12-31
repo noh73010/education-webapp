@@ -74,6 +74,13 @@ def exam_start(request):
     has_full_access = has_full_learning_access(request.user)
     current_subject, _ = get_current_subject(request)
     courses = available_courses(current_subject, request.user)
+    scope_courses = courses
+    if current_subject.code == REALTOR_SUBJECT_CODE:
+        preference = getattr(request.user, "realtor_study_path", None)
+        scope_courses = courses_for_path(preference.path) if preference else ()
+    scope_count = Mission.objects.filter(subject=current_subject, course__in=scope_courses,
+        is_usable_for_set=True, question_type__in=["choice_one", "true_false", "error_detect"]).exclude(
+        review_status=Mission.REVIEW_CONFIRMED_ERROR).exclude(correct_answer="").exclude(answer_schema="").count()
     can_start_short = True
     if current_subject.code == REALTOR_SUBJECT_CODE:
         preference = getattr(request.user, "realtor_study_path", None)
@@ -89,6 +96,7 @@ def exam_start(request):
         "has_full_access": has_full_access,
         "current_subject": current_subject,
         "courses": courses,
+        "can_start_scope": scope_count >= 40,
         "can_start_short": can_start_short,
         "fixed_papers": papers_for(current_subject, request.user),
         "supports_full": bool(blueprint(current_subject)),
@@ -178,7 +186,7 @@ def create_selected_mode(request):
         else:
             mode, course = request.POST.get("mode"), request.POST.get("course", "")
             purpose = "assessment" if mode in ("full", "paper") else request.POST.get("purpose", "practice")
-            if mode not in {"short", "course", "full", "paper"}:
+            if mode not in {"short", "course", "scope", "full", "paper"}:
                 raise ValueError("올바른 모드를 선택해 주세요.")
             if mode == "course" and course not in available_courses(subject, request.user):
                 raise ValueError("올바른 과목을 선택해 주세요.")

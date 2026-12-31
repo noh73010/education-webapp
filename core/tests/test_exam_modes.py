@@ -42,6 +42,13 @@ class ExamModeTests(TestCase):
         exam.correct_count = 17
         self.assertEqual(mode_result(exam)["sitting_score"], 42.5)
 
+    def test_scope_practice_mixes_courses_without_claiming_full_exam(self):
+        exam = create_mode_exam(self.user, self.subject, "scope", purpose="assessment")
+        self.assertEqual((exam.total_questions, exam.time_limit_min), (40, 40))
+        self.assertGreater(exam.items.values("mission__course").distinct().count(), 1)
+        self.assertEqual(exam.title, "전체 준비 범위 연습")
+        self.assertIn("판정 대상 아님", mode_result(exam)["label"])
+
     def test_finished_sitting_persists_precise_score(self):
         first = create_mode_exam(self.user, self.subject, "full")
         item_ids = list(first.items.values_list("pk", flat=True))
@@ -128,7 +135,7 @@ class ExamModeTests(TestCase):
     def test_mode_screen_and_daily_limit_resume(self):
         response = self.client.get(reverse("exam_start"))
         self.assertContains(response, 'class="exam-start-page"')
-        for label in ("짧은 실전 연습", "과목별 모의고사", "실전 모의고사"):
+        for label in ("짧은 실전 연습", "과목별 모의고사", "전체 준비 범위 연습", "실전 모의고사"):
             self.assertContains(response, label)
         for _ in range(2):
             self.assertEqual(self.client.post(reverse("exam_create"), {"mode": "short"}).status_code, 302)

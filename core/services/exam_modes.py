@@ -77,7 +77,7 @@ def create_mode_exam(user, subject, mode, course="", purpose="practice"):
     if purpose not in ("practice", "assessment"):
         raise ValueError("올바른 시험 목적을 선택해 주세요.")
     plan = blueprint(subject)
-    if mode not in {"short", "course", "full", "paper"}:
+    if mode not in {"short", "course", "scope", "full", "paper"}:
         raise ValueError("올바른 모드를 선택해 주세요.")
     if mode == "full" and not plan:
         raise ValueError("이 자격증의 실전 시험 구성이 아직 등록되지 않았습니다.")
@@ -92,6 +92,9 @@ def create_mode_exam(user, subject, mode, course="", purpose="practice"):
         if course not in available_courses(subject, user):
             raise ValueError("올바른 과목을 선택해 주세요.")
         groups = [(f"과목별 모의고사 · {course}", 40, select_questions(user, subject, 40, course, purpose=purpose))]
+    elif mode == "scope":
+        # A mixed practice set across the learner's configured scope, not a full exam blueprint.
+        groups = [("전체 준비 범위 연습", 40, select_questions(user, subject, 40, purpose=purpose))]
     else:
         for number, (start, end, minutes) in enumerate(plan["periods"], 1):
             selected = []
