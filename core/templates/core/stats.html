@@ -60,6 +60,14 @@
     <h2 class="card-title">시험 범위별 내 학습 상태</h2>
     <p>다양한 기출·변형 문제를 학습 기록에 맞춰 계속 추천합니다. 문제 수보다 지금 필요한 다음 학습에 집중하세요.</p>
 
+    <dl class="stats-current-summary" aria-label="문항별 최신 풀이 상태">
+      <div><dt>풀어본 문항</dt><dd>{{ current_summary.attempted }}</dd></div>
+      <div><dt>마지막 풀이 정답</dt><dd>{{ current_summary.solved }}</dd></div>
+      <div><dt>다시 풀 문제</dt><dd>{{ current_summary.open }}</dd></div>
+    </dl>
+    <p class="meta-text">같은 문제를 여러 번 풀어도 문항 수에는 한 번만 반영합니다. 총 풀이 횟수는 기간별 통계에서 확인할 수 있어요.</p>
+    {% if current_summary.open %}<a class="quiet-action-link" href="{% url 'wrong_notes' %}?days=all&amp;mode=open">마지막 풀이에서 틀린 문제 보기</a>{% else %}<p class="stats-no-open">현재 마지막 풀이가 오답인 문항은 없어요.</p>{% endif %}
+
     {% if learning_focus %}
       <div class="info-box learning-focus-box">
         <b>지금 우선할 범위 · {{ learning_focus.label }}</b>

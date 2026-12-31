@@ -43,6 +43,9 @@ class StatsNavigationTests(TestCase):
         self.assertContains(response, "부동산공시법")
         self.assertContains(response, "지적공부")
         self.assertNotContains(response, "RE05-03")
+        self.assertEqual(response.context["current_summary"]["attempted"], 1)
+        self.assertEqual(response.context["current_summary"]["open"], 1)
+        self.assertContains(response, "마지막 풀이에서 틀린 문제 보기")
         detail_url = reverse("mission_detail", args=[self.mission.pk]) + f"?attempt={latest.pk}"
         self.assertContains(response, detail_url.replace("&", "&amp;"))
         self.assertContains(self.client.get(detail_url), "지적공부 해설")
