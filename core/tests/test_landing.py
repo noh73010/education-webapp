@@ -3,6 +3,8 @@ from django.contrib.staticfiles import finders
 from django.test import TestCase
 from django.urls import reverse
 
+from core.models import Mission, Subject, SubjectStudyPlan
+
 from core.services.subjects import (
     CURRENT_SUBJECT_SESSION_KEY,
     LOGISTICS_SUBJECT_CODE,
@@ -12,6 +14,41 @@ from core.services.subjects import (
 
 
 class LandingPageTests(TestCase):
+    def test_existing_custom_plan_is_shown_and_preserved_during_goal_setup(self):
+        user = User.objects.create_user(username="goal-learner", password="pass12345")
+        subject = Subject.objects.get(code="logistics")
+        course = "물류관리론"
+        Mission.objects.create(
+            subject=subject, external_id="goal-setup-question", title="목표 설정 확인",
+            course=course, prompt="목표 설정 확인", question_type="choice_one",
+            answer_schema="1|정답\n2|오답", correct_answer="1", explanation="조건을 확인합니다.",
+        )
+        SubjectStudyPlan.objects.create(
+            user=user, subject=subject, daily_questions=12, daily_minutes=27, all_courses=True,
+        )
+        self.client.force_login(user)
+
+        url = reverse("landing")
+        page = self.client.get(url, {"setup": "goal", "exam": "logistics", "course": course})
+        self.assertContains(page, 'name="daily_questions" value="custom" checked')
+        self.assertContains(page, 'name="custom_daily_questions" min="1" max="30" value="12"')
+        self.assertContains(page, 'name="daily_minutes" value="27"')
+
+        saved = self.client.post(url, {
+            "action": "onboarding_save", "subject": subject.code, "course": course,
+            "daily_questions": "custom", "custom_daily_questions": "14", "daily_minutes": "27",
+        })
+        self.assertRedirects(saved, reverse("mission_list"), fetch_redirect_response=False)
+        plan = SubjectStudyPlan.objects.get(user=user, subject=subject)
+        self.assertEqual((plan.daily_questions, plan.daily_minutes), (14, 27))
+        invalid = self.client.post(url, {
+            "action": "onboarding_save", "subject": subject.code, "course": course,
+            "daily_questions": "custom", "custom_daily_questions": "31", "daily_minutes": "27",
+        }, follow=True)
+        self.assertContains(invalid, "시험과 과목, 공부 목표를 다시 확인해 주세요.")
+        plan.refresh_from_db()
+        self.assertEqual((plan.daily_questions, plan.daily_minutes), (14, 27))
+
     def test_landing_page_is_public(self):
         response = self.client.get(reverse("landing"))
 

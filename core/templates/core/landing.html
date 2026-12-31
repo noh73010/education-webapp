@@ -48,11 +48,15 @@
         <form method="post" action="{% url 'guest_practice' %}" class="onboarding-goal-form">{% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="entry_source" value="home"><input type="hidden" name="selection" value="{{ exam.code }}|{{ onboarding_course }}"><input type="hidden" name="question_count" value="3">
       {% endif %}
         <fieldset class="onboarding-goals"><legend>하루 목표</legend>
-          <label><input type="radio" name="daily_questions" value="5" checked><span><strong>가볍게</strong><small>하루 5문제</small></span></label>
-          <label><input type="radio" name="daily_questions" value="10"><span><strong>꾸준히</strong><small>하루 10문제</small></span></label>
-          <label><input type="radio" name="daily_questions" value="20"><span><strong>집중해서</strong><small>하루 20문제</small></span></label>
+          <label><input type="radio" name="daily_questions" value="5" {% if onboarding_daily_questions == 5 %}checked{% endif %}><span><strong>가볍게</strong><small>하루 5문제</small></span></label>
+          <label><input type="radio" name="daily_questions" value="10" {% if onboarding_daily_questions == 10 %}checked{% endif %}><span><strong>꾸준히</strong><small>하루 10문제</small></span></label>
+          <label><input type="radio" name="daily_questions" value="20" {% if onboarding_daily_questions == 20 %}checked{% endif %}><span><strong>집중해서</strong><small>하루 20문제</small></span></label>
+          <div class="onboarding-goal-custom">
+            <label for="custom-daily-questions-choice"><input id="custom-daily-questions-choice" type="radio" name="daily_questions" value="custom" {% if onboarding_daily_questions != 5 and onboarding_daily_questions != 10 and onboarding_daily_questions != 20 %}checked{% endif %}><span><strong>직접 설정</strong><small>하루 1~30문제</small></span></label>
+            <input id="custom-daily-questions" type="number" name="custom_daily_questions" min="1" max="30" value="{% if onboarding_daily_questions != 5 and onboarding_daily_questions != 10 and onboarding_daily_questions != 20 %}{{ onboarding_daily_questions }}{% endif %}" aria-label="직접 설정할 하루 문항 수">
+          </div>
         </fieldset>
-        <input type="hidden" name="daily_minutes" value="10">
+        <input type="hidden" name="daily_minutes" value="{{ onboarding_daily_minutes }}">
         <button class="calm-primary" type="submit">{% if user.is_authenticated %}목표 저장하고 시작하기{% else %}첫 3문제 시작하기{% endif %}<span aria-hidden="true">→</span></button>
       </form>
     {% endif %}
@@ -157,4 +161,9 @@
   </footer>
   {% endif %}
 </main>
+{% if onboarding_setup == 'goal' %}<script>
+document.getElementById('custom-daily-questions')?.addEventListener('input', function () {
+  document.getElementById('custom-daily-questions-choice').checked = true;
+});
+</script>{% endif %}
 {% endblock %}

@@ -55,7 +55,9 @@ def landing(request):
         subject = next((item for item in subjects if item.code == subject_code), None)
         course = request.POST.get("course", "").strip()
         choices = {row["course"] for row in practice_courses() if row["subject__code"] == subject_code}
-        questions = request.POST.get("daily_questions", "10")
+        question_choice = request.POST.get("daily_questions", "5")
+        questions = (request.POST.get("custom_daily_questions", "")
+                     if question_choice == "custom" else question_choice)
         minutes = request.POST.get("daily_minutes", "10")
         if (not subject or course not in choices or not questions.isdigit() or not minutes.isdigit()
                 or not 1 <= int(questions) <= 30 or not 1 <= int(minutes) <= 120):
@@ -121,6 +123,15 @@ def landing(request):
 
     from core.views.guest_practice import practice_courses
     onboarding_courses = [row for row in practice_courses() if exam and row["subject__code"] == exam.code]
+    onboarding_daily_questions = 5
+    onboarding_daily_minutes = 10
+    if request.user.is_authenticated and exam and setup == "goal":
+        from core.models import SubjectStudyPlan
+        from core.services.guided_study import DEFAULT_QUESTIONS
+        existing_plan = SubjectStudyPlan.objects.filter(user=request.user, subject=exam).first()
+        if existing_plan:
+            onboarding_daily_questions = existing_plan.daily_questions or DEFAULT_QUESTIONS.get(existing_plan.daily_minutes, 5)
+            onboarding_daily_minutes = existing_plan.daily_minutes
     selected_course = request.GET.get("course", "")
     if selected_course and selected_course not in {row["course"] for row in onboarding_courses}:
         selected_course = ""
@@ -128,6 +139,8 @@ def landing(request):
         "onboarding_setup": setup,
         "onboarding_courses": onboarding_courses,
         "onboarding_course": selected_course,
+        "onboarding_daily_questions": onboarding_daily_questions,
+        "onboarding_daily_minutes": onboarding_daily_minutes,
         "resume_draft": resume_draft,
         "saved_trial_review": saved_review,
         "tax_clinic_status": plan_status(plan_for(request.user)) if exam_code == "realtor" else None,
