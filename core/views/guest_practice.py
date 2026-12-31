@@ -278,6 +278,9 @@ def guest_practice(request):
               "building-ratios": ("realtor", "부동산공법")}.get(request.GET.get("lesson"))
     concept_slug = request.GET.get("concept", "")
     concept = PRACTICE_TARGETS.get(concept_slug) if not blog_code and not lesson else None
+    concept_exam = request.GET.get("exam", "")
+    if concept_exam not in {"realtor", "logistics"} or (concept and concept[0] != concept_exam):
+        concept_exam = ""
     campaign_subject = UTM_SUBJECTS.get(request.GET.get("utm_campaign")) if not blog_code and not lesson and not concept else None
     if lesson and not preferred:
         preferred = lesson[1]
@@ -357,6 +360,8 @@ def guest_practice(request):
                 'blog': blog, 'practice_label': practice_label, 'subject': subject,
                 'experience': experience, 'topic': topic_code if topic else 'general',
                 'entry_source': entry_source, 'entry_mode': 'short' if short_run else ('focus' if focused else 'daily'),
+                'concept_slug': request.POST.get("concept", "") if concept_start else "",
+                'concept_exam': request.POST.get("exam", "") if concept_start and request.POST.get("exam") == subject else "",
             }
             arrival = tax_campaign_arrival(request, topic_code, entry_source, request.POST.get("campaign"))
             if arrival:
@@ -643,6 +648,9 @@ def guest_practice(request):
             "beginner_practice": assisted,
             "review_day": timezone.localdate() + timedelta(days=1),
             "comparison_skipped": state.get("comparison_skipped"),
+            "concept_return_url": (reverse("concept_lesson", args=[state["concept_slug"]])
+                + (f"?exam={state['concept_exam']}" if state.get("concept_exam") else ""))
+                if state.get("concept_slug") in PRACTICE_TARGETS else "",
             "finished": True, "total": total, "score": sum(row[2] for row in answers),
             "wrong": sum(not row[2] for row in answers),
             "uncertain": sum(row[2] and row[1] in ("guessed", "unsure") for row in answers),
@@ -671,4 +679,5 @@ def guest_practice(request):
                   "article_intro": ARTICLE_INTROS.get(blog_code, "") if not article_practice_unavailable else "",
                   "preferred_label": BLOG_LABELS.get(blog_code, preferred), "preferred_blog": blog_code if blog_code in BLOG_COURSES else "",
                   "preferred_concept": concept_slug if concept else "",
+                  "concept_exam": concept_exam if concept else "",
                   "preferred_subject": blog_subject(blog_code) if blog_code in BLOG_COURSES else (lesson[0] if lesson else (concept[0] if concept else "logistics"))})

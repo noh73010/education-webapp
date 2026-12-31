@@ -35,6 +35,7 @@ class ConceptLessonTests(TestCase):
         self.assertContains(filtered, f'href="{lesson_url}?exam=realtor"')
         lesson = self.client.get(lesson_url, {"exam": "realtor"})
         self.assertContains(lesson, f'href="{library_url}?exam=realtor"')
+        self.assertContains(lesson, "?concept=land-use&amp;exam=realtor")
         self.assertContains(lesson, "← 공인중개사 개념 목록")
 
         user = get_user_model().objects.create_user("concept-filter-reader")
@@ -56,19 +57,26 @@ class ConceptLessonTests(TestCase):
             self.assertContains(response, 'value="practiced" checked')
         # A previously visited blog URL must not get credited for this route.
         self.client.get(url, {"blog": "warehouse"})
-        response = self.client.get(url, {"concept": "warehouse-place", "utm_source": "youtube",
+        response = self.client.get(url, {"concept": "warehouse-place", "exam": "logistics", "utm_source": "youtube",
                                          "utm_medium": "social", "utm_campaign": "guest-five"})
+        self.assertEqual(response.context["concept_exam"], "logistics")
         self.assertFalse(response.context["promotion_entry_token"])
         self.client.post(url, {"action": "start", "subject": "logistics", "course": "보관하역론",
-                               "concept": "warehouse-place", "experience": "practiced"})
+                               "concept": "warehouse-place", "exam": "logistics", "experience": "practiced"})
         run = self.client.session["guest_practice"]
         self.assertEqual(run["entry_source"], "concept")
         self.assertIsNone(run["blog"])
         self.assertNotIn("promotion", run)
         self.assertEqual(set(Mission.objects.filter(pk__in=[q[0] for q in run["questions"]]).values_list("course", flat=True)), {"보관하역론"})
+        result = None
         for step in range(5):
             for action in ("answer", "next"):
-                self.client.post(url, {"action": action, "step": step, "run_id": run["id"], "answer": "1"})
+                result = self.client.post(url, {"action": action, "step": step, "run_id": run["id"], "answer": "1"})
+        if result.status_code == 302:
+            result = self.client.get(result.url)
+        self.assertTrue(result.context["finished"])
+        self.assertContains(result, "읽은 개념 다시 보기")
+        self.assertContains(result, f"{reverse('concept_lesson', args=['warehouse-place'])}?exam=logistics")
         today = timezone.localdate()
         rows = trial_cohorts(today, today)["rows"]
         self.assertEqual([(r["source"], r["counts"][:3]) for r in rows], [("개념 수업에서 이어 풀기", [1, 1, 1])])

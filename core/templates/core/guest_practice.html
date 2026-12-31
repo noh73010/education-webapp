@@ -103,6 +103,7 @@
           <input type="hidden" name="course" value="{{ preferred }}">
           {% if preferred_blog %}<input type="hidden" name="blog" value="{{ preferred_blog }}">{% endif %}
           {% if preferred_concept %}<input type="hidden" name="concept" value="{{ preferred_concept }}">{% endif %}
+          {% if preferred_concept and concept_exam %}<input type="hidden" name="exam" value="{{ concept_exam }}">{% endif %}
           {% if promotion_entry_token %}<input type="hidden" name="promotion_entry" value="{{ promotion_entry_token }}">{% endif %}
           {% include 'core/includes/guest_replace_notice.html' with resume_source='chooser' %}
           <button class="main-button" name="action" value="start">{{ preferred_label }} 맛보기 5문제 시작</button>
