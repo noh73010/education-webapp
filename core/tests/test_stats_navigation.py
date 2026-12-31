@@ -97,6 +97,9 @@ class StatsNavigationTests(TestCase):
         self.assertContains(page, '전에 푼 문제, 다시 확인해 주세요')
         self.assertEqual(page.context['changed_questions'], [self.mission])
         self.assertTrue(page.context['has_learning_history'])
+        self.assertFalse(page.context['has_valid_learning_history'])
+        self.assertContains(page, '현재 기준으로 분석할 풀이가 없어요')
+        self.assertContains(page, '수정된 문제부터 풀기')
         self.assertNotContains(page, '첫 학습부터 시작해 볼까요?')
         Attempt.objects.create(user=self.user, mission=self.mission, submitted_answer='1',
             grading_valid=True, mission_content_version=self.mission.content_version)

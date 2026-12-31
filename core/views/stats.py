@@ -76,7 +76,8 @@ def stats(request):
     changed_questions = list(Mission.objects.filter(
         pk__in=previous_versions.values('mission_id'), source_enabled=True, is_usable_for_set=True,
     ).exclude(pk__in=current_answers.values('mission_id')).order_by('course', 'pk')[:5])
-    has_learning_history = attempt_qs.exists() or previous_versions.exists()
+    has_valid_learning_history = attempt_qs.exists()
+    has_learning_history = has_valid_learning_history or previous_versions.exists()
     awr_qs = latest_reason_rows(request.user, current_subject)
 
     if since is not None:
@@ -361,6 +362,7 @@ def stats(request):
         "reassessment_due": reassessment_due,
         "current_subject": current_subject,
         "has_learning_history": has_learning_history,
+        "has_valid_learning_history": has_valid_learning_history,
         "progress_evidence": progress_evidence(request.user, Attempt.objects.valid_for_learning().filter(
             user=request.user, mission__subject=current_subject,
         ).select_related("mission__concept_unit").order_by("-created_at", "-pk").first()),

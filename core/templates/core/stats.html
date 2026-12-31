@@ -9,7 +9,7 @@
 <main class="insights-page">
   <section class="card">
     <h1 class="section-title">학습 통계</h1>
-    {% if has_learning_history %}<p><a class="sub-link" href="{% url 'wrong_notes' %}?days=7&amp;mode=all">최근 7일 틀린 문제와 재풀이 결과 보기</a></p>{% endif %}
+    {% if has_valid_learning_history %}<p><a class="sub-link" href="{% url 'wrong_notes' %}?days=7&amp;mode=all">최근 7일 틀린 문제와 재풀이 결과 보기</a></p>{% endif %}
     <a href="{% url 'account_settings' %}" class="quiet-action-link">계정 및 학습 기록 관리</a>
     <p>내 풀이 기록, 반복 오답, 패턴 훈련 기록을 확인합니다.</p>
   </section>
@@ -24,13 +24,20 @@
     <a class="sub-button" href="{% url 'study_plan' %}">내 공부 계획에서 이어가기</a>
   </section>
   {% endif %}
-  {% if not has_learning_history %}
+  {% if not has_valid_learning_history %}
   <section class="card learning-empty-state learning-empty-state--illustrated" aria-labelledby="stats-empty-title">
     <img src="{% static 'core/illustrations/learning-start.png' %}" width="160" height="160" alt="" loading="lazy" decoding="async">
     <div>
-      <h2 id="stats-empty-title">첫 학습부터 시작해 볼까요?</h2>
-      <p>첫 문제를 풀면 약점과 좋아진 점을 이곳에서 확인할 수 있어요.</p>
-      <a href="{% if current_subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" class="main-button">{% if current_subject.code == 'realtor' %}공부할 과목 고르기{% else %}오늘 학습 시작{% endif %}</a>
+      {% if has_learning_history %}
+        <h2 id="stats-empty-title">현재 기준으로 분석할 풀이가 없어요</h2>
+        <p>문항이 개정되기 전 기록은 현재 통계와 약점 분석에서 제외했어요. 새 기준의 문제를 풀면 기록이 다시 쌓입니다.</p>
+        {% if changed_questions %}<a href="{% url 'mission_detail' changed_questions.0.id %}" class="main-button">수정된 문제부터 풀기</a>
+        {% else %}<a href="{% if current_subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" class="main-button">오늘 학습 시작</a>{% endif %}
+      {% else %}
+        <h2 id="stats-empty-title">첫 학습부터 시작해 볼까요?</h2>
+        <p>첫 문제를 풀면 약점과 좋아진 점을 이곳에서 확인할 수 있어요.</p>
+        <a href="{% if current_subject.code == 'realtor' %}{% url 'realtor_home' %}{% else %}{% url 'mission_list' %}{% endif %}" class="main-button">{% if current_subject.code == 'realtor' %}공부할 과목 고르기{% else %}오늘 학습 시작{% endif %}</a>
+      {% endif %}
     </div>
   </section>
   {% else %}
