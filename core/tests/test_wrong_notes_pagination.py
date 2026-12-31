@@ -207,6 +207,26 @@ class WrongNotesPaginationTests(TestCase):
         regular = self.client.get(reverse("next_learning_mission", args=[first.pk]))
         self.assertNotIn("wrong-notes", regular.get("Location", ""))
 
+    def test_filtered_queue_has_one_action_to_start_continuous_review(self):
+        selected = self.create_wrong_attempts(2, skill="LM01")
+        self.create_wrong_attempts(1, start=30, skill="LM02")
+        response = self.client.get(reverse("wrong_notes"), {
+            "mode": "open", "days": "30", "skill": "LM01",
+        })
+
+        first_id = selected[-1].mission_id  # newest attempt is first in the list
+        self.assertEqual(response.context["review_start_mission_id"], first_id)
+        self.assertContains(response, "이 조건의 오답 연속 복습")
+        start = self.client.post(
+            reverse("wrong_review_start", args=[first_id]) + "?mode=open&days=30&skill=LM01",
+            follow=True,
+        )
+
+        review = start.context["wrong_review"]
+        self.assertEqual(set(review.mission_ids), {attempt.mission_id for attempt in selected})
+        self.assertEqual(review.filter_query, "mode=open&days=30&skill=LM01")
+        self.assertEqual(start.context["mission"].pk, first_id)
+
     def test_single_wrong_note_finishes_without_offering_an_unseen_question(self):
         mission = self.create_wrong_attempts(1)[0].mission
         self.create_mission(9)

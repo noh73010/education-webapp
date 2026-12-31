@@ -124,6 +124,14 @@ def wrong_notes(request):
         paginated_attempts = limited_attempts[:FREE_WRONG_NOTES_LIMIT]
         page_size = FREE_WRONG_NOTES_LIMIT
 
+    # Start the filtered sequence from its first usable item. The POST endpoint
+    # snapshots the ordered IDs, so the user can review the whole chosen queue
+    # without opening each row first.
+    review_start_mission_id = next(iter(
+        latest_attempts.filter(mission__is_usable_for_set=True)
+        .values_list("mission_id", flat=True)[:1]
+    ), None)
+
     paginator = Paginator(paginated_attempts, page_size)
     page_obj = paginator.get_page(request.GET.get("page"))
 
@@ -185,6 +193,7 @@ def wrong_notes(request):
         "is_premium": access.is_premium,
         "has_full_access": has_full_access,
         "is_limited": is_limited,
+        "review_start_mission_id": review_start_mission_id,
         "current_subject": current_subject,
         "has_wrong_history": has_wrong_history,
     })

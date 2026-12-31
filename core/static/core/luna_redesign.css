@@ -443,6 +443,9 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .review-page .wrong-note-filters summary, .insights-page details summary { min-height:48px; cursor:pointer; color:var(--passstep-heading); }
 .review-page .notebook-entry { border-top:1px solid var(--passstep-line); padding:18px 0; }
 .review-page .notebook-entry + .notebook-entry { margin-top:0; }
+.review-queue-start { margin:0 0 18px; padding:16px; border:1px solid var(--passstep-line); border-radius:14px; background:var(--passstep-selected); }
+.review-queue-start p { margin:0 0 12px; color:var(--passstep-muted); }
+.review-queue-start .main-button { width:100%; }
 .review-result-page > section:first-child { padding:24px; background:#f0f6f2; border-color:#cfe0d5; }
 .review-result-page > section:first-child h1 { color:var(--passstep-heading); }
 .wrong-review-result-counts { margin:16px 0; padding:14px 16px; border-radius:12px; background:#fff; color:var(--passstep-ink); line-height:1.7; }
