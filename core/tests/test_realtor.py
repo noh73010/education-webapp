@@ -117,6 +117,15 @@ class RealtorLearningTests(TestCase):
         self.assertIn(reverse("exam_take", args=[exam.pk, 1]), response.content.decode())
         self.assertEqual(response.context["ongoing_exam"]["exam"], exam)
 
+        attempt = Attempt.objects.create(user=self.user, mission=mission, is_correct=False)
+        Attempt.objects.filter(pk=attempt.pk).update(created_at=timezone.now() - timedelta(days=2))
+        session = self.client.session
+        session["current_subject_code"] = self.realtor.code
+        session.save()
+        study_home = self.client.get(reverse("mission_list"))
+        self.assertContains(study_home, "모의고사 이어하기 · 0/1문제")
+        self.assertNotContains(study_home, 'aria-label="오늘의 복습"')
+
     def test_realtor_quick_start_and_course_change_do_not_require_study_path(self):
         mission = Mission.objects.create(
             subject=self.realtor, external_id="RE-START", title="시작 문제",

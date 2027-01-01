@@ -123,7 +123,7 @@
 {% endif %}
 
 {% if recent_attempts %}
-{% if not is_logistics_subject %}{% include 'core/includes/review_start.html' %}{% endif %}
+{% if not is_logistics_subject and not ongoing_exam %}{% include 'core/includes/review_start.html' %}{% endif %}
 <details class="card home-insight-stack home-muted-details"><summary>복습 일정·약점·최근 학습 변화</summary>
 {% include 'core/includes/weekly_changes.html' %}
 <section class="card coach-summary-card coach-summary-warning {% if selected_course %}{% if selected_course_weakness.state != 'found' %}is-empty{% endif %}{% elif not personal_coach.priority_weakness %}is-empty{% endif %}">
