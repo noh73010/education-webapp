@@ -1,0 +1,56 @@
+.stats-intro {
+  display: grid;
+  gap: 7px;
+  padding: clamp(20px, 4vw, 30px);
+  border-top: 3px solid var(--passstep-brand, #195b53);
+}
+
+.stats-intro .eyebrow,
+.stats-intro .section-title,
+.stats-intro > p { margin: 0; }
+.stats-intro .eyebrow { color: var(--passstep-muted, #63716d); }
+.stats-intro .section-title { color: var(--passstep-heading, #153e3b); }
+.stats-intro > p:not(.eyebrow) { color: var(--passstep-muted, #63716d); }
+.stats-intro .quiet-action-link { justify-self: start; margin-top: 3px; }
+
+.stats-period-summary {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 4vw, 26px);
+  border-top: 3px solid var(--passstep-brand, #195b53);
+}
+
+.stats-period-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; }
+.stats-period-heading > div { min-width: 0; }
+.stats-period-heading .eyebrow { margin: 0 0 3px; color: var(--passstep-muted, #63716d); font-size: .86rem; }
+.stats-period-heading h2 { margin: 0; color: var(--passstep-heading, #153e3b); font-size: 1.35rem; }
+.stats-period-heading > a { flex: 0 0 auto; color: var(--passstep-brand, #195b53); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.stats-period-summary .filter-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.stats-period-summary .filter-links a { min-height: 42px; display: flex; align-items: center; justify-content: center; padding: 7px 10px; border-color: var(--passstep-line, #dfe5e1); border-radius: 11px; color: var(--passstep-muted, #63716d); font-size: .9rem; }
+.stats-period-summary .filter-links a[aria-current="page"] { border-color: var(--passstep-brand, #195b53); background: var(--passstep-selected, #eaf4ef); color: var(--passstep-heading, #153e3b); }
+.stats-period-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.stats-period-metrics > div { min-width: 0; padding: 12px 10px; border: 1px solid var(--passstep-line, #dfe5e1); border-radius: 12px; background: #f8faf8; }
+.stats-period-metrics dt { color: var(--passstep-muted, #63716d); font-size: .78rem; }
+.stats-period-metrics dd { margin: 3px 0 0; color: var(--passstep-heading, #153e3b); font-size: clamp(1rem, 4vw, 1.35rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.stats-period-note { margin: 0; color: var(--passstep-muted, #63716d); font-size: .84rem; line-height: 1.5; }
+
+.stats-archive { overflow: hidden; padding: 0 clamp(16px, 4vw, 24px); }
+.stats-archive > summary { position: relative; min-height: 66px; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding-right: 30px; color: var(--passstep-heading, #153e3b); cursor: pointer; list-style: none; }
+.stats-archive > summary::-webkit-details-marker { display: none; }
+.stats-archive > summary::after { content: "+"; position: absolute; right: 24px; color: var(--passstep-brand, #195b53); font-size: 1.35rem; }
+.stats-archive[open] > summary::after { content: "−"; }
+.stats-archive > summary strong { font-size: 1rem; }
+.stats-archive > summary span { padding-right: 24px; color: var(--passstep-muted, #63716d); font-size: .82rem; line-height: 1.45; }
+.stats-archive-contents { padding-bottom: 8px; }
+.stats-archive-section { border-top: 1px solid var(--passstep-line, #dfe5e1); }
+.stats-archive-section > summary { min-height: 52px; display: flex; align-items: center; color: var(--passstep-heading, #153e3b); font-weight: 650; cursor: pointer; }
+.stats-archive-section > :not(summary) { margin-top: 8px; }
+.stats-archive-section .table-scroll { margin-bottom: 16px; }
+
+@media (max-width: 480px) {
+  .stats-period-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .stats-period-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-period-metrics > div { padding: 10px 11px; }
+  .stats-period-heading > a { min-height: 40px; display: inline-flex; align-items: center; }
+  .stats-archive > summary::after { right: 18px; }
+}

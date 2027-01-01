@@ -5,13 +5,15 @@
 학습 통계
 {% endblock %}
 
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/stats.css' %}">{% endblock %}
+
 {% block content %}
 <main class="insights-page">
-  <section class="card">
-    <h1 class="section-title">학습 통계</h1>
-    {% if has_valid_learning_history %}<p><a class="sub-link" href="{% url 'wrong_notes' %}?days=7&amp;mode=all">최근 7일 틀린 문제와 재풀이 결과 보기</a></p>{% endif %}
+  <section class="card stats-intro">
+    <p class="eyebrow">{{ current_subject.name }} 학습 기록</p>
+    <h1 class="section-title">내 공부, 어디까지 왔을까요?</h1>
+    <p>최근에 푼 문제와 다시 볼 범위를 확인해요.</p>
     <a href="{% url 'account_settings' %}" class="quiet-action-link">계정 및 학습 기록 관리</a>
-    <p>내 풀이 기록, 반복 오답, 패턴 훈련 기록을 확인합니다.</p>
   </section>
   {% if progress_evidence %}
   <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
@@ -132,32 +134,34 @@
   </div>
   {% endif %}
 
-      <details class="card" {% if request.GET.period %}open{% endif %}>
-        <summary><b>기간별 통계 보기</b></summary>
-
+      <section class="card stats-period-summary" aria-labelledby="stats-period-title">
+    <div class="stats-period-heading">
+      <div><p class="eyebrow">학습량과 정답 흐름</p><h2 id="stats-period-title">기간별 학습</h2></div>
+      <a href="{% url 'wrong_notes' %}?days={{ period }}&amp;mode=all">틀린 문제 보기 →</a>
+    </div>
     <div class="filter-links">
       <a href="?period=all" {% if period == "all" %}aria-current="page"{% endif %}>전체</a>
       <a href="?period=7" {% if period == "7" %}aria-current="page"{% endif %}>최근 7일</a>
       <a href="?period=30" {% if period == "30" %}aria-current="page"{% endif %}>최근 30일</a>
     </div>
-
-  <ul class="clean-list">
-    <li><a href="{% url 'wrong_notes' %}?days={{ period }}&amp;mode=all">이 기간에 틀린 문항 보기</a></li>
-    <li><b>총 풀이 횟수:</b> {{ summary.total }}</li>
-    <li><b>정답:</b> {{ summary.correct }}</li>
-    <li><b>오답:</b> {{ summary.wrong }}</li>
-    <li><b>정답률:</b> {{ summary.accuracy }}% (정답 {{ summary.correct }} / 총 풀이 {{ summary.total }}회)</li>
-  </ul>
+    <dl class="stats-period-metrics" aria-label="선택 기간의 풀이 통계">
+      <div><dt>총 풀이</dt><dd>{{ summary.total }}회</dd></div>
+      <div><dt>정답</dt><dd>{{ summary.correct }}회</dd></div>
+      <div><dt>오답</dt><dd>{{ summary.wrong }}회</dd></div>
+      <div><dt>정답률</dt><dd>{{ summary.accuracy }}%</dd></div>
+    </dl>
+    <p class="stats-period-note">정답률은 정답 {{ summary.correct }}회 / 총 풀이 {{ summary.total }}회 기준이에요.</p>
 
   {% if since %}
-    <div class="info-box">
-      집계 시작: {{ since }}
-    </div>
+    <p class="stats-period-note">집계 시작: {{ since }}</p>
   {% endif %}
+      </section>
 
-  </details>
+<details class="card stats-archive">
+  <summary><strong>상세 기록 더 보기</strong><span>범위별 성적 · 오답 원인 · 반복 패턴 · 훈련 · 최근 풀이</span></summary>
+  <div class="stats-archive-contents">
 
-<details class="card">
+<details class="stats-archive-section">
   <summary><b>범위별 성적 자세히</b></summary>
   <div class="table-scroll">
   <table class="data-table">
@@ -183,7 +187,7 @@
   </div>
   </details>
 
-<details class="card">
+<details class="stats-archive-section">
   <summary><b>내가 기록한 오답 원인</b></summary>
   <p class="meta-text">같은 문제는 마지막 풀이의 원인만 반영합니다. 원인별 최근 문제를 확인해 보세요.</p>
   <ul class="clean-list stats-reason-list">
@@ -203,7 +207,7 @@
   </ul>
 </details>
 
-<details class="card">
+<details class="stats-archive-section">
   <summary><b>반복 오답 패턴 자세히</b></summary>
   <div class="table-scroll">
   <table class="data-table">
@@ -227,7 +231,7 @@
   </div>
   </details>
 
-<details class="card">
+<details class="stats-archive-section">
   <summary><b>집중 훈련 기록</b></summary>
   {% if pattern_training_rows %}
     <div class="table-scroll">
@@ -255,7 +259,7 @@
   {% endif %}
 </details>
 
-<details class="card">
+<details class="stats-archive-section">
   <summary><b>최근 풀이 기록</b></summary>
 
   <ul class="clean-list">
@@ -271,6 +275,8 @@
   <p class="mt-medium">
     <a href="{% url 'mission_list' %}" class="sub-link">학습 홈으로 돌아가기</a>
   </p>
+</details>
+  </div>
 </details>
 
 {% endif %}

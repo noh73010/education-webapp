@@ -62,9 +62,21 @@ class StatsNavigationTests(TestCase):
         response = self.client.get(reverse("stats"), {"period": "7"})
 
         self.assertContains(response, '<a href="?period=7" aria-current="page">최근 7일</a>', html=True)
-        self.assertContains(response, "총 풀이 횟수:")
-        self.assertContains(response, "정답률:")
-        self.assertContains(response, "정답 0 / 총 풀이 2회")
+        self.assertContains(response, 'aria-label="선택 기간의 풀이 통계"')
+        self.assertContains(response, "기간별 학습")
+        self.assertContains(response, "총 풀이")
+        self.assertContains(response, "정답률")
+        self.assertContains(response, "정답 0회 / 총 풀이 2회 기준")
+
+    def test_stats_summary_is_visible_and_secondary_history_is_collapsed(self):
+        self.make_wrong()
+
+        response = self.client.get(reverse("stats"))
+
+        self.assertContains(response, 'class="card stats-period-summary"')
+        self.assertContains(response, 'class="card stats-archive"')
+        self.assertContains(response, "상세 기록 더 보기")
+        self.assertNotContains(response, '<details class="card stats-archive" open>')
 
     def test_single_wrong_pattern_is_not_described_as_repeated(self):
         attempt = self.make_wrong()
