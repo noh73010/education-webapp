@@ -2,8 +2,10 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
+from unittest.mock import patch
 from core.models import Attempt, ConceptReading, Mission, Subject, UserEvent
 from core.services.concept_lessons import LESSONS, PRACTICE_TARGETS
+from core.services.subjects import seed_platform_subjects
 from core.services.trial_cohorts import trial_cohorts
 
 
@@ -27,6 +29,24 @@ class ConceptLessonTests(TestCase):
                 self.assertContains(response, "혼자 확인하기")
         self.assertFalse(ConceptReading.objects.exists())
         self.assertFalse(Attempt.objects.exists())
+
+    @patch("core.views.problem_sets.get_problem_set_recommendations")
+    def test_learning_hub_keeps_current_certificate_on_concept_link(self, recommendations):
+        recommendations.return_value = {"today_sets": [], "review_sets": [], "weak_sets": [], "weak_skills": []}
+        seed_platform_subjects()
+        user = get_user_model().objects.create_user("concept-hub-reader")
+        self.client.force_login(user)
+        session = self.client.session
+        session["current_subject_code"] = "realtor"
+        session.save()
+
+        hub = self.client.get(reverse("problem_set_list"))
+
+        concept_url = f'{reverse("concept_library")}?exam=realtor'
+        self.assertContains(hub, f'href="{concept_url}"')
+        filtered = self.client.get(concept_url)
+        self.assertTrue(filtered.context["lessons"])
+        self.assertEqual({lesson.subject for lesson in filtered.context["lessons"]}, {"공인중개사"})
 
     def test_exam_filter_is_preserved_while_opening_and_saving_a_lesson(self):
         library_url = reverse("concept_library")

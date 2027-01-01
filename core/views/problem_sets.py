@@ -78,6 +78,7 @@ def problem_set_list(request):
 
     return render(request, "core/problem_set_list.html", {
         "problem_sets": problem_sets,
+        "current_subject": current_subject,
         "scope_label": scope_label,
         "today_sets": recommendation_data["today_sets"],
         "review_sets": recommendation_data["review_sets"],

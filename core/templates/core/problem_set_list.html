@@ -21,7 +21,7 @@
     <details class="card learning-hub-alternatives">
       <summary>다른 학습 방법 보기</summary>
       <nav class="learning-hub-choices" aria-label="다른 학습 방법">
-        <a href="{% url 'concept_library' %}"><strong>핵심 개념</strong><span>짧은 설명과 예제로 익혀요</span><b aria-hidden="true">→</b></a>
+        <a href="{% url 'concept_library' %}?exam={{ current_subject.code|urlencode }}"><strong>핵심 개념</strong><span>짧은 설명과 예제로 익혀요</span><b aria-hidden="true">→</b></a>
         <a href="{% url 'exam_start' %}"><strong>실전 모의고사</strong><span>과목·회차를 고르고 응시해요</span><b aria-hidden="true">→</b></a>
         <a href="{% url 'wrong_notes' %}"><strong>복습·취약점</strong><span>틀리고 헷갈린 문제부터 확인해요</span><b aria-hidden="true">→</b></a>
       </nav>
@@ -29,7 +29,7 @@
   {% else %}
     <nav class="learning-hub-choices" aria-label="학습 방법 선택">
       {% if weak_sets or review_sets or problem_sets %}<a href="#available-sets"><strong>단원별 문제</strong><span>준비된 문제 세트에서 골라 풀어요</span><b aria-hidden="true">→</b></a>{% endif %}
-      <a href="{% url 'concept_library' %}"><strong>핵심 개념</strong><span>짧은 설명과 예제로 익혀요</span><b aria-hidden="true">→</b></a>
+      <a href="{% url 'concept_library' %}?exam={{ current_subject.code|urlencode }}"><strong>핵심 개념</strong><span>짧은 설명과 예제로 익혀요</span><b aria-hidden="true">→</b></a>
       <a href="{% url 'exam_start' %}"><strong>실전 모의고사</strong><span>과목·회차를 고르고 응시해요</span><b aria-hidden="true">→</b></a>
       <a href="{% url 'wrong_notes' %}"><strong>복습·취약점</strong><span>틀리고 헷갈린 문제부터 확인해요</span><b aria-hidden="true">→</b></a>
     </nav>
