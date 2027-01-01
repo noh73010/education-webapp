@@ -32,14 +32,14 @@
       {% for step in onboarding_progress_steps %}<span class="{% if forloop.counter0 < onboarding_progress_index %}is-done{% elif forloop.counter0 == onboarding_progress_index %}is-current{% endif %}"{% if forloop.counter0 == onboarding_progress_index %} aria-current="step"{% endif %}>{{ forloop.counter }} {{ step }}</span>{% endfor %}
     </div>
     {% if onboarding_setup == 'range' and onboarding_choose_stage %}
-      <header class="calm-heading"><p class="calm-context">공인중개사 · 2/3</p><h1>어느 시험 범위를<br>준비할까요?</h1><p>선택한 범위의 과목만 이어서 보여드려요.</p></header>
+      <header class="calm-heading"><p class="calm-context">공인중개사 · {{ onboarding_progress_index|add:1 }}/{{ onboarding_progress_steps|length }}</p><h1>어느 시험 범위를<br>준비할까요?</h1><p>선택한 범위의 과목만 이어서 보여드려요.</p></header>
       <section class="calm-options" aria-label="공인중개사 시험 범위">
         <a class="calm-option" href="{% url 'landing' %}?setup=range&amp;exam=realtor&amp;stage=first"><span><strong>1차</strong><small>학개론 · 민법</small></span><span aria-hidden="true">→</span></a>
         <a class="calm-option" href="{% url 'landing' %}?setup=range&amp;exam=realtor&amp;stage=second"><span><strong>2차</strong><small>중개사법 · 공법 · 공시/세법</small></span><span aria-hidden="true">→</span></a>
         <a class="calm-option" href="{% url 'landing' %}?setup=range&amp;exam=realtor&amp;stage=both"><span><strong>동차</strong><small>1차와 2차 전체</small></span><span aria-hidden="true">→</span></a>
       </section>
     {% elif onboarding_setup == 'range' %}
-      <header class="calm-heading"><p class="calm-context">{{ exam.name }}{% if onboarding_stage == 'first' %} · 1차{% elif onboarding_stage == 'second' %} · 2차{% elif onboarding_stage == 'both' %} · 동차{% endif %} · 2/{% if user.is_authenticated %}3{% else %}2{% endif %}</p><h1>어떤 과목부터<br>공부할까요?</h1><p>{% if user.is_authenticated %}원하는 과목을 고른 뒤 하루 목표를 정해요.{% else %}과목을 고르면 바로 3문제를 풀 수 있어요.{% endif %}</p></header>
+      <header class="calm-heading"><p class="calm-context">{{ exam.name }}{% if onboarding_stage == 'first' %} · 1차{% elif onboarding_stage == 'second' %} · 2차{% elif onboarding_stage == 'both' %} · 동차{% endif %} · {{ onboarding_progress_index|add:1 }}/{{ onboarding_progress_steps|length }}</p><h1>어떤 과목부터<br>공부할까요?</h1><p>{% if user.is_authenticated %}원하는 과목을 고른 뒤 하루 목표를 정해요.{% else %}과목을 고르면 바로 3문제를 풀 수 있어요.{% endif %}</p></header>
       <section class="calm-options" aria-label="공부할 과목">
         {% for item in onboarding_courses %}
           {% if user.is_authenticated %}

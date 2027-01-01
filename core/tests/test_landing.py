@@ -136,6 +136,7 @@ class LandingPageTests(TestCase):
         course = self.client.get(reverse("landing"), {
             "setup": "range", "exam": "realtor", "stage": "first",
         })
+        self.assertContains(course, "공인중개사 · 1차 · 3/3")
         self.assertContains(course, 'class="is-current" aria-current="step">3 과목</span>')
 
         user = User.objects.create_user(username="realtor-progress-member")
@@ -143,6 +144,7 @@ class LandingPageTests(TestCase):
         member_course = self.client.get(reverse("landing"), {
             "setup": "range", "exam": "realtor", "stage": "first",
         })
+        self.assertContains(member_course, "공인중개사 · 1차 · 3/4")
         self.assertContains(member_course, 'aria-label="4단계 진행"')
         self.assertContains(member_course, 'class="is-current" aria-current="step">3 과목</span>')
 
