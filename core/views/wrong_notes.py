@@ -101,6 +101,7 @@ def wrong_review_next(request, pk):
     wrong = attempts.filter(is_correct=False).count()
     return render(request, "core/wrong_review_result.html", {
         "correct": correct, "wrong": wrong,
+        "reviewed_count": correct + wrong,
         "unavailable": len(review.mission_ids) - correct - wrong,
         "filter_query": review.filter_query,
     })
