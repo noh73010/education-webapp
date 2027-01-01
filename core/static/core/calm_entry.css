@@ -1,13 +1,13 @@
 body.calm-entry-page {
-  background: #f3f5f3;
-  color: #223b41;
+  background: var(--passstep-bg);
+  color: var(--passstep-ink);
 }
 
 body.calm-entry-page .top-nav {
   background: transparent;
   box-shadow: none;
   border: 0;
-  border-bottom: 1px solid #d9e1dd;
+  border-bottom: 1px solid var(--passstep-line);
   border-radius: 0;
 }
 body.calm-entry-page[data-stage="public"] :is(.nav-links, .mobile-menu-toggle) {
@@ -20,13 +20,13 @@ body.calm-entry-page[data-stage="public"] .passstep-mobile-login {
   align-items: center;
   min-height: 44px;
   text-decoration: none;
-  color: #315257;
+  color: var(--passstep-brand);
 }
 
 .calm-entry {
-  --calm-ink: #223b41;
-  --calm-accent: #275b61;
-  --calm-line: #d7e2df;
+  --calm-ink: var(--passstep-ink);
+  --calm-accent: var(--passstep-brand);
+  --calm-line: var(--passstep-line);
   width: min(100%, 35rem);
   margin: 0 auto;
   padding: clamp(20px, 5vw, 48px) clamp(12px, 4vw, 24px) 32px;
@@ -43,7 +43,7 @@ body.calm-entry-page[data-stage="public"] .passstep-mobile-login {
   margin: 0 0 12px;
   color: var(--calm-ink);
 }
-.calm-heading p { color: #4b6264; margin: 0; line-height: 1.55; }
+.calm-heading p { color: var(--passstep-muted); margin: 0; line-height: 1.55; }
 .calm-heading .calm-context { margin-bottom: 8px; font-size: .9rem; font-weight: 700; color: var(--calm-accent); }
 .calm-options { display: grid; gap: 10px; margin-top: 10px; }
 .calm-options > form { margin: 0; }
@@ -60,7 +60,7 @@ body.calm-entry-page .calm-primary {
   min-height: 58px;
   border: 1px solid var(--calm-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--passstep-surface);
   color: var(--calm-ink);
   text-align: start;
   text-decoration: none;
@@ -75,9 +75,9 @@ body.calm-entry-page .calm-primary {
 }
 body.calm-entry-page .calm-certificate { min-height: 86px; }
 .calm-option strong { display: block; font-size: 1.12rem; }
-.calm-option small { display: block; margin-top: 4px; color: #4b6264; }
-body.calm-entry-page .calm-option:hover { border-color: #8db0aa; background: #edf4f1; transform: none; }
-body.calm-entry-page .calm-primary:hover { background: #204e54; transform: none; }
+.calm-option small { display: block; margin-top: 4px; color: var(--passstep-muted); }
+body.calm-entry-page .calm-option:hover { border-color: var(--passstep-brand); background: var(--passstep-selected); transform: none; }
+body.calm-entry-page .calm-primary:hover { background: var(--passstep-heading); transform: none; }
 .calm-entry :is(a, button, summary):focus-visible { outline: 2px solid var(--calm-accent); outline-offset: 3px; }
 .calm-back { display: inline-flex; align-items: center; min-height: 40px; }
 .calm-back, .calm-resources a { color: var(--calm-accent); text-underline-offset: 3px; }
@@ -86,7 +86,7 @@ body.calm-entry-page .calm-primary:hover { background: #204e54; transform: none;
 .calm-resources:target ul { margin-top: 8px; }
 .calm-resources li { margin-block: 8px; }
 .calm-footer { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; }
-.calm-footer a { color: #4b6264; font-size: .85rem; text-underline-offset: 3px; padding-block: 5px; }
+.calm-footer a { color: var(--passstep-muted); font-size: .85rem; text-underline-offset: 3px; padding-block: 5px; }
 .calm-entry .calm-followup-card {
   display: flex;
   align-items: center;
@@ -101,10 +101,10 @@ body.calm-entry-page .calm-primary:hover { background: #204e54; transform: none;
   box-shadow: none;
 }
 .calm-entry .calm-followup-card h2 { margin: 0; color: var(--calm-ink); font-size: 1rem; }
-.calm-entry .calm-followup-card p { margin: 5px 0 0; color: #4b6264; font-size: .9rem; line-height: 1.55; }
+.calm-entry .calm-followup-card p { margin: 5px 0 0; color: var(--passstep-muted); font-size: .9rem; line-height: 1.55; }
 .calm-entry .calm-followup-card form { flex: 0 0 auto; margin: 0; }
 .calm-entry .calm-followup-card :is(a, .sub-button, .main-button) { min-height: 44px; margin: 0; }
-.calm-entry .calm-followup-card :is(.sub-button, .main-button) { padding: 10px 14px; border: 1px solid var(--calm-line); border-radius: 10px; background: #fff; color: var(--calm-ink); box-shadow: none; font-size: .9rem; }
+.calm-entry .calm-followup-card :is(.sub-button, .main-button) { padding: 10px 14px; border: 1px solid var(--calm-line); border-radius: 10px; background: var(--passstep-surface); color: var(--calm-ink); box-shadow: none; font-size: .9rem; }
 .calm-entry .calm-followup-card a { display: inline-flex; align-items: center; color: var(--calm-accent); text-underline-offset: 3px; }
 @media (max-width: 520px) {
   .calm-entry .calm-followup-card { align-items: flex-start; flex-direction: column; gap: 10px; }
