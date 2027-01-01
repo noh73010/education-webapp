@@ -175,6 +175,29 @@ def landing(request):
         if onboarding_stage:
             query += f"&stage={onboarding_stage}"
         return redirect(f"{reverse('landing')}{query}")
+    onboarding_progress_steps = []
+    onboarding_progress_index = 0
+    if not exam and not workbook:
+        onboarding_progress_steps = ["시험", "과목", "목표" if request.user.is_authenticated else "체험"]
+    elif setup:
+        uses_realtor_stage = bool(
+            exam and exam.code == REALTOR_SUBJECT_CODE
+            and (onboarding_stage or setup == "range")
+        )
+        if uses_realtor_stage:
+            onboarding_progress_steps = ["시험", "범위", "과목"]
+            if request.user.is_authenticated:
+                onboarding_progress_steps.append("목표")
+            onboarding_progress_index = (
+                len(onboarding_progress_steps) - 1
+                if setup == "goal"
+                else 2 if onboarding_stage else 1
+            )
+        else:
+            onboarding_progress_steps = ["시험", "과목"]
+            if request.user.is_authenticated:
+                onboarding_progress_steps.append("목표")
+            onboarding_progress_index = len(onboarding_progress_steps) - 1 if setup == "goal" else 1
     return render(request, "core/landing.html", {
         "onboarding_setup": setup,
         "onboarding_courses": onboarding_courses,
@@ -183,6 +206,8 @@ def landing(request):
         "onboarding_course": selected_course,
         "onboarding_daily_questions": onboarding_daily_questions,
         "onboarding_daily_minutes": onboarding_daily_minutes,
+        "onboarding_progress_steps": onboarding_progress_steps,
+        "onboarding_progress_index": onboarding_progress_index,
         "resume_draft": resume_draft,
         "saved_trial_review": saved_review,
         "tax_clinic_status": plan_status(plan_for(request.user)) if exam_code == "realtor" else None,

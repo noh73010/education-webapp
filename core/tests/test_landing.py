@@ -109,8 +109,10 @@ class LandingPageTests(TestCase):
         self.assertContains(response, "자격증 선택")
         self.assertContains(response, "물류관리사")
         self.assertContains(response, "공인중개사")
-        self.assertContains(response, 'aria-label="설정 진행 단계"')
+        self.assertContains(response, 'aria-label="3단계 진행"')
         self.assertContains(response, 'class="is-current">1 시험</span>')
+        self.assertContains(response, "3 체험")
+        self.assertNotContains(response, "3 목표")
         self.assertContains(response, 'href="?exam=logistics"')
         self.assertContains(response, 'href="?exam=realtor"')
         self.assertNotContains(response, "컴활 2급")
@@ -118,6 +120,36 @@ class LandingPageTests(TestCase):
         self.assertNotContains(response, "추천 3문제 풀기")
         self.assertContains(response, reverse("signup"))
         self.assertContains(response, reverse("login"))
+
+    def test_realtor_onboarding_progress_matches_scope_and_course_steps(self):
+        subject = Subject.objects.get(code="realtor")
+        Mission.objects.create(
+            subject=subject, external_id="realtor-progress-course", title="온보딩 진행 확인",
+            course="부동산학개론", prompt="선택한 과목을 확인합니다.", question_type="choice_one",
+            answer_schema="1|정답\n2|오답", correct_answer="1", explanation="과목 선택을 확인합니다.",
+        )
+        scope = self.client.get(reverse("landing"), {"setup": "range", "exam": "realtor"})
+        self.assertContains(scope, 'aria-label="3단계 진행"')
+        self.assertContains(scope, 'class="is-current">2 범위</span>')
+        self.assertNotContains(scope, 'class="is-current">2 과목</span>')
+
+        course = self.client.get(reverse("landing"), {
+            "setup": "range", "exam": "realtor", "stage": "first",
+        })
+        self.assertContains(course, 'class="is-current">3 과목</span>')
+
+        user = User.objects.create_user(username="realtor-progress-member")
+        self.client.force_login(user)
+        member_course = self.client.get(reverse("landing"), {
+            "setup": "range", "exam": "realtor", "stage": "first",
+        })
+        self.assertContains(member_course, 'aria-label="4단계 진행"')
+        self.assertContains(member_course, 'class="is-current">3 과목</span>')
+
+        goal = self.client.get(reverse("landing"), {
+            "setup": "goal", "exam": "realtor", "course": "부동산학개론", "stage": "first",
+        })
+        self.assertContains(goal, 'class="is-current">4 목표</span>')
 
     def test_member_onboarding_preserves_separate_realtor_tax_scope(self):
         subject = Subject.objects.get(code="realtor")

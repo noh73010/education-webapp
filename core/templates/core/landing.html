@@ -28,10 +28,8 @@
 <main class="calm-entry">
   {% if onboarding_setup and exam %}
     <a class="calm-back" href="{% if onboarding_setup == 'goal' %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% if onboarding_stage %}&amp;stage={{ onboarding_stage }}{% endif %}{% elif onboarding_stage %}{% url 'landing' %}?setup=range&amp;exam={{ exam.code|urlencode }}{% else %}{% url 'landing' %}{% endif %}">← 이전</a>
-    <div class="onboarding-progress" aria-label="{% if user.is_authenticated %}3단계 설정 진행{% else %}2단계 체험 시작 진행{% endif %}">
-      <span class="is-done">1 시험</span>
-      <span class="{% if onboarding_setup == 'range' %}is-current{% else %}is-done{% endif %}">2 과목</span>
-      {% if user.is_authenticated %}<span class="{% if onboarding_setup == 'goal' %}is-current{% endif %}">3 목표</span>{% endif %}
+    <div class="onboarding-progress" aria-label="{{ onboarding_progress_steps|length }}단계 진행">
+      {% for step in onboarding_progress_steps %}<span class="{% if forloop.counter0 < onboarding_progress_index %}is-done{% elif forloop.counter0 == onboarding_progress_index %}is-current{% endif %}">{{ forloop.counter }} {{ step }}</span>{% endfor %}
     </div>
     {% if onboarding_setup == 'range' and onboarding_choose_stage %}
       <header class="calm-heading"><p class="calm-context">공인중개사 · 2/3</p><h1>어느 시험 범위를<br>준비할까요?</h1><p>선택한 범위의 과목만 이어서 보여드려요.</p></header>
@@ -152,8 +150,8 @@
     {% endif %}
   {% else %}
     <header class="calm-heading">
-      <div class="onboarding-progress" aria-label="설정 진행 단계">
-        <span class="is-current">1 시험</span><span>2 과목</span><span>3 목표</span>
+      <div class="onboarding-progress" aria-label="{{ onboarding_progress_steps|length }}단계 진행">
+        {% for step in onboarding_progress_steps %}<span class="{% if forloop.counter0 < onboarding_progress_index %}is-done{% elif forloop.counter0 == onboarding_progress_index %}is-current{% endif %}">{{ forloop.counter }} {{ step }}</span>{% endfor %}
       </div>
       <h1>어떤 자격증을<br>준비하고 있나요?</h1>
       <p>자격증을 고르고, 가입 없이 공부를 시작해 보세요.</p>
