@@ -1,0 +1,178 @@
+[
+  {
+    "id": "REALTOR-RE05-07-REALTOR-29-2-2-0022",
+    "file": "generated/realtor/realtor_29-2-2.csv",
+    "number": "22",
+    "course": "부동산공시법령",
+    "content_sha256": "cab6b7e3c6b1620632963ee2995cfd0356a19a6a8287a146d9dd15d70f448a28",
+    "status": "판정 보류",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "합유지분상속자동이전아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음(적용 법령 최종확인 별도)",
+        "reason": "잔존합유자2인공동명의변경"
+      },
+      {
+        "option": 3,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "상속인이자동공유자되는것아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "사망에따른명의변경가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "상속인법정지분을합유자별지분으로적지않음"
+      }
+    ],
+    "first_pass": "문제·보기5개·기존 정답·해설을 실제 읽고 각 보기를 별도 판단. 아래 근거미확인 사항은 완료로 주장하지 않음. 현행 공식 예규 재조회에서도 실제 확보하지 못한 범위를 유지하고 자동 승인하지 않음.",
+    "second_pass": "문장·조건·보기 품질·계산·데이터 형식 검토. 원본 비교는 사용자 요청으로 생략.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "title": "대법원1996-12-10 선고96다23238 판결",
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=96%EB%8B%A423238",
+        "checked": "2026-11-24 판결요지와 이유63~69행 실제 열람. 특별약정 없으면 사망자 상속인은 합유자 지위승계 불가, 잔존2인이상이면 합유·1인이면 단독 귀속. 본문 사실관계는 합유명의인 사망 및 특별약정 유무에 따른 당사자범위가 쟁점. 이 문항은 특별약정 없음 명시하므로①③⑤ 배제와 잔존 을병의 합유를 뒷받침.",
+        "basis": "사용자 확정: 명시 기준일 우선, 없으면 현재 시행법령(2026-11-24) 기준"
+      },
+      {
+        "title": "합유등기의 사무처리에 관한 예규 제911호(1998-01-14 제정본·현행본 아님)",
+        "url": "https://lx.scourt.go.kr/search/detail/rules/0/1866547",
+        "checked": "2026-11-24 법원 공식 예규 본문 실제 열람.2라(1) 사망증명서면 첨부 잔존합유명의 변경,1 개별지분 미표시. 다만 2026년1872호 개정 존재 확인되어 현행 절차 일치여부 최종검증은 보류.",
+        "basis": "사용자 확정: 명시 기준일 우선, 없으면 현재 시행법령(2026-11-24) 기준"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [
+      "잔존2인합유·상속인승계배제는96다23238공식판례로확인.사망증명첨부·명의변경절차는구판911호공식본문확인.1872호현행민간개정문/기록례는같은결론이나공식현행1872호본문직접확보실패.현행공식예규대조보류유지."
+    ],
+    "expected_difficulty": "하~중(요구 사고 수준에 따른 추정, 실제 응시자 데이터 미검증)",
+    "similarity_review": "요청에 따라 생략(원본 미제공)",
+    "reviewed_on": "2026-11-28",
+    "final_recheck_scope": "사용자 추가 지시: 현행 공식 예규 본문 실제 확보·대조를 재시도. 구판·판례·현행 법률과 민간전재는 구별.",
+    "verification_attempts": [
+      {
+        "url": "https://www.law.go.kr/행정규칙/합유등기의사무처리에관한예규",
+        "result": "국가법령 현행 제명주소 open 접근실패.본문못읽음."
+      },
+      {
+        "url": "https://www.koreanbar.or.kr/pages/common/fileDown.asp?seq=15341&types=1",
+        "result": "대한변협 법제팀2026-05-08공식게시물 첨부1872호HWP 발견. web도구는application/octet-stream미지원,exec다운로드는proxy403. 첨부본문미확인."
+      },
+      {
+        "url": "https://www.scourt.go.kr/upload/gongbo/Scourt08560/20260501.pdf",
+        "result": "법원공보주소패턴으로접근시도한후보주소(파일실재미확인).공식사이트방화벽차단본문5행만반환.예규본문열람아님."
+      },
+      {
+        "url": "https://www.scourt.go.kr/upload/gongbo/Scourt08580/20260515.pdf",
+        "result": "법원공보주소패턴으로접근시도한후보주소(파일실재미확인).방화벽차단,예규본문못읽음."
+      }
+    ],
+    "secondary_evidence": [
+      {
+        "url": "https://www.tomolaw.net/newsknowledgestorage/newsKnowledgeStorageView?category=0102&newsknowledgestorageseq=3639",
+        "actual_read": "민간법무사2026-07-24게시본문88~106행:1872호2026-04-28결재·2가인감대상/별지개정·즉시시행,155~166행사망기록례·상속인승계배제·사망증명확인.공식현행원문을읽은것으로표시하지않음.",
+        "application": "구판911호2라와기존판례96다23238결론이현행민간전재와도일치함은참고가능하나,사용자지정공식원문재확인요건은미충족."
+      }
+    ],
+    "proposed_changes": {}
+  },
+  {
+    "id": "REALTOR-RE05-07-REALTOR-30-2-2-0018",
+    "file": "generated/realtor/realtor_30-2-2.csv",
+    "number": "18",
+    "course": "부동산공시법령",
+    "content_sha256": "d2ebdda389d7fba81e183ad85f123ee22c1111b175ce84d572e6ae9b74ffa654",
+    "status": "판정 보류",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "수용은권리자단독신청예외"
+      },
+      {
+        "option": 2,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "수용농지농취증일률요구아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음(적용 법령 최종확인 별도)",
+        "reason": "수용재결등첨부하여사업시행자단독신청가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "위한지역권존속필요등예외무시"
+      },
+      {
+        "option": 5,
+        "truth": "틀림(적용 법령 최종확인 별도)",
+        "reason": "실효재결기반등기의말소전면불가아님"
+      }
+    ],
+    "first_pass": "문제·보기5개·기존 정답·해설을 실제 읽고 각 보기를 별도 판단. 아래 근거미확인 사항은 완료로 주장하지 않음. 현행 공식 예규 재조회에서도 실제 확보하지 못한 범위를 유지하고 자동 승인하지 않음.",
+    "second_pass": "문장·조건·보기 품질·계산·데이터 형식 검토. 원본 비교는 사용자 요청으로 생략.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "title": "농지법6조2항10호라목·8조1항단서(21462호·2026-09-18)",
+        "url": "https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=295",
+        "checked": "2026-11-27 공식NHIS본문6조중현행첫본문105행 토지수용취득소유확인.별도확인한국가법령8조①1은6조②10호(바제외)농취증면제를명시하므로②반드시첨부틀림.예정시행6조가뒤에중복됨을구분,현재첫본문사용.",
+        "basis": "사용자 확정: 명시 기준일 우선, 없으면 현재 시행법령(2026-11-20) 기준"
+      },
+      {
+        "title": "농지법8조1항단서(21462호·2026-09-18)",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033571475",
+        "checked": "공식본문22~28행실제읽음.6조②10호라토지수용농지는8①1면제대상,바만제외.②농취증필수주장반박.",
+        "basis": "사용자 확정: 명시 기준일 우선, 없으면 현재 시행법령(2026-11-20) 기준"
+      },
+      {
+        "title": "공익사업토지취득보상법에의한등기사무처리지침1388호(2011-10-11·구판)",
+        "url": "https://lx.scourt.go.kr/search/detail/rules/0/1863325",
+        "checked": "2026-11-27 법원공식본문전문실제열람.3가단독신청·재결/공탁증명,3라지역권예외,3마실효말소공동신청·직권회복.⑤절대말소불가와반대.다만현행1782호판은이공식URL본문에없으므로현행판실효말소최종대조만보류.1782전재민간본문도읽어같은3마를확인했으나공식현행원문확보로표시하지않음.",
+        "basis": "사용자 확정: 명시 기준일 우선, 없으면 현재 시행법령(2026-11-20) 기준"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [
+      "현재법99조①③④및농지법6②10라/8①1로②반박완료.⑤재결실효말소는공식구판1388호3마본문과현행1782호민간전재가일치하나현행1782호공식원문직접확보실패.이부분만보류유지."
+    ],
+    "expected_difficulty": "하~중(요구 사고 수준에 따른 추정, 실제 응시자 데이터 미검증)",
+    "similarity_review": "요청에 따라 생략(원본 미제공)",
+    "reviewed_on": "2026-11-28",
+    "final_recheck_scope": "사용자 추가 지시: 현행 공식 예규 본문 실제 확보·대조를 재시도. 구판·판례·현행 법률과 민간전재는 구별.",
+    "verification_attempts": [
+      {
+        "url": "https://www.law.go.kr/행정규칙/공익사업을위한토지등의취득및보상에관한법률에의한등기사무처리지침",
+        "result": "국가법령현행제명주소open접근실패.1782호본문못읽음."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2200000093141",
+        "result": "공식검색발견ID의R본문접근실패.동일주제법원구판1388호는실제읽었으나현행1782호와구별."
+      }
+    ],
+    "secondary_evidence": [
+      {
+        "url": "https://anaham.tistory.com/m/15508",
+        "actual_read": "2025-03-30민간전재:개정2024-06-14예규1782호표시,60~63행재결실효말소공동신청·말소된등기직권회복내용실제읽음.공식원문으로표시안함.",
+        "application": "공식구판1388호3마와같은결론이나현행공식1782호원문직접대조는미완료."
+      }
+    ],
+    "proposed_changes": {}
+  }
+]

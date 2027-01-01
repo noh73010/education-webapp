@@ -1,0 +1,75 @@
+{
+  "id": "REALTOR-RE06-06-REALTOR-31-2-2-0029",
+  "file": "generated/realtor/realtor_31-2-2.csv",
+  "number": "29",
+  "status": "문제 미발견",
+  "reviewer_answer": "5",
+  "matches_original_key": true,
+  "original_row": {
+    "문항ID": "REALTOR-RE06-06-REALTOR-31-2-2-0029",
+    "번호": "29",
+    "과목": "부동산세법",
+    "챕터": "RE06-06",
+    "난이도": "상",
+    "문제": "그림의 자료를 이용해 소득세법 제90조에 따라 양도소득세 감면액을 계산하면 얼마인가?",
+    "문제이미지": "images/questions/realtor/31회-2-2/q029.png",
+    "보기1": "500,000원",
+    "보기2": "900,000원",
+    "보기3": "1,000,000원",
+    "보기4": "1,250,000원",
+    "보기5": "1,500,000원",
+    "정답": "5",
+    "해설": "산출세액 900만원×[(감면대상 양도소득금액 1,250만원−기본공제 250만원)÷과세표준 3,000만원]×감면율 50%=150만원이다. 감면율은 감면대상 비율에 다시 곱한다.",
+    "사용여부": "사용",
+    "수정유형": ""
+  },
+  "choices": [
+    {
+      "option": 1,
+      "truth": "틀림",
+      "reason": "50만원은제시된식결과150만원과불일치."
+    },
+    {
+      "option": 2,
+      "truth": "틀림",
+      "reason": "90만원은제시된식결과150만원과불일치."
+    },
+    {
+      "option": 3,
+      "truth": "틀림",
+      "reason": "100만원은제시된식결과150만원과불일치."
+    },
+    {
+      "option": 4,
+      "truth": "틀림",
+      "reason": "125만원은제시된식결과150만원과불일치."
+    },
+    {
+      "option": 5,
+      "truth": "옳음",
+      "reason": "900만원×(1250만원-250만원)/3000만원×0.5=150만원과일치."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efGubun=Y&efYd=20260701&joAllCheck=Y&joEfOutPutYn=on&lsiSeq=280405&mokChaChk=N",
+      "version": "소득세법21221호2025-12-23/2026-07-01시행 표제. 90조1항마지막개정2016-12-20.",
+      "read": "공식전체PDF82쪽 제90조2610~2628행 실제본문·계산식추출읽음. 양도소득세감면액=A×(B-C)/D×E. A104조산출세액,B감면대상양도소득금액,C103조2항기본공제,D92조과세표준,E법정감면율. 2항소득차감방식예외도실제읽음.",
+      "application": "이미지가90조산식을적용하고다른공제감면제외라고명시하므로1항식에제시값을대입.2항별도소득차감방식조건없음."
+    }
+  ],
+  "first_pass": "발문은감면세액계산. 원해설과별도로공식PDF제90조1항식의각변수정의를읽고실제이미지값을대입. Fraction정확유리수계산1500000원. 5개금액중⑤만일치.",
+  "second_pass": "이미지표행열·단위·50%·기본공제의차감위치·해설결론대조. 필수조건누락·반올림문제없음.",
+  "calculation": {
+    "formula": "9000000 * (12500000 - 2500000) / 30000000 * 0.5",
+    "independent_tool": "Python fractions.Fraction",
+    "result_won": 1500000
+  },
+  "mandatory_findings": [],
+  "optional_improvements": [],
+  "image_review": "실제core/static/images/questions/realtor/31회-2-2/q029.png열어확인. 산출9000000원/감면소득12500000원/기본공제2500000원/과표30000000원/감면율50% 표행열일치.90조산식사용·다른공제감면제외명시.해설·보기일치.잘림겹침해상도문제미발견.",
+  "image_sha256": "b326f38040c4a467eb1e67d4f0060e99f06cfc4cc34bfda14cf4cad46c6f638d",
+  "unconfirmed": [],
+  "reviewed_on": "2026-11-27",
+  "proposed_changes": {}
+}

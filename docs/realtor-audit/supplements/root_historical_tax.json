@@ -1,0 +1,234 @@
+[
+  {
+    "id": "REALTOR-RE06-04-REALTOR-36-2-2-0031",
+    "reviewer": "root",
+    "file": "generated/realtor/realtor_36-2-2.csv",
+    "number": "31",
+    "reviewer_answer": 1,
+    "status": "문제 미발견",
+    "choices": [
+      {
+        "option": 1,
+        "truth": "발문요건 충족",
+        "reason": "2025년1세대1주택6억원초과45%,8억×.45=3.6억원"
+      },
+      {
+        "option": 2,
+        "truth": "발문요건 불충족",
+        "reason": "44%는3억초과6억이하구간으로불일치"
+      },
+      {
+        "option": 3,
+        "truth": "발문요건 불충족",
+        "reason": "60%일반주택비율은2025특례에불일치"
+      },
+      {
+        "option": 4,
+        "truth": "발문요건 불충족",
+        "reason": "70%토지건축물비율로불일치"
+      },
+      {
+        "option": 5,
+        "truth": "발문요건 불충족",
+        "reason": "43%는3억원이하구간으로불일치"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=005077",
+        "actual_read": "2023년구간별43/44/45신설642~645행,2024연장418행,2025.5.27령35544공포즉시시행213~230행 실제본문 직접읽음",
+        "application": "2025년으로연장된동일구간비율을대조.2026현행을그대로소급하지않음"
+      }
+    ],
+    "recheck": "시가표준액8억원전체에45%적용3.6억.①만일치,기존해설일치.상한/감면제외조건유지.",
+    "unconfirmed": []
+  },
+  {
+    "id": "REALTOR-RE06-06-REALTOR-35-2-2-0039",
+    "reviewer": "root",
+    "file": "generated/realtor/realtor_35-2-2.csv",
+    "number": "39",
+    "reviewer_answer": 1,
+    "status": "문제 미발견",
+    "choices": [
+      {
+        "option": 1,
+        "truth": "발문요건 충족",
+        "reason": "국내토지3000만-기본공제250만=2750만"
+      },
+      {
+        "option": 2,
+        "truth": "발문요건 불충족",
+        "reason": "기본공제누락"
+      },
+      {
+        "option": 3,
+        "truth": "발문요건 불충족",
+        "reason": "국외차손1200만을부당통산하고기본공제누락"
+      },
+      {
+        "option": 4,
+        "truth": "발문요건 불충족",
+        "reason": "국외차손을국내소득에서부당공제"
+      },
+      {
+        "option": 5,
+        "truth": "발문요건 불충족",
+        "reason": "기본공제500만으로과다공제"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=13452&nttSn=1333707",
+        "actual_read": "국세청2024책자실제발간목록·첨부명 확인. 원본다운로드400·직접접속403으로본문접근실패하여동일제목복제본의18·20쪽본문939~944/1042~1071행 실제읽음",
+        "mirror": "https://www.scribd.com/document/775706121/2024년-해외부동산과-세금-개인투자자용",
+        "application": "국내국외부동산별도통산/각250만원공제.주식통산예외와토지구별"
+      }
+    ],
+    "recheck": "2024년도공식발간해설복제본문과5보기재계산.국세청원본첨부본문을직접읽었다고하지않음. 국내외토지통산불가로①만일치.",
+    "unconfirmed": []
+  },
+  {
+    "id": "REALTOR-RE06-06-REALTOR-34-2-2-0038",
+    "reviewer": "root",
+    "file": "generated/realtor/realtor_34-2-2.csv",
+    "number": "38",
+    "reviewer_answer": 1,
+    "status": "문제 미발견",
+    "choices": [
+      {
+        "option": 1,
+        "truth": "발문요건 충족",
+        "reason": "상속개시일2024.3.10/2026양도가12.2억>12억으로고가"
+      },
+      {
+        "option": 2,
+        "truth": "발문요건 불충족",
+        "reason": "취득시기는맞으나12억초과로고가주택"
+      },
+      {
+        "option": 3,
+        "truth": "발문요건 불충족",
+        "reason": "상속등기접수일은소득세상취득시기아님"
+      },
+      {
+        "option": 4,
+        "truth": "발문요건 불충족",
+        "reason": "취득시기와고가판정모두잘못"
+      },
+      {
+        "option": 5,
+        "truth": "발문요건 불충족",
+        "reason": "양도일을취득일로삼을수없음"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032165131",
+        "actual_read": "root현행162조1항1~10호특히5호상속개시일 실제31행직접읽음",
+        "application": "문항은2026년양도에대한양도소득세이므로그양도시점의취득시기규정적용.2024는개시사실날짜이지2024세법적용지시가아님"
+      },
+      {
+        "url": "https://www.law.go.kr/lsLinkProc.do?joNo=008900&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11",
+        "actual_read": "검수자E2026법89조1항3호직접확인공유",
+        "application": "2026양도고가주택12억원초과기준"
+      }
+    ],
+    "recheck": "2026양도계산상취득시기는상속개시일. 12.2억>12억으로①유일.2024시행법전문은접근불가이나이문제의적용기준은2026양도임을구별.",
+    "unconfirmed": []
+  },
+  {
+    "id": "REALTOR-RE06-08-REALTOR-36-2-2-0040",
+    "reviewer": "root",
+    "file": "generated/realtor/realtor_36-2-2.csv",
+    "number": "40",
+    "reviewer_answer": 4,
+    "status": "문제 미발견",
+    "choices": [
+      {
+        "option": 1,
+        "truth": "발문요건 불충족",
+        "reason": "인정채무3억원이유상양도여서0원아님"
+      },
+      {
+        "option": 2,
+        "truth": "발문요건 불충족",
+        "reason": "3-6×3/12=1.5억이지1억아님"
+      },
+      {
+        "option": 3,
+        "truth": "발문요건 불충족",
+        "reason": "채무3억전액차익은대응취득가1.5억누락"
+      },
+      {
+        "option": 4,
+        "truth": "발문요건 충족",
+        "reason": "채무비율.25,취득가6억×.25=1.5억,3억-1.5억=1.5억"
+      },
+      {
+        "option": 5,
+        "truth": "발문요건 불충족",
+        "reason": "전체가액차익6억은양도취급25%부분한정을누락"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20261001&lsiSeq=290841",
+        "actual_read": "root4260~4268행159조1·2항전체와계산식실제열람.1항마지막개정2023-2-28,2항2017-2-3 표시확인",
+        "application": "2025에도적용되는2023개정후유지된취득가/양도가채무비율공식과실제가액조건대조.2025특정시행본전체직접열람은실패했으나해당항의후속개정이없는것은현행개정표시로확인"
+      }
+    ],
+    "recheck": "원그림2014취득6억/2025증여12억/채무3억이미지실제열람은검수자E기록에있음. root공식식으로별도계산해④유일확인.직계가아닌동생이며채무인정명시조건도검토.",
+    "unconfirmed": []
+  },
+  {
+    "id": "REALTOR-RE06-05-REALTOR-35-2-2-0027",
+    "reviewer": "root",
+    "file": "generated/realtor/realtor_35-2-2.csv",
+    "number": "27",
+    "reviewer_answer": 3,
+    "status": "문제 미발견",
+    "choices": [
+      {
+        "option": 1,
+        "truth": "발문요건 불충족",
+        "reason": "6월1일현재2채이므로1채아님"
+      },
+      {
+        "option": 2,
+        "truth": "발문요건 불충족",
+        "reason": "6월12일취득을과세기준일이전으로잘못산입"
+      },
+      {
+        "option": 3,
+        "truth": "발문요건 충족",
+        "reason": "초기2-5월매도1+5월취득1=6월1일2채"
+      },
+      {
+        "option": 4,
+        "truth": "발문요건 불충족",
+        "reason": "과세기준일후취득까지모두누적한4채오류"
+      },
+      {
+        "option": 5,
+        "truth": "발문요건 불충족",
+        "reason": "과세기준일현재보유주택있음"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efGubun=Y&efYd=20230418&joAllCheck=Y&joEfOutPutYn=on&lsiSeq=249983&mokChaChk=N",
+        "actual_read": "A검수자2024당시시행종부법19342호3·7·9조PDF직접읽음공유",
+        "application": "당해과세기준일기준세율주택수"
+      },
+      {
+        "url": "https://joseplus.com/article/1065602078064711",
+        "actual_read": "root2024-11-26국세청보도자료전재본문107~108행국세청제공표시와6월1일기준실제읽음.국세청공식게시1338354표제확인하였으나첨부다운로드Unicode오류",
+        "official_publication": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1338354",
+        "application": "2024실제고지안내가6월1일기준임을확인.2024통합지방세114조본문직접열람완료라고하지않음"
+      }
+    ],
+    "recheck": "각주택모두주택수산입·특례없음명시.③유일.과거법원본대신당해연도국세청안내전재를보강근거로읽은범위명시.",
+    "unconfirmed": []
+  }
+]

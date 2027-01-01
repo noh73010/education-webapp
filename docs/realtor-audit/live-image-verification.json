@@ -1,0 +1,34 @@
+[
+  {
+    "path": "images/questions/realtor/28회-2-1/q038.png",
+    "status": 200,
+    "content_type": "image/png",
+    "matches_reviewed_image": true,
+    "bytes": 1253206,
+    "sha256": "180d7a0783ecd0bff08580049ee706dc4a197248bf58cce862666ecd7e698f65"
+  },
+  {
+    "path": "images/questions/realtor/30회-2-2/q037.png",
+    "status": 200,
+    "content_type": "image/png",
+    "matches_reviewed_image": true,
+    "bytes": 1268796,
+    "sha256": "e937c910303c25e7c9a95022a8d7eb653246b2b477b274adc1cc84531e1c8ab5"
+  },
+  {
+    "path": "images/questions/realtor/32회-1-1/q040.png",
+    "status": 200,
+    "content_type": "image/png",
+    "matches_reviewed_image": true,
+    "bytes": 1171585,
+    "sha256": "18a68b3e948492cfa42db3ec90846fb16d75de88b0c838dfc76d6007b841870f"
+  },
+  {
+    "path": "images/questions/realtor/34회-1-1/q006.png",
+    "status": 200,
+    "content_type": "image/png",
+    "matches_reviewed_image": true,
+    "bytes": 1155188,
+    "sha256": "2baf7e280c9264d39578da537aec57c1b47218b3c13da170fecdb5e81cc14d8f"
+  }
+]

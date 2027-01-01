@@ -1,0 +1,213 @@
+{
+  "scope": "28~36회 27개 CSV",
+  "total": 1800,
+  "files": [
+    {
+      "path": "generated/realtor/realtor_28-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "8fe9bedcc704384d7656da3b1ad180a8406e8bc5578c054754f80a3baa7e8e88"
+    },
+    {
+      "path": "generated/realtor/realtor_28-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "b1a1ea09fbf73a7f6c28bf41c156f7d25c6b8acb59f83c485fee8d6d4e819c0a"
+    },
+    {
+      "path": "generated/realtor/realtor_28-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "4d6f5d5b587888409bc6d8d3365a461e635cad7bd263df4daa997f09bb76d594"
+    },
+    {
+      "path": "generated/realtor/realtor_29-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "dac9448160a6a62a500df21b97f2a27654402bd2e9842d3ad1fd2886d9cdbf50"
+    },
+    {
+      "path": "generated/realtor/realtor_29-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "d79c0b8b6d9706e4f8421f93f68269fccd61745360c847855d2f41b8f9cf7b8a"
+    },
+    {
+      "path": "generated/realtor/realtor_29-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "5e83d8fe1d1a079e5a45f74fe55f7e193cc1c0c3fce136e368f73ea6e77d3708"
+    },
+    {
+      "path": "generated/realtor/realtor_30-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "5e4c4d70225822a05f855a1bce49471ed5494d98af14e0c9507c80e09ec3b620"
+    },
+    {
+      "path": "generated/realtor/realtor_30-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "3d760f41c1675b1cc0e99f786cba36df66b84df2433ee5bf45b55b90307fb460"
+    },
+    {
+      "path": "generated/realtor/realtor_30-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "08d9927ef8931a5ba93a0a93137ceae21e264b5b1709a66591483cc815b4db2f"
+    },
+    {
+      "path": "generated/realtor/realtor_31-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "e6900a992e3a91bc679714d464274b52ce343135d14965b6c9b3ad012a3a296a"
+    },
+    {
+      "path": "generated/realtor/realtor_31-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "81b4cb33fbf56580069718eda70e92beef1c022abb3a7714f7a8bf329e969ad5"
+    },
+    {
+      "path": "generated/realtor/realtor_31-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "9372cbc3446846caac77a27b9c0993d6df17c08f9325c2873fd8e11fbfa43ec1"
+    },
+    {
+      "path": "generated/realtor/realtor_32-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "aed7821a6e9ed3fcdcecc6596562df53eb3097efda0d1eced6ff5c0708ace9b8"
+    },
+    {
+      "path": "generated/realtor/realtor_32-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "0dc2223273a245cc81092276771d92322e798da9edc7b6f57ec486310cc7a432"
+    },
+    {
+      "path": "generated/realtor/realtor_32-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "85c72043b91c9fdfd17c7afda0321778cddb027efd290314432d6b7f878377bf"
+    },
+    {
+      "path": "generated/realtor/realtor_33-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "9f19c54a641658f03dbde7b1547fcb5b8b08412b5d9c4aab4b023e352022ebae"
+    },
+    {
+      "path": "generated/realtor/realtor_33-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "e5d5290841ee2661b48439d8ab55c0c45ae3812b188ca0b09735ca262663b1db"
+    },
+    {
+      "path": "generated/realtor/realtor_33-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "3d2c21d38a2586e54bf6757b5d5e822e8d9268204820e896481ad8144726d4d6"
+    },
+    {
+      "path": "generated/realtor/realtor_34-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "247173b9790ae4aaf5b9af6f4347d2d548bc1c048f4f385996e6b4bf577f1ac2"
+    },
+    {
+      "path": "generated/realtor/realtor_34-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "3a1fb3b71b74b804ad617f218c68300105a91ba5f6b080d65f3b1c34f4076073"
+    },
+    {
+      "path": "generated/realtor/realtor_34-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "e184cf642abb84988005f91d9f7cc4a2b3d73f74656fef5f831fd38b30a80f51"
+    },
+    {
+      "path": "generated/realtor/realtor_35-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "5ea5c055b1153b907bd291844122930be3a9fa7186464ea81fc9a0e07cc66055"
+    },
+    {
+      "path": "generated/realtor/realtor_35-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "5f527e9fe330934164b5af211f8a9bf94c16b6362c343f698ab07cd81195a497"
+    },
+    {
+      "path": "generated/realtor/realtor_35-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "7594c751140da77f4550ff02b0417123eb594377e22ac59cadca2a063297e49c"
+    },
+    {
+      "path": "generated/realtor/realtor_36-1-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "d222ac0445ff52298fc842defec8da2e52e40924415e7cf66932a2a457f48aee"
+    },
+    {
+      "path": "generated/realtor/realtor_36-2-1.csv",
+      "count": 80,
+      "number_start": 1,
+      "number_end": 80,
+      "sha256": "d2c85c0d6903ac873b21ab4aadf4af6979eb78ddfdddede01485b6b79a970b0f"
+    },
+    {
+      "path": "generated/realtor/realtor_36-2-2.csv",
+      "count": 40,
+      "number_start": 1,
+      "number_end": 40,
+      "sha256": "ac4a7326a61c8c18cba4c8b9aa69c20f950e35c54b01612d292db88c1d4b872f"
+    }
+  ],
+  "courses": {
+    "부동산학개론": 360,
+    "민법 및 민사특별법 중 부동산 중개 관련 규정": 280,
+    "공인중개사법령 및 중개실무": 360,
+    "부동산공법 중 부동산 중개 관련 규정": 360,
+    "부동산공시법령": 216,
+    "부동산세법": 144,
+    "민법 및 민사특별법": 80
+  },
+  "image_questions": 102,
+  "status_counts": {
+    "문제 미발견": 1740,
+    "수정 후 문제 미발견": 60
+  },
+  "automated_errors": [],
+  "legal_basis_date": "사용자 확정: 날짜 미지정은 현재 시행 법령, 문항 명시 날짜는 해당 날짜",
+  "original_comparison": "사용자 요청으로 생략",
+  "warning": "구조 검사 통과는 내용 검수 완료를 뜻하지 않습니다."
+}

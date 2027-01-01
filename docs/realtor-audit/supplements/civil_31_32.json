@@ -1,0 +1,2523 @@
+[
+  {
+    "id": "REALTOR-RE02-04-REALTOR-31-1-1-0058",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "58",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "5e5ddeb7127b4b466e50f42a628b007dff398dff14b695ac008920901459e541",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "279조지료필수요소아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "지료없이지상권성립가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "지상권목적은타인토지"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "282조원칙양도가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "283조시설현존시갱신청구가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법279·282·283조",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.시행21454",
+        "actual_read": "민법279·282·283조 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-32-1-1-0073",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "73",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "2f847808c3fc243c0371aadf19e67eea43bc385dfadbcfc582e2cac4a8ce9c82",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "622조건물등기통한토지임대차대항가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "임차인건물등기있으면임대차등기없어도대항가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "621조반대특약없으면등기협력청구"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "토지양도로임대차무조건소멸아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "건물등기와지상권창설다름"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법621·622조",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.시행21454",
+        "actual_read": "민법621·622조 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-31-1-1-0077",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "77",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "0b4d952817e3901608df876a172ba460719d80183d8d044ad4195db8243bf257",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "공유자는공용부분용도대로사용가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "구조상공용등기불요"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "전유와분리처분원칙불가"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "일부공용사용구분소유자공유"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "외부관리인선임가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 집합건물법3·10·11·13·24조",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20230929&lsiSeq=249285",
+        "version": "2023.9.29.시행19282",
+        "actual_read": "집합건물법3·10·11·13·24조 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-32-1-1-0080",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "80",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "7a0132cf6e0805d1c0824bec7b6f6a8d4205b54fd409b80ed3b9dbf5d912f18a",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "13조전유와분리처분불가"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "공용지분전유처분부종"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "구조상공용부분등기불요"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "보존각자가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "외부관리인가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 집합건물법3·13·16·24조",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20230929&lsiSeq=249285",
+        "version": "2023.9.29.시행19282",
+        "actual_read": "집합건물법3·13·16·24조 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-32-1-1-0076",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "76",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "e86f3031639527cc626e945f797a6711b93ce0bf3533995fd7aba2399a109724",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "6조의3갱신요구1회·2년"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "1년아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "2기연체거절사유"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "무단전대거절사유"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "실거주거절사유존재"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 주임법6·6의3 전체,1호2기연체·4호전대·8호실거주·2항1회2년",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260102&lsiSeq=276291",
+        "version": "2026.1.2.시행21065",
+        "actual_read": "주임법6·6의3 전체,1호2기연체·4호전대·8호실거주·2항1회2년 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-31-1-1-0080",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "80",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "fe70a095acf3fd0cfbe93c3801651d182d5c8b05559e4532dc88313ec6465f45",
+    "status": "문제 미발견",
+    "reviewer_answer": 5,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "배우자라도제한회피목적이면특례불가"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "약정·등기원칙모두무효"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "양자간명의신탁으로수탁자확정취득아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "탈법목적제거없이추인으로소급치유아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "8조제한회피목적있어배우자특례배제"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 실명법4조1·2항 및8조배우자특례 법령상제한회피목적제외",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20200324&lsiSeq=215759",
+        "version": "2020.3.24.시행17091",
+        "actual_read": "실명법4조1·2항 및8조배우자특례 법령상제한회피목적제외 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-32-1-1-0045",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "45",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "f76d9b8c6f41de6bf7f321ba62a1eb291974416dc7fc838ddffda4ab18c9edd0",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "보수상한규정은사법상효력제한"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "초과부분무효·한도내부분유효원칙"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "전부무효아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "강행규정위반동의치유불가"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "취소아닌초과부분무효"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 대법원2007.12.20.2005다32159 전원합의체판결 이유62~71:초과보수약정초과부분무효",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=126157",
+        "version": "2007.12.20.선고",
+        "actual_read": "대법원2007.12.20.2005다32159 전원합의체판결 이유62~71:초과보수약정초과부분무효 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-31-1-1-0042",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "42",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "88007a75e4a1964a3221f14513472eeeb7898f25427edc343203a8bebe49ecbe",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "통지수령만으로새이해관계아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "선의만으로제3자개념충족아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "변제전기존채무자는외관기초새이해관계취득아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "채무자도가장양도무효주장가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "무효양도만으로양수인채권취득안됨"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 82다594 판결(1983.1.18.) 이유64~65:변제전채무자는새법률상이해관계없는제3자아님",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/precInfoP.do?evtNo=82다594&mode=0",
+        "version": "1983.1.18.선고",
+        "actual_read": "82다594 판결(1983.1.18.) 이유64~65:변제전채무자는새법률상이해관계없는제3자아님 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-31-1-1-0043",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "43",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "e60da7ec2a19ed493102c1608b38b998dda002b8a01b447fee965f9a9af63c2b",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "착오이용은중과실항변배제법리"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "상대방알고이용시중과실있어도취소가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "단순경과실취소제한아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "내심동기자동내용화아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "적법착오취소만으로불법행위책임자동성립아님"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 2013다49794 이유73(상대착오이용시중과실취소)+97다13023 이유74·84(동기표시·취소불법아님)",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=187543",
+        "version": "2014.11.27.판결",
+        "actual_read": "2013다49794 이유73(상대착오이용시중과실취소)+97다13023 이유74·84(동기표시·취소불법아님) 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=115582",
+        "version": "1997.8.22.97다13023",
+        "actual_read": "이유74·84 직접열람",
+        "application": "내심동기당연포함아님·취소자체불법아님"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-31-1-1-0052",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "52",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "15ada3d29ca265dbfcf5de79c2e8d72d60c9c54b660b027e99a8e488cd32c777",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "3자합의로최종매수인직접등기청구가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "이행방법합의일뿐대금채권소멸아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "중간매수인청구권당연소멸아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "최초·최종별도매매당연성립아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "전원합의등조건없는직접청구항상불가"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 91다18316 이유65~66청구권존속·2003다66431 이유76~77당사자3자합의/매도대금채권·항변유지",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83806",
+        "version": "2005.4.29.판결",
+        "actual_read": "91다18316 이유65~66청구권존속·2003다66431 이유76~77당사자3자합의/매도대금채권·항변유지 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=203998",
+        "version": "1991.12.13.91다18316",
+        "actual_read": "이유65~66 직접열람",
+        "application": "합의만으로중간청구권소멸아님"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-32-1-1-0069",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "69",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "a08ea8692120e0cd988b28540d61080471a0a2b5b50893393c8b2b489b79ef1d",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "불명확약관고객유리해석"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "작성자유리원칙아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "동일약관객관적통일해석"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "신의성실적용"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "불명확고객불리선택아님"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 약관법5조1·2항:신의칙공정·고객간통일·불명확고객유리",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20240807&lsiSeq=260021",
+        "version": "2024.8.7.시행20239",
+        "actual_read": "약관법5조1·2항:신의칙공정·고객간통일·불명확고객유리 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-31-1-1-0078",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "78",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "a00745189ede856e9a001b963fed76266cb9d87574fef8db891ed2924224d445",
+    "status": "문제 미발견",
+    "reviewer_answer": 5,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "양도담보등기만으로청산생략확정취득못함"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "가액채권차액청산금지급필요"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "청산금없어도없다는취지통지"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "도달만으로취득아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "변제기후통지·도달2개월·청산금있으면지급"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 가등기담보법3·4조:변제기후통지2개월·청산금지급·없어도통지",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=900061995",
+        "version": "2017.3.28.시행14474",
+        "actual_read": "가등기담보법3·4조:변제기후통지2개월·청산금지급·없어도통지 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-32-1-1-0078",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "78",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "4661bc334e9c03a2cf1643dd258ef05aa654625d13bce4dba2fc030f400a5b69",
+    "status": "문제 미발견",
+    "reviewer_answer": 5,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "가등기담보와보전가등기구별"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "명칭만아닌실질판단"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "청산없이확정취득불가"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "15조매각소멸이지매수인인수아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "담보가등기강제경매매각소멸"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 가등기담보법3·4·12~16조:강제경매매각시담보가등기소멸·청산별개",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=900061995",
+        "version": "2017.3.28.시행14474",
+        "actual_read": "가등기담보법3·4·12~16조:강제경매매각시담보가등기소멸·청산별개 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-32-1-1-0077",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "77",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "6046cbcf9d07be970792735d15a592566596ca85ee1ea26b2d730339a9cfa3b3",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "참ㄴㄷ누락"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "참ㄱㄷ누락"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "참ㄷ누락"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "5억+300만원×100=8억·서울9억이하·3기연체거절전부참"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "참ㄱ누락"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 상가임대차령2조1항1호서울9억원·2항월액·3항100배환산 및법10조1항1호3기연체",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260701&lsiSeq=287139",
+        "version": "2026.7.1.시행36423",
+        "actual_read": "상가임대차령2조1항1호서울9억원·2항월액·3항100배환산 및법10조1항1호3기연체 실제본문직접열람",
+        "application": "500000000+3000000*100=800000000원<900000000원,ㄱㄴ참.법10조1항1호3기연체거절사유ㄷ참,3개조합④유일."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260512&lsiSeq=279651",
+        "version": "2026.5.12.법21083",
+        "actual_read": "10조1항1호~9호 직접열람",
+        "application": "ㄷ3기연체사실갱신거절"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "calculation": "50000+300*100=80000만원=8억원",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-31-1-1-0075",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "75",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "b8a5222928ed300d3cfb106125b55339194f90dce345eddfe5f557e02b5b1447",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "등기후요건상실해도기취득권리유지"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "보증금반환은등기말소보다선이행"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "3조의3등기후전출권리유지"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "임대인동의불필요"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "신청집행비용임대인청구가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 주임법3의3 전체5항권리유지·8항비용 +2005다4529 이유58~61반환선이행",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=193797",
+        "version": "2005.6.9.선고",
+        "actual_read": "주임법3의3 전체5항권리유지·8항비용 +2005다4529 이유58~61반환선이행 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260102&lsiSeq=276291",
+        "version": "2026.1.2.시행21065",
+        "actual_read": "3의3 전체1~8항 직접열람",
+        "application": "등기후전출권리유지·신청동의불요·비용임대인청구"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-32-1-1-0056",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "56",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "39b93e7d2d8d79c69ba47d425dc954e61bb427b00cc08bad2e305d83c9d43298",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "대장존속이실체권보장아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "포락당시효용상실·복구불가능이면소유권소멸"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "말소시가아닌효용상실시"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "매립으로종전권리당연부활아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "등기존속만으로판단안됨"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 91다31562 이유62~68 포락당시경제적복구가능성·소유권소멸·등기공부별개",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=91다31562",
+        "version": "1992.4.10.선고",
+        "actual_read": "91다31562 이유62~68 포락당시경제적복구가능성·소유권소멸·등기공부별개 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-31-1-1-0073",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "73",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "76ac44ce5f843500a4e46b3c87fa3db9e2c39915c87ecc0c1d5766025e7c75d8",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "기본해약금이지항상위약벌아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "계약금일부지급배액해제는약정총액등구별"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "기일전중도금도원칙이행착수로해약금해제제한"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "이행착수후해약금해제자유아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "계약금교부요함"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 2002다46492 이유68~69기일전이행착수·2014다231378 이유86~88계약금교부요물/일부배액불가",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=2002다46492",
+        "version": "2002.11.26.선고",
+        "actual_read": "2002다46492 이유68~69기일전이행착수·2014다231378 이유86~88계약금교부요물/일부배액불가 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/precInfoP.do?evtNo=2014다231378&mode=0",
+        "version": "2015.4.23.선고",
+        "actual_read": "이유86~88 직접열람",
+        "application": "계약금일부배액해제불가·교부필요"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-31-1-1-0060",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "60",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "ccdf0bb4e6ef464bdac2e3ceee2a172b0b6144a8db60a0a373089545bc78950d",
+    "status": "문제 미발견",
+    "reviewer_answer": 5,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "전세금기존채권갈음가능"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "건물전세법정갱신등기불요가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "312조최장10년"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "전세설정자지위양수인승계원칙"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "15년약정은10년단축"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 94다18508 이유66기존채권전세금,88다카21029 이유62~63갱신등기불요,2006다6072 이유63양수인반환,민법312조10년상한",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=94다18508",
+        "version": "1995.2.10.선고",
+        "actual_read": "94다18508 이유66기존채권전세금,88다카21029 이유62~63갱신등기불요,2006다6072 이유63양수인반환,민법312조10년상한 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=105381",
+        "version": "1989.7.11.88다카21029",
+        "actual_read": "이유62~63 직접열람",
+        "application": "법정갱신등기불요"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=216471",
+        "version": "2006.5.11.2006다6072",
+        "actual_read": "이유63 직접열람",
+        "application": "신소유자설정자지위승계"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.법21454",
+        "actual_read": "312조1~4항 직접열람",
+        "application": "15년약정10년단축"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-31-1-1-0045",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "45",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "db5a423a0e962fdf653fcb85c2e1363d3f40b55b5af8a0776ca0e7d1af2bae7a",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "128조수권철회가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "123조복대리인은본인대리"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "119조원칙각자"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "126조기본권한과월권행위동종유사필요아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "대리인사기는본인부지만으로취소배제불가"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법116·119·123·128조 및69다548 이유58기본대리권월권행위동종불요",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=155983",
+        "version": "1969.7.22.선고",
+        "actual_read": "민법116·119·123·128조 및69다548 이유58기본대리권월권행위동종불요 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.법21454",
+        "actual_read": "110·116·119·123·128조 실제열람",
+        "application": "사기대리기준·각자대리·복대리본인대리·수권철회"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-32-1-1-0079",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "79",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "a32f1399d18fc24990f64b9a19c5ff703e307d55463b69cbb210eb77cc12a129",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "명의신탁약정은무효"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "매도인나중인지로소유권소급소멸아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "매도인선의계약명의신탁은수탁자소유권취득·신탁자매수자금부당이득반환"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "4조2항단서로매도인소유계속아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "무효신탁약정근거소유권청구불가"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 2002다66922 이유63~64:선의매도인 계약명의신탁 수탁자완전소유권·제공매수자금부당이득",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83680",
+        "version": "2005.1.28.선고",
+        "actual_read": "2002다66922 이유63~64:선의매도인 계약명의신탁 수탁자완전소유권·제공매수자금부당이득 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20200324&lsiSeq=215759",
+        "version": "2020.3.24.시행17091",
+        "actual_read": "4조1·2항 직접열람",
+        "application": "약정무효·매도인선의수탁자등기유효"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-31-1-1-0055",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "55",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "fee70ce25566360ad09e8cb7ff976665ff259c1ca2d45a849f7212af305353e3",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "198조전후점유로계속추정"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "부적법말소가실체권소멸추정아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "등기추정력반증가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "부동산물권은등기공시로200조점유권리추정그대로적용안됨"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "원인위조등반증추정번복가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법198조계속점유추정·81다780 이유65점유권추정부동산불적용·98다63018 요지1부적법말소추정력유지/반증부담",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=118080",
+        "version": "1999.9.17.선고",
+        "actual_read": "민법198조계속점유추정·81다780 이유65점유권추정부동산불적용·98다63018 요지1부적법말소추정력유지/반증부담 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=206422",
+        "version": "1982.4.13.81다780",
+        "actual_read": "이유65직접열람",
+        "application": "④틀림"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.법21454",
+        "actual_read": "198조직접열람",
+        "application": "①전후점유계속추정"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-32-1-1-0068",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "68",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "cebb9ce74051384d47b43a5eb9b6e1cd6cc318f0f6ef0d974e3d3ef23c84475a",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "불특정다수청약가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "청약유인응답은통상청약"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "광고내용따라달라항상확정청약아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "확정체결의사없으면원칙청약유인"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "응답법적효과다름"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법527~534조실제본문:청약승낙결합계약성립·의사실현구별",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.시행21454",
+        "actual_read": "민법527~534조실제본문:청약승낙결합계약성립·의사실현구별 실제본문직접열람",
+        "application": "확정적계약체결의사없는일반광고는상대청약유인.불특정다수인청약법률상금지없고광고가전부청약도아님.④유일."
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-32-1-1-0041",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "41",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "b1fcd977633f85784ba6a2e52dbf94b101c68bc9bb678571466a30496cbddc6b",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "유언은상대방없는단독행위"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "채무면제는상대방있는단독행위"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "상계는상대방있는단독행위"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "해제는상대방있는단독행위"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "확정상대방무권대리추인은상대방있는행위"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법1073조유언사망효력·506조채무자표시·493조상계상대표시·543조해제상대표시·132조추인상대",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.시행21454",
+        "actual_read": "민법1073조유언사망효력·506조채무자표시·493조상계상대표시·543조해제상대표시·132조추인상대 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-31-1-1-0070",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "70",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "3bd4df2ee3134112fdb1c1b66cdc81c17c7b87c895d15143e800ccd843a3ed33",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "544조명백이행거절최고불요"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "잔여로목적달성불가면전부해제가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "551조손배청구영향없음"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "547조원칙전원해제해지"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "546조이행불능최고불요"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법544조단서·546·547·551조 전부본문대조",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.시행21454",
+        "actual_read": "민법544조단서·546·547·551조 전부본문대조 실제본문직접열람",
+        "application": "미리확정이행거절최고불요·불능해제·불가분·손해배상불영향,잔존목적불달성시전부해제가능으로②한정문장검토.①틀림유일."
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-31-1-1-0051",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "51",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "a2dd7c34553d44c78e070e51f144a2f8e7bce7f57454daa05e976437f760069d",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "187조상속등기불요"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "경매완납소유권취득"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "187조판결은형성판결이지이행판결아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "신축원시취득보존등기성립요건아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "관습법정지상권법정취득등기불요"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법186·187조,70다568이유64~65이행판결제외·민사집행법135·136조완납소유권·88다카4017법정지상권성립",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=70다568",
+        "version": "1970.6.30.선고",
+        "actual_read": "민법186·187조,70다568이유64~65이행판결제외·민사집행법135·136조완납소유권·88다카4017법정지상권성립 실제본문직접열람",
+        "application": "문제조건·5개선택지·해설에대조하여기존개별판정재확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026.3.17.법21454",
+        "actual_read": "186·187조 직접열람",
+        "application": "상속·법률규정취득등기불요/법률행위등기필요"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260201&lsiSeq=268837&urlMode=lsInfoP",
+        "version": "2026.2.1.법20733",
+        "actual_read": "135조직접열람",
+        "application": "매각대금지급소유권취득"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-32-1-1-0065",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "65",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "a841573af26d79d54ac8b9da2c69211ce702d75bc448962be359de84a0d12bb4",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "허가협력과허가전효력없는대금은동시이행아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "동일이행기매매등기·대금동시"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "보증금·목적물반환동시"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "매매인도·대금동시"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "549조해제원상회복동시"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법536·548·549·568조 및 대법원1996.10.25.96다23825 판결 이유2",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=197247",
+        "version": "민법2026-03-17현행/판례1996-10-25",
+        "actual_read": "민법536·548·549·568조 및 대법원1996.10.25.96다23825 판결 이유2 실제본문직접열람",
+        "application": "허가신청협력과허가후매매대금은견련성없어동시이행아님. 나머지4보기는매매·임대차종료·해제의동시이행으로①만요구충족."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17현행",
+        "actual_read": "536·548·549·568조실제본문",
+        "application": "나머지4개급부의동시이행확인"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-05-REALTOR-31-1-1-0062",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "62",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "461d991fdb8b87923718d6e4c57e54a798e2a0c893f8cc5a9aed3b3202ba48a4",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "320조변제기도래필요"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "채무자직접점유매개만으로그채무자유치불가"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "322조유치물경매가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "목적물관련채권필요"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "약정권리금은건물자체관련채권아님"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법320·322조와2007다27236판결이유전체/93다62119판결요지다·이유6",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=69376",
+        "version": "2008-04-11판결/2026-03-17민법",
+        "actual_read": "민법320·322조와2007다27236판결이유전체/93다62119판결요지다·이유6 실제본문직접열람",
+        "application": "변제기미도래·채무자직접점유·무관채권·권리금은유치권근거아님.322조유치물경매③만옳음."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "320·322조본문",
+        "application": "성립요건및유치물경매권"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=110829",
+        "version": "1994-10-14",
+        "actual_read": "요지다및이유6",
+        "application": "약정권리금도물건관련채권아님"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-32-1-1-0061",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "61",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "2edb4b7b0bb72e23c72219b942d694c891973e7d593d9d53e94aa3ecb869025a",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "303조전세금성립요소"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "건물일부전세권만으로전체경매불가"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "303조설정범위사용수익"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "법정갱신등기없이효력인정법리"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "기간중소유자설정자지위승계"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법303·312조/94다18508·88다카21029·2006다6072/2001마212이유전체",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/precInfoP.do?precSeq=191549",
+        "version": "2001-07-02결정/민법2026-03-17",
+        "actual_read": "민법303·312조/94다18508·88다카21029·2006다6072/2001마212이유전체 실제본문직접열람",
+        "application": "전세권일부목적건물은비목적부분경매권없어②틀림.전세금필수·사용수익·법정갱신무등기대항·신소유자설정자승계는다른직접열람판례로맞음."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=216471",
+        "version": "2006다6072이유전체",
+        "actual_read": "2006다6072이유전체",
+        "application": "설정자지위승계/법정갱신제3자효력"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=105381",
+        "version": "88다카21029이유전체",
+        "actual_read": "88다카21029이유전체",
+        "application": "설정자지위승계/법정갱신제3자효력"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=94다18508",
+        "version": "1995-02-10",
+        "actual_read": "판결이유전체",
+        "application": "전세금필수구성요소·기존채권갈음가능"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-32-1-1-0075",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "75",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "095e493ed0394bbb2ec45bdb72f5c12487512b5b38ef481a3352f7a5ea813dbd",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "계약작성시아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "인도시만아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "전입당일시아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "주임법다음날효력·판례0시"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "주민센터개시시각무관"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 주택임대차보호법3조1항·99다9981판결이유전체",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=99다9981&mode=0",
+        "version": "1999-05-25/법2026-01-02",
+        "actual_read": "주택임대차보호법3조1항·99다9981판결이유전체 실제본문직접열람",
+        "application": "8월10일인도전입완료→다음날8월11일00시대항력.다른시간4보기불일치④유일."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260102&lsiSeq=276291",
+        "version": "2026-01-02현행",
+        "actual_read": "3조1항",
+        "application": "인도+주민등록다음날효력"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-05-REALTOR-32-1-1-0064",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "64",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "94a15ef5a6052f987a27458722506856f2b5ca97054d24a3978c7c5eb6762adf",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "보증금반환과건물유치견련성부정"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "무관대여금견련성없음"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "권리금반환견련성부정"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "건물공사대금은그건물관련채권"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "다른토지대금과자동차견련성없음"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법320조·75다1305이유1가·93다62119이유6",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=207310",
+        "version": "1976-05-11/1994-10-14",
+        "actual_read": "민법320조·75다1305이유1가·93다62119이유6 실제본문직접열람",
+        "application": "보증금·권리금견련성부정,건축공사대금은그건물자체관련.무관대여·다른토지매매도견련성없어④만성립."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "320조본문",
+        "application": "성립요건대조"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=110829",
+        "version": "1994-10-14",
+        "actual_read": "이유6",
+        "application": "약정권리금도견련성부정"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-32-1-1-0046",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "46",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "cf264c39fdc4093eda4cb3ffad41313dd30a6182baa1efc98c7af9b237875a84",
+    "status": "문제 미발견",
+    "reviewer_answer": 5,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "186조부동산매매등기취득"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "반사회질서무효는등기만으로유효아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "취소전유효아닌원시무효"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "재매도로무효자동치유안됨"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "적극가담이인정되어103조무효"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법103·186조와93다55289이유5",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=199760",
+        "version": "1994-03-11/민법2026-03-17",
+        "actual_read": "민법103·186조와93다55289이유5 실제본문직접열람",
+        "application": "단순악의아닌적극권유배임가담이명시되어103무효.등기로치유·취소전유효·재처분자동치유아니고무등기선매수인미소유⑤만참."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17현행",
+        "actual_read": "103·186조본문",
+        "application": "반사회무효/등기물권변동"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-32-1-1-0053",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "53",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "71569145e06e8e1de3d6663a240f4b1b3b58901978bb8b287cc5f685101333de",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "인도후계속점유사용하면등기청구시효불진행법리"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "1년시효아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "3년시효아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "인도만으로소유권이전아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "계속점유가중요한사정"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 76다148전원합의체다수의견이유54~57행전체",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=76다148",
+        "version": "1976-11-06",
+        "actual_read": "76다148전원합의체다수의견이유54~57행전체 실제본문직접열람",
+        "application": "매수인인도후계속점유사용수익이면등기청구권소멸시효미진행.①만참·1/3년단정오류·186조등기는여전히필요."
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-31-1-1-0057",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "57",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "0c609b54f6e58f839ffbd06d687aa375a311e909608d0f02a02c121b9406b841",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "행정재산원칙시효취득제외"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "시효취득원칙완성후등기필요"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "압류만으로점유취득시효항상중단아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "일반국유재산은시효대상가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "구획특정한필지일부시효가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법245조양항·국유재산법6·7조전체·취득시효판례",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283349",
+        "version": "국유법21344/2026-08-20·민법2026-03-17",
+        "actual_read": "민법245조양항·국유재산법6·7조전체·취득시효판례 실제본문직접열람",
+        "application": "행정재산시효배제·일반재산배제없음.20년등기필요/10년등기점유선의무과실대조."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17현행",
+        "actual_read": "245조1·2항실제본문",
+        "application": "기간·등기·선의무과실요건"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=114864",
+        "version": "1997-03-11 96다37428",
+        "actual_read": "이유2전체",
+        "application": "부분토지객관징표계속시가능"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?mode=0&precSeq=206293",
+        "version": "2019-04-03 2018다296878",
+        "actual_read": "이유전체",
+        "application": "단순압류가압류취득시효중단아님"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-32-1-1-0057",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "57",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "5059dbe997a7cfb29af33eb4ed2c27a5b386ba5481d51a2d1384c47754880cfd",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "ㄱㄷㄹ참으로0개아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "1개아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "2개아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "ㄱ20년점유등기·ㄷ일반국유재산·ㄹ10년등기부시효참,ㄴ행정재산거짓으로3개"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "ㄴ거짓이므로4개아님"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법245조양항·국유재산법6·7조전체·취득시효판례",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260820&lsiSeq=283349",
+        "version": "국유법21344/2026-08-20·민법2026-03-17",
+        "actual_read": "민법245조양항·국유재산법6·7조전체·취득시효판례 실제본문직접열람",
+        "application": "행정재산시효배제·일반재산배제없음.20년등기필요/10년등기점유선의무과실대조."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17현행",
+        "actual_read": "245조1·2항실제본문",
+        "application": "기간·등기·선의무과실요건"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-31-1-1-0076",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "76",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "0373095e23b9236f7b0938bb646dc755076c197000c66a7d3cd1240d32a37b60",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "원칙양수인승계·종전면책"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "양수인임대인승계·보증금채무이전"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "양도로대항력소멸아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "양수인악의선의와무관승계"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "반환채무도승계원칙"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 95다35616판결이유전체/주택임대차보호법3조4항",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=95다35616",
+        "version": "1996-02-27/법2026-01-02",
+        "actual_read": "95다35616판결이유전체/주택임대차보호법3조4항 실제본문직접열람",
+        "application": "대항력임차주택소유권이전으로양수인임대인지위·보증금채무일체승계,양도인면책.이의없음명시하므로②유일.신양수인선악불문."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260102&lsiSeq=276291",
+        "version": "2026-01-02",
+        "actual_read": "3조4항",
+        "application": "임대인법정승계"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-31-1-1-0053",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "53",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "ccb72e03fd716b14b5a8fb28da5da81c044155f017776f4a1ef4d358f9842643",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "미등기라도무권원건물철거가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "물권적청구에고의과실필요아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "미등기처분권자도철거상대방가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "사실상처분권자가철거가능한지위"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "소유권청구독립10년시효아님"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법214조·88다카4017판결전체·80다2968이유2물권적청구권시효법리",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=104490",
+        "version": "1988-09-27/1982-07-27",
+        "actual_read": "민법214조·88다카4017판결전체·80다2968이유2물권적청구권시효법리 실제본문직접열람",
+        "application": "미등기건물매수사실상처분권자철거피고④참.등기없음·무과실로철거불가아님.소유권물권청구권10년시효단정거짓."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "214조",
+        "application": "소유권방해배제요건귀책불요"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=96692",
+        "version": "1982-07-27",
+        "actual_read": "이유2전체",
+        "application": "소유권기한물권청구권소멸시효없음법리;사실관계다름명시"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-31-1-1-0079",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "79",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "608b9059e72d76158ca36d0ec8560b6a51e87ccc1aaceb64a55a7dc563c26b41",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "확정일자만으로대항력아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "건물인도필요"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "폐업말소로공시효과상실가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "3조인도·사업자등록신청다음날대항"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "확정일자는우선변제관련이지대항력필수아님"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 상가건물임대차보호법3조1항·2006다56299이유전체",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=68200",
+        "version": "2006-10-13/법2026-05-12",
+        "actual_read": "상가건물임대차보호법3조1항·2006다56299이유전체 실제본문직접열람",
+        "application": "인도+사업자등록신청다음날대항④참.확정일자별개·인도누락불충족·적법사업등록말소후존속아님."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260512&lsiSeq=279651",
+        "version": "2026-05-12",
+        "actual_read": "3조1항·5조2항",
+        "application": "대항요건/우선변제확정일자구별"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-31-1-1-0074",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "74",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "dd4f61b9b3f8d5874c8f60db768a469efca71828c84e65a87dbb5e3ab0baeab0",
+    "status": "문제 미발견",
+    "reviewer_answer": 4,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "627조임차인무과실일부멸실감액"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "628조장래차임증감"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "640조건물2기연체해지"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "652조불리한1기단축특약무효"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "귀책해지부속물매수청구제한"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법627·628·640·646·652조/2017나66879이유2나1나",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=202991",
+        "version": "수원지법2017-11-30/민법2026-03-17",
+        "actual_read": "민법627·628·640·646·652조/2017나66879이유2나1나 실제본문직접열람",
+        "application": "순수민법임대차.무과실일부멸실비례감액·경제변동증감·2기연체해지참.1기해지불리특약652무효로④만틀림.채무불이행해지부속물매수배제실제본문대조."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "627·628·640·646·652조전체",
+        "application": "감액·증감·차임연체·불리특약무효.653일시사용특례해당조건없음"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-31-1-1-0067",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "67",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "8f9662e724e66a966c416e6baebacf59b6dd9f0d38ba4a0bc34412f75cd28ce4",
+    "status": "문제 미발견",
+    "reviewer_answer": 5,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "ㄴ피담보채무변제선이행으로거짓"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "거짓ㄴ포함·참ㄹ누락"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "거짓ㄴㄷ포함"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "거짓ㄷ포함·참ㄹ누락"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "ㄱ보증금/인도·ㄹ매수청구후매매인도등기/대금참"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법536·568·643조/96다23825이유2/2023다266390이유2가2·2다1나",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=197247",
+        "version": "1996-10-25/2023-11-16/민법2026-03-17",
+        "actual_read": "민법536·568·643조/96다23825이유2/2023다266390이유2가2·2다1나 실제본문직접열람",
+        "application": "ㄱ보증금반환/인도동시참;ㄴ저당채무변제선이행거짓;ㄷ허가협력/대금비동시거짓;ㄹ적법건물매수청구후건물인도·등기/대금은매매536568동시참.ㄱㄹ⑤유일."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=238037",
+        "version": "2023-11-16 2023다266390",
+        "actual_read": "이유2가2와2다1나직접열람",
+        "application": "잔존피담보채무변제조건후말소선이행"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "536·568·643조본문",
+        "application": "건물매수청구성립후매매동시급부"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-32-1-1-0054",
+    "file": "generated/realtor/realtor_32-1-1.csv",
+    "number": "54",
+    "course": "민법 및 민사특별법",
+    "content_sha256": "3ed578597c7a785e0e912c31bf6bfd81cca1983348f8a34c43b301088833324c",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "가등기만으로소유권이전아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "법정청구권가등기보전가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "정지조건부청구권도법정요건하보전가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "본등기순위가등기에따름"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "가등기청구권양도가능"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 부동산등기법88·91조및민법449조/80다3117이유1",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20250131&lsiSeq=265377",
+        "version": "등기법20435/2025-01-31·민법2026-03-17",
+        "actual_read": "부동산등기법88·91조및민법449조/80다3117이유1 실제본문직접열람",
+        "application": "88조채권청구권·정지조건부가능③참.가등기즉시소유권아님(80다3117),본등기순위가등기기준91조.피보전채권무조건양도불가라는⑤는449조양도성에반함.특별양도제한은문항명시없음."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "449조1·2항전체",
+        "application": "피보전채권양도전면부정틀림"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=95761",
+        "version": "1981-05-26 80다3117",
+        "actual_read": "이유1전체",
+        "application": "순위보전효력/물권효력소급없음"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-31-1-1-0056",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "56",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "37c9497e1f0d1b1e26eb6fe940518e98aeeed6b63cbeaf3690f4d350d786f2f8",
+    "status": "문제 미발견",
+    "reviewer_answer": 1,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "지분포기는법률행위로귀속물권변동등기필요"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "263조자기지분단독처분"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "265조보존각자"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "자기지분취득시효중단각자가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "관리인원수아닌지분과반"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 대법원2015다52978공식주요판결본문186~188행/민법186·263·265·267조",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://sc.scourt.go.kr/supreme/news/NewsViewAction2.work?gubun=4&searchOption=&searchWord=&seqnum=5397",
+        "version": "2016-10-27판결공식발표/민법2026-03-17",
+        "actual_read": "대법원2015다52978공식주요판결본문186~188행/민법186·263·265·267조 실제본문직접열람",
+        "application": "법원공식본문이포기상대방있는단독행위·이전등기필요명시①참.지분처분동의불요263·보존각자265로②③④틀림,관리지분과반수265로⑤틀림.첨부PDF방화벽차단이지만공식발표본문쟁점전문직접확인."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "186·263·265·267조본문",
+        "application": "지분처분·개별보존·지분과반관리"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-31-1-1-0041",
+    "file": "generated/realtor/realtor_31-1-1.csv",
+    "number": "41",
+    "course": "민법 및 민사특별법 중 부동산 중개 관련 규정",
+    "content_sha256": "d35827ba5acee70064ad5e269bbca52bd303bf50d61e5689089ad1a7bab572b5",
+    "status": "문제 미발견",
+    "reviewer_answer": 3,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "경매104조적용제외원칙"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "표시인식된반사회동기무효가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "104조불공정은취소아닌무효·139조당연소급추인아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "과도한증언대가약정103조무효가능"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "원칙행위당시불공정판단"
+      }
+    ],
+    "first_pass": "보충검수자도 문제·보기5개·해설을 실제읽고 답을 도출한 뒤 공식본문대조. 민법103·104·139조/80마77이유전체/2016다25140이유1/공식판결본문동기·판단시점",
+    "second_pass": "조건·예외·주체·발문/해설일치 재확인. 실제읽지않은판례는확인완료라하지않음.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=94922",
+        "version": "1980-03-21결정·2016-10-27판결·민법2026-03-17",
+        "actual_read": "민법103·104·139조/80마77이유전체/2016다25140이유1/공식판결본문동기·판단시점 실제본문직접열람",
+        "application": "①경매104비적용참②표시되거나알려진반사회동기무효가능참③불공정무효인데취소·소급추인이라는지문거짓④통상초과증언급부반사회가능참⑤행위당시평가참.③유일."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260317&lsiSeq=284415",
+        "version": "2026-03-17",
+        "actual_read": "103·104·139조본문",
+        "application": "불공정무효·무효행위추인소급치유불가"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=183584",
+        "version": "대법원2016-10-27 2016다25140",
+        "actual_read": "이유1전체",
+        "application": "증언연계통상초과급부전부무효"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614691",
+        "version": "공식수록판결",
+        "actual_read": "이유3나1 관련법리전체98~99행",
+        "application": "표시되거나알려진반사회동기포함;구체사실과별개일반법리대조"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=148240",
+        "version": "공식수록판결",
+        "actual_read": "이유7나1~4 184~191행",
+        "application": "불공정급부불균형계약체결시점판단;구체키코사실을이문항가정하지않음"
+      }
+    ],
+    "image_review": "해당 없음",
+    "unconfirmed": [],
+    "expected_difficulty": "하~중(요구사고수준에따른추정,응시자풀이데이터검증아님)",
+    "similarity_review": "원본 미제공,사용자요청으로생략",
+    "application_date": "문항 명시일자 우선, 날짜 미명시 법령은 사용자 확정에 따라 현재 시행법령 기준"
+  }
+]

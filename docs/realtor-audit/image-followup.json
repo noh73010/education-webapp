@@ -1,0 +1,34 @@
+[
+  {
+    "id": "REALTOR-RE03-09-REALTOR-28-2-1-0038",
+    "file": "core/static/images/questions/realtor/28회-2-1/q038.png",
+    "old_sha256": "8fe0b797f9293242ca9ff156da16f518007bbf523ef9b0dea2f3762cf4981966",
+    "new_sha256": "180d7a0783ecd0bff08580049ee706dc4a197248bf58cce862666ecd7e698f65",
+    "verification": "표를 보기①~⑤와 일대일로 맞췄다. 전세권 설정과 전세임대차의 혼동을 제거하고 중고 집기 사례를 삭제했다. 매매계약①만 거래신고 대상이며②~⑤는 해당하지 않음을 다시 판단했다.",
+    "separate_reviewer_check": "별도 검토자가 새 이미지 파일을 모두 직접 열고 문제·보기5개·정답·해설과 대조. 숫자·단위·표·그래프 눈금·정답 유일성·가독성 확인, 필수 추가 수정 사항 미발견."
+  },
+  {
+    "id": "REALTOR-RE06-08-REALTOR-30-2-2-0037",
+    "file": "core/static/images/questions/realtor/30회-2-2/q037.png",
+    "old_sha256": "c2f46fe3dafada1419e30b38f5ea14d9a7f9a4e935db35ee359c4cc9262378c0",
+    "new_sha256": "e937c910303c25e7c9a95022a8d7eb653246b2b477b274adc1cc84531e1c8ab5",
+    "verification": "수증자 표기를 전부 배우자 Z로 통일했다. 1억−1억6천만×(1억/4억)=6천만원으로④만 일치한다. 다른 네 금액은 계산 결과와 다르다. 본문·이미지·해설의 조건과 단위가 일치한다.",
+    "separate_reviewer_check": "별도 검토자가 새 이미지 파일을 모두 직접 열고 문제·보기5개·정답·해설과 대조. 숫자·단위·표·그래프 눈금·정답 유일성·가독성 확인, 필수 추가 수정 사항 미발견."
+  },
+  {
+    "id": "REALTOR-RE01-10-REALTOR-32-1-1-0040",
+    "file": "core/static/images/questions/realtor/32회-1-1/q040.png",
+    "old_sha256": "868e6fcce8aebbe557b47d757c0de1781b4e3503257f32a4b39db78dc30e7384",
+    "new_sha256": "18a68b3e948492cfa42db3ec90846fb16d75de88b0c838dfc76d6007b841870f",
+    "verification": "표의0.90을 x로 바꾸고 대상단가10,296,000원/㎡를 명시했다. x=1029.6/(800×1.04×1.00×1.10×1.25)=0.90으로③만 일치한다. 나머지 네 보기의 산출단가는 제시값과 다르다. 정답 노출을 제거했다.",
+    "separate_reviewer_check": "별도 검토자가 새 이미지 파일을 모두 직접 열고 문제·보기5개·정답·해설과 대조. 숫자·단위·표·그래프 눈금·정답 유일성·가독성 확인, 필수 추가 수정 사항 미발견."
+  },
+  {
+    "id": "REALTOR-RE01-02-REALTOR-34-1-1-0006",
+    "file": "core/static/images/questions/realtor/34회-1-1/q006.png",
+    "old_sha256": "45aef756063c40ed819c3d351d11fc1ce492c295664bb9d5524b16c86b532ec6",
+    "new_sha256": "2baf7e280c9264d39578da537aec57c1b47218b3c13da170fecdb5e81cc14d8f",
+    "verification": "S0는(0,30),S1은(0,10),D는(0,90)과(90,0)을 지나는 것으로 눈금별 실제 이미지 확인. 기존균형(Q30,P60)→새균형(Q40,P50)로③만 일치하며①②④⑤는 변화 방향 또는 변화량이 다르다.",
+    "separate_reviewer_check": "별도 검토자가 새 이미지 파일을 모두 직접 열고 문제·보기5개·정답·해설과 대조. 숫자·단위·표·그래프 눈금·정답 유일성·가독성 확인, 필수 추가 수정 사항 미발견."
+  }
+]

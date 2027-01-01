@@ -1,0 +1,139 @@
+[
+  {
+    "id": "REALTOR-RE01-05-REALTOR-35-1-1-0021",
+    "file": "generated/realtor/realtor_35-1-1.csv",
+    "number": 21,
+    "applied_date": "2024-10-26",
+    "reviewed_at": "2026-11-27",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": true,
+        "reason": "시행령10조1항본문의 도시지역 건설 요건. 공식 서울시의회 재인용 법문과2024~2025 공포문을 대조하여 기준일 당시에도 도시지역 요건이 동일함을 확인."
+      },
+      {
+        "option": 2,
+        "truth": false,
+        "reason": "법2조19호는 구분된 내부공간의 구분소유를 허용하지 않는다. 공식공단 본문과2024~2026 실제 공포 개정문 대조로 해당 호가 기준일 이후 미변경임을 확인."
+      },
+      {
+        "option": 3,
+        "truth": true,
+        "reason": "법2조9호는 사업시행자 토지소유·수분양자 전유부분 소유 및 공용부분 등 공유 구조다. 문항의 개략 설명과 일치. 해당 호 미변경을 공포문으로 확인."
+      },
+      {
+        "option": 4,
+        "truth": true,
+        "reason": "법2조20호. 서울시의회가 정확히2024-07-17시행 법20048로 재수록한 본문에서300미만 국민주택규모를 확인. 2027변경은 적용하지 않음."
+      },
+      {
+        "option": 5,
+        "truth": true,
+        "reason": "법2조23호는 내구성·가변성·수리용이성을 규정한다. 실제 공식공단 본문과 개정문으로 기준일 이후 동일성을 확인."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mas.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0068459.pdf?time=20260506153058",
+        "version": "서울시의회 2025-06-18 의안2751 검토보고서 붙임1",
+        "actual_body_read": "p4~5 관계법령 실제 읽음",
+        "application": "주택법2024-07-17시행2조20호 300미만 국민주택규모 직접재인용. 시행령은2025-01-10/21시행본이라 2024본문 직접열람으로 주장하지 않음"
+      },
+      {
+        "url": "https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=1183&SEQ_HISTORY=613012",
+        "version": "주택법 법21447 공단 공식 법령서비스",
+        "actual_body_read": "제2조9·19·20·23호 실제 읽음",
+        "application": "주택유형 정의 본문 교차확인. 역사시행본을 대체했다고 단정하지 않음"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=001809&lsRvsGubun=all",
+        "version": "주택법 전체개정문 중 2024-03-19 법20393~2026-03-05 법21447",
+        "actual_body_read": "공식 공포 개정문 및 부칙 실제 읽음. 2024 이후2026 법21447까지 모든 개정의 문언 확인",
+        "application": "법20393은57의2 등, 법21323은18·28·46·49·57·104·106, 법21446은2조11호가목4만, 법21447은15조만 개정. 공식 공단 법21447 본문의2조9·19·20·23호는2024기준일과 동일함을 개정문으로 재구성. 2027법21902의 도시형세대수변경은 미시행이라 소급하지 않음"
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=004949&lsRvsGubun=all",
+        "version": "주택법 시행령2024-07-09 제34690·2025-01-21 제35221 공포문",
+        "actual_body_read": "2025제35221의 제10조 각 수정부분과2024제34690의 개정문·부칙 실제 읽음",
+        "application": "2024제34690은33조 이후 감리·사전방문 등만 변경하고10조 변경 없음. 다음2025제35221도10조1항각호/2·3항만 변경하며 도시지역 요건의1항본문은 변경 없음. 서울시의회가 공식 재수록한2025시행본10조1항본문에서 도시지역을 읽고 공포문으로2024동일성을 확인"
+      }
+    ],
+    "해소여부": true,
+    "reason": "정확한 연혁 통합본문의 직접 접근은 실패했으나, 공식 법문 재인용 자료·공단의 공식법령본문·기준일 이후 모든 관련 공포 개정문과 부칙을 실제 대조해 해당 조항의 기준일 당시 문언을 재구성했다. 현재 조문을 그대로 소급하지 않았다. 정답② 하나이며 해설 일치. 수정 불필요.",
+    "unconfirmed": [],
+    "image_review": "해당 없음",
+    "proposed_changes": {},
+    "historical_method": "공식본문 및 개정문을 통한 연혁 재구성; 연혁 통합본문 직접열람 성공으로 표현하지 않음"
+  },
+  {
+    "id": "REALTOR-RE01-07-REALTOR-35-1-1-0032",
+    "file": "generated/realtor/realtor_35-1-1.csv",
+    "number": 32,
+    "applied_date": "2024-10-26",
+    "reviewed_at": "2026-11-27",
+    "status": "문제 미발견",
+    "reviewer_answer": 2,
+    "matches_original_key": true,
+    "choices": [
+      {
+        "option": 1,
+        "truth": false,
+        "reason": "43의6①은 수급권 양도·압류·담보제공을 금지한다. 전용계좌 예금과 수급권 자체를 구분해도 제한 없이 가능하다는 주장은 거짓이다."
+      },
+      {
+        "option": 2,
+        "truth": true,
+        "reason": "법2조8의2는 저당권 설정과 공사와의 신탁계약에 따른 신탁등기를 모두 인정한다. 근저당권은 저당권에 포함되고 실제 주택연금 담보 방식이다."
+      },
+      {
+        "option": 3,
+        "truth": false,
+        "reason": "당시 신탁방식은 가입자 사망 시 배우자의 자동승계가 가능하도록 도입되었다. 어떠한 경우에도 불가능하다는 단정은 거짓이다."
+      },
+      {
+        "option": 4,
+        "truth": false,
+        "reason": "법령상 본인 또는 배우자이고 2024 공사 운영자료도 부부 중 1인 만55세 이상이다. 둘 다일 필요는 없다."
+      },
+      {
+        "option": 5,
+        "truth": false,
+        "reason": "법43의11 및 2024 공사 운영자료는 요건을 갖춘 주거목적 오피스텔을 가입대상으로 포함한다."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.hf.go.kr/cms/etcResourceDown.do?key=%24cms%24M4VwRgDArA+gjAJhhOA6ADgEwGZA&site=%24cms%24NYeyA",
+        "version": "한국주택금융공사 2024 기관현황 및 23년도 업무실적",
+        "actual_body_read": "본문 PDF 표지와 p9~10 주택연금사업 부분 실제 읽음",
+        "application": "2024년 공식 운영자료: 부부 중 1인 만55세 이상 및 주거목적 오피스텔 포함, 선택지④⑤ 반박"
+      },
+      {
+        "url": "https://law.go.kr/LSW/expcInfoP.do?expcSeq=338523",
+        "version": "법제처 24-0005 2024-04-18",
+        "actual_body_read": "질의·회답·이유·관계법령 제2조8의2 본문 실제 읽음",
+        "application": "당시 법령의 저당권/신탁 두 방식, 본인 또는 배우자 연령요건, 신탁방식 배우자 자동승계 목적: ②참 ③④거짓"
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=009591&lsRvsGubun=all",
+        "version": "2020-12-08 법17637~2025-10-01 법21065 개정문",
+        "actual_body_read": "전체 페이지 중 2025·2023·2021년 개정문과 부칙 실제 읽음",
+        "application": "2021년 신탁·주거용 오피스텔 도입, 이후 2023년 주택가격 위임만 변경, 2025년 장관 명칭만 변경. 관련 조문이 기준일까지 유지됨 확인"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260102&lsiSeq=277275",
+        "version": "2026-01-02 시행 법21065 (연혁 대조용)",
+        "actual_body_read": "제2조·43의3~43의7·43의11 본문 실제 읽음",
+        "application": "43의6① 수급권 양도·압류·담보제공 금지. 마지막 관련개정2020-12-08 및 위 전체개정문으로 2024 당시 동일성 대조. 현행법만 그대로 소급한 것이 아님"
+      }
+    ],
+    "해소여부": true,
+    "reason": "공식 2024 운영자료·동시대 법제처 해석의 인용 법문·공포 개정문과 부칙을 실제 대조해 당시 법제를 재구성. 정답② 하나이고 해설과 일치. CSV 수정 불필요.",
+    "unconfirmed": [],
+    "image_review": "해당 없음",
+    "proposed_changes": {}
+  }
+]

@@ -1,0 +1,2296 @@
+[
+  {
+    "id": "REALTOR-RE02-02-REALTOR-29-1-1-0051",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "51",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=117921",
+        "version": "대법원1999.7.27.99다14518",
+        "read": "이유 첫 법리 및 증개축 사실관계·독립성 심리 필요 판단 본문 읽음. 권원 있어도 구성부분이면 별개 소유권 없음. 구조상·이용상 독립 부분은 예외.",
+        "application": "문항⑤는 독립성 없는 계단 증축으로 한정하여 가능성 인정. 모든 부착이 같은 결과라는①~④ 배제."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "독립건물은토지와별개부동산"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "정당권원경작농작물은반드시토지소유자귀속아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "독립건물은원칙토지부합안됨"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "증축부분독립성에따라판단"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "부동산부합도민법상인정"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①독립건물 토지부합X②정당경작권원 농작물 타인귀속단정X③독립건물 토지와별개T④독립성에따라증축부합변동⑤민법256부동산부합있음.③유일.99다14518 증축독립성법리 실제재대조.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-29-1-1-0066",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "66",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=208264",
+        "version": "대법원1970.2.24.69다1410·1411",
+        "read": "이유 상고이유1~2 실제 읽음. 낙약자의 귀책불이행이 있는 유상쌍무 제3자계약은 특별사정 없으면 수익자 동의 없이 요약자 해제 가능.",
+        "application": "보기③④의 임의소멸과 법정해제 구별. 민법539~542 이미읽은 조문과 결합하여③ 유일 도출."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "낙약자에게수익의사표시"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "542조기본계약상항변제3자대항가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "541조권리확정후임의변경소멸제한"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "해제원상회복은원칙계약당사자간"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "제3자는요약자의취소권자아님"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①539②수익의사상대낙약자T②542기본관계항변가능F③541임의변경제한T④2005다7566·7573 제3자원상회복당사자아님T⑤제3자는계약당사자취소권당연취득아님T.②유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-29-1-1-0068",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "68",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260317&lsiSeq=284415",
+        "version": "민법 시행2026-03-17",
+        "read": "제630·631조 공식 본문 직접 읽음",
+        "application": "보기별 요건·예외와 법문 대조"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "627조차임감액배제는임차인불리강행위반"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "643조건물매수청구배제불리특약무효"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "646조부속물매수청구배제불리무효"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "635조해지권전면배제불리무효"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "임대인승낙으로629조양도제한해제가능"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①627·652불리특약무효②643·652불리특약무효③646·652불리특약무효④635·652불리특약무효⑤629동의에의한양도가능.⑤유일.일시사용제외조건 확인.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-29-1-1-0076",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "76",
+    "sources": [
+      {
+        "url": "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=900061867",
+        "version": "가등기담보법 시행2017-03-28",
+        "read": "제3조 제1·2항 직접 읽음",
+        "application": "변제기 후 통지·도달 후2개월·청산금 없음도 통지"
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=900061790",
+        "version": "가등기담보법 시행2017-03-28",
+        "read": "제4조 제1~4항 직접 읽음",
+        "application": "통지 당시 가액-담보채권 및 선순위액·청산금 지급·본등기 및 동시이행 구별"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "변제기전무통지확정취득아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "3조통지후도달2개월경과필요·양도담보청산금지급도필요"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "4조청산금지급의무"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "청산기간2개월이지15일아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "법요건충족소유권이전형담보도적용"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①변제기전무통지취득X②제3조통지수령2개월T③제4조청산금있으면지급필요④기간2개월⑤제1조양도담보포함.②유일.법적용전제명시하여 적용범위조건추가불요.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-29-1-1-0078",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "78",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=276291&efYd=20260102&chrClsCd=010202&urlMode=lsInfoP&ancYnChk=0",
+        "version": "주택임대차보호법 시행2026-01-02",
+        "read": "제3조의3 공식 본문 직접 읽음",
+        "application": "대항력의 다음날·갱신요구 횟수와 예외·등기명령의 효과와 대항요건 유지 대조"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "묵시갱신기간2년"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "임대인즉시무이유해지권아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "임차인은언제든해지통지가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "도달즉시아닌3개월후"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "6조·6조의2갱신2년·임차인해지3개월일치"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①묵시갱신2년②임대인임의즉시해지X③임차인언제든해지④수령후3개월⑤2년·임차언제든통지·3개월 모두T.⑤유일.주임법6·6의2 실제본문읽은범위.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-30-1-1-0050",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "50",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=95%EB%8B%A42487",
+        "version": "대법원1995.6.9.95다2487",
+        "read": "이유2 본문 직접 확인. 허가 전 채권적 급부효력 없고 협력의무 인정. 유동적 무효 중 임의지급 계약금 반환 불가. 원사건은 쌍방거절로 확정무효 가능성 심리 필요.",
+        "application": "문항은 현재 유동적 무효 및 확정무효 사유 없음 명시하므로① 협력청구만 인정. 다른4보기의 본래급부 청구·잔금불이행해제·단순 무효 반환 배제."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "허가전즉시이전청구불가"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "허가전곧바로대금강제불가"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "유동적무효이나허가협력의무가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "허가없어완전유효아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "사후허가로유효가능"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①허가전본래등기급부청구X②대금강제X③유동적무효·협력의무T④허가전완전유효X⑤처음부터허가회피계약인때확정무효예외일뿐항상확정무효X.③유일.95다2487 실제본문 법리대조.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-30-1-1-0051",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "51",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/precInfoP.do?precSeq=83467",
+        "version": "대법원2004-09-24,2004다31463",
+        "read": "전문 이유2 직접 읽음·민법568·214·245조와 대조",
+        "application": "취득시효 완성만으로 채권적 등기청구권·매매는 채무 이행청구·소유권에 기한 말소는 방해제거 청구"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "소유권물권적청구권원칙독립시효없음"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "방해배제에고의필요아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "현재침해제거에귀책불요"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "손해배상과목적·요건다름"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "물권상실후영구행사아님"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①현재소유권기한물권청구10년시효일률적적용X②고의요건X③민법213214는귀책요건없음T④손해배상750은귀책요건있는별도권리⑤현재물권자전제.③유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-30-1-1-0057",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "57",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=117921",
+        "version": "대법원1999.7.27.99다14518",
+        "read": "이유 첫 법리 및 증개축 사실관계·독립성 심리 필요 판단 본문 읽음. 권원 있어도 구성부분이면 별개 소유권 없음. 구조상·이용상 독립 부분은 예외.",
+        "application": "문항⑤는 독립성 없는 계단 증축으로 한정하여 가능성 인정. 모든 부착이 같은 결과라는①~④ 배제."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "부동산동산부합인정"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "261조보상청구가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "법정요건하부당이득상환가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "가격비교만으로부합절대부정불가"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "부동산간독립성상실등부합문제가능"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①민법256부동산에동산부합가능②261보상가능③261부당이득요건충족시보상T④가격고액만으로부합항상배제X⑤99다14518상증축부분기존건물부합가능.③유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-30-1-1-0067",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "67",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=99%EB%8B%A451685",
+        "version": "대법원2000.4.11.99다51685",
+        "read": "이유2가~나 실제 본문 대조. 계약상의 이전등기청구권 압류는548제3자X,계약자체 해제가능. 새로운 등기물권 취득 제3자와 구별.",
+        "application": "사례A압류자 제외·B저당권등기자 보호를 명시조건으로 재판단.①유일.압류동의 요건없고 미등기청구권과 물권 혼동한 보기 배제."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "목적물독립권리없는일반채권자제외"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "단순계약채권양수인은548조제3자와다름"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "해제전부동산가압류로독립이해관계취득가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "악의허위거래는보호근거없음"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "무관한사람보호제3자아님"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①일반채권자독립물권없음②단순채권양수548제3자X③2003다33004에서원칙상부동산가압류채권자보호T④해제인지후허위계약보호X⑤새법률상관계없는제3자X.③유일.선행처분금지가처분예외는질문이보호될수있는지이므로진실성유지.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-30-1-1-0074",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "74",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=207732",
+        "version": "대법원1972.12.26.72다2013",
+        "read": "이유 상고이유1 본문 실제 대조. 임차인의 채무불이행 해지에는 갱신권·지상물매수청구권 발생하지 않으며 철거·대지인도 의무.",
+        "application": "민법643·283의 기간만료 요건과 차임연체 해지를 구별. 등기 여부로 배제 회피 불가. 모든보기 재확인."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "형성권행사에임대인승낙필요아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "무허가만으로항상배제아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "임차인귀책해지시원칙매수청구제한"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "643조갱신청구와거절후매수구조"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "토지임대인상대권리"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①형성권행사임대인승낙불요②무허가라는이유만으로항상배제X③72다2013채무불이행해지매수청구X이므로T④643갱신청구가원칙전제이지바로매수만의무X⑤임대인상대권리.③유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-30-1-1-0076",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "76",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=276291&efYd=20260102&chrClsCd=010202&urlMode=lsInfoP&ancYnChk=0",
+        "version": "주택임대차보호법 시행2026-01-02",
+        "read": "제3조의3 공식 본문 직접 읽음",
+        "application": "대항력의 다음날·갱신요구 횟수와 예외·등기명령의 효과와 대항요건 유지 대조"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "4조임차인2년주장가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "2년미만약정기간유효를임차인이주장가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "4조단서인정"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "6조의2임차인언제든해지통지"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "동조해지도달후3개월"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①주임법4조2년주장T②임차인은짧은기간유효주장가능하여F③4조단서T④6의2언제든해지T⑤수령3개월T.②유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-09-REALTOR-30-1-1-0077",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "77",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=240969",
+        "version": "대법원2024-06-27,2023다307024",
+        "read": "전문 이유2다 직접 읽음",
+        "application": "A는 만료 전 거절하므로 만료일 종료, B는 이미 갱신되어 제10조 제5항 도달 후3개월 적용"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "현행최대10년범위"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "10조2항최초포함10년"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "3기연체는거절사유"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "고의중과실파손거절사유"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "10조의4권리금회수기회보호존재"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①현행10년이므로F②10조2항10년T③3기연체갱신거절가능④고의중과실파손거절사유⑤10의4권리금보호존재.②유일.2026현행명시로옛5년규정적용X.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-30-1-1-0078",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "78",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=194013",
+        "version": "대법원2006.8.24.2005다61140",
+        "read": "이유2 본문 실제 확인. 예약당시 가액에서 선순위 실제피담보채무 공제한 순가액이 차용원리금 초과해야 가등기담보법 적용.",
+        "application": "X4-1=3억>2억 적용,Y4-2.5=1.5억<2억 비적용.모든조합보기 검증."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=183589",
+        "version": "대법원2016.10.27.2015다63138·63145",
+        "read": "이유2가 및2다(1) 본문 실제 확인.매매대금채무 담보가등기는 가등기담보법 비적용,담보실질에 따른 일반양도담보 법리는 별도.",
+        "application": "Z는매매대금이라 비적용.앞선X·Y 계산과합쳐⑤X만 유일.해설본등기적용가능성과동법3·4이미읽은부분도대조."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "순위보전가등기도있어모두담보아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "청산금없다는취지통지도필요"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "통지·청산기간·지급등후속요건존재"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "청산금산정에가액중요"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "등기형식보다담보목적실질판단"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①등기명칭아닌실질판단②청산금0도통지필요③3·4통지후2개월및청산요건④가액평가필요⑤2015다63138·63145이유1가실질·의사판단T.⑤유일.모든보기원문과대조.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-29-1-1-0042",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "42",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "114·115·126·130 본문 실제 읽음.126기본대리권초과행위는권한신뢰정당이유필요.",
+        "application": "①④⑤검증"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=94%EB%8B%A424985",
+        "version": "대법원1994.12.22.94다24985",
+        "read": "이유2 실제 읽음.126정당이유법리 및 표현대리성립시과실상계책임감경불가.",
+        "application": "②F③T"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "기본대리권외정당한이유필요"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "표현대리성립책임에단순과실상계법리적용불가"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "권한없음을알거나알수있으면정당한이유인정곤란"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "현명등다른요건무시한항상성립틀림"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "무권대리는추인등없으면본인에효력없음"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①기본권한만충분아님②성립후책임과실상계X③무권한인지·인지가능시정당이유불인정T④현명없어도언제나성립X⑤무권대리130효력원칙없음.③유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-30-1-1-0048",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "48",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "118119본문실제읽음.권한불특정대리인보존·성질불변이용개량가능,각자대리원칙.",
+        "application": "①②④⑤"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=99523",
+        "version": "대법원1984.7.24.83다카1819",
+        "read": "이유유권대리주장과표현대리주장분리및특정항변필요본문실제읽음.",
+        "application": "③자동판단X"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "119조원칙각자"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "118조보존·성질안바꾸는이용개량가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "표현대리는유권대리와별도주장쟁점"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "119조각자대리"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "대리인이독단권한확대못함"
+      }
+    ],
+    "reviewer_answer": 4,
+    "각보기대조": "①각자원칙②보존등가능③유권주장에표현자동포함X④119각자T⑤권한임의확대X.④유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-29-1-1-0046",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "46",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "114115118본문실제읽음.적법대리효과직접본인귀속,수권범위법률행위가능.548원상회복당사자및549읽음.",
+        "application": "모든보기"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "대리인은원칙계약당사자아니므로해제만으로당사자책임없음"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "매매대리권에대금수령등부수권한인정가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "효과는본인귀속"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "해제원상회복도본인·상대방관계"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "권한범위내부수행위가능"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①대리인은계약당사자아니므로해제만으로당연책임F②매매대금수령권한부여될수있음T③114본인효과T④548당사자본인·상대방원칙T⑤권한범위충분한부수행위가능T.①유일.본인권한부여조건을누락해무조건수령권한인정하는문항아님.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-29-1-1-0060",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "60",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "291~296 실제본문읽음.지역권편익·부종성·공유취득불가분·분리처분불가.",
+        "application": "각보기근거"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "지역권은요역지편익위한승역지사용"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "공유자1인취득지역권의공유자효력인정가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "요역지편익·존재가전제"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "요역지소유권에부종"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "요역지와분리독립양도불가"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①291T②295T③291자기토지인요역지존재권리요건이므로주장증명T④292①T⑤292②분리양도금지F.⑤유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-30-1-1-0061",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "61",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=216471",
+        "version": "대법원2006다6072 전세보증금 판결",
+        "read": "이유2 실제 본문 대조: 전세목적물 신소유자가 설정자의 권리의무를 직접 승계하고 소멸시 전세금반환의무 부담.",
+        "application": "전세권 존속 중 이전 사안에 직접 적용. 반환·인도·말소서류 동시이행 민법317과 합하여② 유일성 확인."
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "449조본문직접읽음.채권양도원칙허용,성질·특약제한별도.306307전세권양도본문도확인.",
+        "application": "④양도절대불가반박"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "법정갱신은존속기간정함없음"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "일부전세권자의경매대상범위제한"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "소유권이전시전세설정자지위승계가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "전세금채권도조건하양도가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "전세권은물권·약정성립등기필요"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①법정갱신기간무정함②건물일부전세권전부경매항상X③2006다6072승계T④449채권양도원칙허용⑤186전세권등기필요.③유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-30-1-1-0069",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "69",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "563매매상호권리이전·대금지급약정합의,566비용균분,570타인권리매매본문실제읽음.",
+        "application": "각보기"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "563조의사합치성립낙성이지요물아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "대가·쌍방의무유상쌍무"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "타인권리매매도유효가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "566조특약없으면비용균분"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "563조낙성계약"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①현실인도요건없는낙성계약으로F②유상쌍무③타인권리매매④비용균분⑤합의성립 모두T.①유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-05-REALTOR-29-1-1-0063",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "63",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=2013%EB%8B%A416992",
+        "version": "대법원2017.12.21.2013다16992전합",
+        "read": "이유2가(1)~(5)및나~다 실제본문읽음.공동근저당 이시환가 우선배당분은확정여부상관없이채권최고액에서공제.종전반대2008다72318변경도확인.",
+        "application": "선행X경매9000만원은임의변제아닌우선배당이라공제."
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "잔여최고액보다작음"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "잔여최고액보다작음"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "잔여최고액보다작음"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "min(15000-9000,8000)=6000만원"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "실제잔존채권8000중최고액잔여6000초과분은우선변제불가"
+      }
+    ],
+    "reviewer_answer": 4,
+    "각보기대조": "최고액15000-우선배당9000=6000만원.실제잔채권8000보다작아한도6000.①3000②4000③5000⑤8000불일치,④6000유일.임의변제·누적근저당과다르게공동근저당명시확인.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-29-1-1-0043",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "43",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "108통정무효와554증여승낙효력 실제본문읽음.실제의사합치증여와가장의사표시매매구별.",
+        "application": "ㄱㄴ"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=216109",
+        "version": "대법원2006.3.10.2002다1321",
+        "read": "이유1~2 실제읽은본문으로선의의제3자무과실불요대조.",
+        "application": "ㄷ"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "ㄴ·ㄷ도참인데누락"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "ㄱ가장매매무효·ㄴ은닉증여별도유효가능·ㄷ선의제3자무과실불요로모두참"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "참ㄱ누락"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "참ㄴ누락"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "참ㄱㄷ누락"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "ㄱ가장한매매통정무효T.ㄴ실제증여는무상수여·승낙이라는554요건을갖추고다른무효사유없으면유효가능T.ㄷ108선의보호무과실요구X로T.②ㄱㄴㄷ유일.은닉증여를허위표시와동일한가장의사로혼동하지않음.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-30-1-1-0052",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "52",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027009831",
+        "version": "부동산등기법시행2025.1.31법률20435",
+        "read": "제88~92조본문실제읽음.가등기는청구권보전이고본등기순위는가등기순위.",
+        "application": "①②③⑤"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "186물권변동등기성립요건본문실제읽음.",
+        "application": "④"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "가등기는물권변동아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "가등기순위보전·실제물권변동본등기시구별"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "본등기순위는가등기따름"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "법률행위물권변동원칙등기필요"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "가등기후본등기가제도목적"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①가등기만소유권이전X②본등기성립·순위보전T③순위는가등기유지④186등기필요⑤본등기가능.②유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-29-1-1-0077",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "77",
+    "sources": [
+      {
+        "url": "https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=776&SEQ_HISTORY=26969",
+        "version": "집합건물법 법률19282 국민건강보험공단법령본문",
+        "read": "제3·10·18·24 실제본문읽음.구조상공용부분등기불요·일부공용부분공유·특별승계채권·관리인비소유자도가능.",
+        "application": "각보기대조"
+      },
+      {
+        "url": "https://law.go.kr/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=900714713",
+        "version": "집합건물법 시행2023.9.29 법률19282",
+        "read": "제32조본문직접읽음.매년회계연도종료후3개월내정기집회소집.",
+        "application": "①"
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1020634545",
+        "version": "집합건물법 시행2023-09-29",
+        "read": "제25조 전체 및 제24조 직접 읽음",
+        "application": "관리인 구분소유자 불요·대표권·공용부분 보존 권한·법원 해임청구 가능"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "집합건물법32조회계연도후3개월내정기집회소집"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "구조상공용부분은등기없어도공용"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "대표권제한선의제3자대항제한"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "일부공용부분은그공유자공유"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "공용부분채권특별승계인행사가능"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①32조T②3조구조상부분등기필요X③25②대표권제한선의제3자대항X④10조일부공용은그들공유⑤18특별승계청구가능.①유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-30-1-1-0079",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "79",
+    "sources": [
+      {
+        "url": "https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=776&SEQ_HISTORY=26969",
+        "version": "집합건물법 법률19282 국민건강보험공단법령본문",
+        "read": "제3·10·18·24 실제본문읽음.구조상공용부분등기불요·일부공용부분공유·특별승계채권·관리인비소유자도가능.",
+        "application": "각보기대조"
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1020634735",
+        "version": "집합건물법 시행2023.9.29 법률19282",
+        "read": "제42조1~2항본문직접읽음.규약·집회결의특별승계인효력.",
+        "application": "①"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034006497",
+        "version": "집합건물법 시행2023-09-29",
+        "read": "제47조 제1~5항 직접 읽음",
+        "application": "일반 집합건물4/5와 휴양콘도2/3 구분"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "규약·결의특별승계효력가능"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "구조상공용부분독립구분소유안됨"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "관리인구분소유자아닌자가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "일부공용그사용자공유"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "촉구법정기간무응답은불참으로간주"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①42조T②3조구조상공용독립목적X라는문장T③24②관리인소유자불요T④10조일부공유T⑤48②촉구수령2개월무응답불참의사간주여서F.⑤유일.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-29-1-1-0056",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "56",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제287조·제366조 직접 본문",
+        "application": "지료결정 및 지상권소멸 요건"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=191272",
+        "version": "대법원2001.3.13 99다17142",
+        "read": "판결 이유 전체63~70 직접 읽음",
+        "application": "지료 미결정 시 연체로 볼 수 없어 소멸청구 제한"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "구체적지료액미확정시연체소멸요건인정제한"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "법정지상권도지료유상가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "소유자가일방임의금액확정불가"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "366조법원지료결정가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "지료지급문제존재"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①협의·형성판결로 지료결정 전 연체 부정이 판례와 일치. ②항상무상 아님 ③토지주 임의확정 불가 ④법원 지료결정 허용 ⑤지료문제 존재. 옳은 보기① 단독, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-30-1-1-0075",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "75",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제643조·제646조·제647조 직접 본문",
+        "application": "지상물과 부속물청구 구별 및 적법 전차인 준용"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=240669",
+        "version": "대법원2024.4.12 2023다309020·309037",
+        "read": "판결이유73~97 직접 읽음, 특히3나",
+        "application": "임차목적 사용의 객관적 편익 없는 특수목적 설비 부속물청구 부정"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "646조건물부속물과643조토지지상물은구별"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "임대인동의부속물요건하매수가능"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "임대인매수물건도가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "647조적법전차인준용"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "특수목적물건객관적편익부족시면제외가능"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①토지임차인의643조 지상물청구를646조 부속물청구와 동일시하여 틀림. ②동의·객관적 편익 등646요건 ③임대인에게 산 부속물 포함 ④647 적법전차인 준용 ⑤특수목적만인 물건 배제는 실제판결3나와 일치. 틀린 보기① 단독, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-05-REALTOR-29-1-1-0064",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "64",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제358·359·361·363제2항·367조 직접본문",
+        "application": "효력범위·채권과분리처분금지·제3취득자경매매수·비용우선상환"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=198065",
+        "version": "대법원1996.4.26 95다52864",
+        "read": "판결이유1~4 전체 직접 읽음",
+        "application": "358유추로 건물저당권은 건물소유목적 지상권에도 미침"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "건물소유위한지상권은경제적일체성으로건물저당효력확장가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "361조피담보채권분리처분불가"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "363조제3취득자경매인가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "359조압류후과실등효력가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "367조보존개량비경매대가우선상환가능"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①특별사정없으면 지상권효력 미침은 판결이유1 일치. ②361분리양도금지 ③363②제3취득자매수가능 ④359압류후과실효력 있으므로 어떠한경우도 불가는 틀림 ⑤367보존개량비우선상환가능. ①만 옳음 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-30-1-1-0080",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "80",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=170776",
+        "version": "대법원2013.2.15 2012다46637",
+        "read": "판결이유1나 및2~3 직접 읽음",
+        "application": "무효3자명의신탁에서 매도인소유귀속·매매계약유효·신탁자의대위말소청구"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1004334843",
+        "version": "부동산실명법 제4조",
+        "read": "제1~3항 직접 읽음",
+        "application": "약정·등기무효와 제3자보호"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "명의신탁약정무효"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "신탁자는수탁자에게부동산자체곧바로이전청구구조아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "3자간등기무효면매도인소유권잔존"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "매도인대위말소후자기이전청구문제"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "실명법제3자보호규정구별"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①4①약정무효 ②신탁자가 소유권을 바로 회복할 주체가 아니므로 직접부당이득이전청구 불가, 틀림 ③매도인소유귀속은 이유1나 일치 ④매매등기청구권 보전위한 대위말소가능 ⑤4③제3자보호. 틀린 보기② 하나, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-30-1-1-0065",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "65",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제565조 직접본문",
+        "application": "해약금추정 및 이행착수후 해제제한"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=2002다46492",
+        "version": "대법원2002다46492",
+        "read": "이행착수 및 중도금기일전 이행에 관한 판결이유 직접 읽음",
+        "application": "중도금지급 이행착수로 해약해제제한"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=2014%EB%8B%A4231378",
+        "version": "대법원2015.4.23 2014다231378",
+        "read": "판결이유1·2가~라·3 직접 읽음, 특히2다(3)가 및2라",
+        "application": "계약금 교부전 해약금해제권 불발생, 계약금과 위약금 약정 구별"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "계약금원칙해약금이지언제나위약벌아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "중도금이행착수후매도인배액해제제한"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "계약금요물성으로교부필요"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "이행전해약금등해제가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "부동산매매도565조적용"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①계약금과 위약금약정은 구별되어 항상위약금아님 ②중도금지급 이행착수후565해약해제제한 ③교부전계약금계약성립아님은2014다231378이유2다(3)가 ④565해제가능 ⑤부동산매매도적용. 옳은② 단독 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-23"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-29-1-1-0074",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "74",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제535·537조 직접본문",
+        "application": "원시불능체결과실과 후발불능위험부담 구분"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=206335",
+        "version": "대법원2018.11.15 2018다248244",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "수용으로 이전의무불능시 매수인 대상청구권 인정"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "수용보상금청구권이대금완납만으로자동이전아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "후발불능에서체결상과실책임만아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "위험부담·해제등에따른반환문제존재"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "이행불능으로대상이익생기면요건하대상청구가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "민사상불능이형사책임필연아님"
+      }
+    ],
+    "reviewer_answer": 4,
+    "각보기대조": "①대상이익 자동이전 아닌 이전청구권 ②후발수용이므로 언제나체결과실책임 아님 ③537위험부담·반환가능하므로 절대반환불가 아님 ④판결이유1 대상청구권 인정과일치 ⑤불능만으로 형사범죄성립않음. ④유일, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-30-1-1-0070",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "70",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제587조 직접본문",
+        "application": "인도전 과실귀속·인도후 대금이자 및 지급기한 예외"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83211",
+        "version": "대법원2004다8210",
+        "read": "판결이유4(2) 직접 읽음",
+        "application": "587조 과실·이자 균형 및 대금완납 시 예외"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "확정 보류",
+        "reason": "대금미지급조건없이이자문제·지급할수있다는권리형표현은587조지급의무와차이"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "인도전과실원칙매도인"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "인도후미지급대금이자규정존재"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "계약만으로과실모두매수인아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "인도후과실항상매도인귀속아님"
+      }
+    ],
+    "reviewer_answer": null,
+    "각보기대조": "수정 후 현재CSV 재풀이: ①대금미지급·기한미정·인도 조건으로587본문 적용, 과실매수인·미지급이자지급의무가 일치. ②항상매수인아님 ③이자전면부정 틀림 ④계약성립만으로과실이전아님 ⑤인도·대금완납후매도인과실아님. ①단독, 기존정답1·해설일치. root가 이미반영한조건추가 확인.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-30-1-1-0054",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "54",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제194·197·207·245조 직접본문",
+        "application": "간접점유·점유보호·소유의사 추정·취득시효"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2000%EB%8B%A455645",
+        "version": "대법원2001.1.19 2000다55645",
+        "read": "이유1~3 전체 직접 읽음",
+        "application": "간접점유도 주임법 인도요건으로 가능하나 직접점유자 적법주민등록 별도필요"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "간접점유도시효점유기초가능"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "주임법인도도조건하간접점유가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "207조간접점유자점유보호가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "무효법률관계여도사실상점유매개가능"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "간접점유는매개관계필요"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①간접점유도194점유로245시효 기초가능(소유의사 등 별도) ②판결이유2 간접점유형대항력 가능과 일치 ③207간접점유자도 점유보호청구허용하여 틀림 ④194타인에게점유하게한 사실관계 요구이며 매개행위무효만으로사실관계까지항상부정못함 ⑤타인직접점유를통한194관계필요. 틀린③단독, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-29-1-1-0080",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "80",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제197·262조 직접본문",
+        "application": "소유의사추정 및 공유지분관계"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=194045",
+        "version": "대법원2006.10.12 2006다44753",
+        "read": "판결이유 전체 직접 읽음",
+        "application": "내부특정부분·대외전체토지공유 구별"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "내부특정부분배타권과전체단독소유다름"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "특정부분자주점유인정가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "외부공유지분공시가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "공유등기가존재없게되는것아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "외부관계는등기된공유지분관계원칙"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①각자전체단독소유아님 ②자기특정부분점유를 언제나타주점유로볼수없음 ③외부관계등기공유 성립하므로 전면신뢰불가 아님 ④공유지분등기 존재 ⑤판결이유58~59의 대외전체토지공유와일치. 옳은⑤ 단독, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-05-REALTOR-29-1-1-0061",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "61",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제320조 직접본문",
+        "application": "변제기도래·견련관계·적법점유"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=124870",
+        "version": "대법원2009.1.15 2008다70763",
+        "read": "판결이유1·2 직접 읽음",
+        "application": "선순위저당 후라도 압류전유치권 경매대항"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2011%EB%8B%A455214",
+        "version": "대법원2011.10.13 2011다55214",
+        "read": "판결이유1·2가·2나 직접 읽음",
+        "application": "압류전점유만으로부족하고 압류후완공·변제기도래 유치권대항불가"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "저당권선순위만으로유치권성립절대금지아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "유치권성립·대항에등기불요"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "압류전적법성립유치권은원칙경매매수인에게대항가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "압류후변제기도래채권은이전점유만으로항상대항불가"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "부동산유치권인정"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①선순위저당만으로유치권배제않음 ②등기불요 ③본문은압류전변제기도래·적법취득을명시해2008다70763과일치 ④압류전점유만으로언제나취득못함은2011다55214이유2가·나 ⑤부동산에도성립. ③유일 해설일치. 참고읽은하급2010나115265는상고심파기되어 근거로배제.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-10-REALTOR-29-1-1-0075",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "75",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=192399",
+        "version": "대법원2012.11.15 2012다69197",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "경매명의인소유권취득·명의신탁약정무효·자금반환가능하나부동산자체반환불가"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제320조 직접본문",
+        "application": "단순점유만으로유치권성립않음"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "대금부담자아닌경매명의매수인이취득"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "경매수탁자등기가항상원인무효아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "명의신탁무효와경매매수인소유권취득구별"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "대금부담·점유만으로유치권성립아님"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "친구명의신탁법정예외아님"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①자금부담자아닌명의인취득 ②등기항상무효아님 ③실제판결이유1·2와일치 ④견련채권등없이단순점유로언제나유치권아님 ⑤명의신탁약정실명법4①무효. ③유일 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-30-1-1-0053",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "53",
+    "sources": [
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=235499",
+        "version": "대법원2022.5.12 2020다279180",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "일반적등기추정·반증가능·무효주장자증명책임"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=98027",
+        "version": "대법원1983.8.23 83다카597",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "사망자명의신청 등기추정 부정"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "등기권리추정력인정"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "등기명의인적법취득추정원칙"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "추정은반증가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "사망자명의신청등기추정력예외등존재"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "적법원인권리취득추정가능"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①정상등기추정 있음 ②명의인 적법취득추정 ③무효사유 반증가능하여 절대확정아님 ④사망자명의신청추정 부정사례가있어 모든경우같다는명제틀림 ⑤2020다279180이유1·2다 적법원인취득추정 일치. ⑤유일, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-01-REALTOR-30-1-1-0041",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "41",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제103·116조 직접본문",
+        "application": "법률행위내용·동기·대리인의인식기준"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83975",
+        "version": "대법원2005.7.28 2005다23858",
+        "read": "판결이유1~4 전체 직접 읽음",
+        "application": "부정보험금목적 다수보험계약103무효"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=142502",
+        "version": "대법원2009다34481",
+        "read": "판결이유2 직접 읽음",
+        "application": "제2매수인 단순악의 아닌 적극가담 필요"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "대리인적극가담이면본인부지로당연유효아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "원칙행위당시기준"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "보험금부정취득목적다수계약103조무효가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "단순악의와적극가담구별"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "반사회무효는절대적무효원칙"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①116대리행위 판단상 대리인사정 고려하므로 본인몰랐다는이유만으로언제나유효아님 ②103법률행위당시내용·동기로평가 원칙 ③2005다23858이유3 직접인정 ④2009다34481 적극가담요건 ⑤103무효는선의3자라도취득불가인절대무효구조. 틀린① 단독, 해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-29-1-1-0052",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "52",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제186·187·366조 직접본문",
+        "application": "법정지상권 성립과 법률행위이전 구별"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=104568",
+        "version": "대법원1988.10.25 87다카1564",
+        "read": "판결이유전체59~63 직접 읽음",
+        "application": "366법정지상권배제특약으로성립막지못함"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=198065",
+        "version": "대법원1996.4.26 95다52864",
+        "read": "판결이유1~4 직접 읽음",
+        "application": "건물저당권효력지상권에미침"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=154959",
+        "version": "대법원70다2576",
+        "read": "판결이유직접읽음",
+        "application": "최초성립등기불요와 후속처분등기필요"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "366조법정요건성립시배제특약만으로차단못함"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "건물취득만으로언제나지상권등기자동취득아님"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "성립요건시점을완납시만으로단정불가"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "건물저당효력이지상권에미칠수있음"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "법정취득에는등기성립요건아님"
+      }
+    ],
+    "reviewer_answer": 1,
+    "각보기대조": "①366강행성으로배제특약만으로성립저지못함은87다카1564이유직접일치 ②후속법률행위이전은186등기요구·지상권등기자동취득아님 ③저당설정당시건물·소유등요건도검토하여항상완납시만아님 ④건물저당권지상권미침 ⑤187최초등기불요. ①유일·해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-04-REALTOR-30-1-1-0059",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "59",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제279·280·283·290·370·750조 직접본문",
+        "application": "지상권 용익물권성·존속기간·방해배제준용·저당권침해불법행위"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=69186",
+        "version": "대법원2008.1.17 2006다586",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "담보가치확보지상권 임료손해와 교환가치감소손해를 구별해 후자배상 인정"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "담보채권소멸시부종적목적에따라지상권도소멸가능"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "지상권은용익물권성질"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "담보가치침해자유롭게허용아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "저당교환가치침해·손해등요건하손배가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "물권적방해배제청구가능"
+      }
+    ],
+    "reviewer_answer": 4,
+    "각보기대조": "①담보목적·존속기간등에따라종료가능하여 반드시영구존속틀림 ②279용익물권성·담보가치확보목적이지언제나독립담보물권아님 ③담보훼손자유아님 ④이유2 교환가치감소·저당권실현방해·불법행위요건일치 ⑤290방해배제준용하므로 어떠한청구도없다는명제틀림. ④유일·해설일치. 실제판례도로사례를 건축물사례와 동일사실이라기재하지않고 일반침해법리를적용.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-29-1-1-0072",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "72",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제646조 직접본문",
+        "application": "임대인동의·임대인에게매수한부속물 요건"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=74050",
+        "version": "서울고법1976.7.23 76나695·696 확정",
+        "read": "판결이유1(5)·2 직접 읽음",
+        "application": "임차인지위와분리한형성권양도불가, 시설구성부분과부속물 구분"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=157351",
+        "version": "대법원1990.1.23 88다카7245·7252",
+        "read": "판결이유전체58~61 직접 읽음",
+        "application": "임차인채무불이행해지시부속물청구불가"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "구성부분은독립부속물아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "646조임대인동의부속또는임대인매수"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "임차인귀책해지시원칙매수청구불가"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "임차지위와완전분리자유양도허용아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "부속물은독립한물건"
+      }
+    ],
+    "reviewer_answer": 4,
+    "각보기대조": "①구성부분은독립부속물아님 ②646동의부속·임대인매수요건 ③88다카7245·7252이유그대로 ④76나695확정이유1(5)의 임차인지위분리양도불가에반하여틀림 ⑤부속물은구성부분이아닌독립물. 틀린④단독·해설일치. 양도판례는대법원아닌확정서울고법임을명시.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-06-REALTOR-29-1-1-0069",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "69",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제317·549·568조 직접본문",
+        "application": "전세금반환·해제원상회복·매매 쌍방동시이행"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=194036",
+        "version": "대법원2006.9.22 2006다24049",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "무효경매 배당채권자반환·채무자에대한말소는상대방달라동시이행아님"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=103300",
+        "version": "대법원87다카98",
+        "read": "판결이유직접읽음",
+        "application": "임대차종료 목적물반환과 잔존보증금반환 동시이행"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "549조원상회복쌍방동시이행"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "전세금반환과인도·말소동시이행"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "의무상대방서로달라견련동시이행아님"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "매매대금과소유권이전동시이행"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "보증금반환과임차목적물반환동시이행"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①549동시 ②317동시 ③실제판결이유1 상대방다른별개반환채무로동시이행부정 ④568동시 ⑤잔존보증금과목적물반환동시. 동시이행아닌③유일·해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-30-1-1-0055",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "55",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제197·245조 직접본문",
+        "application": "소유의사와선악구별·등기요건"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=114864",
+        "version": "대법원1997.3.11 96다37428",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "일부토지 객관적징표 계속시취득가능"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=206293",
+        "version": "대법원2019.4.3 2018다296878",
+        "read": "판결이유전체62~65 직접 읽음",
+        "application": "압류·가압류는 점유상태파괴않아취득시효중단아님"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "필지일부특정점유면시효가능"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "객관적구획특정·계속점유부분취득시효가능"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "압류만으로언제나점유시효중단아님"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "악의와자주·타주는별개"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "245조등기요구등제3자관계조건필요"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①일부토지도가능 ②객관적특정·계속점유로시효문제가능은96다37428이유2 일치 ③압류로언제나중단아님2018다296878이유 ④악의와타주동일아님197·245①선의요구않음 ⑤245①등기요구,완성만으로제3자언제나대항못함. ②유일·해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-07-REALTOR-29-1-1-0067",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "67",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제141·548·565조 직접본문",
+        "application": "취소소급무효·원상회복·계약금해약금"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?evtNo=2014%EB%8B%A4231378",
+        "version": "대법원2015.4.23 2014다231378",
+        "read": "판결이유1·2가~라·3 직접 읽음",
+        "application": "교부전계약금계약불성립, 주된계약과계약금해제권 구조"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "계약금은교부를요하는요물성"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "특약없으면565조해약금"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "상대방이행착수전교부자포기해제가능"
+      },
+      {
+        "option": 4,
+        "truth": "옳음",
+        "reason": "상대방이행착수전수령자배액상환가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "계약금은주계약부종성으로항상독립유효아님"
+      }
+    ],
+    "reviewer_answer": 5,
+    "각보기대조": "①현실교부요구는2014다231378이유2다(3)가 일치 ②565특약없으면해약금 ③교부자상대방이행착수전포기해제 ④수령자상대방이행착수전배액해제 ⑤주된계약무효·취소에도 언제나독립유효아님,141·548 반환관계및종속해제권구조로반박. 틀린⑤유일·해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-03-REALTOR-30-1-1-0056",
+    "file": "generated/realtor/realtor_30-1-1.csv",
+    "number": "56",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제162·186·449조 직접본문",
+        "application": "매매청구권 채권성·시효와등기신청구별"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=165031",
+        "version": "대법원1999.3.18 98다32175전합",
+        "read": "다수의견이유1~3 직접 읽음",
+        "application": "매수인 인도후 계속사용시등기청구권 시효불진행"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=199862",
+        "version": "대법원2018.7.12 2015다36167",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "취득시효등기청구권양도가능"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=108280",
+        "version": "대법원1991.3.12 90다카27570",
+        "read": "판결이유1~3 전체 직접 읽음",
+        "application": "가등기본등기청구권 시효소멸·말소가능"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "매수인의이전청구는채권적원칙"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "인도후계속사용수익중권리불행사로볼수없어시효불진행법리"
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "사법청구와국가등기신청은별개"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "시효완성이전청구양도가능문제존재"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "가등기만으로원인채권시효면제아님"
+      }
+    ],
+    "reviewer_answer": 2,
+    "각보기대조": "①매매기초채권적청구 ②98다32175다수이유2 직접일치 ③채무자에대한등기협력청구와국가등기기관신청권상대방·내용다름 ④2015다36167이유2 양도가능명시 ⑤90다카27570이유2 가등기있어도시효소멸인정. ②유일·해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-08-REALTOR-29-1-1-0073",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "73",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=284415&efYd=20260317",
+        "version": "민법 시행2026.3.17 법률21454",
+        "read": "제186·618·629조 직접본문",
+        "application": "타인물건임대차채권계약·무단전대해지권·소유권변동요건"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=101449",
+        "version": "대법원1986.2.25 85다카1812",
+        "read": "판결이유전체64~70 직접 읽음",
+        "application": "629조 임대인동의없는양도는당사자사이유효·대항불가; 전대차와동일조문법리대조"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "전대당사자사이당연무효아님"
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "자력강제퇴거등무조건허용아님"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "원계약존속중무단전대계약유효가능하나임대인대항제한"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "629조무단전대해지가능"
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "전대로토지소유권이전아님"
+      }
+    ],
+    "reviewer_answer": 3,
+    "각보기대조": "①618타인소유임대차채권계약이므로무단전대계약자체당연무효아님 ②절도죄·즉시자력퇴거를정당화못함 ③629는임대인동의·해지문제이지당사자계약무효규정아니며85다카1812의동의없는양도효력구별과동일조문법리일치 ④629②해지가능 ⑤186등기없이토지소유권이전않음. ③유일·해설일치. 인용판결의직접사안은양도이지전대라고기재하지않음.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  },
+  {
+    "id": "REALTOR-RE02-02-REALTOR-29-1-1-0053",
+    "file": "generated/realtor/realtor_29-1-1.csv",
+    "number": "53",
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=83806",
+        "version": "대법원2005.4.29 2003다66431",
+        "read": "판결이유1~3전체 직접읽음",
+        "application": "중간생략합의는이행편의일뿐독립매매원인아니며 최초매도인항변가능"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=120953",
+        "version": "서울지법1999.7.29 99나8314 상고표기",
+        "read": "이유3 직접읽음",
+        "application": "구건물등기 전혀다른신건물유용무효; 하급심임명시"
+      },
+      {
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=151242",
+        "version": "대법원1964.9.15 64다180",
+        "read": "판결이유 직접읽음",
+        "application": "원소유자양수인합의 직접보존등기실체부합유효"
+      },
+      {
+        "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=193342",
+        "version": "대법원2018.1.25 2017마1093",
+        "read": "판결이유1~4 전체직접읽음",
+        "application": "전세권개시전등기도특별사정없으면유효추정"
+      }
+    ],
+    "choices": [
+      {
+        "option": 1,
+        "truth": "옳음",
+        "reason": "중간생략합의는별도등기원인아님"
+      },
+      {
+        "option": 2,
+        "truth": "옳음",
+        "reason": "구건물등기를다른신축건물에유용불가"
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "실체권리관계부합직접보존등기유효가능"
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "기간개시전설정등기도당연무효아님"
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "최초매도인의원계약상항변문제가능"
+      }
+    ],
+    "reviewer_answer": 4,
+    "각보기대조": "①2003다66431이유2나(2) 단순이행편의합의로독립등기원인아님 ②동일성없는신건물에구건물등기유용불가99나8314이유3 ③64다180합의직접보존등기실체일치유효 ④2017마1093이유1 개시전등기유효추정에반해언제나무효틀림 ⑤2003다66431이유2나(2) 인상대금동시항변도가능. 틀린④단독·해설일치.",
+    "해소여부": true,
+    "reviewed_at": "2026-11-22"
+  }
+]

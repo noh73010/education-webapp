@@ -1,0 +1,152 @@
+[
+  {
+    "id": "REALTOR-RE05-02-REALTOR-29-2-2-0001",
+    "file": "generated/realtor/realtor_29-2-2.csv",
+    "number": "1",
+    "status": "문제 미발견",
+    "reviewer_answer": "3",
+    "matches_original_key": true,
+    "original_row": {
+      "문항ID": "REALTOR-RE05-02-REALTOR-29-2-2-0001",
+      "번호": "1",
+      "과목": "부동산공시법령",
+      "챕터": "RE05-02",
+      "난이도": "하",
+      "문제": "담당자가 지적도면에 공장용지·목장용지·양어장의 지목을 차례로 표시하려 한다. 사용할 부호를 순서대로 바르게 나열한 것은?",
+      "문제이미지": "",
+      "보기1": "공·목·양",
+      "보기2": "장·장·어",
+      "보기3": "장·목·양",
+      "보기4": "공·장·양",
+      "보기5": "장·목·어",
+      "정답": "3",
+      "해설": "공장용지는 장·목장용지는 목·양어장은 양으로 표시한다. 공은 공원에 사용하는 부호이다.",
+      "사용여부": "사용",
+      "수정유형": ""
+    },
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "첫부호공은공원부호로공장용지에틀림."
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "목장용지장과양어장어가틀림."
+      },
+      {
+        "option": 3,
+        "truth": "옳음",
+        "reason": "공장용지장·목장용지목·양어장양모두표와일치."
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "공장용지공과목장용지장이틀림."
+      },
+      {
+        "option": 5,
+        "truth": "틀림",
+        "reason": "양어장부호어가아닌양이다."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efGubun=Y&efYd=20231127&joAllCheck=Y&joEfOutPutYn=on&lsiSeq=256353&mokChaChk=N",
+        "version": "공간정보관리법 시행규칙 국토교통부령1278호2023-11-27",
+        "read": "공식전체PDF14쪽64조 표367~384행 실제PDF본문추출결과의행·열을읽음.목장용지목/광천지광/양어장양/공원공/공장용지장/유원지원/도로도 확인. 검색요약 아닌PDF표본문이다.",
+        "limitation": "PDF14쪽스크린샷호출은ImageDisplayed표시만반환하고이미지블록이전달되지않아별도육안스크린샷열람이라고주장하지않는다."
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=011120&lsRvsGubun=all",
+        "version": "현행1553호2026-01-02시행까지제개정문",
+        "read": "2023-11-27이후2024-02-06/04-23/09-20,2025-12-26,2026-01-02개정문본문14~130행을실제읽음. 64조변경없음. 주로43·48·51·75·81·98의2·104·105와서식변경.",
+        "application": "2023공식PDF64조표가현재에도같음을후속실제개정문과대조."
+      }
+    ],
+    "first_pass": "문제·보기5개·정답·해설실제읽고공식PDF64조지목표각행대조. 정답유일.",
+    "second_pass": "동일부호공/장·유/원·천/광·도/로혼동점검. 후속개정문대조하여현행64조미변경확인.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "unconfirmed": [],
+    "image_review": "문항이미지는해당없음.법령자료공식PDF표본문실제열람.",
+    "reviewed_on": "2026-11-27",
+    "proposed_changes": {}
+  },
+  {
+    "id": "REALTOR-RE05-02-REALTOR-30-2-2-0011",
+    "file": "generated/realtor/realtor_30-2-2.csv",
+    "number": "11",
+    "status": "문제 미발견",
+    "reviewer_answer": "5",
+    "matches_original_key": true,
+    "original_row": {
+      "문항ID": "REALTOR-RE05-02-REALTOR-30-2-2-0011",
+      "번호": "11",
+      "과목": "부동산공시법령",
+      "챕터": "RE05-02",
+      "난이도": "하",
+      "문제": "지목과 지적도상 부호의 연결로 옳은 것은?",
+      "문제이미지": "",
+      "보기1": "공장용지-공",
+      "보기2": "유원지-유",
+      "보기3": "광천지-천",
+      "보기4": "도로-로",
+      "보기5": "도로-도",
+      "정답": "5",
+      "해설": "지적도상 도로의 부호는 '도'이다. 공장용지는 '장', 유원지는 '원', 광천지는 '광' 등으로 표시한다.",
+      "사용여부": "사용",
+      "수정유형": ""
+    },
+    "choices": [
+      {
+        "option": 1,
+        "truth": "틀림",
+        "reason": "공은공원이고공장용지는장."
+      },
+      {
+        "option": 2,
+        "truth": "틀림",
+        "reason": "유는유지이고유원지는원."
+      },
+      {
+        "option": 3,
+        "truth": "틀림",
+        "reason": "천은하천이고광천지는광."
+      },
+      {
+        "option": 4,
+        "truth": "틀림",
+        "reason": "도로는로가아닌도."
+      },
+      {
+        "option": 5,
+        "truth": "옳음",
+        "reason": "도로도는공식표와일치."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efGubun=Y&efYd=20231127&joAllCheck=Y&joEfOutPutYn=on&lsiSeq=256353&mokChaChk=N",
+        "version": "공간정보관리법 시행규칙 국토교통부령1278호2023-11-27",
+        "read": "공식전체PDF14쪽64조 표367~384행 실제PDF본문추출결과의행·열을읽음.목장용지목/광천지광/양어장양/공원공/공장용지장/유원지원/도로도 확인. 검색요약 아닌PDF표본문이다.",
+        "limitation": "PDF14쪽스크린샷호출은ImageDisplayed표시만반환하고이미지블록이전달되지않아별도육안스크린샷열람이라고주장하지않는다."
+      },
+      {
+        "url": "https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&lsId=011120&lsRvsGubun=all",
+        "version": "현행1553호2026-01-02시행까지제개정문",
+        "read": "2023-11-27이후2024-02-06/04-23/09-20,2025-12-26,2026-01-02개정문본문14~130행을실제읽음. 64조변경없음. 주로43·48·51·75·81·98의2·104·105와서식변경.",
+        "application": "2023공식PDF64조표가현재에도같음을후속실제개정문과대조."
+      }
+    ],
+    "first_pass": "문제·보기5개·정답·해설실제읽고공식PDF64조지목표각행대조. 정답유일.",
+    "second_pass": "동일부호공/장·유/원·천/광·도/로혼동점검. 후속개정문대조하여현행64조미변경확인.",
+    "mandatory_findings": [],
+    "optional_improvements": [],
+    "unconfirmed": [],
+    "image_review": "문항이미지는해당없음.법령자료공식PDF표본문실제열람.",
+    "reviewed_on": "2026-11-27",
+    "proposed_changes": {}
+  }
+]

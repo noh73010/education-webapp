@@ -1,0 +1,46 @@
+{
+  "changed_questions": [
+    {
+      "id": "REALTOR-RE02-06-REALTOR-28-1-1-0070",
+      "fields": [
+        "해설"
+      ]
+    },
+    {
+      "id": "REALTOR-RE01-07-REALTOR-29-1-1-0030",
+      "fields": [
+        "문제"
+      ]
+    },
+    {
+      "id": "REALTOR-RE01-07-REALTOR-30-1-1-0033",
+      "fields": [
+        "문제"
+      ]
+    },
+    {
+      "id": "REALTOR-RE01-06-REALTOR-31-1-1-0026",
+      "fields": [
+        "문제"
+      ]
+    },
+    {
+      "id": "REALTOR-RE01-06-REALTOR-33-1-1-0023",
+      "fields": [
+        "문제"
+      ]
+    }
+  ],
+  "rows": 1800,
+  "preserved": [
+    "schema",
+    "IDs",
+    "numbers",
+    "chapters",
+    "image paths",
+    "all options",
+    "answer keys",
+    "use flags"
+  ],
+  "status": "passed"
+}

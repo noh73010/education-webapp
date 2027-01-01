@@ -1,0 +1,10 @@
+{
+  "commit": "d377518b2f00ea71677c705e439b78f0a830111d",
+  "deploy": "dep-dc55q4mtlv9c73919u6g",
+  "status": "live",
+  "finished_at": "2026-11-28T04:51:21.486797Z",
+  "catalog_sync_files": 37,
+  "image_hashes_match": 4,
+  "site_http": 200,
+  "remaining_holds": 2
+}
