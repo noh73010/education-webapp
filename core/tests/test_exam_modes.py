@@ -5,7 +5,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from core.models import Attempt, ExamSession, Mission, Subject
+from core.models import Attempt, ExamSession, Mission, RealtorStudyPath, Subject
 from core.services.exam_modes import (blueprint, begin_second_sitting, create_mode_exam, mode_result)
 from core.services.exams import finish_exam_session
 from core.services.exam_history import build_exam_history_cards
@@ -147,6 +147,19 @@ class ExamModeTests(TestCase):
         self.assertEqual(ExamSession.objects.filter(user=self.user).count(), 1)
         self.client.post(reverse("exam_create"), {"mode": "course", "course": self.courses[0]})
         self.assertEqual(ExamSession.objects.filter(user=self.user).count(), 1)
+
+    def test_realtor_exam_modes_explain_the_active_scope_and_offer_a_change_path(self):
+        realtor = Subject.objects.get(code="realtor")
+        RealtorStudyPath.objects.update_or_create(user=self.user, defaults={"path": RealtorStudyPath.SECOND})
+        session = self.client.session
+        session["current_subject_code"] = realtor.code
+        session.save()
+
+        response = self.client.get(reverse("exam_start"))
+
+        self.assertEqual(response.context["study_path_label"], "2차 준비")
+        self.assertContains(response, "현재 출제 범위: 2차 준비")
+        self.assertContains(response, reverse("realtor_home"))
 
     @override_settings(PREMIUM_GATING_ENABLED=False)
     def test_launch_mode_allows_different_new_exams_on_same_day(self):

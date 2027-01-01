@@ -75,9 +75,11 @@ def exam_start(request):
     current_subject, _ = get_current_subject(request)
     courses = available_courses(current_subject, request.user)
     scope_courses = courses
+    study_path_label = ""
     if current_subject.code == REALTOR_SUBJECT_CODE:
         preference = getattr(request.user, "realtor_study_path", None)
         scope_courses = courses_for_path(preference.path) if preference else ()
+        study_path_label = preference.get_path_display() if preference else "미설정"
     scope_count = Mission.objects.filter(subject=current_subject, course__in=scope_courses,
         is_usable_for_set=True, question_type__in=["choice_one", "true_false", "error_detect"]).exclude(
         review_status=Mission.REVIEW_CONFIRMED_ERROR).exclude(correct_answer="").exclude(answer_schema="").count()
@@ -95,6 +97,7 @@ def exam_start(request):
         "is_premium": access.is_premium,
         "has_full_access": has_full_access,
         "current_subject": current_subject,
+        "study_path_label": study_path_label,
         "courses": courses,
         "can_start_scope": scope_count >= 40,
         "can_start_short": can_start_short,

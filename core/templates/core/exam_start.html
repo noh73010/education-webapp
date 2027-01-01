@@ -5,6 +5,7 @@
 <section class="card compact-page-intro exam-mode-intro">
   <h1>내 시간에 맞는 모의고사</h1>
   <p>{{ current_subject.name }} · {% if supports_full %}10분 연습부터 실전 두 교시까지 선택하세요.{% else %}이용할 수 있는 연습 모드를 확인해 보세요.{% endif %}</p>
+  {% if current_subject.code == 'realtor' %}<p class="meta-text">현재 출제 범위: {{ study_path_label }} · <a href="{% url 'realtor_home' %}">범위 변경</a></p>{% endif %}
   <details class="exam-usage-details"><summary>응시 전 알아둘 내용</summary>
     <p>{% if has_full_access %}현재 모든 회원이 횟수 제한 없이 이용할 수 있습니다.{% else %}무료 회원은 세 모드를 합쳐 하루 1회 새 시험을 시작할 수 있습니다.{% endif %} 진행 중인 시험은 이어서 풀 수 있습니다.</p>
     {% if current_subject.code == 'realtor' %}<p>회차별 변형은 선택한 한 교시의 순서와 제한 시간으로 응시합니다. 과목별 무작위 연습은 별도입니다.</p>{% endif %}
