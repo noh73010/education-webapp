@@ -110,7 +110,7 @@ class LandingPageTests(TestCase):
         self.assertContains(response, "물류관리사")
         self.assertContains(response, "공인중개사")
         self.assertContains(response, 'aria-label="3단계 진행"')
-        self.assertContains(response, 'class="is-current">1 시험</span>')
+        self.assertContains(response, 'class="is-current" aria-current="step">1 시험</span>')
         self.assertContains(response, "3 체험")
         self.assertNotContains(response, "3 목표")
         self.assertContains(response, 'href="?exam=logistics"')
@@ -130,13 +130,13 @@ class LandingPageTests(TestCase):
         )
         scope = self.client.get(reverse("landing"), {"setup": "range", "exam": "realtor"})
         self.assertContains(scope, 'aria-label="3단계 진행"')
-        self.assertContains(scope, 'class="is-current">2 범위</span>')
-        self.assertNotContains(scope, 'class="is-current">2 과목</span>')
+        self.assertContains(scope, 'class="is-current" aria-current="step">2 범위</span>')
+        self.assertNotContains(scope, 'class="is-current" aria-current="step">2 과목</span>')
 
         course = self.client.get(reverse("landing"), {
             "setup": "range", "exam": "realtor", "stage": "first",
         })
-        self.assertContains(course, 'class="is-current">3 과목</span>')
+        self.assertContains(course, 'class="is-current" aria-current="step">3 과목</span>')
 
         user = User.objects.create_user(username="realtor-progress-member")
         self.client.force_login(user)
@@ -144,12 +144,12 @@ class LandingPageTests(TestCase):
             "setup": "range", "exam": "realtor", "stage": "first",
         })
         self.assertContains(member_course, 'aria-label="4단계 진행"')
-        self.assertContains(member_course, 'class="is-current">3 과목</span>')
+        self.assertContains(member_course, 'class="is-current" aria-current="step">3 과목</span>')
 
         goal = self.client.get(reverse("landing"), {
             "setup": "goal", "exam": "realtor", "course": "부동산학개론", "stage": "first",
         })
-        self.assertContains(goal, 'class="is-current">4 목표</span>')
+        self.assertContains(goal, 'class="is-current" aria-current="step">4 목표</span>')
 
     def test_member_onboarding_preserves_separate_realtor_tax_scope(self):
         subject = Subject.objects.get(code="realtor")
