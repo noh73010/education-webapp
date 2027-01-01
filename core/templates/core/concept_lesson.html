@@ -1,6 +1,6 @@
 {% extends 'core/base.html' %}{% load static %}
 {% block title %}{{ lesson.title }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}?v=practice-link-1">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}?v=lesson-calm-1">{% endblock %}
 {% block content %}
 <main class="concept-book concept-lesson-page">
 <header class="concept-lesson-intro"><a class="concept-back-link" href="{% url 'concept_library' %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">← {% if exam %}{{ lesson.subject }} 개념 목록{% else %}개념 목록{% endif %}</a>
@@ -21,6 +21,6 @@
 <label>내가 헷갈린 이유 · 선택 사항<input name="note" maxlength="240" value="{{ reading.note }}"></label>
 <button name="action" value="save">{% if reading.saved %}메모 수정{% else %}이 개념 저장{% endif %}</button>
 {% if reading.saved %}<button name="action" value="remove">저장 취소</button>{% endif %}</form>
-{% else %}<a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">로그인하고 이 개념 보관하기</a>{% endif %}</section>
-{% if following %}<a class="concept-row" href="{% url 'concept_lesson' following.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">이어서 보기 · {{ following.title }}</a>{% endif %}
-<a class="concept-back-link" href="{% url 'concept_library' %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">개념 목록으로</a></main>{% endblock %}
+{% else %}<a class="concept-login-save-link" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">로그인하고 이 개념 보관하기</a>{% endif %}</section>
+{% if following %}<section class="concept-next-lesson" aria-labelledby="concept-next-title"><p class="eyebrow">다음에 이어서</p><h2 id="concept-next-title">{{ following.title }}</h2><a class="concept-next-link" href="{% url 'concept_lesson' following.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">다음 개념 읽기 <span aria-hidden="true">→</span></a></section>{% endif %}
+</main>{% endblock %}

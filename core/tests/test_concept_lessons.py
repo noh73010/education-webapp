@@ -23,6 +23,9 @@ class ConceptLessonTests(TestCase):
         self.assertContains(response, "검색 결과 2개")
         self.assertContains(response, 'type="search"')
         self.assertContains(response, LESSONS[3].title)
+        detail = self.client.get(reverse("concept_lesson", args=[LESSONS[0].slug]))
+        self.assertEqual(detail.content.decode().count('class="concept-back-link"'), 1)
+        self.assertContains(detail, "다음 개념 읽기")
         for lesson in LESSONS:
             response = self.client.get(reverse("concept_lesson", args=[lesson.slug]))
             self.assertContains(response, lesson.answer)
