@@ -155,6 +155,20 @@ class ExamModeTests(TestCase):
         self.client.post(reverse("exam_create"), {"mode": "course", "course": self.courses[0]})
         self.assertEqual(ExamSession.objects.filter(user=self.user).count(), 1)
 
+    def test_open_exam_becomes_primary_and_new_modes_are_secondary(self):
+        create_mode_exam(self.user, self.subject, "short")
+
+        response = self.client.get(reverse("exam_start"))
+
+        page = response.content.decode()
+        resume = page.index('class="card exam-resume-card"')
+        alternatives = page.index('class="card exam-mode-disclosure exam-mode-alternatives"')
+        self.assertLess(resume, alternatives)
+        self.assertIn("이 시험 이어하기", page[:alternatives])
+        self.assertIn("새 모의고사 선택", page[alternatives:])
+        self.assertIn("짧은 실전 연습", page[alternatives:])
+        self.assertNotIn("exam-mode-card is-recommended", page)
+
     def test_realtor_exam_modes_explain_the_active_scope_and_offer_a_change_path(self):
         realtor = Subject.objects.get(code="realtor")
         RealtorStudyPath.objects.update_or_create(user=self.user, defaults={"path": RealtorStudyPath.SECOND})
