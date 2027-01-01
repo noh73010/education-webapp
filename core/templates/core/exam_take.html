@@ -19,8 +19,8 @@
     </div>
     <p class="exam-desk-counts"><b>응답</b> <span id="desk-answered">{{ answered_count }}</span><span aria-hidden="true"> · </span><b>미응답</b> <span id="desk-unanswered">{{ unanswered_count }}</span><span aria-hidden="true"> · </span><b>다시 보기</b> <span data-marked-count>{{ marked_count }}</span></p>
   </div>
-  <details class="exam-palette" {% if total_count <= 10 %}open{% endif %}>
-    <summary>문항 번호로 이동</summary>
+  <details class="exam-palette">
+    <summary>답안지 열기 <span>문항 번호로 이동</span></summary>
     <div class="exam-question-grid" aria-label="시험 문항 상태">
       {% for nav in navigation %}
         <button form="mission-answer-form" type="submit" name="target_order" value="{{ nav.order_no }}" formnovalidate

@@ -350,6 +350,8 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-desk-counts b { color:var(--passstep-ink); }
 .exam-palette, .exam-instructions { margin-top:12px; border-top:1px solid var(--passstep-line); padding-top:10px; }
 .exam-palette summary, .exam-instructions summary { min-height:40px; color:var(--passstep-heading); font-weight:650; }
+.exam-palette summary { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.exam-palette summary span { color:var(--passstep-muted); font-size:.86rem; font-weight:500; }
 .exam-instructions p { margin:8px 0 2px; color:var(--passstep-muted); font-size:.9rem; line-height:1.6; }
 .exam-navigation-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:18px; }
 .exam-navigation-actions .exam-secondary-action { min-height:46px; border:1px solid var(--passstep-line); background:#fff; color:var(--passstep-ink); }
