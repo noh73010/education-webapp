@@ -53,6 +53,14 @@
   line-height: 1.05;
 }
 
+.score-no-answer {
+  display: inline-block;
+  color: var(--passstep-muted, #63716d);
+  font-size: clamp(1.25rem, 5vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .score-head > div > span {
   color: var(--passstep-muted, #63716d);
   font-size: .9rem;

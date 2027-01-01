@@ -7,7 +7,8 @@
   <section class="card score-sheet" aria-labelledby="result-title">
     <header><p>모의고사 결과</p><h1 id="result-title">{{ result_title }}</h1></header>
     <div class="score-head"><div><h2>이번 시험 요약</h2>
-      <strong class="score-number">{{ result_score|floatformat:"-1" }}점</strong><span> / 100점</span></div>
+      {% if answered_count %}<strong class="score-number">{{ result_score|floatformat:"-1" }}점</strong><span> / 100점</span>
+      {% else %}<strong class="score-no-answer">채점할 답안이 없어요</strong>{% endif %}</div>
       <p>전체 {{ result_total_questions }}문제 중<br><strong>{{ answered_count }}문제 응답</strong></p>
     </div>
     <div class="score-strip" aria-hidden="true">

@@ -92,6 +92,8 @@ class ExamResultUxTests(TestCase):
 
         self.assertEqual(response.context["answered_count"], 0)
         self.assertEqual(response.context["analysis"]["weak_skills"], [])
+        self.assertContains(response, "채점할 답안이 없어요")
+        self.assertNotContains(response, '<strong class="score-number">0점</strong>')
         self.assertContains(response, "제출한 답안이 없어 약점 분석은 아직 할 수 없습니다.")
         self.assertNotContains(response, "뚜렷한 집중 복습 영역이 확인되지 않았습니다.")
 
