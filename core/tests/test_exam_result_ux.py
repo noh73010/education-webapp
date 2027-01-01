@@ -69,10 +69,35 @@ class ExamResultUxTests(TestCase):
         self.assertContains(response, "복습할 영역")
         self.assertContains(response, "해설 보기", count=5)
         self.assertContains(response, "전체 오답 보기")
+        self.assertContains(response, 'class="card exam-result-review"')
+        self.assertContains(response, 'aria-labelledby="exam-review-title"')
+        self.assertContains(response, "다시 볼 문제")
         if response.context["recommend_missions"]:
+            self.assertContains(response, "다음에 할 공부")
             content = response.content.decode()
             self.assertLess(content.index("이번 시험 요약"), content.index("다음에 할 공부"))
             self.assertLess(content.index("다음에 할 공부"), content.index("복습할 영역"))
+
+    def test_unanswered_questions_are_collapsed_and_separate_from_wrong_review(self):
+        exam = ExamSession.objects.create(
+            user=self.user,
+            title="미응답 포함 시험",
+            total_questions=2,
+            status="submitted",
+            ended_at=timezone.now(),
+            mode_config={"mode": "short"},
+        )
+        ExamSessionMission.objects.bulk_create([
+            ExamSessionMission(exam_session=exam, mission=mission, order_no=order)
+            for order, mission in enumerate(self.missions[:2], 1)
+        ])
+
+        response = self.client.get(reverse("exam_result", args=[exam.pk]))
+
+        self.assertContains(response, '<details class="card exam-result-unanswered">')
+        self.assertContains(response, "미응답 2문항 확인")
+        self.assertContains(response, "오답노트와 약점 분석에는 반영하지 않았습니다.")
+        self.assertNotContains(response, "오답 2개")
 
     def test_unanswered_exam_does_not_suggest_no_weakness_was_found(self):
         exam = ExamSession.objects.create(

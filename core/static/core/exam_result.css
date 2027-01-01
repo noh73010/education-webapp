@@ -142,9 +142,57 @@
 
 .exam-result-page .course-score span { white-space: normal; }
 
+.exam-result-page .study-result-next-action {
+  display: grid;
+  gap: 10px;
+  padding: clamp(20px, 5vw, 32px);
+  border-color: var(--passstep-brand, #195b53);
+  background: var(--passstep-heading, #153e3b);
+  color: #fff;
+}
+
+.exam-result-page .study-result-next-action .eyebrow,
+.exam-result-page .study-result-next-action .card-title { color: #fff; }
+.exam-result-page .study-result-next-action .eyebrow { margin: 0; opacity: .78; }
+.exam-result-page .study-result-next-action .card-title { margin: 0; }
+.exam-result-action-note { margin: 0 0 4px; color: #e2eeea; line-height: 1.6; }
+.exam-result-page .study-result-next-action .main-button { background: #fff; color: var(--passstep-heading, #153e3b); }
+
+.exam-result-review { display: grid; gap: 14px; }
+.exam-result-review > .meta-text,
+.exam-result-review > .card-title { margin: 0; }
+.exam-result-weakness-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.exam-result-weakness-list li { display: grid; gap: 3px; padding: 12px 0; border-bottom: 1px solid var(--passstep-line, #dfe5e1); }
+.exam-result-weakness-list li strong { color: var(--passstep-heading, #153e3b); }
+.exam-result-weakness-list li span { color: var(--passstep-muted, #63716d); font-size: .92rem; }
+.exam-result-review-list { display: grid; gap: 0; }
+.exam-result-review-list h3 { margin: 12px 0 4px; color: var(--passstep-ink, #202a29); font-size: 1rem; }
+.exam-result-review-list > a:not(.sub-button) { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; padding: 10px 0; border-bottom: 1px solid var(--passstep-line, #dfe5e1); color: var(--passstep-ink, #202a29); text-decoration: none; }
+.exam-result-review-list > a strong { flex: 0 0 auto; color: var(--passstep-brand, #195b53); font-size: .9rem; }
+.exam-result-review-list > p { margin: 10px 0; color: var(--passstep-muted, #63716d); }
+.exam-result-review-list .exam-result-all-wrong { justify-content: center; margin-top: 10px; color: var(--passstep-brand, #195b53); font-weight: 700; }
+.exam-result-review-list > .sub-button { justify-self: start; margin-top: 12px; }
+.exam-result-unanswered { padding: 16px 20px; }
+.exam-result-unanswered summary { min-height: 44px; display: flex; align-items: center; color: var(--passstep-heading, #153e3b); font-weight: 700; cursor: pointer; }
+.exam-result-unanswered p { color: var(--passstep-muted, #63716d); line-height: 1.6; }
+.exam-result-unanswered > a { display: block; padding: 8px 0; color: var(--passstep-brand, #195b53); }
+
+.wrong-review-result-page > .card:first-child { display: grid; gap: 12px; padding: clamp(22px, 5vw, 36px); border-top: 4px solid var(--passstep-brand, #195b53); }
+.wrong-review-result-page .eyebrow,
+.wrong-review-result-page h1,
+.wrong-review-result-page .wrong-review-result-counts { margin: 0; }
+.wrong-review-result-page h1 { color: var(--passstep-heading, #153e3b); font-size: clamp(1.55rem, 5vw, 2rem); }
+.wrong-review-result-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0; }
+.wrong-review-result-summary > div { padding: 14px; border: 1px solid var(--passstep-line, #dfe5e1); border-radius: 14px; background: #f7f9f7; }
+.wrong-review-result-summary dt { color: var(--passstep-muted, #63716d); font-size: .88rem; }
+.wrong-review-result-summary dd { margin: 3px 0 0; color: var(--passstep-heading, #153e3b); font-size: 1.5rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.wrong-review-result-actions { display: grid; gap: 10px; margin-top: 4px; }
+.wrong-review-result-actions > a { display: flex; justify-content: center; align-items: center; min-height: 52px; }
+
 @media (max-width: 380px) {
   .score-head { grid-template-columns: 1fr; align-items: start; }
   .score-head p { text-align: left; }
   .score-counts { gap: 6px; }
   .score-counts div { padding-inline: 5px; }
+  .exam-result-review-list > a:not(.sub-button) { align-items: flex-start; }
 }

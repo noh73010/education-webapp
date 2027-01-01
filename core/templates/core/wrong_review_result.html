@@ -1,11 +1,16 @@
 {% extends "core/base.html" %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/exam_result.css' %}">{% endblock %}
 {% block content %}
 <main class="review-result-page wrong-review-result-page">
   <section class="card" aria-labelledby="wrong-review-result-title">
     <p class="eyebrow">이번 복습</p>
     <h1 id="wrong-review-result-title">오답 복습 결과</h1>
     <p class="wrong-review-result-counts">답안을 제출한 {{ reviewed_count }}문제</p>
-    <p class="wrong-review-result-counts">다시 맞힘 <strong>{{ correct }}개</strong><span aria-hidden="true"> · </span>이번에 틀림 <strong>{{ wrong }}개</strong></p>
+    <dl class="wrong-review-result-summary">
+      <div><dt>다시 맞힘</dt><dd>{{ correct }}개</dd></div>
+      <div><dt>이번에 틀림</dt><dd>{{ wrong }}개</dd></div>
+    </dl>
     {% if unavailable %}<p class="meta-text">복습 중 출제 상태가 바뀐 {{ unavailable }}문제는 집계에서 제외했어요.</p>{% endif %}
     <nav class="wrong-review-result-actions" aria-label="복습 후 이동">
       <a class="main-button" href="{% url 'wrong_notes' %}?{{ filter_query }}">오답 노트로 돌아가기</a>

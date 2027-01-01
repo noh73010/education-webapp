@@ -24,9 +24,9 @@
     {% if unanswered_count %}<p class="score-note">미응답은 0점으로 계산됩니다.</p>{% endif %}
   </section>
 {% if exam_content_changed %}<section class="card"><p>응시 후 일부 문항이 개정되었습니다. 점수와 해설은 응시 당시 기준이며, 개정된 문항의 옛 답안은 현재 학습 통계에서 제외합니다.</p></section>{% endif %}
-  <section class="card exam-result-hero">
+  <section class="card exam-result-hero" aria-labelledby="exam-score-breakdown-title">
     <p class="meta-text">채점 결과</p>
-    <h2 class="card-title">{{ mode_result.label }}</h2>
+    <h2 id="exam-score-breakdown-title" class="card-title">{{ mode_result.label }}</h2>
     {% for row in mode_result.rows %}
       <p class="course-score"><strong>{{ row.course }}</strong><span>{{ row.score|floatformat:"-1" }}점 · 정답 {{ row.correct }}개{% if row.question_count %} / {{ row.question_count }}문제{% endif %}</span>{% if row.below_minimum %} · <span class="text-danger">과락 기준 미달</span>{% endif %}</p>
     {% endfor %}
@@ -51,55 +51,42 @@
   {% if recommend_missions %}
   <section class="card study-result-next-action">
     <p class="eyebrow">다음에 할 공부</p>
-    <h2 class="card-title">약했던 영역을 5문제로 다시 확인해 보세요</h2>
+    <h2 class="card-title">약했던 영역을 짧게 다시 확인해 보세요</h2>
+    <p class="exam-result-action-note">이번 시험에서 놓친 개념을 중심으로 추천 문제를 준비했어요.</p>
     <a href="{% url 'exam_recommend_start' exam.id %}" class="main-button">추천 복습 시작</a>
   </section>
   {% endif %}
 
-  <section class="card exam-result-weakness">
+  <section class="card exam-result-review" aria-labelledby="exam-review-title">
     <p class="meta-text">다음 학습 우선순위</p>
-    <h2 class="card-title">복습할 영역</h2>
-    <ul class="clean-list">
+    <h2 id="exam-review-title" class="card-title">복습할 영역</h2>
+    <ul class="clean-list exam-result-weakness-list">
       {% for row in analysis.weak_skills %}
-        <li><strong>{{ row.skill_label }}</strong><br>응답 {{ row.total }}문제 기준 · 정답률 {{ row.accuracy }}%</li>
+        <li><strong>{{ row.skill_label }}</strong><span>응답 {{ row.total }}문제 기준 · 정답률 {{ row.accuracy }}%</span></li>
       {% empty %}
-        {% if answered_count %}<li>응답한 문제에서는 뚜렷한 집중 복습 영역이 확인되지 않았습니다.</li>{% else %}<li>제출한 답안이 없어 약점 분석은 아직 할 수 없습니다. 아래 미응답 문제를 확인해 주세요.</li>{% endif %}
+        {% if answered_count %}<li>응답한 문제에서는 뚜렷한 집중 복습 영역이 확인되지 않았습니다.</li>{% else %}<li>제출한 답안이 없어 약점 분석은 아직 할 수 없습니다. 미응답 문항을 확인해 주세요.</li>{% endif %}
       {% endfor %}
     </ul>
-  </section>
-
-  <section class="card">
-    <h2 class="card-title">바로 복습할 대표 문제</h2>
-    <ul class="clean-list">
+    <div class="exam-result-review-list">
+      <h3>다시 볼 문제</h3>
       {% for item in wrong_items %}
-        <li>
-          <a href="{% url 'exam_question_review' item.exam_session_id item.order_no %}">
-            {% if item.sitting_number %}{{ item.sitting_number }}교시 · {% endif %}{{ item.order_no }}번 · {{ item.mission.skill_label }} 해설 보기
-          </a>
-        </li>
+        <a href="{% url 'exam_question_review' item.exam_session_id item.order_no %}">
+          <span>{% if item.sitting_number %}{{ item.sitting_number }}교시 · {% endif %}{{ item.order_no }}번 · {{ item.mission.skill_label }}</span><strong>해설 보기 <span aria-hidden="true">→</span></strong>
+        </a>
       {% empty %}
-        <li>{% if answered_count %}응답한 문제는 모두 맞혔습니다.{% else %}제출한 답안이 없어 복습할 오답이 없습니다.{% endif %}</li>
+        <p>{% if answered_count %}응답한 문제는 모두 맞혔습니다.{% else %}제출한 답안이 없어 복습할 오답이 없습니다.{% endif %}</p>
       {% endfor %}
-    </ul>
-    {% if total_wrong_count %}
-      <a href="{% url 'exam_wrong_answers' exam.id %}" class="sub-button exam-all-wrong-link">전체 오답 보기</a>
-    {% endif %}
+      {% if total_wrong_count %}<a class="exam-result-all-wrong" href="{% url 'exam_wrong_answers' exam.id %}">전체 오답 보기 · {{ total_wrong_count }}개</a>{% endif %}
+      {% if wrong_items and not recommend_missions %}<a class="sub-button exam-result-single-retry" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a>{% endif %}
+    </div>
   </section>
 
   {% if unanswered_count %}
-    <section class="card">
-      <h2 class="card-title">미응답 문제</h2>
-      <details><summary>미응답 {{ unanswered_count }}문항 보기</summary>{% for item in unanswered_items %}<p><a href="{% url 'exam_question_review' item.exam_session_id item.order_no %}">{% if item.sitting_number %}{{ item.sitting_number }}교시 · {% endif %}{{ item.order_no }}번 · {{ item.mission.chapter_name }}</a></p>{% endfor %}</details>
-      <p>{{ unanswered_count }}문제는 시험 점수에는 0점으로 계산되지만 오답노트와 약점 분석에는 반영하지 않았습니다.</p>
-    </section>
-  {% endif %}
-
-  {% if wrong_items %}
-    {% if recommend_missions %}
-      <details class="card exam-result-single-retry"><summary>틀린 문제 한 개만 다시 풀기</summary><a class="sub-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></details>
-    {% else %}
-      <section class="card"><h2>틀린 문제 한 개 다시 풀기</h2><a class="main-button" href="{% url 'mission_detail' wrong_items.0.mission_id %}">{{ wrong_items.0.mission.chapter_name|default:"이번 시험 오답" }} 다시 풀기</a></section>
-    {% endif %}
+    <details class="card exam-result-unanswered">
+      <summary>미응답 {{ unanswered_count }}문항 확인</summary>
+      <p>시험 점수에는 0점으로 계산되지만 오답노트와 약점 분석에는 반영하지 않았습니다.</p>
+      {% for item in unanswered_items %}<a href="{% url 'exam_question_review' item.exam_session_id item.order_no %}">{% if item.sitting_number %}{{ item.sitting_number }}교시 · {% endif %}{{ item.order_no }}번 · {{ item.mission.chapter_name }}</a>{% endfor %}
+    </details>
   {% endif %}
   <details class="card"><summary>문제 구성과 점수 기준</summary>
     <p>{% if exam.mode_config.purpose == 'practice' %}새 문제 중심 연습{% else %}실전 점검{% endif %} · 이 교시에서 이미 풀어본 문제 {{ exam.mode_config.seen_count|default:0 }} / {{ exam.total_questions }}개 ({{ exam.mode_config.seen_percent|default:0 }}%)</p>
