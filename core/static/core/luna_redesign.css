@@ -218,16 +218,22 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .study-library-intro { padding:clamp(20px,4vw,30px); }
 .study-library-intro h1, .study-library-list h1 { color:var(--passstep-heading); }
 .study-library-intro > p:not(.eyebrow) { max-width:64ch; color:var(--passstep-muted); line-height:1.65; }
-.study-library-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
-.study-library-actions a { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; min-height:78px; padding:12px 14px; text-decoration:none; }
-.study-library-actions strong { color:var(--passstep-heading); }
-.study-library-actions span { color:var(--passstep-muted); font-size:.86rem; }
+.study-library-actions { display:grid; gap:10px; margin-top:18px; }
+.study-library-actions .study-library-primary { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; min-height:60px; padding:12px 16px; text-decoration:none; }
+.study-library-actions .study-library-primary span, .study-library-chapter-start span { color:inherit; opacity:.78; font-size:.86rem; font-weight:500; }
+.study-library-alternatives, .study-library-chapter-alternatives { border-top:1px solid var(--passstep-line); }
+.study-library-alternatives summary, .study-library-chapter-alternatives summary { display:flex; align-items:center; min-height:48px; color:var(--passstep-muted); font-size:.92rem; font-weight:650; cursor:pointer; }
+.study-library-alternatives nav { display:grid; gap:2px; padding:0 0 10px; }
+.study-library-alternatives nav a { display:flex; align-items:center; min-height:44px; padding:8px 4px; color:var(--passstep-brand); text-decoration:underline; text-underline-offset:3px; }
 .study-library-chapters { padding:18px 20px; }
 .study-library-chapters summary { min-height:44px; color:var(--passstep-heading); font-weight:700; }
 .study-library-chapter-row { padding:16px 0; border-top:1px solid var(--passstep-line); }
 .study-library-chapter-row h3 { margin:0 0 4px; color:var(--passstep-heading); font-size:1rem; }
 .study-library-chapter-row p { margin:0 0 10px; color:var(--passstep-muted); }
-.study-library-chapter-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.study-library-chapter-start { display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:52px; padding:10px 14px; text-decoration:none; }
+.study-library-chapter-alternatives { margin-top:10px; }
+.study-library-chapter-alternatives summary { min-height:40px; font-size:.88rem; }
+.study-library-chapter-actions { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:8px; }
 .study-library-chapter-actions a { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; }
 .study-library-list .question-group { padding-top:12px; border-top:1px solid var(--passstep-line); color:var(--passstep-heading); }
 .diagnostic-result-page, .training-result-page { width:min(100% - 32px,900px); margin:22px auto calc(100px + env(safe-area-inset-bottom,0px)); }
@@ -388,9 +394,9 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   .study-library-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding:16px 16px 0; }
   .study-library-intro { padding:20px 16px; }
   .study-library-actions { grid-template-columns:1fr; }
-  .study-library-actions a { min-height:60px; }
+  .study-library-actions .study-library-primary { min-height:60px; }
   .study-library-chapters { padding:14px 16px; }
-  .study-library-chapter-actions { display:grid; grid-template-columns:1fr 1fr; }
+  .study-library-chapter-actions { display:grid; grid-template-columns:1fr; }
   .diagnostic-result-page, .training-result-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding:16px 16px 0; }
   .diagnostic-result-summary, .training-result-summary { padding:20px 16px; }
   .diagnostic-question-result { padding:16px; }

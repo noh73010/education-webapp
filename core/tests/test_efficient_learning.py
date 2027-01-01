@@ -25,6 +25,18 @@ class EfficientLearningTests(TestCase):
             a = Attempt.objects.create(user=self.user, mission=mission, is_correct=True, learning_evidence=evidence, confidence_level=confidence)
             Attempt.objects.filter(pk=a.pk).update(created_at=timezone.now()-timedelta(days=days))
 
+    def test_study_library_has_one_primary_start_and_collapses_secondary_modes(self):
+        response = self.client.get(reverse('study_library'))
+
+        self.assertContains(response, 'class="main-button study-library-primary"')
+        self.assertContains(response, 'href="?mode=new&amp;start=1&amp;course=&amp;scope=&amp;chapter="')
+        self.assertContains(response, '복습·지난 문제 다시 보기')
+        self.assertContains(response, '오답과 헷갈린 문제 복습')
+        self.assertContains(response, '풀었던 문제와 해설 다시 보기')
+        self.assertContains(response, '단원별 문제 고르기')
+        self.assertContains(response, '이 단원 새 문제 풀기')
+        self.assertContains(response, '오답·헷갈림 복습')
+
     def test_passive_view_and_known_do_not_inflate_scores(self):
         mission=self.missions[0]
         response=self.client.post(reverse('learning_signal', args=[mission.pk]), {'action':'view'}, follow=True)
