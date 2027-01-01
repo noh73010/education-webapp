@@ -28,6 +28,7 @@
           {% if mode_counts.history %}<a href="{% url 'problem_set_start' problem_set.id %}?mode=history" class="sub-button">풀었던 문제 다시 보기 · {{ mode_counts.history }}문제</a>{% else %}<span class="mode-unavailable">다시 볼 풀이 기록 없음</span>{% endif %}
         </div>
       </details>
+    </div>
   {% else %}
     <div class="info-box">
       현재 이 세트에는 훈련 가능한 문제가 없습니다. 다른 세트를 먼저 풀거나 관리자에게 문제 추가를 요청해 주세요.

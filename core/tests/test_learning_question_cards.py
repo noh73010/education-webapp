@@ -101,6 +101,7 @@ class LearningQuestionCardTests(TestCase):
         self.assertNotContains(response, "새 문제로 시작 ·")
         self.assertContains(response, "오답·헷갈린 문제 복습 · 1문제")
         self.assertContains(response, "풀었던 문제 다시 보기 · 1문제")
+        self.assertRegex(response.content.decode(), r'</details>\s*</div>\s*</section>')
 
         fresh = Mission.objects.create(
             external_id="INTERNAL_CARD_FRESH_MISSION",
