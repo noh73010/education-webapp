@@ -309,4 +309,6 @@ class SocialLoginTests(TestCase):
         response = self.client.post(reverse('login'), {'username': 'not-a-real-user', 'password': 'wrong'})
         self.assertContains(response, 'id="login-error"')
         self.assertContains(response, 'role="alert"')
+        self.assertContains(response, 'aria-invalid="true"')
+        self.assertContains(response, 'aria-describedby="login-error"')
         self.assertContains(response, 'value="not-a-real-user"')

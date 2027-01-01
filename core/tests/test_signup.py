@@ -66,6 +66,8 @@ class SignupTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "비밀번호")
+        self.assertContains(response, 'aria-invalid="true"')
+        self.assertContains(response, 'aria-describedby="id_password2_helptext id_password2_error"')
         self.assertFalse(User.objects.filter(username="newuser").exists())
 
     def test_authenticated_user_is_redirected_from_signup(self):

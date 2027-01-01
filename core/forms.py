@@ -29,6 +29,17 @@ class SignupForm(UserCreationForm):
         self.fields["password1"].widget.attrs["autocomplete"] = "new-password"
         self.fields["password2"].label = "비밀번호 확인"
         self.fields["password2"].widget.attrs["autocomplete"] = "new-password"
+        if self.is_bound:
+            errors = self.errors
+            for name, field in self.fields.items():
+                described_by = []
+                if field.help_text:
+                    described_by.append(f"{self[name].auto_id}_helptext")
+                if errors.get(name):
+                    field.widget.attrs["aria-invalid"] = "true"
+                    described_by.append(f"{self[name].auto_id}_error")
+                if described_by:
+                    field.widget.attrs["aria-describedby"] = " ".join(described_by)
 
 
 class SocialSignupForm(AllauthSocialSignupForm):

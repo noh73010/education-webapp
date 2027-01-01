@@ -92,6 +92,10 @@ class AnalyticsLoginView(LoginView):
         form.fields["username"].widget.attrs.update(autocomplete="username", placeholder="아이디를 입력해 주세요")
         form.fields["username"].widget.attrs.pop("autofocus", None)
         form.fields["password"].widget.attrs.update(autocomplete="current-password", placeholder="비밀번호를 입력해 주세요")
+        if form.is_bound and form.errors:
+            for field in form.fields.values():
+                field.widget.attrs["aria-invalid"] = "true"
+                field.widget.attrs["aria-describedby"] = "login-error"
         return form
 
     def get_context_data(self, **kwargs):
