@@ -64,6 +64,16 @@ class LearningExperienceTests(TestCase):
             self.assertNotContains(response, detail)
         self.assertContains(response, "이 문제 오류 신고")
 
+    def test_home_keeps_the_plan_breakdown_secondary_without_repeating_progress(self):
+        response = self.client.get(reverse("mission_list"))
+
+        self.assertContains(response, "오늘 추천 구성 확인")
+        self.assertContains(response, 'class="daily-progress-summary"')
+        self.assertContains(response, 'class="roadmap-progress daily-progress-bar"')
+        self.assertNotContains(response, "오늘 추천 문제 진행률")
+        self.assertEqual(response.content.count(b'class="daily-progress-summary"'), 1)
+        self.assertEqual(response.content.count(b'class="roadmap-progress daily-progress-bar"'), 1)
+
     @patch("core.views.problem_sets.get_problem_set_recommendations")
     def test_problem_set_hub_promotes_available_fallback_without_expanding_everything(self, recommendations):
         problem_set = ProblemSet.objects.create(title="첫 단원 확인", skill_group="first")

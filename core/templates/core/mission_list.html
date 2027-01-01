@@ -64,7 +64,11 @@
     {% if is_logistics_subject %}<img class="study-home-art" src="{% static 'core/illustrations/home-logistics.webp' %}" width="1536" height="1024" alt="창고에서 화물차와 항만으로 이어지는 학습 경로를 살펴보는 수험생" decoding="async">{% endif %}
 
     {% if learning_experience.needs_start %}<p class="meta-text">처음이라면 <a href="{% url 'learning_start' %}">3문제 진단</a>으로 출발점을 확인할 수도 있어요.</p>{% endif %}
-    <details class="home-plan-details"><summary>오늘 학습 안내와 진행 상황 보기</summary>
+    {% if daily_progress.total %}
+      <div class="daily-progress-summary"><span>오늘 학습 진행</span><b>{{ daily_progress.done }} / {{ daily_progress.total }}</b></div>
+      <div class="roadmap-progress daily-progress-bar" aria-label="오늘 학습 진행률"><div class="roadmap-progress-fill" style="width: {{ daily_progress.pct }}%;"></div></div>
+    {% endif %}
+    <details class="home-plan-details"><summary>오늘 추천 구성 확인</summary>
     <div class="info-box daily-guide-box"><b>{{ today_guide_message }}</b></div>
 
     {% if daily_study_plan.total %}
@@ -89,16 +93,6 @@
       </div>
     {% endif %}
 
-    <div class="daily-progress-summary">
-      <span>오늘 추천 문제 진행률</span>
-      <b>{{ daily_progress.done }} / {{ daily_progress.total }}</b>
-    </div>
-
-    <div class="roadmap-progress daily-progress-bar" aria-label="오늘 학습 진행률">
-      <div class="roadmap-progress-fill" style="width: {{ daily_progress.pct }}%;"></div>
-    </div>
-
-    <p class="meta-text">{{ daily_progress.pct }}% 완료</p>
     </details>
 
   {% endif %}
