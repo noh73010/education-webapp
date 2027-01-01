@@ -189,12 +189,13 @@ class GuidedStudyTests(TestCase):
         for index in range(11):
             self.mission(f"minutes-{index}")
         SubjectStudyPlan.objects.create(
-            user=self.user, subject=self.subject, daily_minutes=20,
+            user=self.user, subject=self.subject, daily_minutes=27,
             daily_questions=12, all_courses=True,
         )
-        response=self.client.get(reverse('mission_list')+'?minutes=5')
+        response=self.client.get(reverse('mission_list'))
         self.assertEqual(response.status_code,200)
-        self.assertEqual(build_guided_plan(self.user,self.subject)['minutes'],20)
+        self.assertEqual(build_guided_plan(self.user,self.subject)['minutes'],27)
+        self.assertContains(response, '오늘 목표: 27분')
         response=self.client.post(reverse('update_study_minutes'), {'minutes':'5'}, follow=True)
         self.assertEqual(response.status_code,200)
         self.assertEqual(

@@ -46,7 +46,7 @@
   <h1 id="today-focus-title">이 과목은 준비 중이에요</h1>
   <p>다른 과목을 선택하거나 아래 단원 목차의 이론을 살펴보세요.</p>
   {% endif %}
-  <p><a href="{% url 'study_plan' %}">내 공부 계획·학습 변화 보기</a></p>
+  <p><a href="{% url 'study_plan' %}">오늘 목표: {{ guided_plan.minutes }}분 · {{ guided_plan.limit }}문제 · 공부 계획 보기</a></p>
 <details class="focus-settings"><summary>다른 과목 선택</summary>
     <div class="course-switcher-options">{% for option in course_options %}{% if option.name != selected_course %}<form method="post">{% csrf_token %}<input type="hidden" name="course" value="{{ option.name }}"><button type="submit" class="sub-button">{{ option.name }}</button></form>{% endif %}{% endfor %}</div>
     <p><a href="{% url 'landing' %}">다른 자격증 선택</a></p>

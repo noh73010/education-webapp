@@ -36,6 +36,7 @@
       <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="5"><button type="submit" aria-pressed="{% if selected_daily_minutes == 5 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 5 %}is-selected{% endif %}">5분</button></form>
       <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="10"><button type="submit" aria-pressed="{% if selected_daily_minutes == 10 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 10 %}is-selected{% endif %}">10분</button></form>
       <form method="post" action="{% url 'update_study_minutes' %}">{% csrf_token %}<input type="hidden" name="minutes" value="20"><button type="submit" aria-pressed="{% if selected_daily_minutes == 20 %}true{% else %}false{% endif %}" class="{% if selected_daily_minutes == 20 %}is-selected{% endif %}">20분</button></form>
+      {% if selected_daily_minutes != 5 and selected_daily_minutes != 10 and selected_daily_minutes != 20 %}<a class="is-selected" aria-current="true" href="{% url 'study_plan' %}?settings=1">현재 {{ selected_daily_minutes }}분</a>{% endif %}
     </div>
     <p class="primary-action-wrap">
       {% if ongoing_exam %}
