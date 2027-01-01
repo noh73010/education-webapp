@@ -192,7 +192,7 @@
       </div>
     </form>
     {% if reason_saved %}<p class="wrong-reason-saved" role="status">오답 원인 기록을 확인했어요.</p>{% endif %}
-    </details><a href="{{ reason_continue_url }}" class="main-button">{{ reason_continue_label }}</a>
+    </details>
   </section>
 {% elif saved_attempt and not saved_attempt.is_correct and continue_url %}
   <section class="card"><a href="{{ continue_url }}" class="main-button">{{ continue_label }}</a></section>
