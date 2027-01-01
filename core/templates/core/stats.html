@@ -47,7 +47,7 @@
 
     {% if top_wrong_pattern %}
       <p>
-        가장 많이 반복된 약점:
+        {% if top_wrong_pattern.cnt > 1 %}가장 많이 반복된 약점{% else %}최근 확인된 오답 패턴{% endif %}:
         <b>{{ top_wrong_pattern.wrong_pattern__name }}</b>
         ({{ top_wrong_pattern.cnt }}회)
       </p>

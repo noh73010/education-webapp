@@ -5,7 +5,10 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from core.models import Attempt, AttemptWrongReason, Mission, Subject, WrongReason
+from core.models import (
+    Attempt, AttemptWrongPattern, AttemptWrongReason, Mission, Subject, UserWeakness,
+    WrongPattern, WrongReason,
+)
 
 
 @override_settings(PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"])
@@ -62,6 +65,24 @@ class StatsNavigationTests(TestCase):
         self.assertContains(response, "총 풀이 횟수:")
         self.assertContains(response, "정답률:")
         self.assertContains(response, "정답 0 / 총 풀이 2회")
+
+    def test_single_wrong_pattern_is_not_described_as_repeated(self):
+        attempt = self.make_wrong()
+        pattern = WrongPattern.objects.create(
+            subject=self.realtor, code="RE05-03-READ", name="조건을 잘못 읽음", skill="RE05-03",
+        )
+        AttemptWrongPattern.objects.create(attempt=attempt, wrong_pattern=pattern)
+        UserWeakness.objects.create(
+            user=self.user, subject=self.realtor, wrong_pattern=pattern,
+            status=UserWeakness.STATUS_ACTIVE, recent_failure_count=1,
+        )
+
+        response = self.client.get(reverse("stats"))
+
+        self.assertContains(response, "최근 확인된 오답 패턴:")
+        self.assertContains(response, "조건을 잘못 읽음")
+        self.assertContains(response, "(1회)")
+        self.assertNotContains(response, "가장 많이 반복된 약점:")
 
     def test_wrong_reason_problems_are_scoped_and_use_latest_attempt_only(self):
         mine = [self.make_wrong() for _ in range(23)]
