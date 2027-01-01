@@ -142,6 +142,24 @@ class GuidedStudyTests(TestCase):
         self.assertContains(response,'home-muted-details" open')
         setting.refresh_from_db();self.assertEqual(setting.daily_minutes,20)
 
+    def test_plan_scope_does_not_offer_selected_course_when_none_is_selected(self):
+        url = reverse("study_plan")
+        response = self.client.get(url, {"subject": self.other.code})
+
+        self.assertContains(response, '<option value="all" selected>전체 과목</option>')
+        self.assertNotContains(response, '<option value="selected">선택한 과목</option>')
+
+        invalid = self.client.post(url, {
+            "subject": self.other.code, "minutes": 20, "questions": 10, "scope": "selected",
+        })
+        self.assertContains(invalid, 'role="alert"')
+        self.assertFalse(SubjectStudyPlan.objects.filter(user=self.user, subject=self.other).exists())
+
+        CourseFocus.objects.create(user=self.user, subject=self.other, course="부동산학개론")
+        focused = self.client.get(url, {"subject": self.other.code, "settings": "1"})
+        self.assertContains(focused, '<option value="selected" selected>선택한 과목</option>')
+        self.assertContains(focused, '<option value="all">전체 과목</option>')
+
     def test_custom_workload_reaches_queue_and_quick_sessions_use_their_own_limits(self):
         for index in range(14):
             self.mission(f"custom-{index}")

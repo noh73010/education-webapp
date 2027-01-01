@@ -24,6 +24,11 @@ class WorkloadForm(forms.Form):
     )
     scope = forms.ChoiceField(choices=[("selected", "선택한 과목"), ("all", "전체 과목")], label="공부할 범위")
 
+    def __init__(self, *args, has_selected_course=True, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not has_selected_course:
+            self.fields["scope"].choices = [("all", "전체 과목")]
+
 
 @login_required
 @require_POST
@@ -54,8 +59,14 @@ def study_plan(request):
     if setup_course and (subject.code != LOGISTICS_SUBJECT_CODE or
                          setup_course not in {row["name"] for row in available_courses(subject)}):
         return HttpResponseBadRequest("선택할 수 없는 과목입니다.")
+    focused_course = CourseFocus.objects.filter(user=request.user, subject=subject).values_list(
+        "course", flat=True,
+    ).first()
+    has_selected_course = bool(
+        setup_course or focused_course in {row["name"] for row in available_courses(subject)}
+    )
     if request.method == "POST":
-        form = WorkloadForm(request.POST)
+        form = WorkloadForm(request.POST, has_selected_course=has_selected_course)
         if form.is_valid():
             data = form.cleaned_data
             count = data["questions"] or DEFAULT_QUESTIONS.get(data["minutes"], 5)
@@ -74,8 +85,9 @@ def study_plan(request):
     plan = build_guided_plan(request.user, subject)
     if request.method != "POST":
         form = WorkloadForm(initial={
-            "minutes": plan["minutes"], "questions": plan["limit"], "scope": "all" if plan["all_courses"] else "selected",
-        })
+            "minutes": plan["minutes"], "questions": plan["limit"],
+            "scope": "all" if plan["all_courses"] or not has_selected_course else "selected",
+        }, has_selected_course=has_selected_course)
     record_event(request.user, "study_plan_view", page="study_plan", metadata={"subject": subject.code})
     return render(request, "core/study_plan.html", {
         "plan": plan, "current_subject": subject, "form": form,
