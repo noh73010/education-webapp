@@ -328,6 +328,13 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-start-page .exam-mode-disclosure[open] > summary { border-bottom:1px solid var(--passstep-line); }
 .exam-start-page .exam-disclosure-content { padding:16px 0 18px; }
 .exam-start-page .exam-disclosure-content h2 { margin-top:0; color:var(--passstep-heading); font-size:1.08rem; }
+.exam-start-page .exam-mode-option { padding:16px 0; border-bottom:1px solid var(--passstep-line); }
+.exam-start-page .exam-mode-option:first-child { padding-top:0; }
+.exam-start-page .exam-mode-option:last-child { border-bottom:0; padding-bottom:0; }
+.exam-start-page .exam-mode-option p { margin:5px 0; color:var(--passstep-muted); line-height:1.55; }
+.exam-start-page .exam-mode-option form { display:grid; gap:10px; margin-top:10px; }
+.exam-start-page .exam-mode-option select { min-height:48px; }
+.exam-start-page .exam-mode-option button { min-height:50px; background:var(--passstep-brand); color:#fff; border-radius:12px; }
 .exam-start-page .exam-mode-card.is-recommended { padding:22px; }
 .exam-start-page .exam-mode-card form { display: grid; gap: 12px; }
 .exam-start-page .exam-mode-card select { min-height: 48px; }

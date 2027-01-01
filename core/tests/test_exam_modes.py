@@ -142,6 +142,13 @@ class ExamModeTests(TestCase):
         self.assertContains(response, 'class="exam-start-page"')
         for label in ("짧은 실전 연습", "과목별 모의고사", "전체 준비 범위 연습", "실전 모의고사"):
             self.assertContains(response, label)
+        page = response.content.decode()
+        alternatives_index = page.index('class="card exam-mode-disclosure exam-mode-alternatives"')
+        self.assertIn("짧은 실전 연습", page[:alternatives_index])
+        self.assertNotIn("전체 준비 범위 연습", page[:alternatives_index])
+        self.assertIn("전체 준비 범위 연습", page[alternatives_index:])
+        if response.context["fixed_papers"]:
+            self.assertIn("최근 3회 기출변형", page[alternatives_index:])
         for _ in range(2):
             self.assertEqual(self.client.post(reverse("exam_create"), {"mode": "short"}).status_code, 302)
         self.assertEqual(ExamSession.objects.filter(user=self.user).count(), 1)
