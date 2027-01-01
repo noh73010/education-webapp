@@ -98,7 +98,8 @@ class LearningGuidanceTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "오늘의 물류관리사 학습")
         self.assertEqual(response.context["today_queue_size"], 5)
-        self.assertContains(response, "내 공부 계획·학습 변화 보기")
+        self.assertContains(response, "오늘 목표:")
+        self.assertContains(response, f'href="{reverse("study_plan")}"')
         self.assertContains(response, "오늘 학습 시작")
         self.assertContains(response, f'action="{reverse("study_plan_start")}"')
         plan = self.client.get(reverse("study_plan"))
@@ -195,12 +196,13 @@ class LearningGuidanceTests(TestCase):
         self.assertEqual(summary["weakness_signal"]["status_label"], "집중 학습이 필요해요")
         self.assertTrue(summary["weakness_signal"]["can_train"])
 
-    def test_mobile_home_collapses_secondary_status_and_uses_four_primary_tabs(self):
+    def test_mobile_home_collapses_secondary_status_and_keeps_primary_tabs(self):
         response = self.client.get(reverse("mission_list"))
 
         self.assertContains(response, 'class="home-secondary-panel"')
         self.assertContains(response, "내 학습 상태")
-        self.assertContains(response, ">내 기록</a>")
+        self.assertContains(response, "내 기록")
+        self.assertContains(response, f'href="{reverse("stats")}"')
         self.assertNotContains(response, '<nav class="bottom-mobile-nav" aria-label="모바일 빠른 메뉴">\n    <a href="/missions/">홈</a>\n    <a href="/problem-sets/">문제</a>')
 
     def test_wrong_answer_shows_curated_choice_feedback_and_exam_tip(self):
