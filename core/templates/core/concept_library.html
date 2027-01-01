@@ -1,18 +1,20 @@
 {% extends 'core/base.html' %}{% load static %}
 {% block title %}개념 배우기{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'core/concept_lessons.css' %}?v=library-calm-1">{% endblock %}
 {% block content %}
 <main class="concept-book concept-library-page">
-{% if exam %}<a href="{% url 'landing' %}?exam={{ exam|urlencode }}">← {{ subject_name }}</a>{% endif %}
-<h1>개념 배우기</h1>
-<form method="get" class="concept-search"><label for="concept-q">어디서 막혔나요?</label>
+{% if exam %}<a class="concept-back-link" href="{% url 'landing' %}?exam={{ exam|urlencode }}">← {{ subject_name }} 학습으로</a>{% endif %}
+<header class="concept-library-intro"><p class="concept-lesson-meta">{% if subject_name %}{{ subject_name }}{% else %}개념 학습{% endif %}</p>
+<h1>개념을 짧게 익혀요</h1><p>막힌 내용을 찾아 읽고, 짧은 예제로 바로 확인해 보세요.</p>
+<p class="concept-library-count">{% if query %}검색 결과 {{ lessons|length }}개{% else %}지금 볼 수 있는 개념 {{ lessons|length }}개{% endif %}</p></header>
+<form method="get" class="concept-search"><label for="concept-q">어떤 개념이 궁금한가요?</label>
 {% if exam %}<input type="hidden" name="exam" value="{{ exam }}">{% endif %}
-<input id="concept-q" type="search" name="q" maxlength="160" value="{{ query }}" placeholder="예: 빈 선반, 땅값, 건폐율"><button>개념 찾기</button></form>
+<div class="concept-search-controls"><input id="concept-q" type="search" name="q" maxlength="160" value="{{ query }}" placeholder="예: 빈 선반, 땅값, 건폐율"><button type="submit">개념 찾기</button></div></form>
 {% if query %}<h2>검색 결과</h2>{% endif %}
 {% regroup lessons by subject as groups %}
 {% for group in groups %}<section><h2>{{ group.grouper }}</h2>
-{% for lesson in group.list %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}"><strong>{{ lesson.title }}</strong><small>{{ lesson.term }}</small></a>{% endfor %}</section>
-{% empty %}<p>해당하는 개념을 찾지 못했어요. 다른 표현으로 찾아보세요.</p><a href="{% url 'concept_library' %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">전체 개념 보기</a>{% endfor %}
-{% if saved_cards %}<section><h2>시험 전에 다시 볼 한 장</h2>{% for lesson, reading in saved_cards %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">{{ lesson.term }}</a>{% endfor %}</section>{% endif %}
-{% if recent %}<details><summary>최근 읽은 개념</summary>{% for lesson in recent %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">{{ lesson.title }}</a>{% endfor %}</details>{% endif %}
+{% for lesson in group.list %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}"><span><strong>{{ lesson.title }}</strong><small>{{ lesson.term }}</small></span><span class="concept-row-arrow" aria-hidden="true">→</span></a>{% endfor %}</section>
+{% empty %}<div class="concept-empty"><p>해당하는 개념을 찾지 못했어요.</p><p>단어를 줄이거나 다른 표현으로 다시 찾아보세요.</p><a href="{% url 'concept_library' %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">검색 지우고 전체 개념 보기</a></div>{% endfor %}
+{% if saved_cards %}<details class="concept-library-secondary"><summary>저장한 개념 · {{ saved_cards|length }}</summary>{% for lesson, reading in saved_cards %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">{{ lesson.term }}<span class="concept-row-arrow" aria-hidden="true">→</span></a>{% endfor %}</details>{% endif %}
+{% if recent %}<details class="concept-library-secondary"><summary>최근 읽은 개념</summary>{% for lesson in recent %}<a class="concept-row" href="{% url 'concept_lesson' lesson.slug %}{% if exam %}?exam={{ exam|urlencode }}{% endif %}">{{ lesson.title }}<span class="concept-row-arrow" aria-hidden="true">→</span></a>{% endfor %}</details>{% endif %}
 </main>{% endblock %}

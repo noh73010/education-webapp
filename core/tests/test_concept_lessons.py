@@ -19,6 +19,9 @@ class ConceptLessonTests(TestCase):
 
     def test_public_search_and_both_drills(self):
         response = self.client.get(reverse("concept_library"), {"q": "빈 선반"})
+        self.assertContains(response, "개념을 짧게 익혀요")
+        self.assertContains(response, "검색 결과 2개")
+        self.assertContains(response, 'type="search"')
         self.assertContains(response, LESSONS[3].title)
         for lesson in LESSONS:
             response = self.client.get(reverse("concept_lesson", args=[lesson.slug]))
@@ -29,6 +32,18 @@ class ConceptLessonTests(TestCase):
                 self.assertContains(response, "혼자 확인하기")
         self.assertFalse(ConceptReading.objects.exists())
         self.assertFalse(Attempt.objects.exists())
+
+    def test_library_keeps_saved_and_recent_content_secondary(self):
+        user = get_user_model().objects.create_user("concept-library-saved-reader")
+        lesson = LESSONS[3]
+        ConceptReading.objects.create(user=user, slug=lesson.slug, saved=True)
+        self.client.force_login(user)
+
+        response = self.client.get(reverse("concept_library"))
+
+        self.assertContains(response, "저장한 개념 · 1")
+        self.assertContains(response, "최근 읽은 개념")
+        self.assertContains(response, f'href="{reverse("concept_lesson", args=[lesson.slug])}"')
 
     @patch("core.views.problem_sets.get_problem_set_recommendations")
     def test_learning_hub_keeps_current_certificate_on_concept_link(self, recommendations):
