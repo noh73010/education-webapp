@@ -73,6 +73,11 @@ class WrongNotesPaginationTests(TestCase):
         self.assertContains(response, '<details class="card wrong-note-filters">')
         self.assertContains(response, "오답 필터 조정")
         self.assertContains(response, "미해결만")
+        self.assertContains(response, 'class="card wrong-notes-header"')
+        self.assertContains(response, 'aria-label="오답 상태"')
+        self.assertContains(response, 'aria-current="true"')
+        self.assertContains(response, "205문제")
+        self.assertContains(response, f'href="{reverse("study_library")}?mode=review"')
 
     @override_settings(PREMIUM_GATING_ENABLED=False)
     def test_page_links_preserve_filters_and_second_page_has_only_its_items(self):

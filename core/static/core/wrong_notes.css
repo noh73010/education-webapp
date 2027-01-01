@@ -1,0 +1,66 @@
+.wrong-notes-header {
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 4vw, 28px);
+  border-top: 3px solid var(--passstep-brand, #195b53);
+}
+
+.wrong-notes-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wrong-notes-heading > div { min-width: 0; }
+.wrong-notes-heading .eyebrow { margin: 0 0 3px; color: var(--passstep-muted, #63716d); }
+.wrong-notes-heading .section-title { margin: 0; color: var(--passstep-heading, #153e3b); }
+.wrong-notes-heading .quiet-action-link { flex: 0 0 auto; }
+.wrong-notes-scope { margin: 0; color: var(--passstep-muted, #63716d); font-size: .92rem; }
+
+.wrong-notes-header .passstep-review-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.wrong-notes-header .passstep-review-filters a {
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 9px 11px;
+  border: 1px solid var(--passstep-line, #dfe5e1);
+  border-radius: 12px;
+  background: var(--passstep-surface, #fff);
+  color: var(--passstep-muted, #63716d);
+  text-decoration: none;
+}
+
+.wrong-notes-header .passstep-review-filters a[aria-current="true"] {
+  border-color: var(--passstep-brand, #195b53);
+  background: var(--passstep-selected, #eaf4ef);
+  color: var(--passstep-heading, #153e3b);
+}
+
+.wrong-notes-header .passstep-review-filters span { font-size: .84rem; line-height: 1.3; }
+.wrong-notes-header .passstep-review-filters strong { color: var(--passstep-heading, #153e3b); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.wrong-notes-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.wrong-notes-progress .passstep-review-progress { width: 100%; height: 7px; margin: 0; accent-color: var(--passstep-brand, #195b53); }
+.wrong-notes-progress span { color: var(--passstep-muted, #63716d); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.wrong-note-list-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.wrong-note-list-heading .card-title { margin: 0; }
+.wrong-note-list-heading > span { color: var(--passstep-muted, #63716d); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 420px) {
+  .wrong-notes-heading { align-items: flex-start; flex-direction: column; }
+  .wrong-notes-heading .quiet-action-link { align-self: flex-start; }
+  .wrong-notes-header .passstep-review-filters { gap: 6px; }
+  .wrong-notes-header .passstep-review-filters a { align-items: flex-start; flex-direction: column; justify-content: center; gap: 2px; padding-inline: 9px; }
+  .wrong-notes-header .passstep-review-filters span { font-size: .77rem; }
+  .wrong-notes-progress { grid-template-columns: 1fr; gap: 4px; }
+}
