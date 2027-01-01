@@ -52,6 +52,8 @@ class LearningExperienceTests(TestCase):
         initial = self.client.get(self.url)
         self.assertNotContains(initial, "출처 미등록")
         self.assertNotContains(initial, "출처·검수 자세히")
+        self.assertContains(initial, "답을 고르고 제출해 주세요.")
+        self.assertContains(initial, "문제 내용에 오류가 있나요?")
         self.mission.source_type = "adapted"
         self.mission.source_reference = "제공된 출처"
         self.mission.reviewed_on = timezone.localdate()
@@ -119,7 +121,7 @@ class LearningExperienceTests(TestCase):
     def test_correct_result_shows_explanation_and_confidence_has_no_default(self):
         initial = self.client.get(self.url)
         self.assertNotContains(initial, 'value="unsure" checked')
-        self.assertContains(initial, "답을 선택한 뒤 ‘답안 제출’을 눌러 주세요.")
+        self.assertContains(initial, "답을 고르고 제출해 주세요.")
         self.assertNotContains(initial, 'name="confidence_level"')
         self.assertContains(initial, "정답·해설 바로 보기")
         work = initial.context["work"]

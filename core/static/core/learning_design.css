@@ -165,3 +165,30 @@ body :is(.cbt-question-card, .guest-practice-card, .solution-panel) .pre-line {
 }
 .solution-panel :is(h2, p) { margin-top: 0; }
 .solution-panel p:last-child { margin-bottom: 0; }
+
+.cbt-question-card .question-report-details {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid var(--study-line);
+}
+.cbt-question-card .question-report-details summary {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  color: var(--study-muted);
+  font-size: .88rem;
+  cursor: pointer;
+}
+.cbt-question-card .question-report-details > a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  color: var(--study-primary);
+}
+.cbt-answer-card #draft-status {
+  max-width: 44rem;
+  margin: 0 0 16px;
+  color: var(--study-muted);
+  font-size: .92rem;
+  line-height: 1.55;
+}

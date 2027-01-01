@@ -58,12 +58,7 @@
 </section>
 {% endif %}
 
-<section class="card cbt-question-card">
-  <p class="cbt-subject-name">
-    {% if mission.course %}{{ mission.course }}{% else %}{{ mission.subject.name }}{% endif %}
-  </p>
-  <div class="cbt-divider"></div>
-
+<section class="card cbt-question-card" aria-label="문제 내용">
   {% include "core/includes/question_prompt.html" with prompt=mission.prompt %}
 
   {% include "core/includes/mission_image.html" with mission=mission %}
@@ -71,7 +66,10 @@
   {% if not mission.is_usable_for_set %}
     <p class="meta-text">이 문항은 현재 자동 출제에서 제외되어 있습니다. 정답·해설을 확정된 자료로 사용하지 마세요.</p>
   {% endif %}
-  <a href="{% url 'problem_report' mission.id %}" class="sub-link">이 문제 오류 신고</a>
+  <details class="question-report-details">
+    <summary>문제 내용에 오류가 있나요?</summary>
+    <a href="{% url 'problem_report' mission.id %}" class="sub-link">이 문제 오류 신고</a>
+  </details>
 </section>
 
 {% if saved %}
@@ -312,7 +310,7 @@
 
 {% if not saved and mission.is_usable_for_set %}
 <section class="card cbt-answer-card">
-  <p id="draft-status" role="status" aria-live="polite">답을 선택한 뒤 ‘답안 제출’을 눌러 주세요. 선택만으로는 채점하거나 풀이 기록에 반영하지 않습니다.</p>
+  <p id="draft-status" role="status" aria-live="polite">답을 고르고 제출해 주세요. 제출 전에는 답을 바꿀 수 있고, 선택만으로 채점되지는 않습니다.</p>
   <button type="button" id="draft-retry" class="sub-button" hidden>다시 저장</button>
   <form method="POST" id="mission-answer-form" data-draft-url="{% url 'save_mission_draft' mission.id %}" data-server-updated="{{ work.updated_at|date:'c' }}">
     {% csrf_token %}
