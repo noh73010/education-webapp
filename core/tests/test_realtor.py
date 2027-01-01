@@ -94,6 +94,17 @@ class RealtorLearningTests(TestCase):
         self.assertNotContains(selected, "<small>RE01-01</small>")
         self.assertNotContains(selected, "RE06-08")
 
+    def test_learning_resource_pages_mark_the_learning_navigation_active(self):
+        for route_name in (
+            "study_examples", "realtor_study_kit", "reorder_point", "building_ratios",
+            "land_zones", "land_readjustment",
+        ):
+            with self.subTest(route=route_name):
+                response = self.client.get(reverse(route_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'aria-current="page" class="sub-link">문제 세트</a>')
+                self.assertContains(response, 'aria-current="page">\n        <svg class="passstep-nav-icon"')
+
     def test_active_exam_becomes_primary_action_on_realtor_home(self):
         mission = Mission.objects.create(
             subject=self.realtor, external_id="RE-EXAM-RESUME", title="응시 문제",
