@@ -76,8 +76,8 @@
 
 {% if saved %}
   {% if saved_is_correct %}
-    <section class="card result-correct">
-      <b>정답입니다.</b>
+    <section class="card result-correct" aria-labelledby="submission-result-title">
+      <h2 id="submission-result-title" class="result-status-heading" role="status">정답입니다.</h2>
       {% if mission.question_type != "manual" %}
         <div class="answer-comparison compact">
           <div class="answer-box is-correct"><span>정답</span><b>{{ correct_answer_display }}</b></div>
@@ -90,8 +90,8 @@
       {% endif %}
     </section>
   {% else %}
-    <section class="card result-wrong">
-      <b>오답입니다.</b><p>틀린 문제라 오답 복습 대상으로 기록했어요.</p>
+    <section class="card result-wrong" aria-labelledby="submission-result-title">
+      <h2 id="submission-result-title" class="result-status-heading" role="status">오답입니다.</h2><p>틀린 문제라 오답 복습 대상으로 기록했어요.</p>
 
       {% if mission.question_type != "manual" %}
         <div class="answer-comparison compact">

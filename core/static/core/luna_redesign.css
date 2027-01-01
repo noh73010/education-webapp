@@ -171,6 +171,7 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .cbt-page .result-correct, .cbt-page .result-wrong { padding: 18px; }
 .cbt-page .result-correct { background: #f1f7f3; border-color: #cfe0d5; }
 .cbt-page .result-wrong { background: #fbf4f1; border-color: #ead6d1; }
+.cbt-page .result-status-heading { margin: 0 0 12px; color: var(--passstep-heading); font-size: 1.2rem; }
 .passstep-review-filters a[aria-current], .filter-links a[aria-current] {
   color: var(--passstep-heading);
   background: var(--passstep-selected);

@@ -59,6 +59,7 @@ class CbtQuestionUiTests(TestCase):
         self.assertContains(response, 'role="radiogroup" aria-labelledby="cbt-answer-title"')
         self.assertContains(response, 'id="cbt-answer-title"')
         self.assertContains(response, "답안 제출")
+        self.assertNotContains(response, 'id="submission-result-title"')
         self.assertContains(response, "첫 번째 보기")
         self.assertContains(response, 'class="cbt-choice-marker"', count=5)
         self.assertNotContains(response, self.mission.title)
@@ -77,6 +78,7 @@ class CbtQuestionUiTests(TestCase):
         attempt = Attempt.objects.get(user=self.user, mission=self.mission)
         self.assertTrue(attempt.is_correct)
         self.assertContains(response, "정답입니다.")
+        self.assertContains(response, 'id="submission-result-title" class="result-status-heading" role="status">정답입니다.</h2>')
 
     def test_problem_set_button_label_matches_progress(self):
         session = self.client.session
