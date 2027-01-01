@@ -161,8 +161,13 @@
 
     {% empty %}
 
-        <div class="info-box">
-            선택한 조건에 맞는 오답이 없습니다.
+        <div class="info-box wrong-note-empty-filter" role="status">
+            <p>선택한 조건에 맞는 오답이 없습니다.</p>
+            {% if mode == "open" and recovered %}
+                <a class="sub-button" href="{% querystring mode='recovered' page=None %}">다시 맞힌 문제 보기</a>
+            {% else %}
+                <a class="sub-button" href="{% querystring mode='all' days='all' skill='' page=None %}">전체 기간·범위에서 다시 찾기</a>
+            {% endif %}
         </div>
 
     {% endfor %}

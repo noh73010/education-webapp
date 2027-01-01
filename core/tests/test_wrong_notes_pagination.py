@@ -182,6 +182,20 @@ class WrongNotesPaginationTests(TestCase):
                 self.assertNotContains(response, "오답 원인:")
                 self.assertNotContains(response, "원인 미기록")
 
+    def test_empty_open_filter_links_to_recovered_questions(self):
+        wrong = self.create_wrong_attempts(1)[0]
+        Attempt.objects.create(
+            user=self.user, mission=wrong.mission, submitted_answer="1", is_correct=True,
+        )
+
+        response = self.client.get(reverse("wrong_notes"), {"mode": "open"})
+
+        self.assertEqual(response.context["wrong_items"], [])
+        self.assertContains(response, "선택한 조건에 맞는 오답이 없습니다.")
+        self.assertContains(response, "다시 맞힌 문제 보기")
+        recovered = self.client.get(reverse("wrong_notes"), {"mode": "recovered"})
+        self.assertEqual(len(recovered.context["wrong_items"]), 1)
+
     def test_wrong_note_excerpt_uses_question_instead_of_structured_context(self):
         mission = self.create_mission(90)
         mission.prompt = (
