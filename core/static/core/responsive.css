@@ -10,6 +10,7 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 .nav-links { flex-wrap: wrap; }
 .cbt-choice-option, .cbt-submit-button, .mobile-menu-toggle { min-height: 48px; }
+.study-question-progress > span { word-break: keep-all; text-wrap: balance; }
 .exam-question-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
     gap: 8px; margin-top: 12px;
@@ -70,9 +71,9 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 
 /* Clear action hierarchy and a compact learning navigation. */
-a:not([class]), a:not([class]):visited {
-    color: #2056aa;
-    text-decoration-color: #9ebbe9;
+a:where(:not([class])) {
+    color: var(--passstep-brand, #195b53);
+    text-decoration-color: #739e8b;
     text-underline-offset: 3px;
     font-weight: 650;
 }

@@ -25,6 +25,7 @@
         button.type = 'button';
         button.textContent = term;
         button.className = 'lesson-term';
+        button.setAttribute('aria-haspopup', 'dialog');
         button.setAttribute('aria-label', term + ' 뜻 보기');
         button.onclick = () => {
           if (!dialog.isConnected) document.body.append(dialog);

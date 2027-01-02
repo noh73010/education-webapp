@@ -331,6 +331,97 @@ a.theory-roadmap-card:hover .theory-roadmap-action span:last-child {
     }
 }
 
+/* The same glossary is used in lessons, questions and graded answers. */
+.concept-help {
+    margin-block: 16px;
+    padding-inline: 16px;
+    border: 1px solid var(--passstep-line);
+    border-radius: 14px;
+    background: #f8faf8;
+}
+
+.concept-help summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding-block: 8px;
+    color: var(--passstep-heading);
+    font-size: 1rem;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+}
+
+.concept-help summary::-webkit-details-marker { display: none; }
+.concept-help summary::after {
+    content: "";
+    flex: 0 0 7px;
+    height: 7px;
+    margin-right: 3px;
+    border-right: 2px solid var(--passstep-brand);
+    border-bottom: 2px solid var(--passstep-brand);
+    transform: rotate(45deg);
+}
+.concept-help[open] > summary::after,
+.concept-help details[open] > summary::after { transform: rotate(225deg); }
+.concept-help details { border-top: 1px solid var(--passstep-line); }
+.concept-help details p {
+    margin: 0 0 16px;
+    color: var(--passstep-ink);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+/* An inline definition must not take the height of a standalone action. */
+button.lesson-term {
+    appearance: none;
+    display: inline;
+    vertical-align: baseline;
+    min-height: 0;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--passstep-brand);
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: .2em;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    transition: none;
+}
+button.lesson-term:is(:hover, :focus-visible, :active) {
+    color: var(--passstep-heading);
+    background: var(--passstep-selected);
+    text-decoration-style: solid;
+}
+
+#lesson-definition {
+    width: min(26rem, 100% - 32px);
+    padding: clamp(18px, 5vw, 24px);
+    border: 1px solid var(--passstep-line);
+    border-radius: 16px;
+    background: var(--passstep-surface);
+}
+#lesson-definition::backdrop { background: #10272966; }
+#lesson-definition h2 { margin: 0; color: var(--passstep-heading); font-size: 1.25rem; }
+#lesson-definition p { margin: 12px 0 20px; color: var(--passstep-ink); line-height: 1.7; }
+#lesson-definition button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    background: var(--passstep-brand);
+    color: white;
+}
+#lesson-definition button:hover { background: var(--passstep-heading); }
+
 .theory-check-answer {
     margin: 12px 0 22px;
     overflow: hidden;

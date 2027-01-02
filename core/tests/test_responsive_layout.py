@@ -14,6 +14,21 @@ class ResponsiveLayoutTests(SimpleTestCase):
         self.assertIsNotNone(finders.find("core/logistics.css"))
         self.assertIsNotNone(finders.find("core/design_refinements.css"))
 
+    def test_inline_glossary_terms_do_not_inherit_large_action_buttons(self):
+        html = render_to_string("core/includes/concept_help.html", {
+            "lessons": [{"term": "위치 정보와 피킹", "answer": "피킹은 물품을 꺼내는 작업입니다."}],
+            "terms": {"피킹": "주문에 맞게 물품을 꺼내는 작업"},
+        })
+        self.assertIn('class="concept-help"', html)
+        self.assertIn("core/concept_glossary.js", html)
+        with open(finders.find("core/theory.css"), encoding="utf-8") as stylesheet:
+            rule = stylesheet.read().split("button.lesson-term {", 1)[1].split("}", 1)[0]
+        for declaration in ("min-height: 0;", "padding: 0;", "background: transparent;",
+                            "box-shadow: none;", "text-decoration: underline dotted;"):
+            self.assertIn(declaration, rule)
+        with open(finders.find("core/style.css"), encoding="utf-8") as stylesheet:
+            self.assertNotIn("button:not(.link-button):not(.mobile-menu-toggle)", stylesheet.read())
+
     def test_refinements_keep_mobile_theory_art_compact(self):
         html = render_to_string("core/base.html")
         self.assertLess(html.index("core/logistics.css"), html.index("core/design_refinements.css"))

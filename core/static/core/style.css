@@ -52,12 +52,12 @@ body {
     border: none;
     text-decoration: none;
     font-weight: bold;
-    background: #2563eb;
+    background: var(--passstep-brand, #195b53);
     color: white;
 }
 
 .main-button:hover {
-    background: #1d4ed8;
+    background: var(--passstep-heading, #153e3b);
 }
 
 .sub-link {
@@ -297,17 +297,17 @@ body {
 }
 
 .cbt-choice-option:hover {
-    border-color: #93c5fd;
-    background: #f8fbff;
+    border-color: #739e8b;
+    background: #f6faf8;
 }
 
 .cbt-choice-option:has(input:checked) {
-    border-color: #2563eb;
-    background: #eff6ff;
+    border-color: var(--passstep-brand, #195b53);
+    background: var(--passstep-selected, #eaf4ef);
 }
 
 .cbt-choice-option:has(input:focus-visible) {
-    outline: 3px solid rgba(37, 99, 235, 0.2);
+    outline: 3px solid var(--passstep-brand, #195b53);
     outline-offset: 2px;
 }
 
@@ -333,8 +333,8 @@ body {
 }
 
 .cbt-choice-option input:checked + .cbt-choice-marker {
-    border-color: #2563eb;
-    background: #2563eb;
+    border-color: var(--passstep-brand, #195b53);
+    background: var(--passstep-brand, #195b53);
     color: #ffffff;
 }
 
@@ -355,7 +355,7 @@ body {
 }
 
 .cbt-binary-list input:checked + .cbt-choice-text::before {
-    border: 5px solid #2563eb;
+    border: 5px solid var(--passstep-brand, #195b53);
     background: #ffffff;
 }
 
@@ -370,12 +370,12 @@ body {
     min-height: 50px;
     padding: 13px 24px;
     border-radius: 10px;
-    background: #2563eb;
+    background: var(--passstep-brand, #195b53);
     font-size: 15px;
 }
 
 .cbt-submit-button:hover {
-    background: #1d4ed8;
+    background: var(--passstep-heading, #153e3b);
 }
 
 @media (max-width: 768px) {
@@ -955,7 +955,7 @@ button {
     padding: 12px 18px;
     border-radius: 10px;
     border: none;
-    background: #2563eb;
+    background: var(--passstep-brand, #195b53);
     color: white;
     font-weight: bold;
     cursor: pointer;
@@ -963,7 +963,7 @@ button {
 }
 
 button:hover {
-    background: #1d4ed8;
+    background: var(--passstep-heading, #153e3b);
 }
 .form-option {
     display: block;
@@ -2630,19 +2630,6 @@ p { color: #53627a; }
   color: #41516a;
 }
 
-.main-button,
-button:not(.link-button):not(.mobile-menu-toggle) {
-  border-radius: 999px;
-  background: linear-gradient(135deg, #3974ee, #2858ce);
-  box-shadow: 0 10px 22px rgba(45, 99, 218, .22);
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-}
-.main-button:hover,
-button:not(.link-button):not(.mobile-menu-toggle):hover {
-  background: linear-gradient(135deg, #2f69e3, #204bb7);
-  box-shadow: 0 14px 28px rgba(45, 99, 218, .28);
-  transform: translateY(-1px);
-}
 .sub-button {
   border: 0;
   border-radius: 999px;
