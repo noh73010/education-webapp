@@ -47,10 +47,56 @@
 .stats-archive-section > :not(summary) { margin-top: 8px; }
 .stats-archive-section .table-scroll { margin-bottom: 16px; }
 
+/* Keep the first actionable study signal distinct from the supporting history. */
+.stats-evidence,
+.stats-next-action {
+  padding: clamp(18px, 4vw, 26px);
+  border-color: #d5e3da;
+  background: #f1f6f2;
+}
+.stats-evidence .eyebrow,
+.stats-next-action .eyebrow { margin: 0 0 5px; color: var(--passstep-muted, #63716d); }
+.stats-evidence h2,
+.stats-next-action .card-title { margin: 0; color: var(--passstep-heading, #153e3b); }
+.stats-evidence > p:last-child,
+.stats-next-action > p { color: var(--passstep-muted, #63716d); line-height: 1.6; }
+.stats-next-action > p:last-child { margin-bottom: 0; }
+.stats-next-action .main-button { width: min(100%, 360px); margin-top: 4px; }
+
+.learning-status-section > .eyebrow { margin: 0 0 5px; color: var(--passstep-muted, #63716d); }
+.learning-status-section > .card-title { margin: 0; color: var(--passstep-heading, #153e3b); }
+.learning-status-section > p:not(.eyebrow) { max-width: 68ch; color: var(--passstep-muted, #63716d); line-height: 1.6; }
+.learning-focus-box {
+  display: grid;
+  gap: 10px;
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--passstep-line, #dfe5e1);
+  border-radius: 15px;
+  background: #f8faf8;
+}
+.learning-focus-box > b { color: var(--passstep-heading, #153e3b); line-height: 1.45; }
+.learning-focus-box > span { color: var(--passstep-muted, #63716d); line-height: 1.5; }
+.learning-focus-box .main-button { justify-self: start; min-width: min(100%, 220px); }
+
+.stats-period-summary { border-top: 0; }
+.stats-period-metrics > div { display: grid; align-content: center; min-height: 76px; }
+.stats-period-metrics dd { letter-spacing: -.025em; }
+.stats-period-metrics > div:last-child { background: var(--passstep-selected, #eaf4ef); border-color: #cbded2; }
+.stats-period-metrics > div:last-child dd { color: var(--passstep-brand, #195b53); }
+.stats-archive { border-color: var(--passstep-line, #dfe5e1); }
+.stats-archive > summary:focus-visible,
+.stats-archive-section > summary:focus-visible { outline: 3px solid #195b53; outline-offset: 3px; border-radius: 6px; }
+.stats-archive-section > summary { padding-inline: 4px; }
+.stats-archive-section > summary::marker { color: var(--passstep-brand, #195b53); }
+.stats-reason-list > li { padding-block: 10px; }
+.stats-reason-list > li > b { color: var(--passstep-heading, #153e3b); }
+
 @media (max-width: 480px) {
   .stats-period-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
   .stats-period-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-period-metrics > div { padding: 10px 11px; }
   .stats-period-heading > a { min-height: 40px; display: inline-flex; align-items: center; }
   .stats-archive > summary::after { right: 18px; }
+  .stats-next-action .main-button { width: 100%; }
+  .learning-focus-box .main-button { justify-self: stretch; }
 }

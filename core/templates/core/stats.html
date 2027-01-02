@@ -16,7 +16,7 @@
     <a href="{% url 'account_settings' %}" class="quiet-action-link">계정 및 학습 기록 관리</a>
   </section>
   {% if progress_evidence %}
-  <section class="card"><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
+  <section class="card stats-evidence"><p class="eyebrow">학습 흐름</p><h2>{{ progress_evidence.label }}</h2><p>{{ progress_evidence.message }}</p></section>
   {% endif %}
   {% if changed_questions %}
   <section class="card" aria-labelledby="changed-questions-title">
@@ -44,7 +44,8 @@
   </section>
   {% else %}
   {% include 'core/includes/weekly_changes.html' %}
-  <section class="card result-wrong">
+  <section class="card result-wrong stats-next-action">
+    <p class="eyebrow">다음 학습 제안</p>
     <h2 class="card-title">지금 가장 먼저 복습할 것</h2>
 
     {% if top_wrong_pattern %}
