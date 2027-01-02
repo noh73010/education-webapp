@@ -781,11 +781,20 @@ body:has(.goal-setup-page, .course-focus-page) .bottom-mobile-nav { display: non
 }
 .study-profile-page .exam-date-suggestion {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 14px 0; border-top: 1px solid var(--passstep-line);
+  margin:10px 0; padding:14px;
+  border:1px solid var(--passstep-line); border-radius:13px;
+  background:var(--passstep-surface);
 }
 .study-profile-page .exam-date-suggestion p { margin: 5px 0 0; color: var(--passstep-muted); font-size: .9rem; }
 .study-profile-page .exam-date-suggestion form { flex: 0 0 auto; }
 .study-profile-page .exam-date-suggestion button, .study-profile-page .sub-button { min-height: 44px; }
+.study-profile-page .exam-date-suggestion button { margin:0; }
+.study-profile-page .exam-goal-current { padding:13px 15px; border:1px solid #cbded2; border-radius:12px; background:var(--passstep-selected); color:var(--passstep-heading); }
+.study-profile-page .study-profile-manual-date { display:grid; gap:8px; margin-top:10px; }
+.study-profile-page .study-profile-manual-date label { color:var(--passstep-heading); }
+.study-profile-page .study-profile-manual-date .cbt-submit-row { margin-top:4px; }
+.study-profile-page .study-profile-manual-date .main-button { width:100%; min-height:50px; }
+.study-profile-page :is(a,button,input):focus-visible { outline:3px solid #739e8b; outline-offset:2px; }
 .study-profile-utility { margin-top:22px; padding-top:12px; border-top:1px solid var(--passstep-line); }
 .study-profile-utility a { display:inline-flex; min-height:44px; align-items:center; color:var(--passstep-muted); font-size:.9rem; text-underline-offset:3px; }
 .concept-book {

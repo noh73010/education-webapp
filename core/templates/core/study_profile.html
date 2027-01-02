@@ -20,7 +20,7 @@
     {% endfor %}
     <h2>직접 날짜 정하기</h2>
     {% if error %}<div class="info-box">{{ error }}</div>{% endif %}
-    <form method="post">
+    <form method="post" class="study-profile-manual-date">
       {% csrf_token %}
       <label for="target_exam_date"><b>목표 시험일</b></label>
       <input id="target_exam_date" type="date" name="target_exam_date" value="{{ goal.target_date|date:'Y-m-d' }}" required>
