@@ -130,8 +130,8 @@ class ExamResultUxTests(TestCase):
 
         self.assertEqual(len(first.context["page_obj"].object_list), 20)
         self.assertEqual(len(second.context["page_obj"].object_list), 5)
-        self.assertContains(first, "해설 보고 복습하기", count=20)
-        self.assertContains(second, "해설 보고 복습하기", count=5)
+        self.assertContains(first, "내 답과 해설 확인", count=20)
+        self.assertContains(second, "내 답과 해설 확인", count=5)
 
     def test_take_page_uses_accessible_submit_dialog(self):
         active = ExamSession.objects.create(
