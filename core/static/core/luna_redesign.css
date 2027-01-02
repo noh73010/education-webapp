@@ -117,11 +117,81 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
   color: var(--passstep-heading);
   font-size: .875rem;
 }
-.study-question-progress a { display: inline-flex; min-height: 44px; align-items: center; }
+.study-question-progress a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-self: start;
+  padding-inline: 12px;
+  border: 1px solid #d6e4dc;
+  border-radius: 12px;
+  background: #edf4ef;
+  color: #24564b;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.study-question-progress a:hover { border-color: #a9c7b8; background: #e4efe8; }
+.study-question-progress a:active { background: #dceae1; }
+.study-question-progress a:focus-visible { outline-color: var(--passstep-brand); }
 .study-question-progress span { text-align: center; overflow-wrap: anywhere; }
 .study-question-progress progress { grid-column: 1 / -1; width: 100%; height: 5px; accent-color: var(--passstep-brand); }
 .study-question-reason { margin-bottom: 12px; color: var(--passstep-muted); font-size: .875rem; }
 .study-question-reason summary { cursor: pointer; }
+.study-focus-page .question-evidence,
+.study-focus-page .question-correction-history {
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 1px solid var(--passstep-line);
+  border-radius: 14px;
+  background: #fbfcfa;
+  color: var(--passstep-muted);
+}
+.study-focus-page .question-evidence > summary,
+.study-focus-page .question-correction-history > summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--passstep-heading);
+  font-size: .94rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.study-focus-page .question-evidence > summary::-webkit-details-marker,
+.study-focus-page .question-correction-history > summary::-webkit-details-marker { display: none; }
+.study-focus-page .question-evidence > summary::after,
+.study-focus-page .question-correction-history > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-right: 2px solid #55766c;
+  border-bottom: 2px solid #55766c;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .16s ease;
+}
+.study-focus-page .question-evidence[open] > summary::after,
+.study-focus-page .question-correction-history[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+.study-focus-page .question-evidence > :not(summary),
+.study-focus-page .question-correction-history > :not(summary) { overflow-wrap: anywhere; }
+.study-focus-page .question-evidence p,
+.study-focus-page .question-correction-history p { margin: 12px 0; font-size: .9rem; line-height: 1.7; }
+.study-focus-page .question-evidence h3,
+.study-focus-page .question-correction-history h3 { margin: 20px 0 8px; color: var(--passstep-heading); font-size: .95rem; }
+.study-focus-page .question-evidence a,
+.study-focus-page .question-correction-history a {
+  color: #24564b;
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .guest-practice, .cbt-page, body:has(.wrong-note-filters) main, body:has(.metric-grid) main {
   width: min(100% - 32px, 760px);
   margin-inline: auto;
