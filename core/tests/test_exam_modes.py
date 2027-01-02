@@ -140,6 +140,8 @@ class ExamModeTests(TestCase):
     def test_mode_screen_and_daily_limit_resume(self):
         response = self.client.get(reverse("exam_start"))
         self.assertContains(response, 'class="exam-start-page"')
+        self.assertContains(response, "어떤 방식으로 연습할까요?")
+        self.assertContains(response, 'class="exam-mode-facts"')
         for label in ("짧은 실전 연습", "과목별 모의고사", "전체 준비 범위 연습", "실전 모의고사"):
             self.assertContains(response, label)
         page = response.content.decode()

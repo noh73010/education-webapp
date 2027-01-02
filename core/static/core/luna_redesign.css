@@ -444,6 +444,17 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
   margin-block: 12px;
 }
 .exam-start-page .exam-mode-intro { background: transparent; border: 0; padding-inline: 0; }
+.exam-start-page .exam-mode-intro .eyebrow { margin:0 0 4px; color:var(--passstep-muted); font-size:.86rem; font-weight:650; }
+.exam-start-page .exam-mode-intro h1 { margin:0; color:var(--passstep-heading); font-size:clamp(1.55rem,5vw,1.95rem); line-height:1.35; }
+.exam-start-page .exam-mode-intro > p:not(.eyebrow) { margin:8px 0; color:var(--passstep-muted); line-height:1.65; }
+.exam-start-page .exam-mode-intro .meta-text { font-size:.88rem; }
+.exam-start-page .exam-mode-intro .meta-text a { color:#24564b; font-weight:650; text-underline-offset:3px; }
+.exam-start-page .exam-mode-card.is-recommended { padding:22px; border-color:#b9d1c4; background:#f0f6f2; }
+.exam-start-page .exam-mode-card.is-recommended .eyebrow { margin:0 0 4px; color:#24564b; font-size:.82rem; font-weight:700; }
+.exam-start-page .exam-mode-card h2 { margin:0 0 6px; color:var(--passstep-heading); font-size:1.2rem; }
+.exam-start-page .exam-mode-card .exam-mode-facts { display:flex; gap:6px; margin:6px 0 8px; }
+.exam-start-page .exam-mode-facts span { display:inline-flex; min-height:30px; align-items:center; padding:3px 10px; border-radius:999px; background:#e3eee7; color:#24564b; font-size:.82rem; font-weight:700; }
+.exam-start-page .exam-mode-card > p:not(.eyebrow):not(.exam-mode-facts) { color:var(--passstep-muted); line-height:1.6; }
 .exam-start-page .exam-resume-card { padding:18px 20px; border-color:#b9d1c4; background:#f0f6f2; }
 .exam-start-page .exam-resume-card .eyebrow { margin:0 0 3px; color:var(--passstep-muted); font-size:.82rem; }
 .exam-start-page .exam-resume-card h2 { margin:0; color:var(--passstep-heading); font-size:1.12rem; }
@@ -452,7 +463,10 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-start-page .exam-resume-link:focus-visible { outline:2px solid var(--passstep-brand); outline-offset:3px; border-radius:4px; }
 .exam-start-page .exam-mode-card.is-recommended { border-color: #b9d1c4; background: #f0f6f2; }
 .exam-start-page .exam-mode-disclosure { padding:0 18px; }
-.exam-start-page .exam-mode-disclosure > summary { display:flex; align-items:center; min-height:58px; color:var(--passstep-heading); font-weight:700; }
+.exam-start-page .exam-mode-disclosure > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:58px; color:var(--passstep-heading); font-weight:700; list-style:none; cursor:pointer; }
+.exam-start-page .exam-mode-disclosure > summary::-webkit-details-marker { display:none; }
+.exam-start-page .exam-mode-disclosure > summary::after { content:""; width:8px; height:8px; flex:0 0 8px; border-right:2px solid #55766c; border-bottom:2px solid #55766c; transform:rotate(45deg) translateY(-2px); transition:transform .16s ease; }
+.exam-start-page .exam-mode-disclosure[open] > summary::after { transform:rotate(225deg) translate(-2px,-1px); }
 .exam-start-page .exam-mode-disclosure[open] > summary { border-bottom:1px solid var(--passstep-line); }
 .exam-start-page .exam-disclosure-content { padding:16px 0 18px; }
 .exam-start-page .exam-disclosure-content h2 { margin-top:0; color:var(--passstep-heading); font-size:1.08rem; }
@@ -461,12 +475,16 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-start-page .exam-mode-option:last-child { border-bottom:0; padding-bottom:0; }
 .exam-start-page .exam-mode-option p { margin:5px 0; color:var(--passstep-muted); line-height:1.55; }
 .exam-start-page .exam-mode-option form { display:grid; gap:10px; margin-top:10px; }
-.exam-start-page .exam-mode-option select { min-height:48px; }
+.exam-start-page .exam-mode-option form label { display:grid; gap:6px; color:var(--passstep-heading); font-size:.9rem; font-weight:650; }
+.exam-start-page .exam-mode-option select { width:100%; min-height:48px; padding:8px 12px; border:1px solid #cfd9d4; border-radius:12px; background:#fff; color:var(--passstep-ink); }
 .exam-start-page .exam-mode-option button { min-height:50px; background:var(--passstep-brand); color:#fff; border-radius:12px; }
 .exam-start-page .exam-mode-card.is-recommended { padding:22px; }
 .exam-start-page .exam-mode-card form { display: grid; gap: 12px; }
 .exam-start-page .exam-mode-card select { min-height: 48px; }
 .exam-start-page .exam-mode-card button { min-height: 54px; background: var(--passstep-brand); color: white; border-radius: 14px; }
+.exam-start-page .exam-mode-card button:disabled, .exam-start-page .exam-mode-option button:disabled { border-color:#e0e5e1; background:#e7ebe8; color:#64716b; cursor:not-allowed; }
+.exam-start-page .exam-history-link { display:flex; min-height:48px; align-items:center; justify-content:space-between; padding-inline:4px; color:#24564b; font-weight:650; text-decoration:none; }
+.exam-start-page :is(a,button,select,summary):focus-visible { outline:3px solid #195b53; outline-offset:3px; }
 .cbt-exam-page .exam-desk-card { padding: 18px 20px; }
 .cbt-exam-page .exam-desk-card > h1 { margin: 0 0 12px; color: var(--passstep-heading); font-size: 1.15rem; }
 .exam-desk-primary { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
