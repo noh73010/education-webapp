@@ -471,11 +471,18 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .review-queue-start .main-button { width:100%; }
 .review-result-page > section:first-child { padding:24px; background:#f0f6f2; border-color:#cfe0d5; }
 .review-result-page > section:first-child h1 { color:var(--passstep-heading); }
+.review-result-actions { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:8px; margin-top:18px; }
+.review-result-actions > * { display:inline-flex; align-items:center; justify-content:center; min-height:50px; margin:0; padding:10px 14px; text-align:center; text-decoration:none; }
+.review-result-actions > .sub-button { border:1px solid var(--passstep-line); background:#fff; color:var(--passstep-heading); box-shadow:none; }
+.review-result-next { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin-top:16px; padding-top:12px; border-top:1px solid #cfe0d5; }
+.review-result-next p { margin:0; color:var(--passstep-muted); font-size:.9rem; }
+.review-result-next a { display:inline-flex; min-height:42px; align-items:center; color:var(--passstep-brand); font-size:.9rem; font-weight:650; text-decoration:none; }
 .wrong-review-result-counts { margin:16px 0; padding:14px 16px; border-radius:12px; background:#fff; color:var(--passstep-ink); line-height:1.7; }
 .wrong-review-result-counts strong { color:var(--passstep-heading); }
 .wrong-review-result-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
 .wrong-review-result-actions > * { display:inline-flex; align-items:center; justify-content:center; min-height:48px; margin:0; padding:10px 16px; text-align:center; text-decoration:none; }
 @media(max-width:480px){.wrong-review-result-actions{display:grid;grid-template-columns:1fr}.wrong-review-result-actions > *{width:100%;box-sizing:border-box}}
+@media(max-width:480px){.review-result-actions{grid-template-columns:1fr}.review-result-actions > *{width:100%;box-sizing:border-box}}
 .insights-page .metric-grid { gap:10px; }
 .insights-page .metric-grid strong { color:var(--passstep-heading); }
 .stats-current-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:18px 0 8px; }

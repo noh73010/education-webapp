@@ -52,6 +52,8 @@ class ReviewFollowupTests(TestCase):
         self.assertTrue(all(len(line.encode('utf-8')) <= 75 for line in text.split('\r\n')))
         page = self.client.get(reverse('daily_review_result'))
         self.assertContains(page, reverse('review_calendar'))
+        self.assertContains(page, '다음 복습 예정')
+        self.assertLess(page.content.decode().index('다음 복습 예정'), page.content.decode().index(self.mission.prompt))
 
     def test_incomplete_or_only_viewed_session_has_no_calendar(self):
         attempt = self.complete()

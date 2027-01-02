@@ -73,6 +73,9 @@ class DailyReviewTests(TestCase):
         summary = self.client.get(reverse('daily_review_result'))
         self.assertEqual(len(summary.context['review_attempts']), 2)
         self.assertEqual(summary.context['review_correct'], 1)
+        self.assertContains(summary, 'class="review-result-actions"')
+        self.assertContains(summary, '오늘 학습으로 돌아가기')
+        self.assertContains(summary, '학습 계획과 기록 보기')
 
     def test_empty_theory_sets_never_recommended(self):
         empty = ProblemSet.objects.create(title='[이론학습] 빈 단원', skill_group='BH01', is_active=True)
