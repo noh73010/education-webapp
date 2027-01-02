@@ -1,5 +1,5 @@
 .service-info-page {
-    background: #f8fafc;
+    background: var(--passstep-bg, #f8f8f5);
 }
 
 .service-main {
@@ -19,13 +19,13 @@
 
 .content-sources-intro h1 {
     margin: 0 0 22px;
-    color: #0f172a;
+    color: var(--passstep-heading, #153e3b);
     font-size: clamp(32px, 5vw, 48px);
 }
 
 .content-sources-intro p:last-child,
 .content-sources-section p {
-    color: #475569;
+    color: var(--passstep-muted, #63716d);
     line-height: 1.8;
 }
 
@@ -43,7 +43,7 @@
 
 .content-source-card {
     padding: 24px;
-    border: 1px solid #dbeafe;
+    border: 1px solid var(--passstep-line, #dfe5e1);
     border-radius: 24px;
     background: #fff;
 }
@@ -59,7 +59,7 @@
 
 .service-hero {
     display: flex;
-    min-height: 560px;
+    min-height: 400px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -70,7 +70,7 @@
 .service-eyebrow,
 .service-section-label {
     margin: 0 0 16px;
-    color: #2563eb;
+    color: var(--passstep-brand, #195b53);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -78,8 +78,8 @@
 
 .service-hero h1 {
     margin: 0;
-    color: #0f172a;
-    font-size: clamp(48px, 7vw, 72px);
+    color: var(--passstep-heading, #153e3b);
+    font-size: clamp(40px, 6vw, 60px);
     font-weight: 800;
     letter-spacing: -0.06em;
     line-height: 1.12;
@@ -88,14 +88,14 @@
 .service-hero-copy {
     max-width: 650px;
     margin: 28px 0 0;
-    color: #64748b;
+    color: var(--passstep-muted, #63716d);
     font-size: 18px;
     line-height: 1.8;
 }
 
 .service-section {
-    padding: 110px 0;
-    border-top: 1px solid #e2e8f0;
+    padding: 72px 0;
+    border-top: 1px solid var(--passstep-line, #dfe5e1);
 }
 
 .service-section-heading {
@@ -106,7 +106,7 @@
 .service-section-heading h2,
 .service-cta h2 {
     margin: 0;
-    color: #0f172a;
+    color: var(--passstep-heading, #153e3b);
     font-size: clamp(34px, 5vw, 48px);
     font-weight: 800;
     letter-spacing: -0.05em;
@@ -115,7 +115,7 @@
 
 .service-section-heading > p:last-child {
     margin: 18px 0 0;
-    color: #64748b;
+    color: var(--passstep-muted, #63716d);
     font-size: 16px;
 }
 
@@ -128,7 +128,7 @@
 .service-reason {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-    gap: 80px;
+    gap: 48px;
     align-items: center;
 }
 
@@ -137,16 +137,16 @@
 }
 
 .reason-copy {
-    padding: 36px;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid var(--passstep-line, #dfe5e1);
+    border-radius: 16px;
     background: #ffffff;
-    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.045);
+    box-shadow: none;
 }
 
 .reason-copy p {
     margin: 0;
-    color: #475569;
+    color: var(--passstep-muted, #63716d);
     font-size: 16px;
     line-height: 1.85;
 }
@@ -154,7 +154,7 @@
 .reason-copy p + p {
     margin-top: 22px;
     padding-top: 22px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid var(--passstep-line, #dfe5e1);
 }
 
 .learning-flow {
@@ -168,9 +168,9 @@
 
 .learning-flow li {
     position: relative;
-    min-height: 190px;
-    padding: 25px;
-    border: 1px solid #e2e8f0;
+    min-height: 160px;
+    padding: 22px;
+    border: 1px solid var(--passstep-line, #dfe5e1);
     border-radius: 18px;
     background: #ffffff;
 }
@@ -182,10 +182,10 @@
     z-index: 2;
     width: 28px;
     height: 28px;
-    border: 1px solid #dbe3ed;
+    border: 1px solid var(--passstep-line, #dfe5e1);
     border-radius: 50%;
-    background: #f8fafc;
-    color: #94a3b8;
+    background: var(--passstep-bg, #f8f8f5);
+    color: var(--passstep-brand, #195b53);
     content: "→";
     font-size: 15px;
     line-height: 26px;
@@ -197,7 +197,7 @@
 .service-feature-card > span {
     display: block;
     margin-bottom: 28px;
-    color: #2563eb;
+    color: var(--passstep-brand, #195b53);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -205,14 +205,14 @@
 
 .learning-flow strong {
     display: block;
-    color: #0f172a;
+    color: var(--passstep-heading, #153e3b);
     font-size: 20px;
     letter-spacing: -0.025em;
 }
 
 .learning-flow p {
     margin: 9px 0 0;
-    color: #64748b;
+    color: var(--passstep-muted, #63716d);
     font-size: 14px;
     line-height: 1.65;
 }
@@ -224,33 +224,33 @@
 }
 
 .service-feature-card {
-    min-height: 245px;
-    padding: 28px;
-    border: 1px solid #e2e8f0;
+    min-height: 190px;
+    padding: 24px;
+    border: 1px solid var(--passstep-line, #dfe5e1);
     border-radius: 18px;
     background: #ffffff;
 }
 
 .service-feature-card h3 {
     margin: 0 0 12px;
-    color: #0f172a;
+    color: var(--passstep-heading, #153e3b);
     font-size: 20px;
     letter-spacing: -0.025em;
 }
 
 .service-feature-card p {
     margin: 0;
-    color: #64748b;
+    color: var(--passstep-muted, #63716d);
     font-size: 15px;
     line-height: 1.75;
 }
 
 .plan-table-wrap {
     overflow: hidden;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
+    border: 1px solid var(--passstep-line, #dfe5e1);
+    border-radius: 16px;
     background: #ffffff;
-    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.04);
+    box-shadow: none;
 }
 
 .plan-table {
@@ -261,21 +261,21 @@
 .plan-table th,
 .plan-table td {
     padding: 20px 24px;
-    border-bottom: 1px solid #edf1f5;
-    color: #475569;
+    border-bottom: 1px solid var(--passstep-line, #dfe5e1);
+    color: var(--passstep-muted, #63716d);
     text-align: left;
 }
 
 .plan-table thead th {
-    background: #f8fafc;
-    color: #0f172a;
+    background: var(--passstep-bg, #f8f8f5);
+    color: var(--passstep-heading, #153e3b);
     font-size: 14px;
     font-weight: 800;
 }
 
 .plan-table tbody th {
     width: 38%;
-    color: #1e293b;
+    color: var(--passstep-heading, #153e3b);
     font-size: 15px;
 }
 
@@ -286,20 +286,20 @@
 
 .plan-note {
     margin: 16px 0 0;
-    color: #64748b;
+    color: var(--passstep-muted, #63716d);
     font-size: 13px;
     text-align: center;
 }
 
 .service-cta {
-    padding: 110px 30px;
+    padding: 64px 30px;
     border-radius: 28px;
-    background: #0f172a;
+    background: var(--passstep-heading, #153e3b);
     text-align: center;
 }
 
 .service-cta .service-section-label {
-    color: #93c5fd;
+    color: #c6dfd1;
 }
 
 .service-cta h2 {
@@ -308,7 +308,7 @@
 
 .service-cta > p:not(.service-section-label) {
     margin: 18px 0 0;
-    color: #cbd5e1;
+    color: #e1ebe5;
     font-size: 16px;
 }
 
@@ -321,31 +321,31 @@
     padding: 15px 20px;
     border-radius: 12px;
     background: #ffffff;
-    color: #0f172a;
+    color: var(--passstep-heading, #153e3b);
     font-size: 15px;
     font-weight: 800;
     text-decoration: none;
 }
 
 .service-cta-button:hover {
-    background: #eff6ff;
+    background: var(--passstep-selected, #eaf4ef);
 }
 
 .service-footer {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: 18px;
     padding: 44px 20px 12px;
 }
 
 .service-footer a {
-    color: #64748b;
+    color: var(--passstep-muted, #63716d);
     font-size: 14px;
     text-decoration: none;
 }
 
 .service-footer a:hover {
-    color: #0f172a;
+    color: var(--passstep-heading, #153e3b);
 }
 
 @media (max-width: 900px) {
@@ -365,8 +365,8 @@
 
 @media (max-width: 768px) {
     .service-hero {
-        min-height: 480px;
-        padding: 72px 8px;
+        min-height: 320px;
+        padding: 48px 8px;
     }
 
     .service-hero h1 {
@@ -374,12 +374,12 @@
     }
 
     .service-hero-copy {
-        margin-top: 22px;
+        margin-top: 16px;
         font-size: 16px;
     }
 
     .service-section {
-        padding: 76px 0;
+        padding: 52px 0;
     }
 
     .service-section-heading {
@@ -400,7 +400,7 @@
     }
 
     .reason-copy {
-        padding: 26px;
+        padding: 22px;
     }
 
     .learning-flow,
@@ -419,10 +419,10 @@
         z-index: 2;
         width: 28px;
         height: 28px;
-        border: 1px solid #dbe3ed;
+        border: 1px solid var(--passstep-line, #dfe5e1);
         border-radius: 50%;
-        background: #f8fafc;
-        color: #94a3b8;
+        background: var(--passstep-bg, #f8f8f5);
+        color: var(--passstep-brand, #195b53);
         font-size: 15px;
         line-height: 26px;
         text-align: center;
@@ -459,7 +459,7 @@
     }
 
     .service-cta {
-        padding: 76px 22px;
+        padding: 48px 22px;
         border-radius: 22px;
     }
 
