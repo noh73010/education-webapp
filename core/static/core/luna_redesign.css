@@ -315,8 +315,14 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .cbt-page .confidence-result { border-color:var(--passstep-line); }
 .cbt-page .confidence-result--unselected { background:#f8f7f2; border-color:#e6dfce; }
 .cbt-page .confidence-result--unselected h2 { color:var(--passstep-heading); }
+.cbt-page .confidence-result h2 { margin:0 0 8px; color:var(--passstep-heading); font-size:1.08rem; }
+.cbt-page .confidence-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:start; }
+.cbt-page .confidence-form > p { grid-column:1 / -1; margin:0 0 4px; color:var(--passstep-muted); font-size:.9rem; line-height:1.55; }
+.cbt-page .confidence-form button { min-height:48px; margin:0; padding:10px 12px; border-radius:12px; font:inherit; font-weight:650; }
+.cbt-page .confidence-form button:focus-visible { outline:3px solid #739e8b; outline-offset:2px; }
 .cbt-page .confidence-result button[aria-pressed="true"] { background:var(--passstep-brand); background-image:none; color:#fff; border:2px solid var(--passstep-heading); box-shadow:none; }
 .cbt-page .confidence-result button[aria-pressed="false"] { background:#fff; color:var(--passstep-ink); border:1px solid var(--passstep-line); }
+.cbt-page .confidence-result > .main-button { display:flex; align-items:center; justify-content:center; min-height:48px; margin:12px 0 0; text-decoration:none; }
 .cbt-page .confidence-saved { padding:12px; border-radius:12px; background:#edf4ef; color:var(--passstep-heading); font-weight:650; }
 .cbt-page .confidence-form[aria-busy="true"] button { pointer-events:none; opacity:.7; }
 .cbt-page .wrong-reason-error { color:#a13e37; font-weight:650; }
