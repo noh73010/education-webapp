@@ -192,6 +192,47 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+.learning-explanation-page {
+  width: min(100% - 32px, 760px);
+  margin-inline: auto;
+  padding-block: 28px 72px;
+}
+.learning-explanation-heading { margin: 0 0 18px; }
+.learning-explanation-heading .eyebrow,
+.learning-explanation-next .eyebrow { margin: 0 0 4px; color: var(--passstep-muted); font-size: .84rem; font-weight: 700; }
+.learning-explanation-heading h1 { margin: 0; color: var(--passstep-heading); font-size: clamp(1.45rem, 5vw, 1.8rem); line-height: 1.4; }
+.learning-explanation-heading > p:last-child { margin: 8px 0 0; color: var(--passstep-muted); font-size: .94rem; }
+.learning-explanation-question,
+.learning-explanation-next { padding: clamp(18px, 4vw, 28px); }
+.learning-explanation-label { margin: 0 0 8px; color: var(--passstep-muted); font-size: .87rem; font-weight: 700; }
+.learning-explanation-question .question-part-text { color: var(--passstep-heading); font-size: clamp(1.15rem, 4.5vw, 1.4rem); font-weight: 700; line-height: 1.7; }
+.learning-explanation-choices { display: grid; gap: 8px; margin: 20px 0; padding: 0; list-style: none; }
+.learning-explanation-choices li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 12px; border: 1px solid var(--passstep-line); border-radius: 12px; background: #fff; line-height: 1.65; }
+.learning-explanation-choice-number { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #f1f4f1; color: #52645d; font-size: .84rem; font-weight: 700; }
+.learning-explanation-choices li.is-correct { border-color: #a8c9b7; background: #edf5ef; }
+.learning-explanation-choices li.is-correct .learning-explanation-choice-number { background: #dcece2; color: #24564b; }
+.learning-explanation-answer { margin-top: 20px; padding: 18px; border-radius: 14px; background: #f5f8f5; }
+.learning-explanation-answer h2 { margin: 0 0 8px; color: var(--passstep-heading); font-size: 1.08rem; }
+.learning-explanation-answer p { margin: 0; line-height: 1.75; }
+.learning-explanation-answer-tag { align-self: center; color: #24564b; font-size: .8rem; white-space: nowrap; }
+.learning-explanation-next { margin-top: 16px; }
+.learning-explanation-next h2 { margin: 0 0 12px; color: var(--passstep-heading); font-size: 1.15rem; }
+.learning-explanation-alternatives { display: grid; }
+.learning-explanation-alternatives a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; padding: 10px 0; border-top: 1px solid var(--passstep-line); color: #24564b; font-weight: 650; line-height: 1.55; text-decoration: none; }
+.learning-explanation-alternatives a span:first-child { min-width: 0; }
+.learning-explanation-alternatives a span:last-child { flex: 0 0 auto; }
+.learning-explanation-empty { margin: 0; color: var(--passstep-muted); line-height: 1.65; }
+.learning-explanation-actions { display: grid; gap: 14px; margin-top: 18px; }
+.learning-explanation-actions > .main-button { display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; text-decoration: none; }
+.learning-known-details { border-top: 1px solid var(--passstep-line); padding-top: 12px; }
+.learning-known-details summary { min-height: 44px; display: flex; align-items: center; color: var(--passstep-muted); font-size: .9rem; font-weight: 650; cursor: pointer; }
+.learning-known-details form { margin-top: 8px; }
+.learning-known-details button { width: 100%; min-height: 48px; }
+.learning-known-details > p { margin: 8px 0 0; color: var(--passstep-muted); font-size: .86rem; line-height: 1.6; }
+@media (max-width: 380px) {
+  .learning-explanation-page { width: min(100% - 28px, 760px); padding-block: 20px 64px; }
+  .learning-explanation-choices li { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+}
 .guest-practice, .cbt-page, body:has(.wrong-note-filters) main, body:has(.metric-grid) main {
   width: min(100% - 32px, 760px);
   margin-inline: auto;

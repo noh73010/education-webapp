@@ -41,6 +41,10 @@ class EfficientLearningTests(TestCase):
         mission=self.missions[0]
         response=self.client.post(reverse('learning_signal', args=[mission.pk]), {'action':'view'}, follow=True)
         self.assertContains(response, '해설 열람')
+        self.assertContains(response, 'class="learning-explanation-page"')
+        self.assertContains(response, 'class="learning-explanation-choices"')
+        self.assertContains(response, '같은 개념의 다른 문제')
+        self.assertContains(response, '이 내용은 이미 알고 있어요')
         self.assertFalse(Attempt.objects.exists())
         self.client.post(reverse('learning_signal',args=[mission.pk]), {'action':'known'})
         self.assertIn(mission.pk, suppressed_ids(self.user))
