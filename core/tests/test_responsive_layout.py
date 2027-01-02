@@ -30,6 +30,8 @@ class ResponsiveLayoutTests(SimpleTestCase):
         self.assertIn("body.theme-logistics .coach-summary-action", css)
         self.assertIn("body.theme-logistics .course-chapter-row::before", css)
         self.assertIn("body.theme-logistics .cbt-choice-option", css)
+        self.assertIn("--log-brand: var(--passstep-brand", css)
+        self.assertNotIn("linear-gradient(", css)
 
     def test_learning_coach_colors_layout_and_reduced_motion_are_defined(self):
         path = finders.find("core/style.css")
