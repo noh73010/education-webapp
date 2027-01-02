@@ -335,9 +335,20 @@ body:has(.cbt-page) .bottom-mobile-nav { display: none; }
 .study-library-alternatives, .study-library-chapter-alternatives { border-top:1px solid var(--passstep-line); }
 .study-library-alternatives summary, .study-library-chapter-alternatives summary { display:flex; align-items:center; min-height:48px; color:var(--passstep-muted); font-size:.92rem; font-weight:650; cursor:pointer; }
 .study-library-alternatives nav { display:grid; gap:2px; padding:0 0 10px; }
-.study-library-alternatives nav a { display:flex; align-items:center; min-height:44px; padding:8px 4px; color:var(--passstep-brand); text-decoration:underline; text-underline-offset:3px; }
+.study-library-alternatives nav a { display:flex; align-items:center; min-height:48px; padding:8px 12px; border-radius:10px; background:#f4f7f4; color:#24564b; font-weight:650; text-decoration:none; }
+.study-library-alternatives nav a:hover, .study-library-chapter-actions a:hover { background:#eaf2ec; }
+.study-library-alternatives nav a:active, .study-library-chapter-actions a:active { background:#e1ece4; }
 .study-library-chapters { padding:18px 20px; }
-.study-library-chapters summary { min-height:44px; color:var(--passstep-heading); font-weight:700; }
+.study-library-chapters > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; color:var(--passstep-heading); font-weight:700; list-style:none; cursor:pointer; }
+.study-library-chapters > summary::-webkit-details-marker,
+.study-library-alternatives > summary::-webkit-details-marker,
+.study-library-chapter-alternatives > summary::-webkit-details-marker { display:none; }
+.study-library-chapters > summary::after,
+.study-library-alternatives > summary::after,
+.study-library-chapter-alternatives > summary::after { content:""; width:8px; height:8px; flex:0 0 8px; border-right:2px solid #55766c; border-bottom:2px solid #55766c; transform:rotate(45deg) translateY(-2px); transition:transform .16s ease; }
+.study-library-chapters[open] > summary::after,
+.study-library-alternatives[open] > summary::after,
+.study-library-chapter-alternatives[open] > summary::after { transform:rotate(225deg) translate(-2px,-1px); }
 .study-library-chapter-row { padding:16px 0; border-top:1px solid var(--passstep-line); }
 .study-library-chapter-row h3 { margin:0 0 4px; color:var(--passstep-heading); font-size:1rem; }
 .study-library-chapter-row p { margin:0 0 10px; color:var(--passstep-muted); }
