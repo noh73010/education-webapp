@@ -542,6 +542,8 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
   margin-inline: auto;
   padding-block: 24px calc(100px + env(safe-area-inset-bottom, 0px));
 }
+.study-plan-back { display:inline-flex; min-height:44px; align-items:center; margin:0 0 8px; color:var(--passstep-brand); text-decoration:none; text-underline-offset:3px; }
+.study-plan-back:focus-visible { outline:2px solid var(--passstep-brand); outline-offset:3px; border-radius:4px; }
 .study-plan-page > .card, .study-profile-page > .card {
   margin: 0 0 16px;
   border: 1px solid var(--passstep-line);

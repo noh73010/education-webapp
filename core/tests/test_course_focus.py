@@ -50,6 +50,8 @@ class CourseFocusTests(TestCase):
         self.assertContains(goal_step, "하루 학습 목표를 정해요")
         self.assertContains(goal_step, 'id="workload"')
         self.assertContains(goal_step, '<section id="workload"')
+        goal_html = goal_step.content.decode()
+        self.assertLess(goal_html.index('class="study-plan-back"'), goal_html.index('id="workload"'))
         self.assertContains(goal_step, "하루 목표 설정")
         self.assertNotContains(goal_step, "기록으로 확인한 변화")
         self.assertNotContains(goal_step, "이번에는")

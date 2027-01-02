@@ -106,6 +106,24 @@ class LearningGuidanceTests(TestCase):
         self.assertContains(plan, "이번에는 5문제")
         self.assertContains(plan, "아직 풀지 않은 문제로")
 
+    def test_plan_keeps_learning_evidence_collapsed_beside_today_action(self):
+        mission = self.missions[0]
+        for days_ago in (4, 0):
+            attempt = Attempt.objects.create(
+                user=self.user, mission=mission, is_correct=True,
+                learning_evidence=True, confidence_level=Attempt.CONFIDENCE_CERTAIN,
+            )
+            Attempt.objects.filter(pk=attempt.pk).update(
+                created_at=timezone.now() - timedelta(days=days_ago),
+            )
+
+        response = self.client.get(reverse("study_plan"))
+
+        self.assertEqual(len(response.context["plan"]["evidence"]), 1)
+        self.assertContains(response, "1건의 재확인 기록")
+        self.assertContains(response, 'class="card study-plan-evidence">')
+        self.assertNotContains(response, 'class="card study-plan-evidence" open')
+
     def test_learning_home_offers_one_resume_action_for_started_daily_queue(self):
         self.client.post(reverse("study_plan_start"), {"subject": self.subject.code})
 
