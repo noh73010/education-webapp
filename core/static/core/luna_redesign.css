@@ -551,6 +551,8 @@ body.auth-login-page { background:var(--passstep-bg); color:var(--passstep-ink);
 .study-plan-overview > h1, .study-profile-page h1 { color: var(--passstep-heading); }
 .goal-setup-page { max-width: 560px; }
 .goal-setup-page .main-button { width: 100%; }
+.goal-setup-page > .study-plan-overview { margin-bottom:0; padding-bottom:8px; border-bottom:0; border-radius:16px 16px 0 0; }
+.goal-setup-page > #workload { margin:0; border-top:0; border-radius:0 0 16px 16px; }
 body:has(.goal-setup-page, .course-focus-page) .bottom-mobile-nav { display: none; }
 .study-plan-page h2, .study-profile-page h2 { color: var(--passstep-heading); font-size: 1.12rem; }
 .study-plan-evidence { padding: 0 18px; }
@@ -573,6 +575,8 @@ body:has(.goal-setup-page, .course-focus-page) .bottom-mobile-nav { display: non
 .study-profile-page .exam-date-suggestion p { margin: 5px 0 0; color: var(--passstep-muted); font-size: .9rem; }
 .study-profile-page .exam-date-suggestion form { flex: 0 0 auto; }
 .study-profile-page .exam-date-suggestion button, .study-profile-page .sub-button { min-height: 44px; }
+.study-profile-utility { margin-top:22px; padding-top:12px; border-top:1px solid var(--passstep-line); }
+.study-profile-utility a { display:inline-flex; min-height:44px; align-items:center; color:var(--passstep-muted); font-size:.9rem; text-underline-offset:3px; }
 .concept-book {
   width: min(100% - 32px, 720px); max-width: none; box-sizing: border-box;
   margin: 24px auto calc(100px + env(safe-area-inset-bottom, 0px));

@@ -5,7 +5,6 @@
   <section class="card">
     <p class="eyebrow">개인 학습 설정</p>
     <h1 class="section-title">{{ subject.name }} 시험일 설정</h1>
-    <p><a href="{% url 'account_settings' %}">계정 및 학습 기록 관리</a></p>
     <p>시험일까지 남은 기간에 맞춰 오늘의 학습과 복습 우선순위를 안내합니다. 자격증마다 날짜를 따로 저장합니다.</p>
     {% if goal %}<p class="exam-goal-current"><strong>내 목표 시험일: {{ goal.target_date|date:'Y년 n월 j일' }}</strong></p>{% endif %}
     <h2>확인된 공식 시험일</h2>
@@ -28,6 +27,7 @@
       <div class="cbt-submit-row"><button class="main-button" type="submit">저장</button></div>
     </form>
     {% if goal %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="clear"><button type="submit" class="sub-button">목표 시험일 지우기</button></form>{% endif %}
+    <footer class="study-profile-utility"><a href="{% url 'account_settings' %}">계정 및 학습 기록 관리</a></footer>
   </section>
 </main>
 {% endblock %}

@@ -73,6 +73,14 @@ class ExamDateTests(TestCase):
         self.assertContains(response, "지난 날짜는 목표 시험일")
         self.assertEqual(SubjectExamGoal.objects.get(user=self.user, subject=self.logistics).target_date, future)
 
+    def test_account_management_link_follows_exam_date_actions(self):
+        self.select_subject(self.logistics)
+
+        response = self.client.get(reverse("study_profile"))
+        page = response.content.decode()
+
+        self.assertGreater(page.index("계정 및 학습 기록 관리"), page.index("직접 날짜 정하기"))
+
     def test_official_date_cannot_be_selected_for_another_subject(self):
         self.select_subject(self.logistics)
         official = OfficialExamDate.objects.filter(subject=self.realtor).first()
