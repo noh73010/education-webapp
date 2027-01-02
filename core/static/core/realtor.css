@@ -60,30 +60,18 @@ body.theme-realtor .realtor-course-choices button[aria-current] { border-color: 
   gap: 12px;
 }
 .realtor-paths form { margin: 0; }
-.realtor-paths form:nth-child(1) {
-  --path-bg: #f2ecfc;
-  --path-hover: #e9def9;
-  --path-border: #a98ccc;
-  --path-ink: #49316c;
-}
-.realtor-paths form:nth-child(2) {
-  --path-bg: #fff1e4;
-  --path-hover: #ffe6d1;
-  --path-border: #d49b72;
-  --path-ink: #714525;
-}
-.realtor-paths form:nth-child(3) {
-  --path-bg: #eaf6f3;
-  --path-hover: #def0eb;
-  --path-border: #75aaa0;
-  --path-ink: #25574f;
+.realtor-paths form {
+  --path-bg: #fff;
+  --path-hover: #f8faf8;
+  --path-border: #dfe5e1;
+  --path-ink: #202a29;
 }
 body.theme-realtor .realtor-paths button {
   width: 100%;
   min-height: 92px;
   padding: 18px;
   border: 1px solid var(--path-border);
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--path-bg);
   box-shadow: none;
   color: var(--path-ink);
@@ -94,12 +82,12 @@ body.theme-realtor .realtor-paths button {
 }
 body.theme-realtor .realtor-paths button:hover {
   background: var(--path-hover);
-  box-shadow: 0 8px 20px rgba(75, 56, 102, .10);
+  border-color: #a9c5b8;
 }
 body.theme-realtor .realtor-paths button.selected {
-  border: 2px solid var(--path-border);
-  background: var(--path-hover);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8);
+  border: 2px solid #195b53;
+  background: #eaf4ef;
+  color: #153e3b;
 }
 .realtor-paths small {
   display: block;
@@ -113,36 +101,26 @@ body.theme-realtor .realtor-paths button.selected {
   display: block;
   font-weight: 400;
   font-size: .8em;
-  color: #536682;
+  color: #63716d;
 }
 .realtor-course {
-  border: 1px solid #e1d9ec;
+  border: 1px solid #dfe5e1;
   background: #fff;
   border-radius: 24px;
   padding: 18px;
 }
 .realtor-course h4 { margin: 0 0 10px; }
-.realtor-course p { color: #52637a; }
+.realtor-course p { color: #63716d; }
 .realtor-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .realtor-actions a,
 .realtor-course a {
   display: inline-block;
   border-radius: 999px;
   padding: 10px 16px;
-  background: #ede7f8;
-  color: #4a3774;
+  background: #f0f5f1;
+  color: #153e3b;
   text-decoration: none;
   font-weight: 700;
-}
-.realtor-course:nth-child(3n+2) a,
-.realtor-actions a:nth-child(2) {
-  background: #fff0df;
-  color: #735023;
-}
-.realtor-course:nth-child(3n) a,
-.realtor-actions a:nth-child(3) {
-  background: #e6f4f0;
-  color: #255b50;
 }
 body.theme-realtor .realtor-course a:hover,
 body.theme-realtor .realtor-actions a:hover {
