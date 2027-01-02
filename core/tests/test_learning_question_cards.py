@@ -82,7 +82,7 @@ class LearningQuestionCardTests(TestCase):
         self.assertContains(response, 'class="learning-question-card"')
         self.assertContains(response, "문제 1")
         self.assertContains(response, "총 1문제")
-        self.assertContains(response, "luna_redesign.css?v=35")
+        self.assertContains(response, "luna_redesign.css?v=36")
         self.assertContains(response, "예상 소요시간 약 1분")
         self.assertContains(response, "과목: 물류관련법규")
         self.assertContains(response, "단원: 항만운송사업법")

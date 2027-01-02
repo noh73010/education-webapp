@@ -508,17 +508,44 @@ body[data-view="realtor_home"] .realtor-next-step { box-shadow: none; }
 .exam-history-card .main-button { min-height:50px; width:100%; }
 .exam-history-card .quiet-action-link { display:inline-flex; min-height:44px; align-items:center; }
 .exam-question-review-card { padding:clamp(18px,4vw,28px); }
-.exam-question-review-card > .eyebrow { color:var(--passstep-brand); font-weight:650; }
-.exam-question-review-card h1 { margin-top:6px; }
-.exam-question-review-card > p { line-height:1.65; }
-.exam-question-review-card .solution-panel { margin-block:20px; }
-.exam-question-review-card > .sub-button { margin:6px 8px 0 0; }
+.exam-question-review-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5px 12px; }
+.exam-question-review-heading .eyebrow { grid-column:1 / -1; margin:0; color:var(--passstep-muted); font-weight:650; }
+.exam-question-review-heading h1 { margin:2px 0 0; color:var(--passstep-heading); font-size:clamp(1.4rem,5vw,1.8rem); }
+.exam-review-status { display:inline-flex; min-height:30px; align-items:center; padding:4px 10px; border-radius:999px; font-size:.8rem; font-weight:700; white-space:nowrap; }
+.exam-review-status.is-correct { background:#eaf4ef; color:#24564b; }
+.exam-review-status.is-wrong { background:#f8eeea; color:#884b3f; }
+.exam-review-status.is-unanswered { background:#f0f2ef; color:#5e6a64; }
+.exam-review-revision-note { margin:16px 0; padding:13px 15px; border:1px solid #e7dfc9; border-radius:12px; background:#faf7ed; color:#66572f; line-height:1.65; }
+.exam-review-question { margin-top:18px; padding-block:16px; border-top:1px solid var(--passstep-line); border-bottom:1px solid var(--passstep-line); }
+.exam-review-question .question-part-text { color:var(--passstep-heading); font-size:clamp(1.15rem,4.5vw,1.4rem); font-weight:700; line-height:1.7; }
+.exam-review-choices { display:grid; gap:8px; margin:18px 0; padding:0; list-style:none; }
+.exam-review-choices li { display:grid; grid-template-columns:30px minmax(0,1fr) auto; align-items:start; gap:10px; padding:12px; border:1px solid var(--passstep-line); border-radius:12px; background:#fff; line-height:1.65; }
+.exam-review-choice-number { display:grid; width:26px; height:26px; place-items:center; border-radius:50%; background:#f1f4f1; color:#52645d; font-size:.84rem; font-weight:700; }
+.exam-review-choices li.is-selected { border-color:#d6c4bb; background:#fbf5f2; }
+.exam-review-choices li.is-correct { border-color:#a8c9b7; background:#edf5ef; }
+.exam-review-choices li.is-selected.is-correct { border-color:#86b39b; background:#e8f2ec; }
+.exam-review-choice-tags { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; }
+.exam-review-choice-tags strong { display:inline-flex; align-items:center; min-height:24px; padding:2px 7px; border-radius:999px; font-size:.72rem; white-space:nowrap; }
+.exam-review-choice-tags .is-selected-tag { background:#f0e4df; color:#75483c; }
+.exam-review-choice-tags .is-correct-tag { background:#dcece2; color:#24564b; }
+.exam-review-answer-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0; }
+.exam-review-answer-summary > div { padding:12px 14px; border:1px solid var(--passstep-line); border-radius:12px; background:#f7f9f7; }
+.exam-review-answer-summary dt { color:var(--passstep-muted); font-size:.82rem; }
+.exam-review-answer-summary dd { margin:3px 0 0; color:var(--passstep-heading); font-size:1.05rem; font-weight:750; }
+.exam-review-explanation { margin-block:18px; }
+.exam-review-explanation h2 { margin:0 0 8px; color:var(--passstep-heading); font-size:1.08rem; }
+.exam-review-explanation p { margin:0; line-height:1.75; }
+.exam-review-actions { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:8px; margin-top:20px; }
+.exam-review-actions a { display:flex; min-height:50px; align-items:center; justify-content:center; box-sizing:border-box; padding:10px 12px; text-align:center; text-decoration:none; }
 @media (max-width: 680px) {
   .exam-start-page, body[data-view="exam_result"] > main { width: 100%; padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px)); }
   .exam-history-page, .exam-question-review-page { width:100%; margin:0 auto calc(96px + env(safe-area-inset-bottom,0px)); padding-inline:16px; }
   .exam-history-page .compact-page-intro { padding:12px 2px; }
   .exam-history-card { padding:18px 16px; }
   .exam-question-review-card { padding:20px 16px; }
+  .exam-review-actions { grid-template-columns:1fr; }
+  .exam-review-choices li { grid-template-columns:28px minmax(0,1fr); }
+  .exam-review-choice-tags { grid-column:2; justify-content:flex-start; }
   .exam-start-page .exam-mode-intro { padding-block: 8px; }
   .exam-start-page .exam-mode-disclosure { padding-inline:16px; }
   .exam-start-page .exam-disclosure-content { padding-block:14px; }

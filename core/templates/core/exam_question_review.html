@@ -2,17 +2,55 @@
 {% block title %}응시 문제와 해설{% endblock %}
 {% block content %}
 <main class="page-shell exam-question-review-page">
-<section class="card exam-question-review-card">
-  <p class="eyebrow">{{ exam.title }} · {{ item.order_no }}번</p>
-  <h1>{% if has_snapshot %}응시 당시 문제·해설{% else %}문제·해설{% endif %}</h1>
-  {% if not is_current %}<p class="info-box">응시 후 문항이 개정되었습니다. 당시 문제로 채점한 점수는 유지하며, 이 답안은 현재 문항의 학습 통계에서 제외합니다.</p>{% endif %}
-  {% include 'core/includes/question_prompt.html' with prompt=mission.prompt %}
-  {% include 'core/includes/mission_image.html' with mission=mission %}
-  {% for choice in choices %}<p>{{ choice.key }}. {{ choice.label }}{% if choice.key == mission.correct_answer %} · 정답{% endif %}</p>{% endfor %}
-  <p>내 답: {{ selected_answer|default:'미응답' }}</p>
-  <p>정답: {{ correct_answer }}</p>
-  <section class="solution-panel"><h2>해설</h2><p class="pre-line">{{ mission.explanation }}</p></section>
-  <a class="sub-button" href="{% url 'exam_result' exam.pk %}">시험 결과로</a>
-  <a class="sub-button" href="{% url 'mission_detail' mission.pk %}">{% if is_current %}이 문제 다시 풀기{% else %}개정된 현재 문항 확인{% endif %}</a>
-</section></main>
+  <section class="card exam-question-review-card">
+    <header class="exam-question-review-heading">
+      <p class="eyebrow">{{ exam.title }} · {{ item.order_no }}번</p>
+      {% if not selected_answer %}
+        <span class="exam-review-status is-unanswered">미응답</span>
+      {% elif selected_answer == correct_answer %}
+        <span class="exam-review-status is-correct">맞힌 문제</span>
+      {% else %}
+        <span class="exam-review-status is-wrong">다시 볼 문제</span>
+      {% endif %}
+      <h1>{% if has_snapshot %}응시 당시 문제{% else %}문제 다시 보기{% endif %}</h1>
+    </header>
+
+    {% if not is_current %}
+      <p class="exam-review-revision-note" role="note">응시 후 문항이 개정되었습니다. 당시 문제로 채점한 점수는 유지하며, 이 답안은 현재 문항의 학습 통계에서 제외합니다.</p>
+    {% endif %}
+
+    <section class="exam-review-question" aria-label="문제">
+      {% include 'core/includes/question_prompt.html' with prompt=mission.prompt %}
+      {% include 'core/includes/mission_image.html' with mission=mission %}
+    </section>
+
+    <ol class="exam-review-choices" aria-label="보기">
+      {% for choice in choices %}
+        <li class="{% if choice.key == selected_answer %}is-selected {% endif %}{% if choice.key == correct_answer %}is-correct{% endif %}">
+          <span class="exam-review-choice-number">{{ choice.key }}</span>
+          <span class="exam-review-choice-copy">{{ choice.label }}</span>
+          <span class="exam-review-choice-tags">
+            {% if choice.key == selected_answer %}<strong class="is-selected-tag">내 답</strong>{% endif %}
+            {% if choice.key == correct_answer %}<strong class="is-correct-tag">정답</strong>{% endif %}
+          </span>
+        </li>
+      {% endfor %}
+    </ol>
+
+    <dl class="exam-review-answer-summary">
+      <div><dt>내 답</dt><dd>{% if selected_answer %}{{ selected_answer }}번{% else %}미응답{% endif %}</dd></div>
+      <div><dt>정답</dt><dd>{{ correct_answer }}번</dd></div>
+    </dl>
+
+    <section class="solution-panel exam-review-explanation" aria-labelledby="exam-review-explanation-title">
+      <h2 id="exam-review-explanation-title">해설</h2>
+      {% if mission.explanation %}<p class="pre-line">{{ mission.explanation }}</p>{% else %}<p>등록된 해설이 없습니다.</p>{% endif %}
+    </section>
+
+    <nav class="exam-review-actions" aria-label="다음 행동">
+      <a class="sub-button" href="{% url 'exam_result' exam.pk %}">시험 결과로 돌아가기</a>
+      <a class="main-button" href="{% url 'mission_detail' mission.pk %}">{% if is_current %}이 문제 다시 풀기{% else %}개정된 현재 문항 보기{% endif %}</a>
+    </nav>
+  </section>
+</main>
 {% endblock %}

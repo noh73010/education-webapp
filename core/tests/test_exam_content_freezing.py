@@ -60,6 +60,9 @@ class ExamContentFreezingTests(TestCase):
         page=self.client.get(url)
         self.assertContains(page,'원래 문제는?');self.assertNotContains(page,'새 질문?')
         self.assertContains(page,'현재 문항의 학습 통계에서 제외')
+        self.assertContains(page,'class="exam-review-choices"')
+        self.assertContains(page,'정답')
+        self.assertContains(page,'시험 결과로 돌아가기')
         other=get_user_model().objects.create_user('frozen-other');self.client.force_login(other)
         self.assertEqual(self.client.get(url).status_code,404)
 
