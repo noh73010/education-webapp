@@ -4,11 +4,11 @@
 .logistics-focus h1 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.4; }
 .logistics-focus > .main-button { display: block; text-align: center; margin: 1.5rem 0 .75rem; }
 .focus-session-size { margin: 1.5rem 0; font-size: 1.125rem; }
-.focus-session-size strong { color: #173d8f; }
-.focus-settings { margin-top: 1.5rem; border-top: 1px solid #d9dfeb; padding-top: 1rem; }
+.focus-session-size strong { color: var(--passstep-heading, #153e3b); }
+.focus-settings { margin-top: 1.5rem; border-top: 1px solid var(--passstep-line, #dfe5e1); padding-top: 1rem; }
 .focus-settings summary, .home-muted-details > summary { cursor: pointer; font-weight: 700; line-height: 1.6; }
 .focus-settings .study-time-picker { flex-wrap: wrap; }
-.focus-settings [aria-current="true"] { background: #e6edff; color: #173d8f; font-weight: 700; }
+.focus-settings [aria-current="true"] { background: var(--passstep-selected, #eaf4ef); color: var(--passstep-heading, #153e3b); font-weight: 700; }
 .home-insight-stack.home-muted-details { display: block; }
 .home-muted-details:not([open]) > :not(summary) { display: none; }
 .home-muted-details[open] > summary { margin-bottom: 1rem; }
@@ -16,5 +16,5 @@
 .focused-study-home .realtor-next-step { margin-top: 0; }
 .focused-study-home .realtor-chapters { margin-top: 1rem; }
 .focused-study-home .realtor-chapter-expanded { padding-top: .5rem; }
-.focus-resume { border-top: 1px solid #d9dfeb; padding-top: 1rem; }
+.focus-resume { border-top: 1px solid var(--passstep-line, #dfe5e1); padding-top: 1rem; }
 .focused-study-home .study-home-hero-main { display: block; min-height: 0; }

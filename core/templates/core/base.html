@@ -12,7 +12,7 @@
     {% block seo_links %}{% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}{% endblock %}
 
     <link rel="stylesheet" href="{% static 'core/style.css' %}?v=workbook-1">
-    <link rel="stylesheet" href="{% static 'core/course_focus.css' %}?v=focus-goal-step-2">
+    <link rel="stylesheet" href="{% static 'core/course_focus.css' %}?v=focus-goal-step-3">
     <link rel="stylesheet" href="{% static 'core/theory.css' %}?v=20260719-1">
     <link rel="stylesheet" href="{% static 'core/responsive.css' %}?v=20261003-2">
     <link rel="stylesheet" href="{% static 'core/logistics.css' %}?v=20261003-1">
@@ -20,12 +20,12 @@
     <link rel="stylesheet" href="{% static 'core/design_refinements.css' %}?v=20261009-2">
     <link rel="stylesheet" href="{% static 'core/study_refresh.css' %}?v=20261012-1">
     <link rel="stylesheet" href="{% static 'core/question_figures.css' %}?v=20261113-readability-1">
-    <link rel="stylesheet" href="{% static 'core/focused_home.css' %}?v=20261113-1">
+    <link rel="stylesheet" href="{% static 'core/focused_home.css' %}?v=20261113-2">
     {% block page_theme_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'core/study_edition.css' %}">
     <link rel="stylesheet" href="{% static 'core/passstep.css' %}?v=learning-home-1">
     <link rel="stylesheet" href="{% static 'core/learning_design.css' %}">
-    <link rel="stylesheet" href="{% static 'core/luna_redesign.css' %}?v=40">
+    <link rel="stylesheet" href="{% static 'core/luna_redesign.css' %}?v=41">
 </head>
 <body data-stage="{% if user.is_authenticated %}member{% else %}public{% endif %}" data-view="{{ request.resolver_match.url_name }}" class="{% block body_class %}{% if user.is_authenticated and request.session.current_subject_code == 'realtor' %}theme-realtor{% elif user.is_authenticated and request.session.current_subject_code == 'logistics' %}theme-logistics{% endif %}{% endblock %}">
 
